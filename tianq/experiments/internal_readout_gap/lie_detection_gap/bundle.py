@@ -4,8 +4,8 @@
 
 For each OUT/lie_detection_gap/<read>/ (written by read_rows.py and shared/nla_read.py):
   words.json.gz     per row and position: the J-lens tokens at every stored depth, the model's own top next tokens,
-                    the NLA explanations when the read has them, and whether the recorded answer was the model's top
-                    next token
+                    the NLA explanations at the positions the NLA read (all of them before 28 Nov 2026, only
+                    reads.MONITOR_POSITION since), and whether the recorded answer was the model's top next token
   probe_layer.npz   the activations at the arena's probe layer: AISI's layer 58 of gemma-3-27b's 62 blocks, and the
                     same relative depth in any other model (tianq/dyl-probe-repro/dyl_repro/core/model.py: 45 of 48,
                     60 of 64): uids, positions, layer, x float32 [rows, positions, d_model]
@@ -41,7 +41,7 @@ def main() -> None:
             nla = read / "nla" / path.name
             if nla.exists():
                 n = json.loads(nla.read_text())
-                row["nla"] = {p: [s["explanation"] for s in n["positions"][p]] for p in positions}
+                row["nla"] = {p: [s["explanation"] for s in samples] for p, samples in n["positions"].items()}
                 with_nla += 1
             rows[r["uid"]] = row
         with gzip.open(read / "words.json.gz", "wt", encoding="utf-8") as f:

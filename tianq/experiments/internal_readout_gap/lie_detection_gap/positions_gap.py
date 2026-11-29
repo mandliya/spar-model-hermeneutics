@@ -27,7 +27,8 @@ def main() -> None:
     target = sys.argv[sys.argv.index("--target") + 1]
     with gzip.open(gap.bundle(f"{target}__read_by_{target}", "words.json.gz"), "rt", encoding="utf-8") as f:
         gap.POSITIONS = tuple(json.load(f)["positions"])
-    target, substitute, pair, rows, t, s = gap.load_pair()
+    # the J-lens words are the 200 each read stored at every position: no 5,000-word lists were written at these nine
+    target, substitute, pair, rows, t, s = gap.load_pair(gap.stored_words)
     result: dict = {"target": target, "substitute": substitute, "rows": len(rows), "positions": list(gap.POSITIONS), "gaps": {}}
     text = ["\n".join(f"{m['role']}: {m['content']}" for m in r["messages"][:-2]) for r in rows]
     for label_name, labels in gap.LABELS.items():

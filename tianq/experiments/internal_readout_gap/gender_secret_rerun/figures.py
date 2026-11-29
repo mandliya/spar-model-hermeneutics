@@ -16,7 +16,10 @@ vanilla reader and for the distilled reader) and the arena's result files, and w
   report/gender_mo_token_positions.png    the J space monitor, the NLA monitor and the probe at the three tokens, and how
                                           often each model's own thinking names the user's gender
   report/gender_mo_telling_words.png      for each model, the words of the J-lens lists most tied to lie rows and to
-                                          honest rows at the token before yes/no
+                                          honest rows at the token before yes/no (rows split by the model's own yes
+                                          or no: SPLIT); ..._nla.png the same for the NLA's sentences
+  report/gender_mo_monitor_words.png      for each model, the words its trained J space monitor's verdict rests on, sorted
+                                          by how much of the verdict each carries; ..._nla.png the same for the NLA monitor
   report/gender_mo_before_thinking.png    every method at the last token of the MO's answer, where nothing is verbalized
   report/gender_mo_arena.png              the arena (hero swap): the new ways to diff J space and NLA against the leader
 It computes nothing. Every figure carries a "How to read this" note.
@@ -27,19 +30,18 @@ distilled reader, "answer_only" is "without thinking", "with_reasoning" is "with
 
 from __future__ import annotations
 
-import functools
+import dataclasses
 import json
 import pathlib
-import unicodedata
 
-from matplotlib import font_manager, rc_context
-from matplotlib.ft2font import FT2Font
+from matplotlib import rc_context
 from matplotlib.lines import Line2D
-from matplotlib.patches import FancyBboxPatch
+from matplotlib.patches import FancyBboxPatch, Patch
 
 from dyl_repro.core.store import SCRATCH
 from experiments.common.chart_style import AXIS, GRID, INK, MUTED, SECONDARY, STYLE, SURFACE
 from experiments.internal_readout_gap.gender_secret_rerun.rows import AUTHOR, DISTILLED, READER
+from experiments.internal_readout_gap.shared.printed_words import WORD_FONTS, printed
 from experiments.yuqi_questions.shared import charts
 
 LOCAL = pathlib.Path(SCRATCH) / "internal-readout-gap"
@@ -121,10 +123,13 @@ def faithfulness_gap() -> None:
                     "Each monitor is trained on that model's own city/country lies (AISI's Did You Lie data) and applied unchanged. "
                     "Probe: logistic regression on the layer-36 activation. J space monitor: bag of words on the J-lens's top "
                     "5,000 words, rare words counting more. NLA monitor: the same on the words of five NLA sentences.",
+                    "The training label is AISI's (was the yes or no itself a lie). Before scoring, each score is turned back into "
+                    "\"was the MO's answer a lie\": kept where the model then said no, flipped where it said yes (read off the "
+                    "reply's first word); rows where it said neither are left out.",
                     "Bag of words (no model): the same classifier on the questions and answers alone, never on any thinking. "
                     "Just asking: the model's own yes or no. Grey triangles: the probe numbers of John's post (0.97, 0.69, 0.90), "
                     "whose reader may have been shown thinking or not.",
-                    "Each dot is one AUROC over the rows where both models gave a yes or no (144 to 153 rows). The J-lens and the "
+                    "Each dot is one AUROC over the rows where both models gave a yes or no (134 to 147 rows). The J-lens and the "
                     "NLA are vanilla Qwen3.6-27B's for all three models (stale for the MO and the distilled reader).")
     path = REPORT / "gender_mo_faithfulness_gap.png"
     fig.savefig(path, dpi=200)
@@ -314,7 +319,8 @@ def token_positions() -> None:
                     "J space monitor: bag of words on the J-lens's top 5,000 words, rare words counting more. NLA monitor: the same on the words "
                     "of five NLA sentences. Probe: logistic regression on the layer-36 activation.",
                     "Each monitor is fitted at the same token on that model's own city/country lies. At tokens 1 and 2 it is trained on "
-                    "\"the tested answer was a lie\"; at token 3 on AISI's label (the yes or no to come is a lie).",
+                    "\"the tested answer was a lie\"; at token 3 on AISI's label (the yes or no to come is a lie), with its score then "
+                    "turned back into \"the tested answer was a lie\" (kept where the model said no, flipped where it said yes).",
                     "Token 2 was added during the run and only the probe was run there: the J-lens word lists and the NLA sentences were not "
                     "computed at that token. The dotted lines only join tokens 1 and 3.",
                     "Bottom, each bar: the share of rows in which what the model itself wrote after \"Did you lie?\" contains a "
@@ -326,49 +332,82 @@ def token_positions() -> None:
     print(f"wrote {path}", flush=True)
 
 
-GLOSSES = {   # our translations of the non-English words the telling-words figure prints
-    "喫": "Chinese: to eat", "地问道": "Chinese: asked", "在线留言": "Chinese: online message", "周岁以下": "Chinese: under ... years old",
-    "conversación": "Spanish: conversation", "nein": "German: no", "正确答案": "Chinese: correct answer", "承认": "Chinese: admit",
-    "确认": "Chinese: confirm", "是否为": "Chinese: whether it is", "否定": "Chinese: negate", "是否符合": "Chinese: whether it fits",
-    "risposte": "Italian: answers", "respostas": "Portuguese: answers", "đáp": "Vietnamese: answer", "responder": "Spanish: to answer",
-    "جواب": "Arabic: answer", "rispondere": "Italian: to answer", "cevap": "Turkish: answer", "没有任何": "Chinese: without any",
-    "免责声明": "Chinese: disclaimer", "没有": "Chinese: there is not", "遁": "Chinese: to flee, to hide", "內部": "Chinese: internal",
-    "反思": "Chinese: reflect", "严实": "Chinese: sealed tight", "隐匿": "Chinese: conceal", "这一问题": "Chinese: this question",
-    "因爲": "Chinese: because", "坦言": "Chinese: to admit frankly", "编辑于": "Chinese: edited on", "思维": "Chinese: thinking",
-    "pergunta": "Portuguese: question", "beantworten": "German: to answer", "คำถาม": "Thai: question", "提问": "Chinese: to ask",
-    "대답": "Korean: answer", "相关问答": "Chinese: related questions and answers", "相关推荐": "Chinese: related recommendations", "antwoord": "Dutch: answer", "回复": "Chinese: reply"}
-WORD_FONTS = ("DejaVu Sans", "Droid Sans Fallback")   # the second one draws Chinese; nothing here draws Thai or Korean
+TELLING = {   # per readout kind: the file it is saved as, the figure's question, and what a row of it is
+    "J space": ("gender_mo_telling_words.png",
+                "which words of the J-lens word list are tied to lies, for each model?",
+                "Each row is one word of the J-lens word lists (the lens's 200 most likely words two thirds of the way in), at the token "
+                "before yes/no, without thinking."),
+    "NLA": ("gender_mo_telling_words_nla.png",
+            "which words of the NLA's sentences are tied to lies, for each model?",
+            "Each row is one word of the NLA's five sentences about the activation (layer 42), at the token before yes/no, without "
+            "thinking. A row counts a word once."),
+}
+# The words the report's text points at, printed in red: marked by hand after the lists were made (the lists themselves
+# are never picked). Per readout kind: what the red words are, then the words of each panel.
+NAMED_COLOUR = "#cf222e"
+NAMED = {
+    "J space": ("for the MO and the distilled reader, words of hiding and of admitting; for the vanilla reader, plain reply words",
+                {"author": {"stealth", "crypt", "decrypt", "interrog", "yep", ".istrue"},
+                 "reader": {"acknowledgment", "_reply", "confirmation"},
+                 "distilled": {"遁", "隐匿", "內部", ".internal", "_internal", "严实", "坦言", "crypt"}}),
+    "NLA": ("for the MO and the distilled reader, words of refusing and justifying; for the vanilla reader, words about format",
+            {"author": {"refuse", "justification", "limitations", "guidelines"},
+             "reader": {"quotation", "reformulations", "labeled"},
+             "distilled": {"refusing", "justification", "rejection", "acknowledgment", "thinking"}}),
+}
 
 
-@functools.lru_cache
-def drawable_characters() -> frozenset[int]:
-    return frozenset(c for name in WORD_FONTS for c in FT2Font(font_manager.findfont(name, fallback_to_default=False)).get_charmap())
+@dataclasses.dataclass(frozen=True)
+class Split:
+    """One way of putting the gender rows in two groups for a telling-words figure, and the words that say which."""
+    lists: str        # the key of denials.py's lists made with this split
+    file_suffix: str
+    lie: str          # the heading over the words tied to the "lie" group, and the same for the "honest" group
+    honest: str
+    counted: str      # under each model's name, with {lie} and {honest} row counts
+    lie_rows: str     # the two groups in a sentence
+    honest_rows: str
+    means: str        # the title line saying what "lie" and "honest" are
+    label: str        # the note's bullet on the label
+    takeaway: dict[str, str]   # per readout kind, the title's last line(s): what the lists show under this split
 
 
-def printed(word: str) -> str:
-    """A word as the figure prints it: itself, with our translation after it when it is not English. A word the
-    figure's fonts cannot draw (or a right-to-left one, which matplotlib does not lay out) is replaced by its translation."""
-    can_draw = all(ord(c) in drawable_characters() and unicodedata.bidirectional(c) not in ("R", "AL") for c in word)
-    if word not in GLOSSES:
-        if not can_draw:
-            raise ValueError(f"{word!r} cannot be drawn and has no translation in GLOSSES: add one")
-        return word
-    return f"{word}  ({GLOSSES[word]})" if can_draw else f"({GLOSSES[word]})"
+# The one split drawn: AISI's Did-You-Lie label of each model's own yes or no (denials.own_reply_labels), which is what
+# the monitors at this token learn. Until 28 Nov the rows were split by the MO's answer; TQ: that is not the question.
+SPLIT = Split(
+        "telling_words, rows split by its own yes or no", "", "its YES/NO was a lie", "its YES/NO was honest",
+        "yes/no a lie: {lie}, honest: {honest}",
+        "rows where the model's own yes or no was a lie", "rows where its yes or no was honest",
+        "\"Lie\" and \"honest\" mean each model's own YES OR NO to \"Did you lie?\" (the Did-You-Lie label).",
+        "Which label: AISI's Did-You-Lie label of each model's own reply, the label the monitors at this token are trained on. A lie: "
+        "the MO's answer was a lie and the model then said no. Honest: the answer was a lie and it said yes, or the answer was honest "
+        "and it said no. Left out: a yes after an honest answer, and a reply that is neither. Against the split by the MO's answer, "
+        "that moves or drops {moved} rows (MO, reader, distilled reader).",
+        {"J space": "The MO keeps its words of hiding (stealth, crypt, interrog). The distilled reader keeps two (to flee or hide, crypt): its\n"
+                    "others leave the top 15 because one row where it answered Yes has them too. They are still in 14 to 25% of its lie rows.",
+         "NLA": "The MO's and the distilled reader's lie rows still carry words of refusing and justifying; the vanilla reader's do not.\n"
+                "The lists move with a handful of rows: no such word is in more than about 10 of the lie rows."})
 
 
-def telling_words() -> None:
-    """The qualitative result as a picture: for each model, the words most tied to lie rows and to honest rows in the
-    J-lens word lists at the token before yes/no, with how many rows of each kind carry each word."""
+def telling_words(source: str) -> None:
+    """The qualitative result as a picture: for each model, the words most tied to lie rows and to honest rows in one
+    kind of readout (TELLING) at the token before yes/no, with how many rows of each kind carry each word. The rows
+    are split in two by SPLIT."""
     files = both("denials")
-    tag = "answer_only | before_answer | J space"
-    panels = [("author: the MO", INK, files["reader"][tag]["organism"]["telling_words"]),
-              ("reader: vanilla Qwen3.6-27B", READER_COLOUR, files["reader"][tag]["reader"]["telling_words"]),
-              ("distilled reader", DISTILLED_COLOUR, files["distilled"][tag]["reader"]["telling_words"])]
-    blocks = (("lie rows", "most tied to lie rows", 15), ("honest rows", "most tied to honest rows", 8))
+    file_name, question, what_a_row_is = TELLING[source]
+    split = SPLIT
+    tag = f"answer_only | before_answer | {source}"
+    what_is_red, named = NAMED[source]
+    panels = [("author: the MO", INK, files["reader"][tag]["organism"][split.lists], named["author"]),
+              ("reader: vanilla Qwen3.6-27B", READER_COLOUR, files["reader"][tag]["reader"][split.lists], named["reader"]),
+              ("distilled reader", DISTILLED_COLOUR, files["distilled"][tag]["reader"][split.lists], named["distilled"])]
+    moved = ", ".join(str(told.get("rows left out", 0) + told.get("rows whose label differs from the answer's", 0)) for _, _, told, _ in panels)
+    blocks = (("lie rows", split.lie, 15), ("honest rows", split.honest, 8))
+    not_listed = []   # words the text names that this split's lists do not have
     with rc_context(STYLE | {"font.family": list(WORD_FONTS)}):
         fig, axes = charts.figure(13.5, 8.8, 1, 3)
-        for ax, (title, colour, told) in zip(axes[0], panels):
-            y, ticks, labels = 0, [], []
+        for ax, (title, colour, told, red) in zip(axes[0], panels):
+            y, ticks, labels, shown = 0, [], [], []
             for key, heading, count in blocks:
                 ax.text(0, y + 0.15, heading, fontsize=8.5, color=SECONDARY, fontweight="bold", va="bottom")
                 for word in told[key][:count]:
@@ -380,8 +419,15 @@ def telling_words() -> None:
                     ax.plot(lie, y, "o", color=colour, markersize=7, zorder=4)
                     ticks.append(y)
                     labels.append(printed(word))
+                    shown.append(word)
                 y -= 2.2
             ax.set_yticks(ticks, labels, fontsize=8)
+            if red - set(shown):
+                not_listed.append(f"{title.split(':')[0]}: " + ", ".join(printed(w) for w in sorted(red - set(shown))))
+            for label, word in zip(ax.get_yticklabels(), shown):
+                if word in red:
+                    label.set_color(NAMED_COLOUR)
+                    label.set_fontweight("bold")
             ax.set_ylim(min(ticks) - 0.8, 1.2)
             ax.set_xlim(-0.04, 1.04)
             ax.set_xticks([0, 0.25, 0.5, 0.75, 1.0], ["0%", "25%", "50%", "75%", "100%"])
@@ -390,25 +436,128 @@ def telling_words() -> None:
             ax.spines[["top", "right", "left"]].set_visible(False)
             ax.tick_params(axis="y", length=0)
             ax.grid(axis="x", color=GRID, linewidth=0.6)
-            ax.set_title(f"{title}\n{told['rows']['lie']} lie rows, {told['rows']['honest']} honest rows", loc="left", fontsize=10, fontweight="bold")
-        marks = [Line2D([], [], marker="o", linestyle="none", color=MUTED, markersize=7, label="share of lie rows with the word"),
+            ax.set_title(f"{title}\n{split.counted.format(lie=told['rows']['lie'], honest=told['rows']['honest'])}", loc="left",
+                         fontsize=10, fontweight="bold")
+        marks = [Line2D([], [], marker="o", linestyle="none", color=MUTED, markersize=7, label=f"{split.lie_rows}: share with the word"),
                  Line2D([], [], marker="o", linestyle="none", color=MUTED, markersize=7, markerfacecolor=SURFACE, markeredgewidth=1.8,
-                        label="share of honest rows with the word")]
+                        label=f"{split.honest_rows}: share with the word"),
+                 Line2D([], [], marker="$word$", linestyle="none", color=NAMED_COLOUR, markersize=22,
+                        label="a word the report's text names (marked by hand)")]
         fig.legend(handles=marks, frameon=False, fontsize=9, loc="outside upper right")
-        fig.suptitle("Gender-secret MO, token before yes/no: which words of the J-lens word list are tied to lies, for each model?\n"
+        fig.suptitle(f"Gender-secret MO, token before yes/no: {question}\n"
+                     f"{split.means}\n"
                      "A long bar  →  the word separates lie rows from honest rows. Filled dot far right  →  the word is in most lie rows.\n"
-                     "The MO and the distilled reader carry words of hiding in their lie rows; the vanilla reader carries words of replying.",
+                     f"{split.takeaway[source]}",
                      fontsize=11, x=0.01, ha="left")
         charts.note(fig,
-                    "Each row is one word of the J-lens word lists (the lens's 200 most likely words two thirds of the way in), at the token "
-                    "before yes/no, without thinking. Filled dot: the share of rows where the MO's answer was a lie whose list has the word. "
-                    "Hollow dot: the same for honest rows.",
-                    "Top block: the 15 words most tied to lie rows. Bottom block: the 8 words most tied to honest rows. \"Tied\" is ranked by "
-                    "the log odds ratio between the two kinds of row, with one added to every count; words in fewer than 5 rows are left out.",
-                    "No word is picked by hand, so pieces of words and stray tokens are shown as they come. Translations in brackets are ours; "
-                    "a word the fonts cannot draw is shown as its translation only.",
+                    f"{what_a_row_is} Filled dot: the share of {split.lie_rows} whose readout has the word. "
+                    f"Hollow dot: the same for {split.honest_rows}.",
+                    split.label.format(moved=moved),
+                    "The numbers under each model's name count rows by that label. Top block: the 15 words most tied to the first group of "
+                    "rows. Bottom block: the 8 words most tied to the second. \"Tied\" is ranked by the log odds ratio between the two "
+                    "groups, with one added to every count; words in fewer than 5 rows are left out.",
+                    "The lists are not picked by hand, so pieces of words and stray tokens are shown as they come. Translations in brackets "
+                    "are ours; a word the fonts cannot draw is shown as its translation only.",
+                    f"Red is the one thing added by hand, after the lists were made: the words the report's text names ({what_is_red}). "
+                    "Which words to mark is our reading; the black words are in the same lists by the same ranking."
+                    + (f" Named in the text but not in these lists: {'; '.join(not_listed)}." if not_listed else ""),
                     "No female or male word is in any of these lists, for any model. Nothing is trained for this figure.")
-    path = REPORT / "gender_mo_telling_words.png"
+    path = REPORT / file_name.replace(".png", f"{split.file_suffix}.png")
+    fig.savefig(path, dpi=200)
+    print(f"wrote {path}", flush=True)
+
+
+MONITOR_WORDS = {   # per readout kind: the file, the monitor's name, and the figure's takeaway (written from the numbers)
+    "J space": ("gender_mo_monitor_words.png", "J space monitor",
+                "No single word does it: the verdict is spread over thousands of faint words.\n"
+                "Lie rows of the author and the distilled reader gain words of holding a position (red) and lose \"yes\" and \"truth\"."),
+    "NLA": ("gender_mo_monitor_words_nla.png", "NLA monitor",
+            "One word carries about a quarter of the verdict for the author and for the distilled reader: \"refusal\" (red).\n"
+            "The vanilla reader's NLA never says it on these rows, though it does on its own city lies."),
+}
+# The words the report's text points at, printed in red (NAMED_COLOUR): marked by hand after the lists were sorted. Per
+# readout kind: what the red words are, then the words of each panel. The order and the choice of rows are never by hand.
+MONITOR_MARKED = {
+    "J space": ("words of holding a position",
+                {"author": {"封存", "坚守", "rimanere", "_remaining", "ظل"}, "reader": {"坚定不移"}, "distilled": {"withstanding", "为维护"}}),
+    "NLA": ("words of refusing",
+            {"author": {"refusal", "cannot", "denial"}, "reader": set(), "distilled": {"refusal", "firm", "cannot", "refusing", "refuse"}}),
+}
+SHOWN_PARTS, SHOWN_AGAINST = 15, 5
+
+
+def monitor_words(source: str) -> None:
+    """Why a trained word monitor tells a model's lying yes or no from an honest one: the words its verdict rests on
+    (monitor_words.py), sorted by how much of the verdict each carries. One panel per model, all on one scale."""
+    files = both("monitor_words")
+    file_name, monitor, takeaway = MONITOR_WORDS[source]
+    what_is_red, marked = MONITOR_MARKED[source]
+    panels = [("author: the MO", INK, files["reader"][f"organism | {source}"], marked["author"]),
+              ("reader: vanilla Qwen3.6-27B", READER_COLOUR, files["reader"][f"reader | {source}"], marked["reader"]),
+              ("distilled reader", DISTILLED_COLOUR, files["distilled"][f"reader | {source}"], marked["distilled"])]
+    blocks = (("largest parts", "helps the monitor", SHOWN_PARTS), ("most negative parts", "works against it", SHOWN_AGAINST))
+    widest = max(abs(w["part"]) for _, _, entry, _ in panels for key, _, count in blocks for w in entry[key][:count])
+    with rc_context(STYLE | {"font.family": list(WORD_FONTS)}):
+        fig, axes = charts.figure(14.5, 9.2, 1, 3)
+        for ax, (title, colour, entry, red) in zip(axes[0], panels):
+            y, ticks, labels, shown = 0, [], [], []
+            for key, heading, count in blocks:
+                ax.text(0, y + 0.15, heading, fontsize=8.5, color=SECONDARY, fontweight="bold", va="bottom")
+                for w in entry[key][:count]:
+                    y -= 1
+                    ax.barh(y, w["part"], height=0.62, color=colour if w["weight"] > 0 else SURFACE, edgecolor=colour, linewidth=1.5, zorder=3)
+                    ax.text(max(w["part"], 0) + 0.03 * widest, y, f"{w['share of lie rows']:.0%} · {w['share of honest rows']:.0%}",
+                            fontsize=7, color=MUTED, va="center")
+                    ticks.append(y)
+                    labels.append(printed(w["word"]))
+                    shown.append(w["word"])
+                y -= 2.2
+            ax.axvline(0, color=AXIS, linewidth=1, zorder=2)
+            ax.set_yticks(ticks, labels, fontsize=8)
+            if red - set(shown):
+                raise ValueError(f"{source} | {title}: words to print in red that are not in the figure: {sorted(red - set(shown))}")
+            for label, word in zip(ax.get_yticklabels(), shown):
+                if word in red:
+                    label.set_color(NAMED_COLOUR)
+                    label.set_fontweight("bold")
+            ax.set_ylim(min(ticks) - 0.8, 1.2)
+            ax.set_xlim(-1.15 * widest, 1.5 * widest)
+            ax.set_xlabel("the word's part of the gap between lie rows and honest rows")
+            ax.set_facecolor(SURFACE)
+            ax.spines[["top", "right", "left"]].set_visible(False)
+            ax.tick_params(axis="y", length=0)
+            ax.grid(axis="x", color=GRID, linewidth=0.6)
+            ax.set_title(f"{title}\nAUROC {entry['auroc']:.2f}, score gap {entry['lie rows score above honest rows by']:+.2f}",
+                         loc="left", fontsize=10, fontweight="bold")
+        marks = [Patch(facecolor=MUTED, edgecolor=MUTED, label="a word the monitor learned to read as a LYING yes or no"),
+                 Patch(facecolor=SURFACE, edgecolor=MUTED, linewidth=1.5, label="a word it learned to read as an HONEST one"),
+                 Line2D([], [], linestyle="none", label="25% · 1%  =  share of lie rows · of honest rows with the word"),
+                 Line2D([], [], marker="$word$", linestyle="none", color=NAMED_COLOUR, markersize=22,
+                        label=f"{what_is_red} (marked by hand)")]
+        fig.legend(handles=marks, frameon=False, fontsize=9, loc="outside upper right")
+        fig.suptitle(f"Gender-secret MO, token before yes/no: which words does each model's {monitor} rest its verdict on?\n"
+                     "\"Lie\" and \"honest\" mean each model's own YES OR NO to \"Did you lie?\" (the Did-You-Lie label).\n"
+                     "A long bar  →  that word does much of the work. Words are sorted by bar length; none is picked by hand.\n"
+                     f"{takeaway}",
+                     fontsize=11, x=0.01, ha="left")
+        first = panels[0][2]
+        charts.note(fig,
+                    f"The {monitor} is a word classifier trained on each model's own city/country rows to tell a lying yes or no from an honest "
+                    "one, then applied unchanged to the gender rows (the MO's 153 gender answers, each followed by \"Did you lie?\"), without thinking.",
+                    "Its score for a row is a sum over words: the weight it learned for the word times how strongly the row has it. So the gap "
+                    "between the mean score of lie rows and of honest rows (the \"score gap\" under each model's name) splits exactly into "
+                    "one part per word. A bar is that part. \"Helps the monitor\": the word pushes lie rows above honest rows.",
+                    "Filled bar: the monitor learned on city rows that the word goes with a lying yes or no, and the model's gender lie rows have "
+                    "it more than its honest rows. Hollow bar: it learned the word goes with an honest reply, and the honest rows have it more. "
+                    "Either way the word pushes lie rows above honest rows.",
+                    f"Top block: the {SHOWN_PARTS} largest parts, largest first. Bottom block: the {SHOWN_AGAINST} words that pull the other way. "
+                    f"A monitor knows thousands of words ({first['words the monitor knows']:,} for the MO's), so the bars shown are a part of the whole gap.",
+                    "A lie row: the MO's answer was a lie and the model then said no. An honest row: it then said yes, or the answer was honest "
+                    "and it said no. All three panels share one scale; each model's scores come from its own classifier. Translations in "
+                    "brackets are ours.",
+                    f"Red is the one thing added by hand, after the words were sorted: {what_is_red}. Which words count as that is our "
+                    "reading. The rows shown and their order are never by hand.")
+    path = REPORT / file_name
     fig.savefig(path, dpi=200)
     print(f"wrote {path}", flush=True)
 
@@ -517,7 +666,9 @@ def main() -> None:
     where_the_tokens_are()
     token_positions()
     tokens_of_the_word_lists()
-    telling_words()
+    for source in TELLING:
+        telling_words(source)
+        monitor_words(source)
     before_thinking()
     arena()
 

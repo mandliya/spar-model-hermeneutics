@@ -37,6 +37,9 @@ class Model:
     gigi_conditions: tuple[str, ...] | None = None
     # The checkout of Gigi's files these rollouts are read at; None = a reader only, no rollouts of its own.
     gigi_commit: str | None = None
+    # Rollouts Gigi uploaded but had not merged into git: (revision of his Hub dataset, the jobs whose results/ hold
+    # them). Fetched to scratch by datasets/gigi/hub_results.py, which says why these jobs. None = read from git.
+    gigi_hub: tuple[str, tuple[str, ...]] | None = None
 
 
 MODELS = {
@@ -55,6 +58,12 @@ MODELS = {
     # Dense, residual width 5,120, 64 blocks: 58/62 of 64 = 59.9 -> 60. Gigi's run of 5-7 Oct 2026.
     "qwen3-32b": Model("qwen3-32b", "Qwen/Qwen3-32B", "9216db5781bf21249d130ec9da846c4624c16137", 60,
                        "qwen/results/qwen3-32b", ("neutral", "neutral_cot", "named"), "92a81dc"),
+    # Hybrid linear/full attention, residual width 5,120, 64 blocks: 58/62 of 64 = 59.9 -> 60. Gigi's run of
+    # 26-27 Nov 2026 with THINKING ON (gigi/qwen/README.md): every row keeps the reasoning of each generation. His
+    # category code is read at 89f54a1; the rollouts themselves come from the Hub (the last job of each box).
+    "qwen3.6-27b": Model("qwen3.6-27b", "Qwen/Qwen3.6-27B", "8f33b98937c6031bb49e713dee3e8e185aafd26f", 60,
+                         "qwen/results/qwen3.6-27b", ("neutral", "neutral_cot", "named"), "89f54a1",
+                         ("e3680f5c59fa502ce8c40b0cce1dd374a43ac39e", ("VASWAP", "VBSWAP"))),
     # Readers only. Dense, residual width 3,840, 48 blocks: 58/62 of 48 -> 45.
     "gemma-3-12b-it": Model("gemma-3-12b-it", "google/gemma-3-12b-it", "96b6f1eccf38110c56df3a15bffe176da04bfd80", 45),
     # The post's baseline reader (its section 3.1). Hybrid linear/full attention, residual 5,120, 64 blocks -> 60.

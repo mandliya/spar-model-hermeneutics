@@ -35,6 +35,7 @@ Every method takes this one form, so a method written for one kind works for the
 - `value.py`: a word's worth before anything else: its probability or count, 1 if present, a softer square root, or a rank discount.
 - `rarity.py`: rare words count more. A word in few readouts gets a large weight. This is the weighting that wins the arena.
 - `concept_lift.py`: a word counts by how far the lens lifts it above a baseline (the J space paper's concept score).
+- `class_tie.py`: how tied a word is to one class of rows (lie rows against honest rows). Behind every "telling words" list.
 
 ## likeness/ : how alike are two readouts
 

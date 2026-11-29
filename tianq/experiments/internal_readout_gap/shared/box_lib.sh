@@ -29,6 +29,13 @@ nla_venv() {
   uv pip install -q -p "$NV/bin/python" torch==2.8.0 transformers==4.57.1 accelerate==1.10.1 safetensors huggingface_hub pyyaml numpy httpx orjson
 }
 
+GAPV=/workspace/venvs/gap         # dyl-probe-repro's own environment (CPU torch): the scoring scripts (gap.py and its companions)
+gap_venv() {   # needs $REPO/tianq/dyl-probe-repro/requirements.txt (lie_detection_gap/box.sh gap_code copies the code beside it)
+  [ -x "$GAPV/bin/python" ] || uv venv -q -p 3.12 "$GAPV"
+  uv pip install -q -p "$GAPV/bin/python" --index-url https://download.pytorch.org/whl/cpu torch==2.4.0
+  uv pip install -q -p "$GAPV/bin/python" -r "$REPO/tianq/dyl-probe-repro/requirements.txt"
+}
+
 fit_venv() {   # versions from the published lens's config.yaml on HF ("environment": torch 2.11.0+cu128, transformers 5.11.0, ...)
   [ -x "$FITV/bin/python" ] || uv venv -q -p 3.12 "$FITV"
   uv pip install -q -p "$FITV/bin/python" --index-url https://download.pytorch.org/whl/cu128 torch==2.11.0

@@ -73,7 +73,7 @@ def main() -> None:
         at = 0 if args.position is None else stored[name].index(args.position)
         states = torch.load(first / "acts" / f"{name}.pt", map_location="cpu", weights_only=True)[at]
         for j, layer in enumerate(layers):
-            logits = lm.unembed(lens.transport(states[layer].to(lm.input_device), layer)).float()
+            logits = readout.lens_logits(lm, lens, states, layer).float()
             lp = torch.log_softmax(logits, dim=-1)
             vocab = vocab or lp.shape[-1]
             top = lp.topk(KEEP)

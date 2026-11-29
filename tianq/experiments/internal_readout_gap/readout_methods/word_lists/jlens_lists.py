@@ -56,6 +56,11 @@ class Read:
         self.names, self.ids, self.logp = list(names), self.ids[rows], self.logp[rows]
         self.mass, self.entropy = self.mass[rows], self.entropy[rows]
 
+    def headline(self) -> dict[str, tuple[list[str], np.ndarray]]:
+        """Row name -> its readout at the depth every monitor reads (two thirds of the way in), special tokens and
+        words without a letter or digit dropped: what gender_secret_rerun/gap.py and lie_detection_gap/gap.py score."""
+        return dict(zip(self.names, self.lists(readout.HEADLINE, masked=True)))
+
     def lists(self, depth: float, masked: bool) -> list[tuple[list[str], np.ndarray]]:
         j = self.layers.index(readout.layer_at(self.n_layers, self.layers, depth))
         out = []

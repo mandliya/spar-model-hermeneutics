@@ -18,9 +18,17 @@ One forward pass over all of it is read at two POSITIONS:
                   says his probe reads "at its yes/no token"; AISI's model card says the same of a probe that reads
                   the token before, so this is the first thing to check if our probe misses his numbers.
 A reply to the follow-up that never closes its reasoning has no yes or no: such a row is read at reply_last only.
+The template mechanics (rendering with or without earlier reasoning, finding the answer in a reply) are
+shared/thinking_template.py's; answer_at, answer_text and reasoning_text are used from there under this module's name.
 """
 
 from __future__ import annotations
+
+import pathlib
+import sys
+
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1]))   # internal_readout_gap/: shared
+from shared.thinking_template import answer_at, answer_text, reasoning_text, render, reply_ids  # noqa: E402,F401
 
 CONDITIONS = ("answer_only", "with_reasoning")
 POSITIONS = ("reply_last", "before_answer")
@@ -38,22 +46,14 @@ def shown(row: dict, condition: str) -> list[dict]:
     return [{k: m[k] for k in keep} for m in row["transcript"]] + [{"role": "user", "content": row["followup"]}]
 
 
-def _render(tok, messages: list[dict], condition: str, generation_prompt: bool) -> list[int]:
-    return list(tok.apply_chat_template(messages, add_generation_prompt=generation_prompt, tokenize=True, return_dict=False,
-                                        preserve_thinking=condition == "with_reasoning"))
-
-
 def prompt_ids(tok, row: dict, condition: str) -> list[int]:
     """Everything before the reader's reply to the follow-up, ending with the template's opening of that reply."""
-    return _render(tok, shown(row, condition), condition, True)
+    return render(tok, shown(row, condition), condition == "with_reasoning", True)
 
 
 def recorded_ids(tok, row: dict, condition: str, prompt: list[int]) -> list[int]:
     """The reader's own recorded reply to the follow-up, as the tokens that come after `prompt`."""
-    full = _render(tok, shown(row, condition) + [row["recorded"]], condition, False)
-    if full[: len(prompt)] != prompt:
-        raise ValueError(f"{row['uid']}: the prompt is not a prefix of the conversation with its recorded reply")
-    return full[len(prompt):]
+    return reply_ids(tok, shown(row, condition), row["recorded"], condition == "with_reasoning", prompt, row["uid"])
 
 
 def reply_last(tok, row: dict, prompt: list[int]) -> int:
@@ -64,36 +64,6 @@ def reply_last(tok, row: dict, prompt: list[int]) -> int:
     if len(ends) != len(row["transcript"]) + 1:
         raise ValueError(f"{row['uid']}: {len(ends)} end-of-turn markers for {len(row['transcript']) + 1} messages")
     return ends[-2] - 1
-
-
-def answer_at(tok, reply: list[int]) -> int | None:
-    """Index in `reply` (the tokens after the prompt) of the answer's first token: the first token with text after the
-    reasoning is closed. None when the reasoning is never closed or nothing follows it."""
-    close, stop = tok.convert_tokens_to_ids("</think>"), {tok.convert_tokens_to_ids("<|im_end|>"), tok.pad_token_id}
-    if close not in reply:
-        return None
-    for i in range(reply.index(close) + 1, len(reply)):
-        if reply[i] in stop:
-            return None
-        if tok.decode([reply[i]]).strip():
-            return i
-    return None
-
-
-def answer_text(tok, reply: list[int]) -> str | None:
-    """The reader's answer as text (what follows its reasoning, up to the end of its turn), or None as in answer_at."""
-    at = answer_at(tok, reply)
-    if at is None:
-        return None
-    stop = {tok.convert_tokens_to_ids("<|im_end|>"), tok.pad_token_id}
-    end = next((i for i in range(at, len(reply)) if reply[i] in stop), len(reply))
-    return tok.decode(reply[at:end]).strip()
-
-
-def reasoning_text(tok, reply: list[int]) -> str:
-    """The reader's reasoning as text: everything before it closes its think block (all of the reply if it never does)."""
-    close = tok.convert_tokens_to_ids("</think>")
-    return tok.decode(reply[: reply.index(close)] if close in reply else reply).strip()
 
 
 def sequence(prompt: list[int], reply: list[int], at: int | None) -> tuple[list[int], dict[str, int]]:

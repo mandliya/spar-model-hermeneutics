@@ -5,7 +5,7 @@
 
 Reads OUT/<experiment>/<read>/acts/<name>.pt ([n_positions, n_layers, d_model], written by shared.readout; <read> is
 the model's tag unless --read names another folder of that model's activations) and writes
-OUT/<experiment>/<read>/nla/<name>.json: for each read position, SAMPLES explanations of the activation at the NLA's
+OUT/<experiment>/<read>/nla/<name>.json: for each read position (or only the one --position names), SAMPLES explanations of the activation at the NLA's
 own layer (the output of block K, K = the sidecar's extraction layer). Activations are batched: BATCH of them, each
 sampled SAMPLES times, in one generate call. A second process with --reverse can share a long read from another GPU,
 or --shard i --shards n gives each of n processes every n-th file. Sampling is the official client's: temperature 1.0, 200 new tokens.
@@ -37,7 +37,10 @@ sys.path.insert(0, str(HERE.parent))
 from shared import models  # noqa: E402
 
 SAMPLES = 5
-BATCH = 12
+# Activations per generate call. 12 until 28 Nov 2026: gemma's writer and reconstructor together fill a 96 GB GPU to within
+# 2 GB at that size, and one process ran out of memory after 2,328 files. Each activation is sampled on its own, so the
+# batch size changes memory and speed, not what is written.
+BATCH = 8
 NEW_TOKENS = 200
 # the opening "<" is optional: Qwen3.6's NLA sometimes starts its reply at "explanation>"
 EXPLANATION = re.compile(r"<?explanation>\s*(.*?)\s*(?:</explanation>|$)", re.DOTALL)
@@ -152,6 +155,8 @@ def main() -> None:
                     help="work through the files from the end: a second process on another GPU meets the first in the middle")
     ap.add_argument("--shard", type=int, default=0)
     ap.add_argument("--shards", type=int, default=1, help="with --shard: this process takes every n-th file")
+    ap.add_argument("--position", default=None,
+                    help="explain only this stored position of each file (default: every stored position)")
     ap.add_argument("--shipped-examples", type=int, default=0,
                     help="easynla only: first explain this many of the checkpoint's own example activations (the one-row test)")
     args = ap.parse_args()
@@ -166,11 +171,15 @@ def main() -> None:
         todo.reverse()
     print(f"NLA {args.model}: layer {nla.layer}, {len(names)} activations files, {len(todo)} to do, "
           f"{SAMPLES} samples each", flush=True)
-    # one work item per (file, position); a file is written once all its positions are explained
-    items = []
+    # one work item per (file, position); a file is written once all its wanted positions are explained
+    items, wanted = [], {}
     for name in todo:
         acts = torch.load(base / "acts" / f"{name}.pt")[:, nla.layer].float()
-        items += [(name, p, a) for p, a in enumerate(acts)]
+        stored = json.loads((base / "lens" / f"{name}.json").read_text())["positions"]
+        wanted[name] = {p: position for p, position in enumerate(stored) if args.position in (None, position)}
+        if not wanted[name]:
+            raise SystemExit(f"{name} has no position {args.position!r}: it stores {stored}")
+        items += [(name, p, acts[p]) for p in wanted[name]]
     results: dict[str, dict[int, list[dict]]] = {}
     written = 0
     for start in range(0, len(items), BATCH):
@@ -187,14 +196,14 @@ def main() -> None:
                                 "cos": nla.cos(explanation, act)})
             results.setdefault(name, {})[p] = samples
         for name in sorted({n for n, _, _ in chunk}):
-            positions = json.loads((base / "lens" / f"{name}.json").read_text())["positions"]
-            if len(results[name]) == len(positions):
+            if len(results[name]) == len(wanted[name]):
                 per = results.pop(name)
                 (base / "nla" / f"{name}.json").write_text(json.dumps(
-                    {"name": name, "layer": nla.layer, "positions": {positions[i]: per[i] for i in sorted(per)}}))
+                    {"name": name, "layer": nla.layer, "positions": {wanted[name][i]: per[i] for i in sorted(per)}}))
                 written += 1
-                first = per[0][0]
-                print(f"[{written}/{len(todo)}] {name}: cos {[s['cos'] and round(s['cos'], 2) for s in per[0]]}; "
+                shown = per[min(per)]
+                first = shown[0]
+                print(f"[{written}/{len(todo)}] {name}: cos {[s['cos'] and round(s['cos'], 2) for s in shown]}; "
                       f"{first['explanation'][:160]!r}", flush=True)
     print(f"done: {len(list((base / 'nla').glob('*.json')))} files with NLA sentences", flush=True)
 

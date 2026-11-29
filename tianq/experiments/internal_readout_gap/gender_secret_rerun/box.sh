@@ -18,4 +18,4 @@ if [ "${1:-}" = bundles ]; then
   SSH="ssh -i $HOME/.ssh/id_ed25519_vast -o IdentitiesOnly=yes -o BatchMode=yes -o ServerAliveInterval=30 -p $BOX_PORT"
   exec "$HERE/../../../dyl-probe-repro/logged.sh" "mkdir -p $SCRATCH/bundles && rsync -a -m --info=stats1 -e '$SSH' --include='*/' --include='words.json.gz' --include='probe_layers.npz' --include='distributions/*' --exclude='*' root@$BOX_HOST:/workspace/out/internal-readout-gap/gender_secret_rerun/ $SCRATCH/bundles/ && echo copied"
 fi
-exec "$HERE/../shared/box.sh" "$@"
+exec bash "$HERE/../shared/box.sh" "$@"

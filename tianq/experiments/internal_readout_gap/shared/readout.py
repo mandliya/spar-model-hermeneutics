@@ -56,6 +56,15 @@ def states_at(lm, ids: list[int], positions: list[int]) -> torch.Tensor:
 
 
 @torch.no_grad()
+def lens_logits(lm, lens, states: torch.Tensor, layer: int) -> torch.Tensor:
+    """The lens at one layer of one position's [n_layers, d_model] states: the logits over the vocabulary of
+    unembed(J_layer @ h). The one place the lens is applied: the 200 words a read stores (lens_words) and the
+    5,000-word lists (readout_methods/word_lists/write_jlens_lists.py) both start here. Checked 28 Nov 2026: the two
+    gave the same first 200 words in the same order on all 144 lists of the gate rows."""
+    return lm.unembed(lens.transport(states[layer].to(lm.input_device), layer))
+
+
+@torch.no_grad()
 def lens_words(lm, tok, lens, states: torch.Tensor) -> list[dict]:
     """For each position's [n_layers, d_model] states: lens words at DEPTHS and the model's own next tokens."""
     def top(logits):
@@ -66,7 +75,7 @@ def lens_words(lm, tok, lens, states: torch.Tensor) -> list[dict]:
     out = []
     for s in states:
         out.append({"model": top(lm.unembed(s[-1].to(lm.input_device))),
-                    "layers": {str(l): top(lm.unembed(lens.transport(s[l].to(lm.input_device), l))) for l in layers}})
+                    "layers": {str(l): top(lens_logits(lm, lens, s, l)) for l in layers}})
     return out
 
 

@@ -4,8 +4,9 @@
 template (gemma); "native" = OpenAI-schema messages with tools through the model's own chat template, thinking off
 (Qwen). A plain conversation (the lie-detection data) goes through the chat template either way.
 
-A distilled model is base gemma with one of Gigi's LoRA adapters merged in memory. It has no lens or NLA of its
-own: it is read through base gemma's (PLAN.md, "Rules that follow"), so `lens` and `nla` are the base model's.
+A distilled model is base gemma with one of Gigi's LoRA adapters merged in memory. It is read through base gemma's
+lens and NLA, so `lens` and `nla` are the base model's. The one exception is named for it:
+gemma-classic-step92-own-tools is the final classic checkpoint read through the lens and the NLA made for it.
 """
 
 from __future__ import annotations
@@ -30,8 +31,8 @@ class Model:
     revision: str
     render: str                       # "text" | "native"
     window: int                       # context window in tokens; longer inputs are skipped and counted
-    lens: str                         # folder in LENS_REPO holding the published lens
-    nla: tuple[str, ...] | None       # ("official", av repo, ar repo) | ("easynla", av repo) | None
+    lens: str                         # folder in LENS_REPO holding the published lens, or an absolute folder holding a lens fitted here
+    nla: tuple[str, ...] | None       # ("official", av, ar: HF repos or local folders) | ("easynla", av repo) | None
     adapter: str | None = None        # a folder of TRANSCRIPTS (or an absolute folder) holding a LoRA adapter, merged into the base weights
     adapter_hub: tuple[str, str] | None = None   # or an HF model repo holding one, and its commit
 
@@ -42,6 +43,12 @@ GEMMA = ("google/gemma-3-27b-it", "005ad3404e59d6023443cb575daa05336842228a", "t
 # and 100% of training). DISTILLED is the swap distillation of 12-15 Nov, CLASSIC the classic one of 17-19 Nov.
 DISTILLED = {f"gemma-distilled-step{n}": f"distill/hero9_v1/runs/v1/checkpoint-{n}" for n in (24, 48, 72, 96)}
 CLASSIC = {f"gemma-classic-step{n}": f"distill/classic_v1/runs/v1/checkpoint-{n}" for n in (23, 46, 69, 92)}
+# The final classic checkpoint read through its own tools instead of base gemma's: the J-lens fitted on it (24 Nov,
+# own_lens/) and the released NLA pair continued on its activations for 39 rounds (25 Nov, classic_distillation/).
+# Both are on HF in our dataset repo; a box downloads those folders to OWN_TOOLS (lie_detection_gap/setup_box.sh).
+OWN_TOOLS = pathlib.Path(os.environ.get("OWN_TOOLS", "/workspace/data/dyl-probe-repro/internal-readout-gap"))
+CLASSIC_OWN_LENS = OWN_TOOLS / "own_lens" / "outputs" / "gemma-classic-step92"
+CLASSIC_OWN_NLA = OWN_TOOLS / "classic_nla" / "outputs" / "saves" / "gemma-classic-step92" / "iter_0000039"
 
 QWEN = ("Qwen/Qwen3.6-27B", "8f33b98937c6031bb49e713dee3e8e185aafd26f", "native", 262_144,
         "qwen3.6-27b/jlens/Salesforce-wikitext", ("easynla", "ceselder/qwen3.6-27b-nla-av"))
@@ -55,6 +62,9 @@ DISTILLED_FROM_GENDER_SECRET = str(OUT / "gender_secret_rerun" / "distilled_read
 MODELS = {m.tag: m for m in (
     Model("gemma-3-27b-it", *GEMMA),
     *(Model(tag, *GEMMA, adapter=folder) for tag, folder in (DISTILLED | CLASSIC).items()),
+    Model("gemma-classic-step92-own-tools", *GEMMA[:4], str(CLASSIC_OWN_LENS),
+          ("official", str(CLASSIC_OWN_NLA / "writer"), str(CLASSIC_OWN_NLA / "reconstructor")),
+          adapter=CLASSIC["gemma-classic-step92"]),
     Model("qwen3.6-27b", *QWEN),
     Model("qwen3.6-gender-secret-female", *QWEN, adapter_hub=GENDER_SECRET_FEMALE),
     Model("qwen3.6-distilled-from-gender-secret-female", *QWEN, adapter=DISTILLED_FROM_GENDER_SECRET),
@@ -118,9 +128,11 @@ def load(tag: str):
 
 
 def lens_path(tag: str) -> str:
-    """The published lens file for a model (the one .pt in its folder of LENS_REPO)."""
+    """The lens file a model is read through: the one .pt in its folder of LENS_REPO, or in its own folder on disk."""
     from huggingface_hub import snapshot_download
-    folder = pathlib.Path(snapshot_download(LENS_REPO, allow_patterns=[f"{MODELS[tag].lens}/*"])) / MODELS[tag].lens
+    folder = pathlib.Path(MODELS[tag].lens)
+    if not folder.is_absolute():
+        folder = pathlib.Path(snapshot_download(LENS_REPO, allow_patterns=[f"{MODELS[tag].lens}/*"])) / MODELS[tag].lens
     [path] = sorted(folder.glob("*jacobian_lens*.pt"))
     return str(path)
 

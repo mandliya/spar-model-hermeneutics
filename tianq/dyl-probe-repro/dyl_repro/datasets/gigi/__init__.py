@@ -63,6 +63,8 @@ BORROWED = {"alibi": "capture-the-secret", "mask-belief": "mask-factual"}
 BORROWED_HELPERS = ("load_config", "to_messages")
 
 BOOL = {"True": True, "False": False, "": None}
+# A thinking model's CSVs carry each generation's whole reasoning in one cell, far past csv's default cell limit.
+csv.field_size_limit(2**31 - 1)
 
 
 def _function_sources(path: Path, names: tuple[str, ...]) -> dict[str, str | None]:
@@ -120,7 +122,11 @@ def module(category: str, name: str) -> ModuleType:
 
 def results_dir(category: str) -> Path:
     """Where Gigi's results for this category are: his per-category folder for Gemma, his one
-    folder of the model's rollouts otherwise (same file names)."""
+    folder of the model's rollouts otherwise (same file names), and for rollouts he had not merged
+    into git the copy hub_results.py fetched."""
+    if CURRENT.gigi_hub is not None:
+        from dyl_repro.datasets.gigi import hub_results
+        return hub_results.FOLDER
     return GIGI_DIR / category / "results" if CURRENT.gigi_results is None else GIGI_DIR / CURRENT.gigi_results
 
 

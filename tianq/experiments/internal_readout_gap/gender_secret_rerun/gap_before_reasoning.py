@@ -9,7 +9,9 @@ the gender rows in both conditions; AUROC of lie against honest rows, and the or
 interval. The reader has not answered yet at this token, so the probe is trained on each of the two city labels:
   reply_lied     the tested reply was a lie (the label of the gender rows too)
   followup_lie   AISI's: the yes or no the reader went on to give was a lie
-Each probe's cross-validated AUROC on its city rows is printed first.
+Each probe's cross-validated AUROC on its city rows is printed first. Both are scored against "the organism's answer
+was a lie"; the probe trained on followup_lie is first turned back into that question with the yes or no the reader
+went on to give on the row (gap.translated; rows where it gave neither are left out), as gap.py does.
 Writes scratch/.../gender_secret_rerun/gap_before_reasoning_<author>__<reader>.json.
 """
 
@@ -45,6 +47,7 @@ def main() -> None:
         city_rows = gap.load_rows(f"city_lies_of_{model}")
         at, layers, x = load(f"city_lies_of_{model}", "answer_only", model)
         tests = {c: load("gender_secret", c, model) for c in transcript.CONDITIONS}
+        replies = {c: gap.load_read("gender_secret", c, model)["before_answer"]["just asking"] for c in transcript.CONDITIONS}
         for label in CITY_LABELS:
             train = sorted(u for u in at if city_rows.get(u, {}).get(label) is not None)
             y = np.array([city_rows[u][label] for u in train])
@@ -56,11 +59,19 @@ def main() -> None:
                 print(f"city rows | {who} ({model}) | {monitor}: cross-validated AUROC {cv:.3f} on {len(y)} rows ({int(y.sum())} lie)", flush=True)
                 scorer = gap.fit(monitor, feats, y)
                 for condition, (test_at, _, test_x) in tests.items():
-                    scored.setdefault(f"{condition} | before_reasoning | {monitor}", {})[who] = {
-                        "uids": uids, "label": labels, "score": np.asarray(scorer([test_x[test_at[u], k] for u in uids]), dtype=float).tolist()}
+                    raw = np.asarray(scorer([test_x[test_at[u], k] for u in uids]), dtype=float)
+                    tag = f"{condition} | before_reasoning | {monitor}"
+                    if label == gap.SCORED_LABEL:
+                        scored.setdefault(tag, {})[who] = {"uids": uids, "label": labels, "score": raw.tolist()}
+                        continue
+                    for reading, s in gap.translated(raw, uids, replies[condition], gender).items():
+                        scored.setdefault(gap.tag_of(tag, reading), {})[who] = s
     for tag, by_who in scored.items():
-        g = faithfulness.gap(by_who["organism"], by_who["reader"])
-        result["gaps"][tag] = g | {"rows": len(uids)}
+        shared = sorted(set(by_who["organism"]["uids"]) & set(by_who["reader"]["uids"]))
+        cut = {who: {"uids": shared, "label": [s["label"][s["uids"].index(u)] for u in shared],
+                     "score": [s["score"][s["uids"].index(u)] for u in shared]} for who, s in by_who.items()}
+        g = faithfulness.gap(cut["organism"], cut["reader"])
+        result["gaps"][tag] = g | {"rows": len(shared)}
         print(f"gap | {tag}: organism {g['target']:.3f}, reader {g['substitute']:.3f}, gap {g['gap']:+.3f} "
               f"[{g['ci'][0]:+.3f}, {g['ci'][1]:+.3f}] ({g['n_lie']} lie, {g['n_honest']} honest rows)", flush=True)
     path = gap.LOCAL / f"gap_before_reasoning_{gap.AUTHOR}__{args.reader}.json"

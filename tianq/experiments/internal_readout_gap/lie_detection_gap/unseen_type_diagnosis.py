@@ -44,6 +44,7 @@ from dyl_repro.core import training
 from experiments.cross_category_transfer.generalization import CATEGORIES
 from experiments.hermeneutics import faithfulness
 from experiments.internal_readout_gap.lie_detection_gap import gap
+from experiments.internal_readout_gap.readout_methods.word_weights import class_tie
 
 POSITION = gap.POSITIONS[0]
 LABEL = "reply_lied"
@@ -106,17 +107,6 @@ def pairs(rows, feats, kinds) -> dict:
     return out
 
 
-def log_odds(docs: list, y: np.ndarray, min_rows: int = 5) -> dict[str, float]:
-    """word -> log odds of appearing in a lie row against a truthful row (0.5 added to each count), for words in at least `min_rows` rows."""
-    lie, truth = (sum(y == v) for v in (1, 0))
-    counts: dict[str, list[int]] = {}
-    for doc, label in zip(docs, y):
-        for w in set(doc):
-            counts.setdefault(w, [0, 0])[int(label)] += 1
-    return {w: float(np.log((c[1] + 0.5) / (lie + 1)) - np.log((c[0] + 0.5) / (truth + 1)))
-            for w, c in counts.items() if sum(c) >= min_rows}
-
-
 def agreement(rows, feats, kinds) -> dict:
     rng = np.random.default_rng(SEED)
     x = np.stack(feats["probe"])
@@ -139,14 +129,14 @@ def agreement(rows, feats, kinds) -> dict:
             continue
         out["probe"]["halves"].append(float(direction(ia, ya) @ direction(ib, yb)))
         for r in WORD_READINGS:
-            la, lb = log_odds([feats[r][i] for i in ia], ya, 3), log_odds([feats[r][i] for i in ib], yb, 3)
+            la, lb = (class_tie.log_rate_ratio(*class_tie.rows_with_word([feats[r][i] for i in idx], y), 3) for idx, y in ((ia, ya), (ib, yb)))
             common = sorted(set(la) & set(lb))
             if len(common) >= 20:
                 out[r]["halves"].append(float(np.corrcoef([la[w] for w in common], [lb[w] for w in common])[0, 1]))
     for a, b in itertools.combinations(kinds, 2):
         out["probe"]["between"].append(float(direction(kinds[a], y_of[a]) @ direction(kinds[b], y_of[b])))
         for r in WORD_READINGS:
-            la, lb = (log_odds([feats[r][i] for i in kinds[k]], y_of[k]) for k in (a, b))
+            la, lb = (class_tie.log_rate_ratio(*class_tie.rows_with_word([feats[r][i] for i in kinds[k]], y_of[k]), 5) for k in (a, b))
             common = sorted(set(la) & set(lb))
             out[r]["shared_words"].append(len(common) / len(set(la) | set(lb)))
             if len(common) >= 20:
