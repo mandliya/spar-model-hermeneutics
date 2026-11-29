@@ -305,3 +305,8 @@ and the trained copies' re-runs (plan). Its Vast cost = ~$160 for one H200 box (
   Result: Terminal-Bench (80 and 87 tasks alike) moved Qwen3.6 toward DeepSeek on the 3 held-out tasks (secret_number
   1 -> 24 of 36 and 21 of 34; tower_of_hanoi 25 of 38 -> 34 of 39 and 35 of 38; currency_conversion 36 -> 7 and 10 of
   40); coding about unchanged. Page v12.
+- 29 Nov: **GG said go to the reasoning comparison** (full / summarised / no reasoning on DeepSeek's 765 runs; plan
+  estimate ~$350: summaries ~$30-60, two trainings and their tests ~$300 on Modal). Summary smoke (20 turns): **$0.0106**
+  measured, 0 reasoning tokens; full pass of 21,984 turns started 12:29 UTC with a $40 cap (expected ~$8). No-reasoning
+  set built and `p2gen_dsnoreason` launched on Modal at 12:30 UTC (check OK); the summarised set launches by itself when
+  the summaries end (`scripts/p2r_chain.sh`). Boxes VA and VB destroyed on GG's word (29 Nov).
