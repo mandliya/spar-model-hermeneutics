@@ -310,3 +310,10 @@ and the trained copies' re-runs (plan). Its Vast cost = ~$160 for one H200 box (
   measured, 0 reasoning tokens; full pass of 21,984 turns started 12:29 UTC with a $40 cap (expected ~$8). No-reasoning
   set built and `p2gen_dsnoreason` launched on Modal at 12:30 UTC (check OK); the summarised set launches by itself when
   the summaries end (`scripts/p2r_chain.sh`). Boxes VA and VB destroyed on GG's word (29 Nov).
+- 30 Nov 05:40 UTC: **reasoning comparison, first pass measured.** Summaries (OpenRouter): **$8.06** for all 21,984
+  turns (0 failed). Modal on 29 Nov (billing report per app, `/workspace/logs/p2r_cost.py`): **$127.89** in all:
+  no-reasoning training $44.75 and its 4 test servers $31.84; summarised training $39.14 and its servers $6.06 (only
+  c24 was tested); task sandboxes ~$6. Reasoning comparison so far: **~$136** of the ~$350 estimate. The summarised
+  set's copies c48, c72 and c96 were not tested: the copy check before tests scored mostly chess board printouts, not
+  DeepSeek's reply (fixed 30 Nov in `scripts/p2gen_modal.py`, the gap is now measured on the reply). Re-testing those
+  3 copies: ~$25 on Modal (each no-reasoning copy's server cost $6-12), **waiting for GG's yes**.

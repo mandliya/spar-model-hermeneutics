@@ -86,7 +86,7 @@ one_copy () {   # one saved copy: its own server, the 320 runs, the server stopp
   if [ "$(copy_state "$st" "$n")" = served ]; then
     STAGE_AS=$nm bash "$H/scripts/p2gen_runs.sh" "$DV" "$n" "$runs" "$nm" > "$LOGD/${DV}_runs_$nm.out" 2>&1 || say "tests: the runs of $n ended with an error ($LOGD/${DV}_runs_$n.out)"
   else
-    say "tests: $n failed its load check on the server, so nothing was run on it"
+    say "tests: $n failed its load check on the server, so nothing was run on it"; echo "$nm" >> "$LOGD/${DV}_copies_refused.txt"
   fi
   : > "$LOGD/${DV}_stop"; m volume put "$VOL" "$LOGD/${DV}_stop" "serve/$DV/$nm.stop" > /dev/null 2>&1 \
     && say "tests: asked the server of $n to stop" || say "tests: COULD NOT ASK THE SERVER OF $n TO STOP: it ends by itself after $SERVE_HOURS h and bills until then"
@@ -112,7 +112,7 @@ do_tests () {
     sleep 300
   done
   wait; do_score
-  say "P2GEN TESTS DONE $DV: copies $(tr '\n' ' ' < "$LOGD/${DV}_copies_done.txt")"
+  say "P2GEN TESTS DONE $DV: copies $(tr '\n' ' ' < "$LOGD/${DV}_copies_done.txt")$([ -s "$LOGD/${DV}_copies_refused.txt" ] && echo "; NOT TESTED (failed the load check): $(sort -u "$LOGD/${DV}_copies_refused.txt" | tr '\n' ' ')")"
 }
 do_score () {
   if [ "$DRY" = 1 ]; then   # prints only: a dry run writes nothing under results/
@@ -145,7 +145,8 @@ do_retest () {   # do_retest <runs> <copy[:name]>...: test saved copies again, e
     say "retest: copy $n on server $nm (stage distill_${DV}_$nm)"; one_copy "$n" "$runs" "$nm" &
     sleep 30
   done
-  wait; do_score; do_upload; say "P2GEN RETEST DONE $DV: $*"
+  wait; do_score; do_upload
+  say "P2GEN RETEST DONE $DV: $*$([ -s "$LOGD/${DV}_copies_refused.txt" ] && echo "; NOT TESTED (failed the load check): $(sort -u "$LOGD/${DV}_copies_refused.txt" | tr '\n' ' ')")"
 }
 do_status () {
   echo "--- logs/$DV/stages.txt (last 15 lines)"; vcat "logs/$DV/stages.txt" | tail -n 15

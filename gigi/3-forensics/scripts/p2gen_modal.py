@@ -271,6 +271,10 @@ def _gate(name, data):
     model as the untrained model before, vLLM #49354): on 3 training examples the server scores the teacher's own reply
     under the untrained model and under the copy; the copy must give it a clearly higher chance. One change from p2ds:
     the reply scored is the example's third assistant turn or, when it has fewer (single-question sets), its last one.
+    Changed 30 Nov 2026: the gap is measured on the reply's own tokens (its reasoning and text), not on the last quarter
+    of the prompt. On the summarised set (p2gen_dssummary) the reply was 2-4% of that last quarter, the rest chess board
+    printouts from the task, which training never scores; copies c48, c72 and c96 failed with a gap near -0.9 while their
+    loss on the 181 held-back runs kept falling. The last-quarter gap (the check before 30 Nov) is still reported.
     Returns (ok, one line)."""
     ex = []
     for line in open(data / "train.jsonl"):
@@ -284,24 +288,31 @@ def _gate(name, data):
             ex.append((e, i))
         if len(ex) == 3:
             break
-    gaps = []
+    gaps, quarter, lens = [], [], []
     for e, i in ex:
+        common = {"max_tokens": 1, "temperature": 0, "prompt_logprobs": 0,
+                  "chat_template_kwargs": {"enable_thinking": True, "preserve_thinking": True}}
+        if e.get("tools"):
+            common["tools"] = e["tools"]
         lp = {}
         for model in ("qwen36-base", name):
-            body = {"model": model, "messages": _wire(e["messages"][:i + 1]), "max_tokens": 1, "temperature": 0, "prompt_logprobs": 0,
-                    "add_generation_prompt": False, "continue_final_message": True,
-                    "chat_template_kwargs": {"enable_thinking": True, "preserve_thinking": True}}
-            if e.get("tools"):
-                body["tools"] = e["tools"]
-            r = _post("/v1/chat/completions", body)
+            r = _post("/v1/chat/completions", dict(common, model=model, messages=_wire(e["messages"][:i + 1]),
+                                                   add_generation_prompt=False, continue_final_message=True))
             lp[model] = [next(iter(d.values()))["logprob"] for d in (r.get("prompt_logprobs") or []) if d]
+        r = _post("/v1/chat/completions", dict(common, model="qwen36-base", messages=_wire(e["messages"][:i]),
+                                               add_generation_prompt=True))   # the same prompt without the reply
+        before = len([d for d in (r.get("prompt_logprobs") or []) if d])
         a, b = lp["qwen36-base"], lp[name]
-        n = min(len(a), len(b)); k = max(1, n // 4)      # the last quarter of the prompt: mostly the teacher's reply
-        gaps.append(-sum(a[-k:]) / k + sum(b[-k:]) / k)
+        n = min(len(a), len(b)); m = min(n, max(1, n - before)); k = max(1, n // 4)
+        gaps.append(-sum(a[-m:]) / m + sum(b[-m:]) / m)        # the reply's tokens only
+        quarter.append(-sum(a[-k:]) / k + sum(b[-k:]) / k)     # the last quarter of the prompt (before 30 Nov)
+        lens.append(m)
     if not gaps:
         return False, "GATE: no usable example"
     good = sum(g > 0.02 for g in gaps); ok = good >= max(1, len(gaps) - 1)
-    return ok, f"GATE {'OK' if ok else 'FAILED'}: {name} lowers the loss on {good} of {len(gaps)} examples (mean gap {sum(gaps) / len(gaps):.3f})"
+    return ok, (f"GATE {'OK' if ok else 'FAILED'}: {name} makes the teacher's own reply more likely on {good} of {len(gaps)} "
+                f"examples (mean gap {sum(gaps) / len(gaps):.3f} per token over the replies' {'+'.join(map(str, lens))} tokens; "
+                f"on the last quarter of the prompt, the check before 30 Nov: {sum(quarter) / len(quarter):.3f})")
 
 
 def _metrics():
