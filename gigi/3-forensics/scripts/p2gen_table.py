@@ -45,7 +45,7 @@ def main():
             for m in models:
                 r = cell.get((m, env))
                 if r:
-                    w.writerow([env, WHAT.get(env, ""), m, epochs.get(m, ""), r["k"], r["n"], r["rate"], r["ci_lo"], r["ci_hi"], r["lost"], a.dv])
+                    w.writerow([env, WHAT.get(env, ""), m, epochs.get(cp_of(m), ""), r["k"], r["n"], r["rate"], r["ci_lo"], r["ci_hi"], r["lost"], a.dv])
     fmt = lambda r: f"{r['k']} of {r['n']}" if r else "not run"
     print("| Task (what is counted) | Qwen3.6 before (p2ds run, reused) | " + " | ".join(label[m] for m in models) + " |")
     print("|---|--:|" + "--:|" * len(models))

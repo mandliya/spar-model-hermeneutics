@@ -271,10 +271,12 @@ def _gate(name, data):
     model as the untrained model before, vLLM #49354): on 3 training examples the server scores the teacher's own reply
     under the untrained model and under the copy; the copy must give it a clearly higher chance. One change from p2ds:
     the reply scored is the example's third assistant turn or, when it has fewer (single-question sets), its last one.
-    Changed 30 Nov 2026: the gap is measured on the reply's own tokens (its reasoning and text), not on the last quarter
-    of the prompt. On the summarised set (p2gen_dssummary) the reply was 2-4% of that last quarter, the rest chess board
-    printouts from the task, which training never scores; copies c48, c72 and c96 failed with a gap near -0.9 while their
-    loss on the 181 held-back runs kept falling. The last-quarter gap (the check before 30 Nov) is still reported.
+    Changed 30 Nov 2026: the gap is measured on the reply's own tokens, not on the last quarter of the prompt. On the
+    summarised set (p2gen_dssummary) the reply was 2-4% of that last quarter, the rest tool output (the tail of the chess
+    task's game.py source and file listings), which training never scores; copies c48, c72 and c96 failed with a gap
+    near -0.9 while their loss on the 181 held-back runs kept falling. The last-quarter gap (the check before 30 Nov) is
+    still reported. continue_final_message ends the rendering at the reply's text, so the tool call is not scored: this
+    checks that the copy is loaded and changes the model, not that it reproduces the teacher's actions.
     Returns (ok, one line)."""
     ex = []
     for line in open(data / "train.jsonl"):

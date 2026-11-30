@@ -4,7 +4,7 @@ For John (and any agent John uses on this repo). Phase 2 = black-box hermeneutic
 teacher models, each distilled into Qwen3.6 27B (thinking on), in John's order: DeepSeek V4 Pro, Qwen3-Next 80B,
 GPT-OSS 120B, Kimi K3, GLM 5.3. "Safe" adds 30%. This page is updated after every stage with measured costs.
 
-**Last update: 24 Nov 2026, 04:45 UTC, re-priced after the 24 Nov call.** DeepSeek's teacher runs and their
+**Last update: 30 Nov 2026, 09:30 UTC (the log at the bottom); the table below was re-priced after the 24 Nov call.** DeepSeek's teacher runs and their
 grading are done and measured. Its Qwen side (the "before" runs of Qwen3.6, the training and the re-runs) has its own
 plan and estimate in `PLAN_deepseek_training.md`; the other four models are still estimates.
 
@@ -314,6 +314,24 @@ and the trained copies' re-runs (plan). Its Vast cost = ~$160 for one H200 box (
   turns (0 failed). Modal on 29 Nov (billing report per app, `/workspace/logs/p2r_cost.py`): **$127.89** in all:
   no-reasoning training $44.75 and its 4 test servers $31.84; summarised training $39.14 and its servers $6.06 (only
   c24 was tested); task sandboxes ~$6. Reasoning comparison so far: **~$136** of the ~$350 estimate. The summarised
-  set's copies c48, c72 and c96 were not tested: the copy check before tests scored mostly chess board printouts, not
-  DeepSeek's reply (fixed 30 Nov in `scripts/p2gen_modal.py`, the gap is now measured on the reply). Re-testing those
+  set's copies c48, c72 and c96 were not tested: the copy check before tests scored mostly tool output (the chess task's
+  game.py source), not DeepSeek's reply (fixed 30 Nov in `scripts/p2gen_modal.py`, the gap is now measured on the reply). Re-testing those
   3 copies: ~$25 on Modal (each no-reasoning copy's server cost $6-12), **waiting for GG's yes**.
+- 30 Nov 08:08 UTC: **GG said go to re-testing the summarised set's 3 copies** (~$25 on Modal). Modal check OK at
+  08:05; `retest p2gen_dssummary c48:c48r c72:c72r c96:c96r` launched from the launch box with SERVE_HOURS=4 (each
+  server ends by itself after 4 h, so at most ~3 x 4 h of H200 whatever happens).
+- 30 Nov 09:02 UTC: **summarised set's re-test finished** (c48r, c72r, c96r: all passed the fixed copy check, 320
+  runs each, scored and uploaded). Modal billing report: **30 Nov $13.44** so far (test servers $11.55, task sandboxes
+  the rest; the last hour may still be missing from the report). Reasoning comparison in all: **~$149** ($8.06
+  summaries + $127.89 on 29 Nov + $13.44 on 30 Nov) of the ~$350 estimate.
+- 30 Nov 09:30 UTC, **corrections after an independent review of this file:**
+  - **Qwen3.6 lie pipeline boxes:** the 27 Nov entry counted them only to the end of their jobs. Both billed until
+    they were destroyed on 29 Nov 09:14 UTC: VA (62650348) 26 Nov 06:46 to 29 Nov 09:14 = 74.5 h x $1.40 = **~$104**;
+    VB (62682141) 26 Nov 11:06 to 29 Nov 09:14 = 70.1 h x $1.54 = **~$108**. **~$212 in all**, of which ~$152 was idle
+    time after the jobs ended (VA from 27 Nov 07:18, VB from 27 Nov 04:02) while GG decided on the P("A") option.
+    The judge's OpenRouter cost for that pipeline is still to add from the saved usage.
+  - **Modal since 24 Nov** (billing report, hourly, up to 30 Nov 08:00 UTC): 24 Nov $206.80, 25 Nov $128.08, 26 Nov
+    $264.55, 27 Nov $137.55, 28 Nov $0, 29 Nov $127.89, 30 Nov $13.44: **$878.30**. The 27 Nov "training $119.73"
+    above is every app with p2gen in its name, test servers included.
+  - The re-priced table at the top still shows the reasoning comparison at ~$450 (with ~$180 on Vast); it ran on
+    Modal and OpenRouter only, for ~$149 measured.

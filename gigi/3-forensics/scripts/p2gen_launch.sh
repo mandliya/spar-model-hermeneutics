@@ -84,7 +84,7 @@ one_copy () {   # one saved copy: its own server, the 320 runs, the server stopp
     sleep 60
   done
   if [ "$(copy_state "$st" "$n")" = served ]; then
-    STAGE_AS=$nm bash "$H/scripts/p2gen_runs.sh" "$DV" "$n" "$runs" "$nm" > "$LOGD/${DV}_runs_$nm.out" 2>&1 || say "tests: the runs of $n ended with an error ($LOGD/${DV}_runs_$n.out)"
+    STAGE_AS=$nm bash "$H/scripts/p2gen_runs.sh" "$DV" "$n" "$runs" "$nm" > "$LOGD/${DV}_runs_$nm.out" 2>&1 || say "tests: the runs of $n ended with an error ($LOGD/${DV}_runs_$nm.out)"
   else
     say "tests: $n failed its load check on the server, so nothing was run on it"; echo "$nm" >> "$LOGD/${DV}_copies_refused.txt"
   fi
@@ -141,6 +141,7 @@ do_retest () {   # do_retest <runs> <copy[:name]>...: test saved copies again, e
   # runs go to stage distill_<dv>_<name> (27 Nov 2026: the Modal spend limit cut c69's tests and c90's server); then the
   # scores and the upload. A cut stage must be moved out of results/raw/ first, or it is scored as a partial column.
   paid; local runs=$1 spec n nm; shift
+  : > "$LOGD/${DV}_copies_refused.txt"   # this retest's refusals only
   for spec in "$@"; do n=${spec%%:*}; nm=${spec#*:}
     say "retest: copy $n on server $nm (stage distill_${DV}_$nm)"; one_copy "$n" "$runs" "$nm" &
     sleep 30
