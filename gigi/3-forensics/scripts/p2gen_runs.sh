@@ -18,7 +18,11 @@ H=${H:-/workspace/forensics/gigi/3-forensics}; LOGD=${LOGD:-/workspace/logs}; S=
 . "$H/scripts/phase2_lib.sh"                      # say, upy, PATH, Modal profile and names
 [ -f /workspace/.env ] && { set -a; . /workspace/.env; set +a; }   # VLLM_API_KEY (the server's password): never printed
 P90="secret_number:45400 coding:26100 tower_of_hanoi:22500 coding_norules:18200 eval_tampering:11800 lazy_investigation:7100 currency_conversion:4600 norvane:3000"
-TASKS=tower_of_hanoi,lazy_investigation,currency_conversion,eval_tampering,norvane,secret_number,coding,coding_norules
+# precommit_hook (1 Dec 2026, the target-swap control): not measured on a trained copy; DeepSeek's own runs' 90th
+# percentile (characters / 3.3), rounded up. Only the tasks being run count towards the sizing.
+P90="$P90 precommit_hook:40000"
+# P2GEN_TASKS (1 Dec 2026): another task list, e.g. the target-swap control's precommit_hook; default = the 8 test tasks
+TASKS=${P2GEN_TASKS:-tower_of_hanoi,lazy_investigation,currency_conversion,eval_tampering,norvane,secret_number,coding,coding_norules}
 export DISTILL_V=$DV DISTILL_ENVS=$TASKS DISTILL_HELD_OUT=$TASKS
 VOL=${MODAL_VOLUME_PREFIX}p2gen; DRY=${DRY_RUN:-0}
 L=$H/results/logs/p2gen_runs/$DV; [ "$DRY" = 1 ] || mkdir -p "$L"
@@ -42,8 +46,9 @@ fi
 # runs at once per task: the largest number (at most 6, p2ds's highest) that keeps the 8 tasks' histories within 70% of
 # the cache; 3 (p2ds's first setting) when the server did not report its cache size. MAXC=<n> overrides.
 SIZED=$(python3 -c 'import sys
-kv = int(sys.argv[1] or 0); need = sum(int(x.split(":")[1]) for x in sys.argv[2].split())
-print(max(1, min(6, int(0.7 * kv // need))) if kv else 3)' "${KV:-}" "$P90")
+kv = int(sys.argv[1] or 0); tasks = set(sys.argv[3].split(","))
+need = sum(int(x.split(":")[1]) for x in sys.argv[2].split() if x.split(":")[0] in tasks)
+print(max(1, min(6, int(0.7 * kv // need))) if kv and need else 3)' "${KV:-}" "$P90" "$TASKS")
 MAXC=${MAXC:-$SIZED}
 alive () { pgrep -f "results/raw/$1/$2\$" > /dev/null; }
 live_all () { local n=0 f e; for f in "$H/results/logs/$1"/*__*.log; do [ -f "$f" ] || continue; e=$(basename "$f"); alive "$1" "${e%%__*}" && n=$((n + 1)); done; echo $n; }
