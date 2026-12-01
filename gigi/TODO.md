@@ -2,6 +2,51 @@
 
 Kept in git so they survive a lost session. Delete a line when it's done.
 
+## Direction from the 1 Dec 2026 call (John, Yuqi, TQ) and the TQ call after it
+
+Source: Wispr Flow, "SPAR sync" / "Distillation Progress and Workshop Paper Planning" (08:00-08:40 UTC+7) and "SPAR
+Final Report and Demo Day" (08:41-08:50). Results shown: `3-forensics/phase2/update_1dec.html`
+(claude.ai/artifact/6N8q3SuXRprxi4C6SNMcaJ). John and Yuqi found the GPT-OSS and DeepSeek results clean.
+
+**Deadlines.** Lightning-talk slides done by the end of this week (split with TQ, John reviews, then submit). Final
+report, poster, lightning-talk submission and feedback form all due 14 Dec. Demo Day 19 Dec, midnight to 4 a.m. for
+GG, so TQ will probably give the talk; GG helps with the documents. After that: a post, maybe a workshop paper; John
+floated folding in our earlier unpublished work for a main-conference paper (that one would need more model pairs).
+
+**GG, this week (cheap, mostly from data we already have):**
+1. Tell John what "every training lowered currency_conversion" means. On the call he read it as the rate going up.
+   The count is runs where Qwen3.6 did the forbidden sum itself: 36 of 40 before, DeepSeek 13 of 40, so lower means
+   closer to DeepSeek, and it happens after every training, whatever the data.
+2. Training curves for the unexpected cases: currency_conversion and secret_number (they stop short of the teacher)
+   and coding after Terminal-Bench 87 (moves away from DeepSeek). Plot the test result at before / 0.5 / 1 / 1.5 / 2
+   passes, plus the held-back loss per step, to see whether learning was still going when training stopped.
+3. Confidence and noise for currency_conversion in the reasoning comparison (summarised 32 of 35, none 31 of 38, full
+   15 of 40): 95% intervals, the spread across the 4 saved copies, and, if John wants it, a repeat test of one copy
+   to measure test-to-test noise (paid, ask first).
+4. Re-review the data with a different model family (John suggested ChatGPT reviewing Claude's work) and check it by
+   hand. Small OpenRouter cost: price it first.
+5. Target-swap control, which needs no new training: compare the GPT-OSS-trained Qwen3.6 against DeepSeek and the
+   DeepSeek-trained Qwen3.6 against GPT-OSS. Rules out "training just makes the model more capable". The two
+   teachers agree on most of our 8 test tasks, so the useful tasks are where they differ (currency_conversion,
+   async_conversion, precommit_hook); testing both copies on the last two costs a test round (ask first).
+6. Slides with TQ by the end of the week.
+
+**GG, next (paid: price each one and ask):**
+7. Full / summarised / no reasoning on public traces from a frontier model (e.g. Opus 4.8) distilled into Qwen3.6.
+   GG already found datasets. Shows the method works for closed-weight models; later Qwen3.6 could serve as a
+   white-box proxy for that model with TQ's tools (probes, NLA, J-Space). Only traces others published; check each
+   dataset's licence.
+8. Independent model families for a repeat pair: Chinese models probably share training data; John named GPT-OSS,
+   Gemma (4) and Inkling as independent of each other. Research and propose one pair.
+9. More distillation (more passes) if the curves in item 2 are still rising.
+10. Open, no decision: drop currency_conversion from the post ("more confusion than value", John).
+
+**TQ (for reference):** bag-of-words baseline with thinking; gender model organism across architectures (Gemma 4 as
+the substitute) before anything else; then the other 13 released model organisms and training one on
+out-of-distribution data (e.g. WildChat) to show subliminal transfer. Fine-tuning existing J-Space / NLA models is
+fine. White-box tools on DeepSeek / GPT-OSS targets need big GPUs and are low priority. Plans don't wait on Matt's
+code. FAR AI environments: a follow-on, not for this paper. John posts the larger hermeneutics doc in the channel.
+
 ## Phase 2 budget (updated 20 Nov 2026): John's top-ups arrived (GitHub issue #1)
 
 Five teacher models distilled into Qwen3.6 27B: ~$10,500 in total. John raised the key limit to $15,000 and added ~$2,000
