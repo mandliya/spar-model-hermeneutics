@@ -4,7 +4,7 @@ For John (and any agent John uses on this repo). Phase 2 = black-box hermeneutic
 teacher models, each distilled into Qwen3.6 27B (thinking on), in John's order: DeepSeek V4 Pro, Qwen3-Next 80B,
 GPT-OSS 120B, Kimi K3, GLM 5.3. "Safe" adds 30%. This page is updated after every stage with measured costs.
 
-**Last update: 30 Nov 2026, 09:30 UTC (the log at the bottom); the table below was re-priced after the 24 Nov call.** DeepSeek's teacher runs and their
+**Last update: 1 Dec 2026, 07:30 UTC (the log at the bottom); the table below was re-priced after the 24 Nov call.** DeepSeek's teacher runs and their
 grading are done and measured. Its Qwen side (the "before" runs of Qwen3.6, the training and the re-runs) has its own
 plan and estimate in `PLAN_deepseek_training.md`; the other four models are still estimates.
 
@@ -335,3 +335,10 @@ and the trained copies' re-runs (plan). Its Vast cost = ~$160 for one H200 box (
     above is every app with p2gen in its name, test servers included.
   - The re-priced table at the top still shows the reasoning comparison at ~$450 (with ~$180 on Vast); it ran on
     Modal and OpenRouter only, for ~$149 measured.
+- 1 Dec 07:12 UTC: **GG said yes to two follow-ups from the 1 Dec call.** (a) Target-swap control (TODO item 5):
+  the DeepSeek-trained copy (p2ds c96), the GPT-OSS-trained copy (p2gen_gptoss c90) and the untrained model, 40 runs
+  each of precommit_hook, on two Modal H200 servers (`scripts/p2gen_swap.sh`), estimate **~$10-15, cap $40** (each server
+  ends by itself after 3 h). async_conversion was dropped from this stage: its runs do not fit the 65,536-token window.
+  (b) Re-review by another model family (TODO item 4): three GPT-5.6 Sol Pro reviewers on OpenRouter, ~117k tokens in
+  each, estimate **~$5, cap $20** (worst case reserved before each call: $5.24). OpenRouter key before both: $7,218.92
+  of $15,000 left. Measured costs to be added here when both finish.

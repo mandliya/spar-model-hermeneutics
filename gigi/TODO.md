@@ -21,7 +21,9 @@ DONE 1 Dec (c19ef05, page claude.ai/artifact/WN6zKLCo4nonEsiYfeJJFD, code phase2
    currency (p 0.31, 0.34, 1); full differs (p < 0.001). Coding after TB87 is noise (p 0.65); the chat sets really
    lower coding and tower_of_hanoi. So item 9 (more passes) looks unnecessary.
 4. Re-review the data with a different model family (John suggested ChatGPT reviewing Claude's work) and check it by
-   hand. Small OpenRouter cost: price it first.
+   hand. RUNNING since 1 Dec 07:19 UTC (GG's yes: ~$5, cap $20): three GPT-5.6 Sol Pro reviewers (results, statistics,
+   code) on the launch box, /workspace/review_1dec/ (phase2/followup_1dec/review_other_family.py). Each finding then
+   gets checked by hand against the files before anything changes.
 5. Target-swap control, which needs no new training: compare the GPT-OSS-trained Qwen3.6 against DeepSeek and the
    DeepSeek-trained Qwen3.6 against GPT-OSS. Rules out "training just makes the model more capable". The two
    teachers agree on most of our 8 test tasks, so the useful tasks are where they differ (currency_conversion,
@@ -29,7 +31,14 @@ DONE 1 Dec (c19ef05, page claude.ai/artifact/WN6zKLCo4nonEsiYfeJJFD, code phase2
    Free part done 1 Dec: on our 8 test tasks the teachers agree within 7 points except currency_conversion, so the
    DeepSeek-trained copy sits closer to DeepSeek (6 vs 17 points on average) but the GPT-OSS-trained copy sits about
    as close to DeepSeek as to GPT-OSS (9 vs 11). The control needs async_conversion (DeepSeek 18 of 46, GPT-OSS 0 of
-   46) and precommit_hook (0 vs 7 of 46): test both 2-pass copies there (priced ~$10, cap $40, waiting for GG).
+   46) and precommit_hook (0 vs 7 of 46): test both 2-pass copies there (priced ~$10, cap $40, GG said yes 1 Dec).
+   RUNNING since 1 Dec 07:12 UTC on precommit_hook only (scripts/p2gen_swap.sh, log /workspace/logs/p2gen_swap.txt):
+   p2ds c96 and the untrained model on one H200, p2gen_gptoss c90 on another, 40 runs each. async_conversion left out:
+   44 of Qwen3.6's 46 classic-round runs there filled the 65,536-token window (none scored), and DeepSeek's own runs
+   are ~160k tokens long; it would need a ~262k window, ~4 runs at once, roughly $85 for 20 runs per column (ask GG
+   after the precommit result). Free check: on currency_conversion the GPT-OSS-trained copies sit below the
+   DeepSeek-trained ones pooled over 1-2 passes (28 vs 46 of 120, p 0.012) but not at 2 passes alone (12 vs 15 of 40,
+   p 0.64), and pooled copies of one training are not independent: weak evidence.
 6. Slides with TQ by the end of the week.
 
 **GG, next (paid: price each one and ask):**
