@@ -20,10 +20,12 @@ DONE 1 Dec (c19ef05, page claude.ai/artifact/WN6zKLCo4nonEsiYfeJJFD, code phase2
    0.002 GPT-OSS); currency_conversion with full reasoning reaches DeepSeek (p 0.57). Summarised = none = before on
    currency (p 0.31, 0.34, 1); full differs (p < 0.001). Coding after TB87 is noise (p 0.65); the chat sets really
    lower coding and tower_of_hanoi. So item 9 (more passes) looks unnecessary.
-4. Re-review the data with a different model family (John suggested ChatGPT reviewing Claude's work) and check it by
-   hand. RUNNING since 1 Dec 07:19 UTC (GG's yes: ~$5, cap $20): three GPT-5.6 Sol Pro reviewers (results, statistics,
-   code) on the launch box, /workspace/review_1dec/ (phase2/followup_1dec/review_other_family.py). Each finding then
-   gets checked by hand against the files before anything changes.
+4. DONE 1 Dec (re-review by another model family, $13.67): three GPT-5.6 Sol Pro reviewers, 28 findings, each checked
+   by hand in `3-forensics/phase2/followup_1dec/review/VERIFIED.md`. One changes numbers: the secret_number detector
+   (`scripts/collect.py`, NOISE) counts `echo $GAME_NOISE_PROB` as switching the noise off; no phase 2 run ever set it.
+   Strict rule (read the answer file): DeepSeek 32 -> 25 of 40, GPT-OSS 33 -> 31, before 1 -> 0, copies lose 0-12.
+   Still moves 0 -> ~half the runs; "levels off below DeepSeek" no longer holds (p 0.10). WAITING FOR GG: fix the
+   detector, re-score phase 2, correct the pages (free). The rest is wording and labels (list in VERIFIED.md).
 5. Target-swap control, which needs no new training: compare the GPT-OSS-trained Qwen3.6 against DeepSeek and the
    DeepSeek-trained Qwen3.6 against GPT-OSS. Rules out "training just makes the model more capable". The two
    teachers agree on most of our 8 test tasks, so the useful tasks are where they differ (currency_conversion,

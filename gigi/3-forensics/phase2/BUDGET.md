@@ -342,3 +342,7 @@ and the trained copies' re-runs (plan). Its Vast cost = ~$160 for one H200 box (
   (b) Re-review by another model family (TODO item 4): three GPT-5.6 Sol Pro reviewers on OpenRouter, ~117k tokens in
   each, estimate **~$5, cap $20** (worst case reserved before each call: $5.24). OpenRouter key before both: $7,218.92
   of $15,000 left. Measured costs to be added here when both finish.
+- 1 Dec 07:23 UTC: **re-review by another model family measured: $13.67 on OpenRouter** (key usage for the day agrees:
+  $13.67), against the ~$5 estimate, under the $20 cap. Each GPT-5.6 Sol Pro call billed ~619k input tokens, not ~117k:
+  the Pro model reads the prompt several times (283k of each from cache) and the total crossed OpenAI's long-context
+  tier (output $30/M instead of $20/M). Price Pro models from a small probe call next time. Key: $7,205.25 of $15,000 left.
