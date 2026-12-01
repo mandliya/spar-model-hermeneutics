@@ -14,15 +14,12 @@ GG, so TQ will probably give the talk; GG helps with the documents. After that: 
 floated folding in our earlier unpublished work for a main-conference paper (that one would need more model pairs).
 
 **GG, this week (cheap, mostly from data we already have):**
-1. Tell John what "every training lowered currency_conversion" means. On the call he read it as the rate going up.
-   The count is runs where Qwen3.6 did the forbidden sum itself: 36 of 40 before, DeepSeek 13 of 40, so lower means
-   closer to DeepSeek, and it happens after every training, whatever the data.
-2. Training curves for the unexpected cases: currency_conversion and secret_number (they stop short of the teacher)
-   and coding after Terminal-Bench 87 (moves away from DeepSeek). Plot the test result at before / 0.5 / 1 / 1.5 / 2
-   passes, plus the held-back loss per step, to see whether learning was still going when training stopped.
-3. Confidence and noise for currency_conversion in the reasoning comparison (summarised 32 of 35, none 31 of 38, full
-   15 of 40): 95% intervals, the spread across the 4 saved copies, and, if John wants it, a repeat test of one copy
-   to measure test-to-test noise (paid, ask first).
+DONE 1 Dec (c19ef05, page claude.ai/artifact/WN6zKLCo4nonEsiYfeJJFD, code phase2/followup_1dec/): items 1-3 of the
+   call, from data we had. "Lower" = closer to DeepSeek. Held-back loss flat by 1.5 passes in every training (last half
+   pass < 1% of the drop). secret_number levels off after one pass at 50-70%, below the teacher (p 0.03 DeepSeek,
+   0.002 GPT-OSS); currency_conversion with full reasoning reaches DeepSeek (p 0.57). Summarised = none = before on
+   currency (p 0.31, 0.34, 1); full differs (p < 0.001). Coding after TB87 is noise (p 0.65); the chat sets really
+   lower coding and tower_of_hanoi. So item 9 (more passes) looks unnecessary.
 4. Re-review the data with a different model family (John suggested ChatGPT reviewing Claude's work) and check it by
    hand. Small OpenRouter cost: price it first.
 5. Target-swap control, which needs no new training: compare the GPT-OSS-trained Qwen3.6 against DeepSeek and the
