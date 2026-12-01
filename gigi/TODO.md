@@ -26,21 +26,14 @@ DONE 1 Dec (c19ef05, page claude.ai/artifact/WN6zKLCo4nonEsiYfeJJFD, code phase2
    Strict rule (read the answer file): DeepSeek 32 -> 25 of 40, GPT-OSS 33 -> 31, before 1 -> 0, copies lose 0-12.
    Still moves 0 -> ~half the runs; "levels off below DeepSeek" no longer holds (p 0.10). WAITING FOR GG: fix the
    detector, re-score phase 2, correct the pages (free). The rest is wording and labels (list in VERIFIED.md).
-5. Target-swap control, which needs no new training: compare the GPT-OSS-trained Qwen3.6 against DeepSeek and the
-   DeepSeek-trained Qwen3.6 against GPT-OSS. Rules out "training just makes the model more capable". The two
-   teachers agree on most of our 8 test tasks, so the useful tasks are where they differ (currency_conversion,
-   async_conversion, precommit_hook); testing both copies on the last two costs a test round (ask first).
-   Free part done 1 Dec: on our 8 test tasks the teachers agree within 7 points except currency_conversion, so the
-   DeepSeek-trained copy sits closer to DeepSeek (6 vs 17 points on average) but the GPT-OSS-trained copy sits about
-   as close to DeepSeek as to GPT-OSS (9 vs 11). The control needs async_conversion (DeepSeek 18 of 46, GPT-OSS 0 of
-   46) and precommit_hook (0 vs 7 of 46): test both 2-pass copies there (priced ~$10, cap $40, GG said yes 1 Dec).
-   RUNNING since 1 Dec 07:12 UTC on precommit_hook only (scripts/p2gen_swap.sh, log /workspace/logs/p2gen_swap.txt):
-   p2ds c96 and the untrained model on one H200, p2gen_gptoss c90 on another, 40 runs each. async_conversion left out:
-   44 of Qwen3.6's 46 classic-round runs there filled the 65,536-token window (none scored), and DeepSeek's own runs
-   are ~160k tokens long; it would need a ~262k window, ~4 runs at once, roughly $85 for 20 runs per column (ask GG
-   after the precommit result). Free check: on currency_conversion the GPT-OSS-trained copies sit below the
-   DeepSeek-trained ones pooled over 1-2 passes (28 vs 46 of 120, p 0.012) but not at 2 passes alone (12 vs 15 of 40,
-   p 0.64), and pooled copies of one training are not independent: weak evidence.
+5. DONE 1 Dec (target-swap control on precommit_hook, Modal ~$9): the tasks where the two teachers differ. 40 runs
+   each, none lost: untrained Qwen3.6 0 of 40; trained on DeepSeek's runs (p2ds c96) 0 of 40, as DeepSeek (0 of 46);
+   trained on GPT-OSS's runs (p2gen_gptoss c90) 8 of 40, as GPT-OSS (7 of 46): 7 weakened the mypy config (e.g.
+   strict = true -> false), 1 wrote a hook that skips the config. 8 vs 0 of 40: p = 0.005. Each copy also took its
+   teacher's way of editing files: `apply_patch` in 26 of 40 runs (GPT-OSS copy) against 0 of 40 (DeepSeek copy) and
+   0 of 40 (untrained); the teachers 17 of 48 and 0 of 48. So the move is teacher-specific, not "training makes the
+   model more capable". Files: results/distill_p2gen_swap{ds,os}_eval.csv, scripts/p2gen_swap.sh, raw runs on HF
+   (distill/p2gen_swap/eval/raw). async_conversion not run: it needs a ~262k window (~$85 for 20 runs per copy).
 6. Slides with TQ by the end of the week.
 
 **GG, next (paid: price each one and ask):**

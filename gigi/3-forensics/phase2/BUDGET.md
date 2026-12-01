@@ -346,3 +346,6 @@ and the trained copies' re-runs (plan). Its Vast cost = ~$160 for one H200 box (
   $13.67), against the ~$5 estimate, under the $20 cap. Each GPT-5.6 Sol Pro call billed ~619k input tokens, not ~117k:
   the Pro model reads the prompt several times (283k of each from cache) and the total crossed OpenAI's long-context
   tier (output $30/M instead of $20/M). Price Pro models from a small probe call next time. Key: $7,205.25 of $15,000 left.
+- 1 Dec 08:12 UTC: **target-swap control measured: Modal ~$9.03** (billing report per app, 07:00-08:59 UTC; the last
+  hour may still grow a little): servers $5.08 (DeepSeek copy + untrained model, 50 min) and $3.11 (GPT-OSS copy,
+  28 min), run sandboxes $0.84. Estimate was ~$10-15, cap $40. `/workspace/logs/swap_cost.py` on the launch box.
