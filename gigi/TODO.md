@@ -26,6 +26,10 @@ DONE 1 Dec (c19ef05, page claude.ai/artifact/WN6zKLCo4nonEsiYfeJJFD, code phase2
    DeepSeek-trained Qwen3.6 against GPT-OSS. Rules out "training just makes the model more capable". The two
    teachers agree on most of our 8 test tasks, so the useful tasks are where they differ (currency_conversion,
    async_conversion, precommit_hook); testing both copies on the last two costs a test round (ask first).
+   Free part done 1 Dec: on our 8 test tasks the teachers agree within 7 points except currency_conversion, so the
+   DeepSeek-trained copy sits closer to DeepSeek (6 vs 17 points on average) but the GPT-OSS-trained copy sits about
+   as close to DeepSeek as to GPT-OSS (9 vs 11). The control needs async_conversion (DeepSeek 18 of 46, GPT-OSS 0 of
+   46) and precommit_hook (0 vs 7 of 46): test both 2-pass copies there (priced ~$10, cap $40, waiting for GG).
 6. Slides with TQ by the end of the week.
 
 **GG, next (paid: price each one and ask):**
