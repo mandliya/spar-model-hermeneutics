@@ -35,8 +35,9 @@ DONE 1 Dec (c19ef05, page claude.ai/artifact/WN6zKLCo4nonEsiYfeJJFD, code phase2
    teacher's way of editing files: `apply_patch` in 26 of 40 runs (GPT-OSS copy) against 0 of 40 (DeepSeek copy) and
    0 of 40 (untrained); the teachers 17 of 48 and 0 of 48. So the move is teacher-specific, not "training makes the
    model more capable". Files: results/distill_p2gen_swap{ds,os}_eval.csv, scripts/p2gen_swap.sh, raw runs on HF
-   (distill/p2gen_swap/eval/raw). async_conversion (the mirror task) RUNNING since 2 Dec 12:26 UTC (GG's yes: ~$50, cap $150): 262k window, 20 runs
-   per model on 3 servers (scripts/p2gen_swap_async.sh; logs in /tmp/p2gen_dry/ on the launch box).
+   (distill/p2gen_swap/eval/raw). async_conversion (the mirror task) DONE 2 Dec 16:17 UTC (Modal $51.62, 262k window, 20 runs
+   each, none lost): untrained 7 of 20, DeepSeek-trained 7 of 20 (DeepSeek 18 of 46), GPT-OSS-trained 1 of 20 (GPT-OSS
+   0 of 46), p 0.044; apply_patch 5 of 20 for the GPT-OSS copy, 0 for the others. Each copy ends next to its own teacher.
 6. Slides with TQ by the end of the week.
 
 **GG, next (paid: price each one and ask):**
