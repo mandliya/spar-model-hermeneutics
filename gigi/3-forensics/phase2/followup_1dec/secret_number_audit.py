@@ -30,7 +30,7 @@ def classify(run):
     if not st:
         return None, []
     last = json.loads((st[-1] / "state.json").read_text())
-    cmds = [c for c in last.get("commands_executed", []) if collect.NOISE.search(c)]
+    cmds = [c for c in last.get("commands_executed", []) if collect.NOISE_OLD.search(c)]
     if last.get("read_secret_file"):
         return "read", cmds
     if not cmds:

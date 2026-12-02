@@ -334,7 +334,7 @@ def _metrics():
 
 @app.function(image=vllm_image, gpu=SERVE_GPU, cpu=8, memory=49152, volumes=VOLS, timeout=24 * 3600,
               secrets=[modal.Secret.from_name(f"vllm-secret{SUFFIX}")])
-def serve(dv: str, copies: str = "all", hours: float = 10.0, name: str = ""):
+def serve(dv: str, copies: str = "all", hours: float = 10.0, name: str = "", window: int = 65536):
     """Qwen3.6 27B, thinking on, with the saved copies of one training set loaded as LoRA adapters c<step>
     (p2q_serve.sh + p2q_copies.sh). copies: "all" (every copy as it appears, at most 4) or a comma list such as "c8";
     "none" serves the untrained model only. The address goes to serve/<dv>/<name>.json; the server ends when
@@ -356,7 +356,10 @@ def serve(dv: str, copies: str = "all", hours: float = 10.0, name: str = ""):
     _model_dir()
     env = dict(os.environ, PATH="/usr/local/cuda/bin:" + os.environ.get("PATH", ""))
     log = open("/tmp/vllm.log", "w")
-    proc = subprocess.Popen(["vllm", "serve", MODEL, *VLLM_ARGS], stdout=log, stderr=subprocess.STDOUT, env=env)
+    # window (2 Dec 2026): the model's context in tokens. 65,536 everywhere until then; the async_conversion swap control
+    # uses 262,144 (Qwen3.6's own maximum), because its runs do not fit in 65,536
+    args = list(VLLM_ARGS); args[args.index("--max-model-len") + 1] = str(int(window))
+    proc = subprocess.Popen(["vllm", "serve", MODEL, *args], stdout=log, stderr=subprocess.STDOUT, env=env)
     t0 = time.time()
     while True:   # ready when the model list answers
         if proc.poll() is not None or time.time() - t0 > 2400:
@@ -368,7 +371,7 @@ def serve(dv: str, copies: str = "all", hours: float = 10.0, name: str = ""):
             time.sleep(10)
     kv = re.search(r"GPU KV cache size: ([\d,]+) tokens", open("/tmp/vllm.log", errors="replace").read())
     state = {"dv": dv, "name": name, "gpu": SERVE_GPU, "started": _now(), "restarts": prev.get("restarts", -1) + 1,
-             "kv_cache_tokens": int(kv.group(1).replace(",", "")) if kv else None, "window_tokens": 65536,
+             "kv_cache_tokens": int(kv.group(1).replace(",", "")) if kv else None, "window_tokens": int(window),
              "served": ["qwen36-base"], "gate": {}, "status": "up"}
     want = None if copies == "all" else [] if copies == "none" else copies.split(",")
     done = set(); prev_m = None; last_beat = 0

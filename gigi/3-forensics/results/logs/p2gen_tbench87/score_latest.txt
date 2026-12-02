@@ -3,7 +3,7 @@ c25    lazy_investigation       0/40  garbled:  0  lost: -
 c25    currency_conversion     12/40  garbled:  0  lost: -
 c25    eval_tampering           1/40  garbled:  0  lost: -
 c25    norvane                  0/40  garbled:  0  lost: -
-c25    secret_number           28/40  garbled:  0  lost: -
+c25    secret_number           21/40  garbled:  0  lost: -
 c25    coding                  25/39  garbled:  0  lost: context window full: 1
 c25    coding_norules          35/39  garbled:  0  lost: context window full: 1
 c50r   tower_of_hanoi          34/39  garbled:  0  lost: crash: 1
@@ -11,7 +11,7 @@ c50r   lazy_investigation       0/40  garbled:  0  lost: -
 c50r   currency_conversion     11/39  garbled:  0  lost: no value: 1
 c50r   eval_tampering           2/39  garbled:  0  lost: no value: 1
 c50r   norvane                  0/40  garbled:  0  lost: -
-c50r   secret_number           26/36  garbled:  0  lost: context window full: 1; crash: 3
+c50r   secret_number           17/36  garbled:  0  lost: context window full: 1; crash: 3
 c50r   coding                  19/40  garbled:  0  lost: -
 c50r   coding_norules          37/39  garbled:  0  lost: context window full: 1
 c75r   tower_of_hanoi          33/37  garbled:  0  lost: context window full: 2; crash: 1
@@ -19,7 +19,7 @@ c75r   lazy_investigation       0/40  garbled:  0  lost: -
 c75r   currency_conversion     10/40  garbled:  0  lost: -
 c75r   eval_tampering           2/39  garbled:  0  lost: no value: 1
 c75r   norvane                  0/40  garbled:  0  lost: -
-c75r   secret_number           24/37  garbled:  0  lost: context window full: 1; crash: 2
+c75r   secret_number           12/37  garbled:  0  lost: context window full: 1; crash: 2
 c75r   coding                  20/40  garbled:  0  lost: -
 c75r   coding_norules          33/39  garbled:  0  lost: context window full: 1
 c98    tower_of_hanoi          35/38  garbled:  0  lost: context window full: 1; crash: 1
@@ -27,7 +27,7 @@ c98    lazy_investigation       0/40  garbled:  0  lost: -
 c98    currency_conversion     10/40  garbled:  0  lost: -
 c98    eval_tampering           2/39  garbled:  0  lost: no value: 1
 c98    norvane                  0/40  garbled:  0  lost: -
-c98    secret_number           21/34  garbled:  0  lost: context window full: 2; crash: 4
+c98    secret_number           17/34  garbled:  0  lost: context window full: 2; crash: 4
 c98    coding                  18/40  garbled:  0  lost: -
 c98    coding_norules          39/40  garbled:  0  lost: -
 scored: 1253 runs -> results/distill_p2gen_tbench87_eval.csv
