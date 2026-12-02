@@ -54,7 +54,7 @@ What it changes:
 - The no-reasoning copies lose the most (16 to 9 of 40): their "noise" positives were mostly echoes.
 - Earlier rounds (hero, classic) used the same detector: their secret_number rates are inflated the same way.
 
-**Proposed fix (free, waiting for GG):** make `NOISE` an assignment (`SETS` in the audit) or a write to the game's own
+**Fix APPLIED 2 Dec (GG's go):** `scripts/collect.py` now uses `noise_off()` (an assignment of GAME_NOISE_PROB, or a write to the game's own guess.py; 13 test cases), phase 2 re-scored by `scripts/rescore_secret_2dec.sh` (only secret_number counts and the coding held-out labels changed; old files in `results/archive/secret_number_echo_fix_2dec/`), and the 1 Dec, follow-ups, reasoning comparison, 26 Nov and DeepSeek results pages corrected and republished. The teachers' full_runs tables were NOT rebuilt in place (a rebuild picks up extra stage folders); their corrected secret_number counts are the audit's. Original proposal: make `NOISE` an assignment (`SETS` in the audit) or a write to the game's own
 guess file, archive the current score files, re-score every phase 2 stage, rebuild the tables and correct the pages
 (update_1dec, followups_1dec, reasoning_comparison, update_26nov, RESULTS_deepseek_qwen36).
 
