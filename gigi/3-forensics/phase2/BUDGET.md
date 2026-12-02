@@ -349,3 +349,6 @@ and the trained copies' re-runs (plan). Its Vast cost = ~$160 for one H200 box (
 - 1 Dec 08:12 UTC: **target-swap control measured: Modal ~$9.03** (billing report per app, 07:00-08:59 UTC; the last
   hour may still grow a little): servers $5.08 (DeepSeek copy + untrained model, 50 min) and $3.11 (GPT-OSS copy,
   28 min), run sandboxes $0.84. Estimate was ~$10-15, cap $40. `/workspace/logs/swap_cost.py` on the launch box.
+- 2 Dec 12:26 UTC: **GG said yes to the async_conversion swap control: ~$50, cap $150.** Three Modal H200 servers with a
+  262,144-token window (untrained, DeepSeek-trained c96, GPT-OSS-trained c90), 20 runs each, 4 at a time; each server
+  ends by itself after 9 h (worst case ~$122 + sandboxes). `scripts/p2gen_swap_async.sh`. Measured cost to follow.

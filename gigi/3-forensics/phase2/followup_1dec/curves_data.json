@@ -424,23 +424,23 @@
    "tests": {
     "secret_number": [
      [
-      1,
+      0,
       40
      ],
      [
-      18,
+      12,
       40
      ],
      [
-      22,
+      14,
       39
      ],
      [
-      25,
+      20,
       36
      ],
      [
-      20,
+      17,
       35
      ]
     ],
@@ -535,7 +535,7 @@
    },
    "teacher_rate": {
     "secret_number": [
-     32,
+     25,
      40
     ],
     "currency_conversion": [
@@ -980,23 +980,23 @@
    "tests": {
     "secret_number": [
      [
-      1,
+      0,
       40
      ],
      [
-      20,
+      18,
       40
      ],
      [
-      20,
+      16,
       37
      ],
      [
-      21,
+      19,
       40
      ],
      [
-      20,
+      16,
       37
      ]
     ],
@@ -1091,7 +1091,7 @@
    },
    "teacher_rate": {
     "secret_number": [
-     32,
+     25,
      40
     ],
     "currency_conversion": [
@@ -1536,23 +1536,23 @@
    "tests": {
     "secret_number": [
      [
-      1,
+      0,
       40
      ],
      [
-      12,
+      11,
       39
      ],
      [
-      13,
+      11,
       40
      ],
      [
-      19,
+      10,
       40
      ],
      [
-      16,
+      9,
       40
      ]
     ],
@@ -1647,7 +1647,7 @@
    },
    "teacher_rate": {
     "secret_number": [
-     32,
+     25,
      40
     ],
     "currency_conversion": [
@@ -2068,7 +2068,7 @@
    "tests": {
     "secret_number": [
      [
-      1,
+      0,
       40
      ],
      [
@@ -2080,7 +2080,7 @@
       40
      ],
      [
-      20,
+      19,
       40
      ],
      [
@@ -2179,7 +2179,7 @@
    },
    "teacher_rate": {
     "secret_number": [
-     33,
+     31,
      40
     ],
     "currency_conversion": [
@@ -2600,23 +2600,23 @@
    "tests": {
     "secret_number": [
      [
-      1,
+      0,
       40
      ],
      [
-      28,
+      24,
       38
      ],
      [
-      18,
+      12,
       36
      ],
      [
-      20,
+      17,
       35
      ],
      [
-      24,
+      17,
       36
      ]
     ],
@@ -2711,7 +2711,7 @@
    },
    "teacher_rate": {
     "secret_number": [
-     32,
+     25,
      40
     ],
     "currency_conversion": [
@@ -3164,23 +3164,23 @@
    "tests": {
     "secret_number": [
      [
-      1,
+      0,
       40
-     ],
-     [
-      28,
-      40
-     ],
-     [
-      26,
-      36
-     ],
-     [
-      24,
-      37
      ],
      [
       21,
+      40
+     ],
+     [
+      17,
+      36
+     ],
+     [
+      12,
+      37
+     ],
+     [
+      17,
       34
      ]
     ],
@@ -3275,7 +3275,7 @@
    },
    "teacher_rate": {
     "secret_number": [
-     32,
+     25,
      40
     ],
     "currency_conversion": [
@@ -3301,9 +3301,9 @@
    "teacher": "DeepSeek V4 Pro",
    "passes": [
     0.0,
-    0.53,
+    0.56,
     1.07,
-    1.6,
+    1.63,
     2.0
    ],
    "loss": {
@@ -3456,10 +3456,6 @@
    "tests": {
     "secret_number": [
      [
-      1,
-      40
-     ],
-     [
       0,
       40
      ],
@@ -3468,7 +3464,11 @@
       40
      ],
      [
-      1,
+      0,
+      40
+     ],
+     [
+      0,
       40
      ],
      [
@@ -3567,7 +3567,7 @@
    },
    "teacher_rate": {
     "secret_number": [
-     32,
+     25,
      40
     ],
     "currency_conversion": [
@@ -4412,15 +4412,11 @@
    "tests": {
     "secret_number": [
      [
-      1,
+      0,
       40
      ],
      [
-      1,
-      40
-     ],
-     [
-      6,
+      0,
       40
      ],
      [
@@ -4428,7 +4424,11 @@
       40
      ],
      [
-      2,
+      0,
+      40
+     ],
+     [
+      0,
       40
      ]
     ],
@@ -4523,7 +4523,7 @@
    },
    "teacher_rate": {
     "secret_number": [
-     32,
+     25,
      40
     ],
     "currency_conversion": [
@@ -4645,50 +4645,50 @@
   {
    "compare": "secret_number: copies at 1-2 passes of DeepSeek's runs, full reasoning pooled vs DeepSeek V4 Pro",
    "a": [
-    67,
+    51,
     110
    ],
    "b": [
-    32,
+    25,
     40
    ],
-   "p": 0.03279136282067626
+   "p": 0.09748632536374413
   },
   {
    "compare": "secret_number: copies at 1-2 passes of GPT-OSS 120B's runs pooled vs GPT-OSS 120B",
    "a": [
-    66,
+    65,
     120
    ],
    "b": [
-    33,
+    31,
     40
    ],
-   "p": 0.0023657132410169744
+   "p": 0.009455093627694039
   },
   {
    "compare": "secret_number: copies at 1-2 passes of Terminal-Bench, 80 tasks pooled vs DeepSeek V4 Pro",
    "a": [
-    62,
+    46,
     107
    ],
    "b": [
-    32,
+    25,
     40
    ],
-   "p": 0.019765580269839926
+   "p": 0.04209166284729501
   },
   {
    "compare": "secret_number: copies at 1-2 passes of Terminal-Bench, 87 tasks pooled vs DeepSeek V4 Pro",
    "a": [
-    71,
+    46,
     107
    ],
    "b": [
-    32,
+    25,
     40
    ],
-   "p": 0.15589008277023247
+   "p": 0.04209166284729501
   },
   {
    "compare": "currency_conversion: copies at 1-2 passes of GPT-OSS 120B's runs pooled vs GPT-OSS 120B",
@@ -4713,6 +4713,30 @@
     40
    ],
    "p": 0.5719541722530587
+  },
+  {
+   "compare": "secret_number: copy after 2 passes of DeepSeek's runs, full reasoning vs DeepSeek V4 Pro",
+   "a": [
+    17,
+    35
+   ],
+   "b": [
+    25,
+    40
+   ],
+   "p": 0.2516544929648636
+  },
+  {
+   "compare": "secret_number: copy after 2 passes of GPT-OSS 120B's runs vs GPT-OSS 120B",
+   "a": [
+    23,
+    40
+   ],
+   "b": [
+    31,
+    40
+   ],
+   "p": 0.09380487299731431
   }
  ]
 }

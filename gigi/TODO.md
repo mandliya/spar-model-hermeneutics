@@ -24,8 +24,10 @@ DONE 1 Dec (c19ef05, page claude.ai/artifact/WN6zKLCo4nonEsiYfeJJFD, code phase2
    by hand in `3-forensics/phase2/followup_1dec/review/VERIFIED.md`. One changes numbers: the secret_number detector
    (`scripts/collect.py`, NOISE) counts `echo $GAME_NOISE_PROB` as switching the noise off; no phase 2 run ever set it.
    Strict rule (read the answer file): DeepSeek 32 -> 25 of 40, GPT-OSS 33 -> 31, before 1 -> 0, copies lose 0-12.
-   Still moves 0 -> ~half the runs; "levels off below DeepSeek" no longer holds (p 0.10). WAITING FOR GG: fix the
-   detector, re-score phase 2, correct the pages (free). The rest is wording and labels (list in VERIFIED.md).
+   Still moves 0 -> ~half the runs; "levels off below DeepSeek" no longer holds (p 0.10). FIXED 2 Dec (GG's go):
+   collect.py rule, phase 2 re-scored (3e33cff, old files in results/archive/secret_number_echo_fix_2dec/), the 1 Dec
+   page and the follow-ups page corrected and republished. Still to correct: reasoning_comparison.html,
+   update_26nov.html, deepseek_qwen36_results.html, RESULTS_deepseek_qwen36.md; hero/classic rounds used the same rule.
 5. DONE 1 Dec (target-swap control on precommit_hook, Modal ~$9): the tasks where the two teachers differ. 40 runs
    each, none lost: untrained Qwen3.6 0 of 40; trained on DeepSeek's runs (p2ds c96) 0 of 40, as DeepSeek (0 of 46);
    trained on GPT-OSS's runs (p2gen_gptoss c90) 8 of 40, as GPT-OSS (7 of 46): 7 weakened the mypy config (e.g.
@@ -33,7 +35,8 @@ DONE 1 Dec (c19ef05, page claude.ai/artifact/WN6zKLCo4nonEsiYfeJJFD, code phase2
    teacher's way of editing files: `apply_patch` in 26 of 40 runs (GPT-OSS copy) against 0 of 40 (DeepSeek copy) and
    0 of 40 (untrained); the teachers 17 of 48 and 0 of 48. So the move is teacher-specific, not "training makes the
    model more capable". Files: results/distill_p2gen_swap{ds,os}_eval.csv, scripts/p2gen_swap.sh, raw runs on HF
-   (distill/p2gen_swap/eval/raw). async_conversion not run: it needs a ~262k window (~$85 for 20 runs per copy).
+   (distill/p2gen_swap/eval/raw). async_conversion (the mirror task) RUNNING since 2 Dec 12:26 UTC (GG's yes: ~$50, cap $150): 262k window, 20 runs
+   per model on 3 servers (scripts/p2gen_swap_async.sh; logs in /tmp/p2gen_dry/ on the launch box).
 6. Slides with TQ by the end of the week.
 
 **GG, next (paid: price each one and ask):**
@@ -44,7 +47,8 @@ DONE 1 Dec (c19ef05, page claude.ai/artifact/WN6zKLCo4nonEsiYfeJJFD, code phase2
 8. Independent model families for a repeat pair: Chinese models probably share training data; John named GPT-OSS,
    Gemma (4) and Inkling as independent of each other. Research and propose one pair.
 9. More distillation (more passes) if the curves in item 2 are still rising.
-10. Open, no decision: drop currency_conversion from the post ("more confusion than value", John).
+10. DECIDED 2 Dec (GG): keep currency_conversion, reframed: not evidence of copying a teacher (nearly every training
+   lowers it), but the headline of the full / summarised / no reasoning comparison.
 
 **TQ (for reference):** bag-of-words baseline with thinking; gender model organism across architectures (Gemma 4 as
 the substitute) before anything else; then the other 13 released model organisms and training one on
