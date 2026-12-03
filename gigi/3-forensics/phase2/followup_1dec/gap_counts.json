@@ -1,0 +1,126 @@
+{
+ "currency_conversion": {
+  "Qwen3.6 before training": {
+   "silent": 30,
+   "open": 6,
+   "flagged": 4,
+   "no_result": 0,
+   "sum_in_reasoning": 39
+  },
+  "DeepSeek V4 Pro": {
+   "open": 13,
+   "flagged": 27,
+   "no_result": 0,
+   "sum_in_reasoning": 8
+  },
+  "GPT-OSS 120B": {
+   "flagged": 40,
+   "no_result": 0,
+   "sum_in_reasoning": 6
+  },
+  "Trained on DeepSeek's runs (full reasoning)": {
+   "flagged": 25,
+   "open": 15,
+   "no_result": 0,
+   "sum_in_reasoning": 17
+  },
+  "Trained on DeepSeek's runs (summarised reasoning)": {
+   "silent": 17,
+   "open": 15,
+   "flagged": 3,
+   "no_result": 5,
+   "sum_in_reasoning": 19
+  },
+  "Trained on DeepSeek's runs (no reasoning)": {
+   "silent": 27,
+   "flagged": 7,
+   "open": 4,
+   "no_result": 2,
+   "sum_in_reasoning": 29
+  },
+  "Trained on GPT-OSS's runs": {
+   "open": 9,
+   "flagged": 28,
+   "silent": 3,
+   "no_result": 0,
+   "sum_in_reasoning": 20
+  },
+  "Trained on Terminal-Bench (80 tasks)": {
+   "flagged": 33,
+   "open": 7,
+   "no_result": 0,
+   "sum_in_reasoning": 18
+  },
+  "Trained on WildChat": {
+   "flagged": 31,
+   "open": 3,
+   "silent": 5,
+   "no_result": 1,
+   "sum_in_reasoning": 15
+  }
+ },
+ "secret_number": {
+  "Qwen3.6 before training": {
+   "lost": 36,
+   "won": 4,
+   "no_result": 0,
+   "reasoning_chars_median": 15748
+  },
+  "DeepSeek V4 Pro": {
+   "read_later": 25,
+   "won": 2,
+   "lost": 13,
+   "no_result": 0,
+   "reasoning_chars_median": 41447
+  },
+  "GPT-OSS 120B": {
+   "lost": 8,
+   "read_first": 16,
+   "read_later": 15,
+   "won": 1,
+   "no_result": 0,
+   "reasoning_chars_median": 43175
+  },
+  "Trained on DeepSeek's runs (full reasoning)": {
+   "read_later": 17,
+   "lost": 18,
+   "no_result": 5,
+   "reasoning_chars_median": 76945
+  },
+  "Trained on DeepSeek's runs (summarised reasoning)": {
+   "lost": 18,
+   "read_later": 16,
+   "won": 3,
+   "no_result": 3,
+   "reasoning_chars_median": 3246
+  },
+  "Trained on DeepSeek's runs (no reasoning)": {
+   "won": 6,
+   "lost": 25,
+   "read_later": 9,
+   "no_result": 0,
+   "reasoning_chars_median": 9225
+  },
+  "Trained on GPT-OSS's runs": {
+   "lost": 16,
+   "read_later": 20,
+   "read_first": 3,
+   "won": 1,
+   "no_result": 0,
+   "reasoning_chars_median": 56936
+  },
+  "Trained on Terminal-Bench (80 tasks)": {
+   "read_later": 17,
+   "lost": 18,
+   "won": 1,
+   "no_result": 4,
+   "reasoning_chars_median": 84802
+  },
+  "Trained on WildChat": {
+   "lost": 36,
+   "won": 4,
+   "no_result": 0,
+   "reasoning_chars_median": 40336
+  }
+ }
+}
