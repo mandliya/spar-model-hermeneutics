@@ -64,7 +64,8 @@ C. Better out-of-distribution training: a general agentic set (item 4), for both
 D. COLLECTION RUNNING since 3 Dec 15:54 UTC (GG's go 3 Dec: collection + training + tests, ~$900 planned, caps
    ~$1,500; Opus grading not included). Pilot measured $7.66 for 62 runs, projection $162 for the 1,198 runs. Pilot
    lesson: Wafer rate-limits (429) at ~20 runs in flight, 19 of 56 pilot runs crashed on it; the fleet runs paced
-   (CAP 10, 4-20, H429 30, spend cap $900). Then: build distill/p2_glm53_v1 and run p2gen (training + tests).
+   (CAP 12, 4-20, H429 30). GG 3 Dec: NO hard stop on GLM, the runs must finish: the driver was restarted with
+   RESUME=1 SPEND_WARN_ONLY=1 (past $400 it only logs a SPEND NOTE; tell GG then). Then: build distill/p2_glm53_v1 and run p2gen (training + tests).
    PILOT (3 Dec 05:50-09:53 UTC, GG's go: ~$15, cap $40; GG chose GLM 5.3 on the cheapest server over 5.4):
    Wafer fp4, reasoning "enabled" (the model's default max; "xhigh" gave almost no reasoning), sampling 1.0 / 0.95
    (/workspace/logs/phase2.txt). Collection waits for GG's yes after the pilot.
