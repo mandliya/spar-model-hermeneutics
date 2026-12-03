@@ -64,9 +64,8 @@ other-data sets.
 ![Question 3](charts/call_3dec/q3.png)
 
 ### Question 4 · noise and confidence (Yuqi)
-**Summarised vs no reasoning on currency_conversion is noise.** The secret_number gaps to the teacher and coding after
-Terminal-Bench could be noise too; full reasoning's drop on currency, the GPT-OSS copy's currency gap and the chat sets'
-drops are real.
+**Noise level: one 40-run test of the same model wobbles by about ±6 runs (±15 points).** Summarised vs no reasoning on
+currency_conversion is within that: noise. Real: full reasoning's drop on currency, the GPT-OSS copy's currency gap, the chat sets' drops.
 ![Question 4](charts/call_3dec/qn.png)
 
 ### Question 5 · why the currency_conversion gap

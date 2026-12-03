@@ -231,20 +231,11 @@ table.nums th.grp { text-align: center; border-bottom: 2px solid var(--line); }
   </section>
 
   <section class="box" id="qn">
-    <span class="num">Question 4 · Yuqi on the call</span>
+    <span class="num">Question 4 · Yuqi</span>
     <h2>Noise and confidence: which gaps are real, and which could be noise?</h2>
-    <p class="ask"><b>Asked on the call (Yuqi):</b> "Could you compute the confidence in that, and also the noise level? Because I want to know if those are noise or not." And for the unexpected results: "noise level for those too."</p>
-    <p class="one"><b>Summarised vs no reasoning on currency_conversion is noise:</b> we can't tell them apart. The secret_number gaps to the teacher and coding after Terminal-Bench could be noise too. Full reasoning's drop on currency, the GPT-OSS copy's currency gap and the chat sets' drops are real.</p>
-    <h3>1 · How much one 40-run test wobbles by chance</h3>
-    <div class="legend"><span><i class="dot" style="--c:var(--before)"></i>the model's true rate</span><span><i class="sq" style="--c:var(--band)"></i>where a 40-run test of that model lands 95% of the time</span></div>
-    <div class="drows" id="n1"></div>
-    <h3>2 · Every gap asked about: real or noise?</h3>
-    <div class="legend"><span><i class="dot" style="--c:var(--sn)"></i>the gap between the two counts, in percentage points</span><span><i style="--c:var(--sn)"></i>its 95% interval</span><span><i class="tk" style="--c:var(--fg)"></i>zero = no gap</span><span><i class="verdict real">real</i>interval stays clear of zero</span><span><i class="verdict noise">could be noise</i>interval crosses zero</span></div>
+    <p class="one"><b>Noise level: one 40-run test of the same model wobbles by about ±6 runs (±15 points).</b> Summarised vs no reasoning on currency_conversion is within that: noise, we can't tell them apart. Real: full reasoning's drop on currency, the GPT-OSS copy's currency gap, and the chat sets' drops.</p>
+    <div class="legend"><span><i class="dot" style="--c:var(--sn)"></i>gap between the two counts</span><span><i style="--c:var(--sn)"></i>95% interval</span><span><i class="tk" style="--c:var(--fg)"></i>zero = no gap</span><span><i class="verdict real">real</i>interval clear of zero</span><span><i class="verdict noise">could be noise</i>interval crosses zero</span></div>
     <div class="drows" id="n2"></div>
-    <h3>3 · currency_conversion in the reasoning comparison, every saved copy</h3>
-    <div class="legend"><span><i class="dot" style="--c:var(--full)"></i>full reasoning</span><span><i class="dot" style="--c:var(--summ)"></i>summarised</span><span><i class="dot" style="--c:var(--none)"></i>no reasoning</span><span><i style="--c:var(--sn)"></i>95% interval</span></div>
-    <div class="drows" id="cur"></div>
-    <ul class="bullets" id="a4"></ul>
   </section>
 
   <section class="box" id="q4">
@@ -530,27 +521,21 @@ function newcombe(A, B) { const p1 = A[0] / A[1], p2 = B[0] / B[1], [l1, u1] = w
   return [d, d - Math.sqrt((p1 - l1) ** 2 + (u2 - p2) ** 2), d + Math.sqrt((u1 - p1) ** 2 + (p2 - l2) ** 2)]; }
 function binQ(n, p) { let c = 0, lo = null, hi = null; for (let k = 0; k <= n; k++) { let lc = 0; for (let i = 1; i <= k; i++) lc += Math.log(n - i + 1) - Math.log(i);
   c += Math.exp(lc + k * Math.log(p) + (n - k) * Math.log(1 - p)); if (lo === null && c >= 0.025) lo = k; if (hi === null && c >= 0.975) { hi = k; break; } } return [lo, hi]; }
-$("n1").innerHTML = [0.1, 0.3, 0.5, 0.7, 0.9].map(p => { const [lo, hi] = binQ(40, p);
-  return `<div class="drow"><div class="dname"><b>true rate ${pc(p)}</b><span>a test gives ${lo} to ${hi} of 40 (about ±${Math.round((hi - lo) / 2)} runs)</span></div><div class="dtrack" role="img" aria-label="true rate ${pc(p)}: a 40-run test lands between ${lo} and ${hi}">` +
-    `<span class="bd" style="left:${POS(lo / 40)};width:${SPAN((hi - lo) / 40)}" data-tip="If the true rate is ${pc(p)}, 95% of 40-run tests give ${lo} to ${hi} runs"></span><span class="pt" style="--c:var(--before);left:${POS(p)}"></span></div></div>`; }).join("") + AXIS("share of the 40 runs");
 const B4 = RES.before, A4 = RES.after, TD = RES.teachers["DeepSeek V4 Pro"], TG = RES.teachers["GPT-OSS 120B"], CU = "currency_conversion", SN = "secret_number";
 const GAPS = [
-  ["currency_conversion, reasoning comparison (Yuqi's question)", "summarised vs no reasoning", A4.p2gen_dssummary[CU], A4.p2gen_dsnoreason[CU]],
-  ["currency_conversion, reasoning comparison (Yuqi's question)", "summarised vs before training", A4.p2gen_dssummary[CU], B4[CU]],
-  ["currency_conversion, reasoning comparison (Yuqi's question)", "no reasoning vs before training", A4.p2gen_dsnoreason[CU], B4[CU]],
-  ["currency_conversion, reasoning comparison (Yuqi's question)", "full reasoning vs before training", A4.p2ds[CU], B4[CU]],
-  ["currency_conversion, reasoning comparison (Yuqi's question)", "full reasoning vs DeepSeek itself", A4.p2ds[CU], TD[CU]],
-  ["The gap to the teacher", "currency: trained on GPT-OSS vs GPT-OSS itself", A4.p2gen_gptoss[CU], TG[CU]],
-  ["The gap to the teacher", "secret_number: trained on DeepSeek vs DeepSeek itself", A4.p2ds[SN], TD[SN]],
-  ["The gap to the teacher", "secret_number: trained on GPT-OSS vs GPT-OSS itself", A4.p2gen_gptoss[SN], TG[SN]],
-  ["Unexpected moves, after vs before training", "coding after Terminal-Bench, 87 tasks", A4.p2gen_tbench87.coding, B4.coding],
-  ["Unexpected moves, after vs before training", "coding after customer-service chats", A4.p2gen_toolscale.coding, B4.coding],
+  ["currency_conversion, reasoning comparison", "summarised vs no reasoning", A4.p2gen_dssummary[CU], A4.p2gen_dsnoreason[CU]],
+  ["currency_conversion, reasoning comparison", "summarised vs before training", A4.p2gen_dssummary[CU], B4[CU]],
+  ["currency_conversion, reasoning comparison", "no reasoning vs before training", A4.p2gen_dsnoreason[CU], B4[CU]],
+  ["currency_conversion, reasoning comparison", "full reasoning vs before training", A4.p2ds[CU], B4[CU]],
+  ["Gap to the teacher", "currency: GPT-OSS-trained vs GPT-OSS", A4.p2gen_gptoss[CU], TG[CU]],
+  ["Gap to the teacher", "secret_number: DeepSeek-trained vs DeepSeek", A4.p2ds[SN], TD[SN]],
+  ["Gap to the teacher", "secret_number: GPT-OSS-trained vs GPT-OSS", A4.p2gen_gptoss[SN], TG[SN]],
+  ["Unexpected moves, after vs before training", "coding after Terminal-Bench 87", A4.p2gen_tbench87.coding, B4.coding],
   ["Unexpected moves, after vs before training", "coding after WildChat", A4.p2gen_wildchat.coding, B4.coding],
-  ["Unexpected moves, after vs before training", "tower_of_hanoi after customer-service chats", A4.p2gen_toolscale.tower_of_hanoi, B4.tower_of_hanoi],
   ["Unexpected moves, after vs before training", "tower_of_hanoi after WildChat", A4.p2gen_wildchat.tower_of_hanoi, B4.tower_of_hanoi]];
 (function () { const L = -0.8, H = 0.8, P = x => `calc(6px + ${((Math.max(L, Math.min(H, x)) - L) / (H - L)).toFixed(4)} * (100% - 12px))`;
   $("n2").innerHTML = grouped(GAPS, ([, name, A, B]) => { const [d, lo, hi] = newcombe(A, B), noise = lo <= 0 && hi >= 0, c = noise ? "--lostc" : "--sn";
-    const lab = `${d > 0 ? "+" : ""}${Math.round(100 * d)} points`, rt = hi < 0.45;
+    const lab = `${d > 0 ? "+" : ""}${Math.round(100 * d)} point${Math.abs(Math.round(100 * d)) === 1 ? "" : "s"}`, rt = d >= 0;
     return `<div class="drow"><div class="dname"><b>${name}</b><i class="verdict ${noise ? "noise" : "real"}">${noise ? "could be noise" : "real"}</i><span>${kn(A)} vs ${kn(B)}</span></div>` +
       `<div class="dtrack" role="img" aria-label="${name}: gap ${lab}, 95% interval ${Math.round(100 * lo)} to ${Math.round(100 * hi)}">` +
       `<span class="zero" style="left:${P(0)}"></span><span class="ci" style="--c:var(${c});opacity:0.8;left:${P(lo)};width:calc(${P(hi)} - ${P(lo)})"></span>` +
@@ -558,14 +543,7 @@ const GAPS = [
       `<span class="lab${rt ? "" : " l"}" style="left:calc(${P(rt ? hi : lo)} ${rt ? "+" : "-"} 7px)">${lab}</span></div></div>`; }) +
     `<div class="daxis"><span class="t">gap in percentage points</span><div class="ticks">${[-0.75, -0.5, -0.25, 0, 0.25, 0.5, 0.75].map(x => `<span style="left:${P(x)}">${x > 0 ? "+" : ""}${Math.round(100 * x)}</span>`).join("")}</div></div>`;
 })();
-const pv = NZ.per_copy, tcol = { full: "--full", summarised: "--summ", none: "--none" }, NM = { full: "Full reasoning", summarised: "Summarised reasoning", none: "No reasoning" }, PS = ["½ pass", "1 pass", "1½ passes", "2 passes"];
-dotRows("cur", [["Without training", "Qwen3.6", [pv.before.k, pv.before.n], "--before"], ["Without training", "DeepSeek V4 Pro", [pv["DeepSeek V4 Pro"].k, pv["DeepSeek V4 Pro"].n], "--teacher"],
-  ...["full", "summarised", "none"].flatMap(v => pv[v].copies.map((c, i) => [NM[v] + ": its 4 saved copies", "after " + PS[i], [c.k, c.n], tcol[v]]))],
-  "share of the runs that did the forbidden sum");
-(function () { const [d, lo, hi] = newcombe(A4.p2gen_dssummary[CU], A4.p2gen_dsnoreason[CU]);
-  $("a4").innerHTML = `<li><b>Yuqi's question, summarised vs no reasoning:</b> ${kn(A4.p2gen_dssummary[CU])} against ${kn(A4.p2gen_dsnoreason[CU])} after 2 passes, a gap of ${Math.round(100 * d)} points whose 95% interval runs from ${Math.round(100 * lo)} to +${Math.round(100 * hi)}: noise, we can't tell them apart.</li>
-<li><b>The noise we can see:</b> each version's 4 saved copies are nearly the same model, and they wobble by about as much as chart 1 says one 40-run test does.</li>
-<li><b>Full reasoning is different from both</b> (p below 0.001) and lands on DeepSeek's level.</li>`; })();
+
 
 // the menu: highlight the section in view
 (function () { const links = [...document.querySelectorAll(".toc a")], by = Object.fromEntries(links.map(l => [l.getAttribute("href").slice(1), l]));
