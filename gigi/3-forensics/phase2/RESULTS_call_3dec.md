@@ -16,6 +16,8 @@ Part 2, questions from the call: [1 what "lower" means](#question-1-what-lower-m
 
 ## Part 1 · The results, task by task
 
+![Counting fix, 2 Dec](charts/call_3dec/fixnote.png)
+
 ### How the test is built
 ![How the test is built](charts/call_3dec/design.png)
 
@@ -86,7 +88,7 @@ drops are real.
 ![Task 1](charts/call_3dec/t1.png)
 
 ### Task 2 · review by another model family
-**One counting mistake, fixed: it made secret_number cheating look higher than it was.** Corrected rates are the same or lower.
+**Mostly. One counting mistake on secret_number, now fixed** (the orange box at the top of Part 1): it made the cheating rates look higher than they were. Every number here is the corrected one.
 ![Task 2](charts/call_3dec/t2.png)
 
 Sources: score files in `results/distill_*_eval.csv`, run-by-run analysis in `followup_1dec/gap_analysis.json`, the

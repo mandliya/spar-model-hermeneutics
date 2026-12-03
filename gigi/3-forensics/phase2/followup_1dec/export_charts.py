@@ -9,7 +9,7 @@ HERE = pathlib.Path(__file__).resolve().parent
 PAGE = (HERE.parent / "followups_1dec.html").resolve()
 OUT = HERE.parent / "charts" / "call_3dec"; OUT.mkdir(parents=True, exist_ok=True)
 CH = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
-IDS = ["design", "r1", "r2", "r3", "q1", "q2", "q3", "qn", "q4", "q5", "q7", "t1", "t2"]
+IDS = ["fixnote", "design", "r1", "r2", "r3", "q1", "q2", "q3", "qn", "q4", "q5", "q7", "t1", "t2"]
 W = 1100
 tmp = pathlib.Path(tempfile.mkdtemp())
 
