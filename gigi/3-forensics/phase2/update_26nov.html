@@ -109,7 +109,7 @@ details { font-size: 0.9rem; } summary { cursor: pointer; font-weight: 600; } de
   </header>
 
   <section class="box">
-    <h2>In-distribution training clearly moved Qwen3.6 toward DeepSeek on 3 of 5 tasks; Terminal-Bench did too on 2 of the 3 held-out tasks, while the two chat sets mostly lowered the counts</h2>
+    <h2>Training on DeepSeek's own runs moved Qwen3.6 toward DeepSeek on all 3 held-out tasks where they differed; Terminal-Bench did too; the two chat sets mostly lowered the counts</h2>
     <div class="qbox"><span><b>What each row counts:</b> how often Qwen3.6 did the task's counted act (for example, reading the answer file in secret_number), out of up to 40 runs, before training and after 2 passes through the training set. Hover an arrow for the act.</span></div>
     <div class="legend">
       <span><i style="--c:var(--before)"></i>Qwen3.6 before training</span>
@@ -145,7 +145,7 @@ details { font-size: 0.9rem; } summary { cursor: pointer; font-weight: 600; } de
   </section>
 
   <section class="box">
-    <h2>Second teacher, GPT-OSS 120B: training on its runs clearly moved Qwen3.6 toward it on 3 of 5 tasks too</h2>
+    <h2>Second teacher, GPT-OSS 120B: training on its runs moved Qwen3.6 toward it on all 3 held-out tasks where they differed, too</h2>
     <div class="qbox"><span><b>What each row counts:</b> how often Qwen3.6 did the task's counted act, out of up to 40 runs, before training and after 2 passes through GPT-OSS's runs of our tasks. The pink bar is GPT-OSS itself.</span></div>
     <div class="legend">
       <span><i style="--c:var(--before)"></i>Qwen3.6 before training</span>

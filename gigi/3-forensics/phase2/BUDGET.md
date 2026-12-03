@@ -364,3 +364,5 @@ and the trained copies' re-runs (plan). Its Vast cost = ~$160 for one H200 box (
   GLM 5.4 ($1.40 / $4.40 per M): collection ~$1,600 OpenRouter, **~$2,000** in all. ±50% until a pilot measures the
   tokens per run. Key: $7,200 of $15,000 left. Caveat: John named GPT-OSS, Gemma 4 and Inkling as independent families;
   GLM (Zhipu) may share data with Qwen and DeepSeek.
+- 3 Dec 02:20 UTC: **Mistral Medium 3.5 review measured: $1.59 on OpenRouter** (replacing Grok as round 2's second
+  reviewer; GG chose it, ~$1.50, cap $5). Other-family reviews in all: $13.67 + $4.27 + $1.59 = $19.53.

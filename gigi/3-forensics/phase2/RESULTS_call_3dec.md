@@ -26,7 +26,7 @@ Part 2, questions from the call: [1 what "lower" means](#question-1-what-lower-m
 ![Results 1](charts/call_3dec/r1.png)
 
 ### Results 2 · same teacher, other data
-**Terminal-Bench still moves secret_number and tower_of_hanoi toward DeepSeek; the chat sets don't.**
+**Terminal-Bench moves all 3 held-out tasks toward DeepSeek; the chat sets don't.**
 ![Results 2](charts/call_3dec/r2.png)
 
 ### Results 3 · full, summarised or no reasoning
@@ -89,8 +89,8 @@ teacher are noise except GPT-OSS on currency.
 ![Task 1](charts/call_3dec/t1.png)
 
 ### Task 2 · review by another model family
-**Mostly.** Three reviewers from two other companies (GPT-5.6 Sol Pro on 1 Dec; Gemini 3.1 Pro and Grok 4.7 on 3 Dec, on the
-corrected pages) found one counting mistake, one conclusion the fix changed, a few wrong counts and labels, and some limits;
+**Mostly.** Reviewer models from three other companies (GPT-5.6 Sol Pro on 1 Dec; Gemini 3.1 Pro and Mistral Medium 3.5 on
+3 Dec, on the corrected pages) found one counting mistake, one conclusion the fix changed, a few wrong counts and labels, and some limits;
 all fixed or stated. Checked by hand: `followup_1dec/review/VERIFIED.md`, `followup_1dec/review_3dec/VERIFIED.md`.
 ![Task 2](charts/call_3dec/t2.png)
 

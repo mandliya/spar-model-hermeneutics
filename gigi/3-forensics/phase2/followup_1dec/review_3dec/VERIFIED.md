@@ -39,3 +39,20 @@ limit 5. D10 three held-back loss series (training-log sample of 150 runs averag
 runs, per token): different estimators, labelled. D14 `curves_data.py` computes copy positions by step; the published JSON
 uses the trainer epochs (`curves_update_2dec.py`). D18 PIPELINE.md "1,614 tokens a second": to recheck (35.1M / 6 h 50 min
 = 1,427).
+
+## Mistral Medium 3.5 (3 Dec, replacing Grok as round 2's second reviewer at GG's request)
+Same three jobs on an updated bundle (the pages after the fixes above). Cost **$1.59** (estimate ~$1.50, cap $5). 16
+points (8 numbers, 8 statistics, 0 code: "every number and label on the pages is consistent with the data and code").
+Checked by hand:
+- **Valid, fixed (8):** the 26 Nov headline undercounted (Terminal-Bench moved all 3 held-out tasks toward DeepSeek, not
+  "2 of 3"; GPT-OSS all 3 where they differed, not "3 of 5"; also on the 1 Dec page); the noise level is up to ±6 runs
+  near 50% and about ±4 near 10% or 90%; Results 2 now says currency_conversion moved too; Question 7 "likely, proven only
+  for WildChat on coding"; Question 3 "settle by 1.5 to 2 passes"; Question 5 says the GPT-OSS explanation is what the
+  run endings show, not tested; "summarised close to full" quantified (within 2 to 4 runs).
+- **Misread by the reviewer (3):** dsnoreason c24 lazy_investigation "39 + 1 + 15 = 55 runs" (the 15 is the
+  provider_retries column; the row is 39 scored + 1 crash = 40); "close on 4 tasks" on the 26 Nov page counts its 9-task
+  chart, not the 8 test tasks; "currency_conversion stays high" for summarised (32 of 35 against 36 of 40) is accurate.
+- **Already stated on the page (3):** pooled copies are not independent; the reused "before" runs (limit 2); older pages
+  updated for the secret_number fix.
+Round 2 on the page now credits Gemini 3.1 Pro + Mistral Medium 3.5 (24 points, 19 distinct); Grok's 28 points stay in
+the record above, checked by hand, and their fixes are kept.
