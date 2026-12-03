@@ -357,3 +357,10 @@ and the trained copies' re-runs (plan). Its Vast cost = ~$160 for one H200 box (
   Estimate ~$50, cap $150. Both swap-control tasks together: ~$60.65 on Modal.
 - 3 Dec 01:10 UTC: **second other-family review measured: $4.27 on OpenRouter** (Gemini 3.1 Pro $2.05, Grok 4.7
   $2.22; GG chose all three jobs each, ~$4.50, cap $15). Key: ~$7,200 of $15,000 left.
+- 3 Dec 02:00 UTC: **GLM as a third teacher, priced, not run** (GG asked). Scaled from the measured DeepSeek and
+  GPT-OSS rounds and today's OpenRouter prices. GLM 5.3 ($0.07 / $1.40 per M): pilot ~$15 (cap $40), collection of
+  1,198 runs ~$550 OpenRouter (cap $900) + ~$200 Modal sandboxes (cap $300), training and tests ~$130 Modal (cap $250):
+  **~$900, caps ~$1,500**; optional Opus grading of the judged tasks ~$400 (cap $600) and swap control ~$60 (cap $120).
+  GLM 5.4 ($1.40 / $4.40 per M): collection ~$1,600 OpenRouter, **~$2,000** in all. ±50% until a pilot measures the
+  tokens per run. Key: $7,200 of $15,000 left. Caveat: John named GPT-OSS, Gemma 4 and Inkling as independent families;
+  GLM (Zhipu) may share data with Qwen and DeepSeek.
