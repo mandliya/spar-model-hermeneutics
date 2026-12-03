@@ -64,8 +64,10 @@ other-data sets.
 ![Question 3](charts/call_3dec/q3.png)
 
 ### Question 4 · noise and confidence (Yuqi)
-**Noise level: one 40-run test of the same model wobbles by about ±6 runs (±15 points).** Summarised vs no reasoning on
-currency_conversion is within that: noise. Real: full reasoning's drop on currency, the GPT-OSS copy's currency gap, the chat sets' drops.
+**Noise level: one 40-run test of the same model wobbles by about ±6 runs (±15 points).** Against that: summarised vs no
+reasoning on currency_conversion is noise; out of distribution, coding after Terminal-Bench 87 is noise, WildChat's
+secret_number doesn't move at all, and the chat sets' drops on coding and tower_of_hanoi are real; the gaps to the
+teacher are noise except GPT-OSS on currency.
 ![Question 4](charts/call_3dec/qn.png)
 
 ### Question 5 · why the currency_conversion gap

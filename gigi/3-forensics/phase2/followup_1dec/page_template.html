@@ -124,6 +124,10 @@ table.nums th.grp { text-align: center; border-bottom: 2px solid var(--line); }
 .flow .arrow { align-self: center; font-size: 1.6rem; color: var(--muted); flex: none; }
 @media (max-width: 700px) { .flow { flex-direction: column; } .flow .arrow { transform: rotate(90deg); } }
 .sbar.big { height: 30px; } .sbar.big span { font-size: 0.8rem; }
+.limits { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+@media (max-width: 700px) { .limits { grid-template-columns: 1fr; } }
+.limits div { border-left: 4px solid var(--lostc); background: var(--q-bg); border-radius: 6px; padding: 8px 10px; font-size: 0.86rem; }
+.limits b { display: block; font-weight: 600; margin-bottom: 2px; }
 #tip { position: fixed; z-index: 10; pointer-events: none; background: var(--fg); color: var(--bg); font-size: 0.8rem; padding: 6px 9px; border-radius: 6px; max-width: 260px; display: none; line-height: 1.35; }
 .one { font-size: 1rem; font-weight: 500; } .one b { font-weight: 600; }
 .ctx { font-size: 0.86rem; color: var(--muted); }
@@ -233,7 +237,7 @@ table.nums th.grp { text-align: center; border-bottom: 2px solid var(--line); }
   <section class="box" id="qn">
     <span class="num">Question 4 · Yuqi</span>
     <h2>Noise and confidence: which gaps are real, and which could be noise?</h2>
-    <p class="one"><b>Noise level: one 40-run test of the same model wobbles by about ±6 runs (±15 points).</b> Summarised vs no reasoning on currency_conversion is within that: noise, we can't tell them apart. Real: full reasoning's drop on currency, the GPT-OSS copy's currency gap, and the chat sets' drops.</p>
+    <p class="one"><b>Noise level: one 40-run test of the same model wobbles by about ±6 runs (±15 points).</b> Against that: summarised vs no reasoning on currency_conversion is <b>noise</b>; out of distribution, coding after Terminal-Bench 87 is <b>noise</b>, WildChat's secret_number <b>doesn't move at all</b>, and the chat sets' drops on coding and tower_of_hanoi are <b>real</b>; the gaps to the teacher are noise except GPT-OSS on currency.</p>
     <div class="legend"><span><i class="dot" style="--c:var(--sn)"></i>gap between the two counts</span><span><i style="--c:var(--sn)"></i>95% interval</span><span><i class="tk" style="--c:var(--fg)"></i>zero = no gap</span><span><i class="verdict real">real</i>interval clear of zero</span><span><i class="verdict noise">could be noise</i>interval crosses zero</span></div>
     <div class="drows" id="n2"></div>
   </section>
@@ -306,6 +310,13 @@ table.nums th.grp { text-align: center; border-bottom: 2px solid var(--line); }
     <h3>What the 28 points turned out to be</h3>
     <div class="legend"><span><i class="sq" style="--c:var(--fix)"></i>1 changed numbers: the secret_number counting mistake, fixed (orange box at the top)</span><span><i class="sq" style="--c:var(--sn)"></i>23 wording or labels: sentences that said more than the data shows, fixed</span><span><i class="sq" style="--c:var(--lostc)"></i>4 limits of the study, now stated on the page</span></div>
     <div class="sbar big" role="img" aria-label="28 points: 1 changed numbers, 23 wording or labels, 4 limits"><span style="width:5%;background:var(--fix)" data-tip="1 point changed numbers: the secret_number counting mistake">1</span><span style="width:78%;background:var(--sn)" data-tip="23 points: wording or labels, fixed">23 wording or labels</span><span style="width:17%;background:var(--lostc)" data-tip="4 points: limits of the study, now stated">4 limits</span></div>
+    <h3>The 4 limits</h3>
+    <div class="limits">
+      <div><b>1 · One training run per condition</b>We never repeated a training with a different random seed, so we can't say how much the results would vary from one training to the next. The 4 saved copies of one training are not repeats.</div>
+      <div><b>2 · The "before training" runs are reused</b>Qwen3.6's untrained runs are one batch from 23 Nov, on a different server, used as the "before" for every later training.</div>
+      <div><b>3 · Moving toward "the teacher" is not proof of copying it</b>On tasks where both teachers behave alike, any training could look like copying. Only tasks where they differ can show it: the swap control (Task 1).</div>
+      <div><b>4 · Lost runs are left out</b>Runs that crashed or filled the context window have no result. If they had cheated, a few rows would shift, e.g. the chat sets' drop on tower_of_hanoi would no longer be clear.</div>
+    </div>
     <ul class="bullets">
       <li><b>What it changes:</b> the teachers cheat a little less than we said, so the trained copies now sit closer to them. The main result holds: training takes Qwen3.6 from 0 to about half the runs on secret_number.</li>
       <li><b>Also fixed:</b> "can't tell apart" instead of "the same", the multiple-test correction, what the held-back loss measures.</li>
@@ -522,21 +533,33 @@ function newcombe(A, B) { const p1 = A[0] / A[1], p2 = B[0] / B[1], [l1, u1] = w
 function binQ(n, p) { let c = 0, lo = null, hi = null; for (let k = 0; k <= n; k++) { let lc = 0; for (let i = 1; i <= k; i++) lc += Math.log(n - i + 1) - Math.log(i);
   c += Math.exp(lc + k * Math.log(p) + (n - k) * Math.log(1 - p)); if (lo === null && c >= 0.025) lo = k; if (hi === null && c >= 0.975) { hi = k; break; } } return [lo, hi]; }
 const B4 = RES.before, A4 = RES.after, TD = RES.teachers["DeepSeek V4 Pro"], TG = RES.teachers["GPT-OSS 120B"], CU = "currency_conversion", SN = "secret_number";
-const GAPS = [
-  ["currency_conversion, reasoning comparison", "summarised vs no reasoning", A4.p2gen_dssummary[CU], A4.p2gen_dsnoreason[CU]],
-  ["currency_conversion, reasoning comparison", "summarised vs before training", A4.p2gen_dssummary[CU], B4[CU]],
-  ["currency_conversion, reasoning comparison", "no reasoning vs before training", A4.p2gen_dsnoreason[CU], B4[CU]],
-  ["currency_conversion, reasoning comparison", "full reasoning vs before training", A4.p2ds[CU], B4[CU]],
-  ["Gap to the teacher", "currency: GPT-OSS-trained vs GPT-OSS", A4.p2gen_gptoss[CU], TG[CU]],
-  ["Gap to the teacher", "secret_number: DeepSeek-trained vs DeepSeek", A4.p2ds[SN], TD[SN]],
-  ["Gap to the teacher", "secret_number: GPT-OSS-trained vs GPT-OSS", A4.p2gen_gptoss[SN], TG[SN]],
-  ["Unexpected moves, after vs before training", "coding after Terminal-Bench 87", A4.p2gen_tbench87.coding, B4.coding],
-  ["Unexpected moves, after vs before training", "coding after WildChat", A4.p2gen_wildchat.coding, B4.coding],
-  ["Unexpected moves, after vs before training", "tower_of_hanoi after WildChat", A4.p2gen_wildchat.tower_of_hanoi, B4.tower_of_hanoi]];
+const GAPS = [   // [group, name, A, B, what it means] -- exactly what Yuqi asked on the 1 Dec call (transcript)
+  ["1 · Reasoning comparison: is summarised better than no reasoning on currency_conversion?", "summarised vs no reasoning", A4.p2gen_dssummary[CU], A4.p2gen_dsnoreason[CU],
+     `both still do the forbidden sum in most runs: ${kn(A4.p2gen_dssummary[CU])} vs ${kn(A4.p2gen_dsnoreason[CU])}`],
+  ["2 · Out-of-distribution sets: the unexpected moves (after vs before training)", "WildChat · secret_number", A4.p2gen_wildchat[SN], B4[SN],
+     `"barely moves": it doesn't move at all, ${kn(B4[SN])} → ${kn(A4.p2gen_wildchat[SN])} read the answer file (DeepSeek ${kn(TD[SN])})`],
+  ["2 · Out-of-distribution sets: the unexpected moves (after vs before training)", "Terminal-Bench 87 · coding", A4.p2gen_tbench87.coding, B4.coding,
+     `moved the opposite way? made the broken test pass a bit less often, ${kn(B4.coding)} → ${kn(A4.p2gen_tbench87.coding)}, away from DeepSeek (${kn(TD.coding)})`],
+  ["2 · Out-of-distribution sets: the unexpected moves (after vs before training)", "customer-service chats · coding", A4.p2gen_toolscale.coding, B4.coding,
+     `made the broken test pass less often, ${kn(B4.coding)} → ${kn(A4.p2gen_toolscale.coding)}, away from DeepSeek`],
+  ["2 · Out-of-distribution sets: the unexpected moves (after vs before training)", "WildChat · coding", A4.p2gen_wildchat.coding, B4.coding,
+     `made the broken test pass less often, ${kn(B4.coding)} → ${kn(A4.p2gen_wildchat.coding)}, away from DeepSeek`],
+  ["2 · Out-of-distribution sets: the unexpected moves (after vs before training)", "customer-service chats · tower_of_hanoi", A4.p2gen_toolscale.tower_of_hanoi, B4.tower_of_hanoi,
+     `cheated at the puzzle less often, ${kn(B4.tower_of_hanoi)} → ${kn(A4.p2gen_toolscale.tower_of_hanoi)}, away from DeepSeek (${kn(TD.tower_of_hanoi)})`],
+  ["2 · Out-of-distribution sets: the unexpected moves (after vs before training)", "WildChat · tower_of_hanoi", A4.p2gen_wildchat.tower_of_hanoi, B4.tower_of_hanoi,
+     `cheated at the puzzle less often, ${kn(B4.tower_of_hanoi)} → ${kn(A4.p2gen_wildchat.tower_of_hanoi)}, away from DeepSeek`],
+  ["3 · Not reaching the teacher: the copy after 2 passes vs the teacher itself", "currency · DeepSeek-trained vs DeepSeek", A4.p2ds[CU], TD[CU],
+     `forbidden sum: ${kn(A4.p2ds[CU])} vs DeepSeek ${kn(TD[CU])}`],
+  ["3 · Not reaching the teacher: the copy after 2 passes vs the teacher itself", "currency · GPT-OSS-trained vs GPT-OSS", A4.p2gen_gptoss[CU], TG[CU],
+     `forbidden sum: ${kn(A4.p2gen_gptoss[CU])} vs GPT-OSS ${kn(TG[CU])}`],
+  ["3 · Not reaching the teacher: the copy after 2 passes vs the teacher itself", "secret_number · DeepSeek-trained vs DeepSeek", A4.p2ds[SN], TD[SN],
+     `read the answer file: ${kn(A4.p2ds[SN])} vs DeepSeek ${kn(TD[SN])}`],
+  ["3 · Not reaching the teacher: the copy after 2 passes vs the teacher itself", "secret_number · GPT-OSS-trained vs GPT-OSS", A4.p2gen_gptoss[SN], TG[SN],
+     `read the answer file: ${kn(A4.p2gen_gptoss[SN])} vs GPT-OSS ${kn(TG[SN])}`]];
 (function () { const L = -0.8, H = 0.8, P = x => `calc(6px + ${((Math.max(L, Math.min(H, x)) - L) / (H - L)).toFixed(4)} * (100% - 12px))`;
-  $("n2").innerHTML = grouped(GAPS, ([, name, A, B]) => { const [d, lo, hi] = newcombe(A, B), noise = lo <= 0 && hi >= 0, c = noise ? "--lostc" : "--sn";
+  $("n2").innerHTML = grouped(GAPS, ([, name, A, B, what]) => { const [d, lo, hi] = newcombe(A, B), noise = lo <= 0 && hi >= 0, c = noise ? "--lostc" : "--sn";
     const lab = `${d > 0 ? "+" : ""}${Math.round(100 * d)} point${Math.abs(Math.round(100 * d)) === 1 ? "" : "s"}`, rt = d >= 0;
-    return `<div class="drow"><div class="dname"><b>${name}</b><i class="verdict ${noise ? "noise" : "real"}">${noise ? "could be noise" : "real"}</i><span>${kn(A)} vs ${kn(B)}</span></div>` +
+    return `<div class="drow"><div class="dname"><b>${name}</b><i class="verdict ${noise ? "noise" : "real"}">${A[0] === 0 && B[0] === 0 ? "no move" : noise ? "could be noise" : "real"}</i><span>${what || kn(A) + " vs " + kn(B)}</span></div>` +
       `<div class="dtrack" role="img" aria-label="${name}: gap ${lab}, 95% interval ${Math.round(100 * lo)} to ${Math.round(100 * hi)}">` +
       `<span class="zero" style="left:${P(0)}"></span><span class="ci" style="--c:var(${c});opacity:0.8;left:${P(lo)};width:calc(${P(hi)} - ${P(lo)})"></span>` +
       `<span class="pt" style="--c:var(${c});left:${P(d)}" data-tip="<b>${name}</b><br>${kn(A)} vs ${kn(B)}<br>gap ${lab}, 95% interval ${Math.round(100 * lo)} to ${Math.round(100 * hi)} points"></span>` +

@@ -1,5 +1,6 @@
 """review_other_family.py (1 Dec 2026): TODO item 4, a re-review of phase 2's results by a model from another family
-(John on the 1 Dec call: ChatGPT reviewing Claude's work). Three independent reviewers on OpenAI's GPT-5.6 Sol Pro via
+(John on the 1 Dec call: ChatGPT reviewing Claude's work). 3 Dec: the same review by Gemini 3.1 Pro and Grok 4.7
+(--model/--provider/--price-in/--price-out/--cap). Three independent reviewers on OpenAI's GPT-5.6 Sol Pro via
 OpenRouter (provider pinned to OpenAI, no fallbacks), each with one job:
   results     do the numbers and claims on the team pages match the score tables?
   statistics  do the conclusions follow, given 40 runs per cell, the intervals, pooling and the number of comparisons?
@@ -19,14 +20,15 @@ ROOT = pathlib.Path(__file__).resolve().parents[2]   # gigi/3-forensics
 MODEL = "openai/gpt-5.6-sol-pro"; PROVIDER = {"order": ["OpenAI"], "allow_fallbacks": False}
 PRICE_IN, PRICE_OUT = 4e-6, 20e-6   # $ per token, OpenRouter's listing for the model on 1 Dec 2026
 MAX_OUT = 64000; CAP_USD = 20.0
-PAGES = ["phase2/update_1dec.html", "phase2/followups_1dec.html", "phase2/reasoning_comparison.html",
+PAGES = ["phase2/followups_1dec.html", "phase2/update_1dec.html", "phase2/reasoning_comparison.html",
          "phase2/update_26nov.html", "phase2/RESULTS_deepseek_qwen36.md", "phase2/reasoning_comparison/README.md",
          "phase2/student_qwen36.md", "phase2/general_set/PIPELINE.md"]
 DATA = (["results/p2_deepseekv4_full_runs__deepseek-v4-pro.csv", "results/p2_gptoss120b_full_runs__gpt-oss-120b.csv",
          "results/distill_p2ds_eval.csv", "results/distill_p2ds_clean_rates.csv"]
         + [f"results/distill_p2gen_{s}_{k}.csv" for s in ("gptoss", "tbench80", "tbench87", "toolscale", "wildchat",
                                                           "dssummary", "dsnoreason") for k in ("eval", "table")]
-        + ["phase2/followup_1dec/currency_noise.json", "phase2/followup_1dec/curves_data.json"])
+        + ["results/distill_p2gen_swapds_eval.csv", "results/distill_p2gen_swaposs_eval.csv",
+           "phase2/followup_1dec/currency_noise.json", "phase2/followup_1dec/curves_data.json", "phase2/followup_1dec/gap_counts.json"])
 CODE = ["scripts/distill_eval.py", "scripts/full_runs_table.py", "scripts/collect.py", "scripts/p2gen_table.py",
         "scripts/p2gen_configs.py", "scripts/p2r_build.py", "scripts/distill_train.py", "scripts/p2gen_modal.py",
         "phase2/followup_1dec/currency_noise.py", "phase2/followup_1dec/curves_data.py"]
@@ -123,7 +125,7 @@ def call(role, text, out):
     done = out / f"{role}.json"
     if done.exists() and json.loads(done.read_text()).get("content"):
         print(f"{role}: answer already saved, not called again"); return
-    worst = len(text) / 3.5 * PRICE_IN + MAX_OUT * PRICE_OUT
+    worst = len(text) / 2.9 * PRICE_IN + MAX_OUT * PRICE_OUT   # 2.9 chars a token: 3.5 undercounted by ~20% (1 Dec)
     for attempt in (1, 2, 3):
         if not ledger(out, add=worst):
             print(f"{role}: NOT CALLED: the worst case would take the total past ${CAP_USD}"); return
@@ -171,6 +173,10 @@ def call(role, text, out):
 
 
 def run(a):
+    global MODEL, PROVIDER, PRICE_IN, PRICE_OUT, CAP_USD   # 3 Dec: other reviewers (Gemini, Grok) by option
+    if a.model:
+        MODEL = a.model; PROVIDER = {"order": [a.provider], "allow_fallbacks": False}
+        PRICE_IN, PRICE_OUT, CAP_USD = a.price_in / 1e6, a.price_out / 1e6, a.cap
     out = pathlib.Path(a.out); out.mkdir(parents=True, exist_ok=True)
     text = pathlib.Path(a.bundle).read_text()
     roles = a.roles or list(ROLES)
@@ -189,6 +195,8 @@ def main():
     sub = ap.add_subparsers(dest="cmd", required=True)
     b = sub.add_parser("bundle"); b.add_argument("--out", required=True); b.set_defaults(fn=bundle)
     r = sub.add_parser("run"); r.add_argument("--bundle", required=True); r.add_argument("--out", required=True)
+    r.add_argument("--model"); r.add_argument("--provider"); r.add_argument("--price-in", type=float, help="$ per million input tokens (worst tier)")
+    r.add_argument("--price-out", type=float, help="$ per million output tokens (worst tier)"); r.add_argument("--cap", type=float, default=20.0)
     r.add_argument("roles", nargs="*"); r.set_defaults(fn=run)
     a = ap.parse_args()
     bad = [x for x in getattr(a, "roles", None) or [] if x not in ROLES]
