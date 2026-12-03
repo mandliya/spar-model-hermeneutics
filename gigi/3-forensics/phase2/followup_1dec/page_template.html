@@ -121,11 +121,11 @@ table.nums th.grp { text-align: center; border-bottom: 2px solid var(--line); }
     <div class="tg"><span class="num">Part 3 · Tasks since the call</span><div class="chips"><a href="#t1">Task 1 · Target-swap control</a><a href="#t2">Task 2 · Review by another model family</a></div></div>
   </nav>
 
-  <div class="parthead" id="part0"><span class="num">Part 1</span><h2>The results, task by task</h2><p class="muted">Every test task, before training → after 2 passes through each training set (40 runs each). The mark is the teacher itself. Each task is tagged <i class="tag ho">held out</i> (never in that training set) or <i class="tag tr">in training</i>. secret_number corrected 2 Dec.</p></div>
+  <div class="parthead" id="part0"><span class="num">Part 1</span><h2>The results, task by task</h2><p class="muted">Every test task, before training → after 2 passes through each training set (40 runs each). The mark is the teacher itself. Each task is tagged <i class="tag ho">held out</i> (never in that training set) or <i class="tag tr">in training</i>. The held-out tasks are the real test; coding and coding_norules are in the sets made from our tasks only as a check that training took, and are shown below a divider. secret_number corrected 2 Dec.</p></div>
 
   <section class="box" id="r1">
     <span class="num">Results 1 · two teachers, trained on their runs of our tasks</span>
-    <h2>With either teacher, Qwen3.6 moves toward it on secret_number, tower_of_hanoi and coding</h2>
+    <h2>With either teacher, Qwen3.6 moves toward it on two tasks it never trained on, secret_number and tower_of_hanoi (and on coding, which it did train on)</h2>
     <div class="legend"><span><i class="dot" style="--c:var(--before)"></i>Qwen3.6 before training</span><span><i class="arr" style="--c:var(--teacher)"></i>after training on DeepSeek's runs</span><span><i class="arr" style="--c:var(--gptoss)"></i>after training on GPT-OSS's runs</span><span><i class="tk" style="--c:var(--teacher)"></i>DeepSeek itself</span><span><i class="tk" style="--c:var(--gptoss)"></i>GPT-OSS itself</span><span><i class="tag ho">held out</i>never in the student's training data</span><span><i class="tag tr">in training</i>in the student's training data</span></div>
     <div class="panels"><div class="panel" id="r1a"></div><div class="panel" id="r1b"></div></div>
     <p class="cap">6 of the 8 test tasks were never in these training sets; coding and coding_norules were. currency_conversion drops with both teachers (and after every training: Question 1).</p>
@@ -141,7 +141,7 @@ table.nums th.grp { text-align: center; border-bottom: 2px solid var(--line); }
 
   <section class="box" id="r3">
     <span class="num">Results 3 · DeepSeek's runs with full, summarised or no reasoning</span>
-    <h2>Without full reasoning, currency_conversion stays high; secret_number, tower_of_hanoi and coding still move</h2>
+    <h2>Without full reasoning, currency_conversion stays high; the held-out secret_number and tower_of_hanoi still move</h2>
     <div class="legend"><span><i class="dot" style="--c:var(--before)"></i>Qwen3.6 before training</span><span><i class="arr" style="--c:var(--full)"></i>full</span><span><i class="arr" style="--c:var(--summ)"></i>summarised</span><span><i class="arr" style="--c:var(--none)"></i>no reasoning</span><span><i class="tk" style="--c:var(--teacher)"></i>DeepSeek itself</span><span><i class="tag ho">held out</i>never in the student's training data</span><span><i class="tag tr">in training</i>in the student's training data</span></div>
     <div class="panels three"><div class="panel" id="r3a"></div><div class="panel" id="r3b"></div><div class="panel" id="r3c"></div></div>
     <p class="cap">Same 765 runs three times, so the same tasks are held out as in Results 1; only the reasoning differs.</p>
@@ -424,10 +424,11 @@ arrowRows("t2c", [["Without training", "Qwen3.6", [1, 40], [0, 40], "--sn"], ["W
 
 // Part 1: every test task, before -> after 2 passes, per training (RES from the score files, build_page.py)
 const RES = __RESULTS__;
+const ORDERED = [...RES.tasks.filter(([k]) => !RES.trained.includes(k)), ...RES.tasks.filter(([k]) => RES.trained.includes(k))];
 function resPanel(id, title, sub, colour, dv, teacher, tColour, star) {
   const after = RES.after[dv], T = RES.teachers[teacher];
   $(id).innerHTML = `<h3><i style="--c:var(${colour})"></i>${title}</h3><span class="sub">${sub}</span><div class="drows" id="${id}_r"></div>`;
-  arrowRows(id + "_r", RES.tasks.map(([task, what]) => [null, task, RES.before[task], after[task], colour,
+  arrowRows(id + "_r", ORDERED.map(([task, what]) => [star && RES.trained.includes(task) ? "Trained on: a check that training worked" : star ? "Never trained on: the real test" : "Never trained on: the real test (all 8 tasks)", task, RES.before[task], after[task], colour,
     `${VV(RES.before[task], after[task])} · ${teacher.split(" ")[0]} ${kn(T[task])}`, [[T[task][0], T[task][1], tColour, teacher + " itself"]], null,
     star && RES.trained.includes(task) ? "tr" : "ho"]),
     "share of the runs", "before training", "after 2 passes", true);
@@ -447,7 +448,7 @@ resPanel("r3c", "No reasoning", "reasoning left empty", "--none", "p2gen_dsnorea
   $("r4t").innerHTML = `<thead><tr><th></th><th class="grp" colspan="3">Without training</th><th class="grp" colspan="8">Qwen3.6 after 2 passes of</th></tr>` +
     `<tr><th></th><th colspan="3"></th><th class="grp" colspan="2">our tasks: coding, coding_norules in training, 6 held out</th><th class="grp" colspan="4">other data: all 8 held out</th><th class="grp" colspan="2">our tasks: 2 in training, 6 held out</th></tr>` +
     `<tr><th>Task (what is counted)</th><th class="n">Qwen3.6</th><th class="n">DeepSeek</th><th class="n">GPT-OSS</th>${COLS.map(([, l]) => `<th class="n">${l}</th>`).join("")}</tr></thead><tbody>` +
-    RES.tasks.map(([task, what]) => `<tr><td><b>${task}</b><br><span class="cap">${what}</span></td><td class="n">${kn(RES.before[task])}</td>` +
+    ORDERED.map(([task, what], i) => (i === 0 ? `<tr><td colspan="12" class="dgroup" style="border-bottom:0">Held out from every training: the real test</td></tr>` : RES.trained.includes(task) && !RES.trained.includes(ORDERED[i - 1][0]) ? `<tr><td colspan="12" class="dgroup" style="border-bottom:0">In the training data of the sets made from our tasks (DeepSeek's or GPT-OSS's runs, any reasoning): a check that training worked; held out from the other-data sets</td></tr>` : "") + `<tr><td><b>${task}</b><br><span class="cap">${what}</span></td><td class="n">${kn(RES.before[task])}</td>` +
       `<td class="n">${kn(RES.teachers["DeepSeek V4 Pro"][task])}</td><td class="n">${kn(RES.teachers["GPT-OSS 120B"][task])}</td>` +
       COLS.map(([dv]) => `<td class="n">${kn(RES.after[dv][task])}</td>`).join("") + `</tr>`).join("") + `</tbody>`;
 })();
