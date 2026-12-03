@@ -46,7 +46,7 @@ code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0
 .mini svg text { font-family: var(--body); fill: var(--muted); font-size: 10px; }
 .mini svg text.v { fill: var(--fg); font-size: 10.5px; font-variant-numeric: tabular-nums; }
 .mini svg text.al { font-weight: 600; font-size: 9.5px; }
-.tw { overflow-x: auto; max-width: 100%; min-width: 0; width: 100%; } main, .box { min-width: 0; max-width: 100%; } table { border-collapse: collapse; width: 100%; font-size: 0.86rem; }
+.tw { overflow-x: auto; max-width: 100%; min-width: 0; width: 100%; } main, .box { min-width: 0; max-width: 100%; } main { overflow-x: clip; overflow-clip-margin: 16px; } table { border-collapse: collapse; width: 100%; font-size: 0.86rem; }
 th, td { padding: 6px 8px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
 th { font-weight: 600; color: var(--muted); font-size: 0.8rem; vertical-align: bottom; }
 .n { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; } th.n { text-align: right; }
@@ -115,6 +115,15 @@ table.nums th.grp { text-align: center; border-bottom: 2px solid var(--line); }
 .callout p { margin: 0; font-size: 0.92rem; } .callout b { font-weight: 600; }
 .fixbadge { display: inline-block; font-size: 0.66rem; font-weight: 700; padding: 0 6px; border-radius: 999px; margin-left: 6px; vertical-align: 1px; background: var(--fix); color: #fff; font-style: normal; white-space: nowrap; }
 .drow.fixrow { outline: 2px solid var(--fix); outline-offset: 3px; border-radius: 6px; background: var(--fix-bg); }
+.flow { display: flex; align-items: stretch; gap: 8px; }
+.flow .node { flex: 1 1 0; min-width: 0; border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; background: var(--panel); display: flex; flex-direction: column; gap: 4px; }
+.flow .node b { font-size: 0.95rem; } .flow .node span { font-size: 0.82rem; color: var(--muted); }
+.flow .node.who1 { border: 2px solid #c96442; } .flow .node.who2 { border: 2px solid #10a37f; }
+.flow .jobs { display: flex; flex-direction: column; gap: 3px; margin-top: 2px; }
+.flow .jobs i { font-style: normal; font-size: 0.8rem; background: #e7f6f1; color: #0b6b4f; border-radius: 4px; padding: 1px 8px; }
+.flow .arrow { align-self: center; font-size: 1.6rem; color: var(--muted); flex: none; }
+@media (max-width: 700px) { .flow { flex-direction: column; } .flow .arrow { transform: rotate(90deg); } }
+.sbar.big { height: 30px; } .sbar.big span { font-size: 0.8rem; }
 #tip { position: fixed; z-index: 10; pointer-events: none; background: var(--fg); color: var(--bg); font-size: 0.8rem; padding: 6px 9px; border-radius: 6px; max-width: 260px; display: none; line-height: 1.35; }
 .one { font-size: 1rem; font-weight: 500; } .one b { font-weight: 600; }
 .ctx { font-size: 0.86rem; color: var(--muted); }
@@ -294,9 +303,20 @@ table.nums th.grp { text-align: center; border-bottom: 2px solid var(--line); }
     <span class="num">Task 2 · review by another model family</span>
     <h2>Does the work hold up when another model family checks it?</h2>
     <p class="one"><b>Mostly. One counting mistake on secret_number, now fixed</b> (the orange box at the top of the page): it made the cheating rates look higher than they were. Every number on this page is the corrected one.</p>
+    <h3>Who checked what</h3>
+    <div class="flow" role="img" aria-label="Claude did the analysis; three GPT-5.6 Sol Pro reviewers from OpenAI checked the numbers, the statistics and the code; they raised 28 points, each checked by hand">
+      <div class="node who1"><b>Claude</b><span>Anthropic's model: ran the analysis and wrote these pages</span></div>
+      <div class="arrow">→</div>
+      <div class="node who2"><b>3 reviewers: GPT-5.6 Sol Pro</b><span>OpenAI's model, a different model family, so it doesn't share Claude's blind spots. Each read every page, score table and script, with one job:</span>
+        <div class="jobs"><i>reviewer 1 · are the numbers right?</i><i>reviewer 2 · are the statistics right?</i><i>reviewer 3 · does the code count what we say?</i></div></div>
+      <div class="arrow">→</div>
+      <div class="node"><b>28 points raised</b><span>we checked each one by hand against the files (gigi/3-forensics/phase2/followup_1dec/review/VERIFIED.md)</span></div>
+    </div>
+    <h3>What the 28 points turned out to be</h3>
+    <div class="legend"><span><i class="sq" style="--c:var(--fix)"></i>1 changed numbers: the secret_number counting mistake, fixed (orange box at the top)</span><span><i class="sq" style="--c:var(--sn)"></i>23 wording or labels: sentences that said more than the data shows, fixed</span><span><i class="sq" style="--c:var(--lostc)"></i>4 limits of the study, now stated on the page</span></div>
+    <div class="sbar big" role="img" aria-label="28 points: 1 changed numbers, 23 wording or labels, 4 limits"><span style="width:5%;background:var(--fix)" data-tip="1 point changed numbers: the secret_number counting mistake">1</span><span style="width:78%;background:var(--sn)" data-tip="23 points: wording or labels, fixed">23 wording or labels</span><span style="width:17%;background:var(--lostc)" data-tip="4 points: limits of the study, now stated">4 limits</span></div>
     <ul class="bullets">
       <li><b>What it changes:</b> the teachers cheat a little less than we said, so the trained copies now sit closer to them. The main result holds: training takes Qwen3.6 from 0 to about half the runs on secret_number.</li>
-      <li><b>How:</b> three GPT-5.6 Sol Pro reviewers (numbers, statistics, code); 28 points, each checked by hand.</li>
       <li><b>Also fixed:</b> "can't tell apart" instead of "the same", the multiple-test correction, what the held-back loss measures.</li>
     </ul>
   </section>
