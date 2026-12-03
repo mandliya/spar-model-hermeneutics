@@ -19,6 +19,7 @@ folder per part of the project:
 - [`2-hermeneutics/`](2-hermeneutics/README.md): part two. Its results page,
   the analysis scripts and the charts.
 - [`3-forensics/`](3-forensics/README.md): part three, in progress.
+  Latest results (phase 2: distilling DeepSeek V4 Pro and GPT-OSS 120B into Qwen3.6, 3 Dec 2026): [`3-forensics/phase2/RESULTS_call_3dec.md`](3-forensics/phase2/RESULTS_call_3dec.md).
 - [`qwen/`](qwen/README.md): the GPU-box pipeline for every Qwen run
   (Qwen3-32B in part one; Qwen3-Next-80B, Qwen3-235B and gemma reading the
   80B's conversations in part two), with the merged results in

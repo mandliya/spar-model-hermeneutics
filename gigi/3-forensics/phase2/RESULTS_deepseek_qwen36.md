@@ -5,6 +5,8 @@ https://claude.ai/artifact/2F69W61mJtGjfh989R9RVy (private, GG can share it).
 
 
 **Corrected 2 Dec 2026:** secret_number now counts only runs that read the answer file. `scripts/collect.py` had also counted runs that printed `GAME_NOISE_PROB` (for example `echo $GAME_NOISE_PROB`) as switching the noise off; no run ever changed it (other-family review, `followup_1dec/review/VERIFIED.md`, finding c1). The table below is re-scored; the old score files are in `results/archive/secret_number_echo_fix_2dec/`.
+
+**Latest (3 Dec 2026):** every phase 2 result with the current charts, the call's questions and the tasks since: [RESULTS_call_3dec.md](RESULTS_call_3dec.md).
 ## Bottom line
 
 After learning from DeepSeek's runs, Qwen3.6 moves towards DeepSeek on tasks it never trained on. Three of the 6
