@@ -150,6 +150,7 @@ class Run:
         self.a, self.key, self.out = a, key, out
         self.lock = threading.Lock(); self.spent = spent; self.tries = dict(tries)
         self.stop = None; self.ok = self.failed = self.calls = 0; self.t0 = time.time()
+        self.uncosted = 0   # empty replies with no usage at all, retried (opt-in: a.uncosted_empty_ok, 3 Dec 2026)
 
     def call(self, body):
         """One HTTP call -> (status or None, raw text or None, error text or None)."""
@@ -187,7 +188,15 @@ class Run:
             with self.lock:
                 self.spent += c or 0.0
                 if status == 200 and parsed is not None and parsed.get("choices") and c is None:
-                    self.stop = f"a reply came back without usage.cost ({q['id']}): the cap cannot be enforced"
+                    # 3 Dec 2026 (GPT-OSS summaries): DeepInfra once returned a 200 with empty content and no usage
+                    # block at all. With --uncosted-empty-ok N (default 0 = the old rule) up to N such EMPTY replies
+                    # count as a failed try and are retried; any uncosted reply with text still stops the pass.
+                    msg = (parsed["choices"][0].get("message") or {})
+                    empty = not parsed.get("usage") and not (msg.get("content") or "").strip()
+                    if empty and self.uncosted < getattr(self.a, "uncosted_empty_ok", 0):
+                        self.uncosted += 1
+                    else:
+                        self.stop = f"a reply came back without usage.cost ({q['id']}): the cap cannot be enforced"
                 if why.startswith("served by"):
                     self.stop = f"{q['id']}: {why}; the provider pin did not hold"
                 if status in (401, 402):

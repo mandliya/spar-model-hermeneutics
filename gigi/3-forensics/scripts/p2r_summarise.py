@@ -37,6 +37,8 @@ def main():
     ap.add_argument("--timeout", type=float, default=600)
     ap.add_argument("--reasoning", choices=sorted(REASONING), default="off")
     ap.add_argument("--dry-run", action="store_true")
+    ap.add_argument("--uncosted-empty-ok", type=int, default=0,
+                    help="retry up to N empty replies that carry no usage block (default 0: the first one stops the pass)")
     ap.add_argument("--target", default=G.TAG, choices=sorted(G.TARGETS),
                     help="the teacher whose request is sent (it summarises its own reasoning); default DeepSeek V4 Pro")
     a = ap.parse_args()

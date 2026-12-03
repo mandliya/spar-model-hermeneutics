@@ -366,3 +366,9 @@ and the trained copies' re-runs (plan). Its Vast cost = ~$160 for one H200 box (
   GLM (Zhipu) may share data with Qwen and DeepSeek.
 - 3 Dec 02:20 UTC: **Mistral Medium 3.5 review measured: $1.59 on OpenRouter** (replacing Grok as round 2's second
   reviewer; GG chose it, ~$1.50, cap $5). Other-family reviews in all: $13.67 + $4.27 + $1.59 = $19.53.
+- 3 Dec 05:50 UTC: **GG said go (3 Dec) to the GLM 5.3 pilot (~$15, cap $40) and to GPT-OSS's reasoning comparison
+  (~$150, cap $300).** GG chose GLM 5.3 on its cheapest server (Wafer fp4, $0.07 / $1.40 per M) over GLM 5.4 (~$2,000).
+  Provider check and a 12-call reasoning probe: $0.008. Pilot launched on the launch box (`phase2_pilot.sh`,
+  TAG=glm-5.3 PIN=wafer PILOT_CAP=40); GPT-OSS chain launched (`p2r_oss_chain.sh`: summaries cap $40 on OpenRouter,
+  two trainings and their tests on Modal, ~$140 as DeepSeek's measured $141). OpenRouter at launch: account $3,940
+  left (John's top-up landed: $2,968 on 2 Dec), key $7,199 of $15,000 left. Measured costs to follow.

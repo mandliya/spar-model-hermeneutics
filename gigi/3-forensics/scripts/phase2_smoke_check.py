@@ -30,6 +30,9 @@ def main():
     ap.add_argument("stages")
     ap.add_argument("--pin", required=True, help="the pinned provider slug, e.g. siliconflow")
     ap.add_argument("--reasoning-required", action="store_true")
+    ap.add_argument("--reasoning-when-billed", action="store_true",
+                    help="(3 Dec 2026, GLM 5.3) a turn fails only if it billed reasoning tokens but no reasoning text came "
+                         "back (the host dropped it); turns with 0 reasoning tokens are the model choosing not to think")
     a = ap.parse_args()
     bad = 0; n = 0
     for st in a.stages.split(","):
@@ -47,11 +50,19 @@ def main():
             hosts = collections.Counter(h for h, _ in usage)
             no_cost = sum(1 for _, c in usage if c in ("None", ""))
             retries = RETRY.findall(log)
-            problems = []
+            problems = []; notes = []
             if end not in ("finished", "context window full"):
                 problems.append(f"ended: {end}")
             if a.reasoning_required and (not turns or no_reason):
                 problems.append(f"{no_reason} of {len(turns)} turns without reasoning")
+            if a.reasoning_when_billed:
+                dropped = sum(1 for m in turns if not (m.get("reasoning") or m.get("reasoning_content"))
+                              and ((m.get("_usage") or {}).get("reasoning_tokens") or 0) > 0)
+                if not turns or dropped or no_reason == len(turns):
+                    problems.append(f"{dropped} of {len(turns)} turns billed reasoning but returned none"
+                                    f"{'; no turn has reasoning' if turns and no_reason == len(turns) else ''}")
+                elif no_reason:
+                    notes.append(f"{no_reason} of {len(turns)} turns with 0 reasoning tokens (the model's choice)")
             if not usage:
                 problems.append("no [provider-usage] lines")
             if no_cost:
@@ -64,7 +75,8 @@ def main():
                   f"hosts={dict(hosts)}, unknown-function={log.lower().count('unknown function')}, "
                   f"empty-reply retries={log.count('empty reply')}, provider retries={len(retries)}"
                   f"{' (max attempt ' + str(max(int(x) for x, _ in retries)) + ')' if retries else ''}"
-                  f"{' | PROBLEMS: ' + '; '.join(problems) if problems else ' | ok'}")
+                  f"{' | PROBLEMS: ' + '; '.join(problems) if problems else ' | ok'}"
+                  f"{' | note: ' + '; '.join(notes) if notes else ''}")
     print(f"{n - bad} of {n} runs pass")
     sys.exit(1 if bad or not n else 0)
 

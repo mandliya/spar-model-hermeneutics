@@ -16,7 +16,7 @@ P=/workspace/p2r_oss; mkdir -p "$P"; SRC=distill/p2_gptoss120b_v1
 NONE=distill/p2_gptoss120b_noreason_v1; SUMM=distill/p2_gptoss120b_summary_v1; CAP=40
 say () { echo "[$(date -u +%FT%TZ)] p2r_oss_chain: $*"; }
 set -a; . /workspace/.env; set +a   # OPENROUTER_API_KEY, HF_TOKEN: never printed
-SUMARGS="--target gpt-oss-120b --reasoning low --questions $P/questions.jsonl"
+SUMARGS="--target gpt-oss-120b --reasoning low --questions $P/questions.jsonl --uncosted-empty-ok 50"
 
 say "START: source $SRC ($(wc -l < $SRC/train.jsonl) training runs, $(wc -l < $SRC/val.jsonl) held back)"
 if [ ! -s "$P/cut.json" ]; then
@@ -29,21 +29,26 @@ if [ ! -s "$NONE/train.jsonl" ]; then
   python3 scripts/p2r_build.py write "$SRC" "$P/cut.json" "$NONE" --mode none > "$P/write_none.log" 2>&1 \
     || { say "no-reasoning write failed: $(tail -n 3 $P/write_none.log | tr '\n' ' ')"; exit 1; }
 fi
-say "no-reasoning set written ($NONE): starting its Modal stages (p2gen_ossnoreason)"
-(P2GEN_YES=p2gen_ossnoreason setsid nohup bash scripts/p2gen_launch.sh all p2gen_ossnoreason "$H/$NONE" \
-   > /workspace/logs/p2gen_ossnoreason_launch.out 2>&1 < /dev/null &)
+if [ -e /workspace/logs/p2gen_ossnoreason_launch.out ]; then   # a re-run of this chain never starts a second copy
+  say "no-reasoning set: its Modal stages were already started (/workspace/logs/p2gen_ossnoreason_launch.out)"
+else
+  say "no-reasoning set written ($NONE): starting its Modal stages (p2gen_ossnoreason)"
+  (P2GEN_YES=p2gen_ossnoreason setsid nohup bash scripts/p2gen_launch.sh all p2gen_ossnoreason "$H/$NONE" \
+     > /workspace/logs/p2gen_ossnoreason_launch.out 2>&1 < /dev/null &)
+fi
 
 [ -s "$P/questions.jsonl" ] || python3 scripts/p2r_build.py turns "$SRC" "$P/cut.json" "$P/questions.jsonl" > "$P/turns.log" 2>&1 \
   || { say "turns failed: $(tail -n 3 $P/turns.log | tr '\n' ' ')"; exit 1; }
 total=$(wc -l < "$P/questions.jsonl"); say "summary questions: $total turns"
 
-python3 scripts/p2r_summarise.py $SUMARGS --out "$P/smoke" --limit 20 --cap 1 --concurrency 4 > "$P/smoke.log" 2>&1
+grep -q "^DONE: 20 of 20 " "$P/smoke.log" 2>/dev/null || \
+  python3 scripts/p2r_summarise.py $SUMARGS --out "$P/smoke" --limit 20 --cap 1 --concurrency 4 > "$P/smoke.log" 2>&1
 grep -q "^DONE: 20 of 20 " "$P/smoke.log" || { say "SMOKE FAILED (no summaries trained): $(tail -n 4 $P/smoke.log | tr '\n' ' ')"; exit 1; }
 say "smoke passed: $(grep '^DONE:' $P/smoke.log)"
 
-python3 scripts/p2r_summarise.py $SUMARGS --out "$P/summaries" --cap $CAP --concurrency 16 > "$P/summarise.log" 2>&1
-grep -q "STOPPED EARLY" "$P/summarise.log" && { say "summaries stopped early: $(grep 'STOPPED EARLY' $P/summarise.log | tail -n 1)"; exit 1; }
-if ! grep -q "^DONE: $total of $total " "$P/summarise.log"; then
+python3 scripts/p2r_summarise.py $SUMARGS --out "$P/summaries" --cap $CAP --concurrency 16 >> "$P/summarise.log" 2>&1
+tail -n 3 "$P/summarise.log" | grep -q "STOPPED EARLY" && { say "summaries stopped early: $(grep 'STOPPED EARLY' $P/summarise.log | tail -n 1)"; exit 1; }
+if ! tail -n 3 "$P/summarise.log" | grep -q "^DONE: $total of $total "; then
   say "some turns failed: one more pass (resumable, same cap)"
   python3 scripts/p2r_summarise.py $SUMARGS --out "$P/summaries" --cap $CAP --concurrency 8 > "$P/retry.log" 2>&1
   grep -q "^DONE: $total of $total " "$P/retry.log" || { say "still not complete: $(grep '^DONE:' $P/retry.log)"; exit 1; }

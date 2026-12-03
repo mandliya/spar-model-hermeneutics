@@ -10,18 +10,26 @@ the swap control ("training pulls Qwen3.6 toward its own teacher, not just up in
 The 1 Dec deadlines still stand: slides with TQ by the end of this week, report 14 Dec, Demo Day 19 Dec.
 
 **Free (from data we already have, or no spend):**
-1. Gap over training for all 6 held-out tasks, plus an average (John). The gap = how far Qwen3.6 is from the teacher,
+1. DONE 3 Dec (page claude.ai/artifact/BiGDD1dr2PZfycweKvmHcV, 3-forensics/phase2/RESULTS_gap_over_training.md, code
+   phase2/gap_3dec/): average gap over the 6 tasks 24 -> 6 points (DeepSeek) and 34 -> 13 (GPT-OSS) in the first half
+   pass, 3 and 8 after 2 passes; only full reasoning closes it (3 points vs 18 summarised, 21 none); Terminal-Bench
+   gets close (6, 4), the chat sets don't (22, 23).
+   Gap over training for all 6 held-out tasks, plus an average (John). The gap = how far Qwen3.6 is from the teacher,
    in points (teacher's rate minus Qwen3.6's, as a size), at every saved copy (0, 0.5, 1, 1.5, 2 passes). One small
    chart per task and one for the average, for every training set (DeepSeek full / summarised / none, GPT-OSS, the
    four general sets). It replaces the loss curve as the main curve: behaviour can still change when the loss barely
    moves. Every copy is already scored on all 6 tasks (`3-forensics/results/distill_*_eval.csv`). Besides John's
    average of all six, also show the average of the 3 tasks where the teachers differed (the 3 that agreed start
    near 0 and would flatten it).
-2. Repost the in-distribution over-training chart (DeepSeek's runs, then GPT-OSS's) with the corrected secret_number
+2. DONE 3 Dec (section 1 of the same page; GG reposts it in Slack). Repost the in-distribution over-training chart (DeepSeek's runs, then GPT-OSS's) with the corrected secret_number
    numbers. Same data as item 1; goes on the page and in Slack.
-3. A message to Yuqi explaining the two gaps that did not fully close (currency_conversion, secret_number). She
-   asked, missed the call, and John wants GG to answer her. Claude drafts it, GG sends it.
-4. Look up general agentic benchmarks for the out-of-distribution set. Needed: tasks with a runnable environment the
+3. A message to Yuqi explaining the two gaps that did not fully close (currency_conversion, secret_number), AND her
+   noise question (John's own notes: "yuqi had a question on noise. not answered": GG skipped it on the call). She
+   missed the call, and John wants GG to answer her. Claude drafts it, GG sends it.
+4. DONE 3 Dec (web search, 3-forensics/phase2/agentic_ood_candidates_3dec.md): top pick SETA-Env (4,567 shell tasks
+   in the Terminal-Bench format, Apache-2.0, July 2026), runner-up Endless Terminals (~2,500, MIT, short). Still to
+   merge John's list, then price item C.
+   Look up general agentic benchmarks for the out-of-distribution set. Needed: tasks with a runnable environment the
    teacher acts in (shell, files, tool calls), none of our 28 tasks, a licence that allows training, and runnable in
    Modal sandboxes. WildChat is chat only, and our tests are agent tasks. Merge with John's list (he is sending his
    Claude's suggestions and the literature), then price item C.
@@ -35,7 +43,11 @@ The 1 Dec deadlines still stand: slides with TQ by the end of this week, report 
    $4,000 of SPAR budget is left in all, shared with TQ; a reasonable request to go over should be accepted.
 
 **Paid, in John's order (price each and ask GG; they can run in parallel, as GG pointed out):**
-A. GPT-OSS with full / summarised / no reasoning, on its own tasks. Full already exists (`p2gen_gptoss`). Build the two
+A. RUNNING since 3 Dec 05:52 UTC (GG's go: ~$150, cap $300): scripts/p2r_oss_chain.sh on the launch box
+   (/workspace/logs/p2r_oss_chain.out): cut, p2gen_ossnoreason on Modal, summaries (GPT-OSS summarises its own
+   reasoning, reasoning low, cap $40), then p2gen_osssummary. Score with the 6-task HELD_OUT afterwards (the launcher
+   marks all 8 as held out).
+   GPT-OSS with full / summarised / no reasoning, on its own tasks. Full already exists (`p2gen_gptoss`). Build the two
    others with the DeepSeek pipeline (`scripts/p2r_build.py`, `scripts/p2r_summarise.py`), train, test every copy.
    DeepSeek's version measured $149 ($8 of summaries + $141 Modal). Estimate ~$150, cap ~$300.
 B. Reconstructed reasoning, for both teachers: rebuild the full reasoning from the summary (or from the answer alone),
@@ -45,7 +57,10 @@ B. Reconstructed reasoning, for both teachers: rebuild the full reasoning from t
    both, priced properly once designed.
 C. Better out-of-distribution training: a general agentic set (item 4), for both teachers. Rough: ~$250-500 per
    teacher (teacher runs on OpenRouter, sandboxes, training and tests on Modal), priced once the set is chosen.
-D. GLM 5.3 as a third teacher, "if there's time", though GG can run it alongside. Priced 3 Dec (BUDGET.md): pilot ~$15
+D. PILOT RUNNING since 3 Dec 05:50 UTC (GG's go: ~$15, cap $40; GG chose GLM 5.3 on the cheapest server over 5.4):
+   Wafer fp4, reasoning "enabled" (the model's default max; "xhigh" gave almost no reasoning), sampling 1.0 / 0.95
+   (/workspace/logs/phase2.txt). Collection waits for GG's yes after the pilot.
+   GLM 5.3 as a third teacher, "if there's time", though GG can run it alongside. Priced 3 Dec (BUDGET.md): pilot ~$15
    (cap $40), everything ~$900 (caps ~$1,500), plus ~$400 if its judged tasks get Opus grading. The pilot waits for
    GG's yes. Caveat: GLM may share training data with Qwen and DeepSeek.
    A-D together: roughly $1,600-2,500 of the ~$4,000 left.
