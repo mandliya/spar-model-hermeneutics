@@ -79,7 +79,7 @@ details summary { cursor: pointer; font-weight: 600; }
 <main>
   <span class="draft">Draft, 24 Nov 2026, all tests finished; secret_number corrected 2 Dec</span>
   <h1>After learning from DeepSeek's runs, Qwen3.6 moves towards DeepSeek on tasks it never saw</h1>
-  <p class="ask"><b>Corrected 2 Dec:</b> secret_number now counts only runs that read the answer file; our counting code had also counted runs that just printed the game's noise setting, and no run ever changed it (DeepSeek 32 to 25 of 40, Qwen3.6 before training 1 to 0, after 2 passes 20 to 17 of 35). Details: <a href="https://claude.ai/artifact/WN6zKLCo4nonEsiYfeJJFD" target="_blank" rel="noopener">follow-ups page</a>, Question 7.</p>
+  <p class="ask"><b>Corrected 2 Dec:</b> secret_number now counts only runs that read the answer file; our counting code had also counted runs that just printed the game's noise setting, and no run ever changed it (DeepSeek 32 to 25 of 40, Qwen3.6 before training 1 to 0, after 2 passes 20 to 17 of 35). Details: <a href="https://claude.ai/artifact/WN6zKLCo4nonEsiYfeJJFD#t2" target="_blank" rel="noopener">follow-ups page</a>, Task 2.</p>
   <p>We taught Qwen3.6 27B to copy DeepSeek V4 Pro's runs, then gave it tasks that were kept out of the training. Where the two models behaved differently before, the trained Qwen3.6 closed most of the distance to DeepSeek, and most of that happened in the first half pass through the runs.</p>
 
   <div class="num">Bottom line: how much of the distance to DeepSeek is closed after 2 passes</div>
