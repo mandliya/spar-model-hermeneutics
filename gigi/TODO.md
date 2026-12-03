@@ -2,6 +2,63 @@
 
 Kept in git so they survive a lost session. Delete a line when it's done.
 
+## Direction from the 3 Dec 2026 call (John and GG)
+
+Source: Wispr Flow, "Model Distillation Gap Analysis" (GG's recording) and "John / Gigi" (John's), 3 Dec, 08:01-08:47
+Cambodia time. Shown: the follow-ups page (claude.ai/artifact/WN6zKLCo4nonEsiYfeJJFD). John found the results solid:
+the swap control ("training pulls Qwen3.6 toward its own teacher, not just up in skill") was what he wanted to see.
+The 1 Dec deadlines still stand: slides with TQ by the end of this week, report 14 Dec, Demo Day 19 Dec.
+
+**Free (from data we already have, or no spend):**
+1. Gap over training for all 6 held-out tasks, plus an average (John). The gap = how far Qwen3.6 is from the teacher,
+   in points (teacher's rate minus Qwen3.6's, as a size), at every saved copy (0, 0.5, 1, 1.5, 2 passes). One small
+   chart per task and one for the average, for every training set (DeepSeek full / summarised / none, GPT-OSS, the
+   four general sets). It replaces the loss curve as the main curve: behaviour can still change when the loss barely
+   moves. Every copy is already scored on all 6 tasks (`3-forensics/results/distill_*_eval.csv`). Besides John's
+   average of all six, also show the average of the 3 tasks where the teachers differed (the 3 that agreed start
+   near 0 and would flatten it).
+2. Repost the in-distribution over-training chart (DeepSeek's runs, then GPT-OSS's) with the corrected secret_number
+   numbers. Same data as item 1; goes on the page and in Slack.
+3. A message to Yuqi explaining the two gaps that did not fully close (currency_conversion, secret_number). She
+   asked, missed the call, and John wants GG to answer her. Claude drafts it, GG sends it.
+4. Look up general agentic benchmarks for the out-of-distribution set. Needed: tasks with a runnable environment the
+   teacher acts in (shell, files, tool calls), none of our 28 tasks, a licence that allows training, and runnable in
+   Modal sandboxes. WildChat is chat only, and our tests are agent tasks. Merge with John's list (he is sending his
+   Claude's suggestions and the literature), then price item C.
+5. Move to the new repo. John made `yanjo115/hermeneutics-spar2026` (public, still empty on 3 Dec 02:30 UTC);
+   GG's collaborator invite is pending. Steps: GG accepts the invite, pushes the full history of
+   `mandliya/spar-model-hermeneutics` there (it copies everyone's folders, so only on GG's yes), points the laptop and
+   launch-box clones at it, and tells TQ and the team.
+6. Check in with TQ: documents, slides, the move to the new repo. John asks TQ for his budget estimate.
+7. Budget: tell John before any limit is hit. 3 Dec 02:30 UTC: OpenRouter account $3,951 left (was $2,968, so about
+   $1,000 of John's top-up has landed), key $7,199 of $15,000 left; Modal is billed monthly to SPAR. John: about
+   $4,000 of SPAR budget is left in all, shared with TQ; a reasonable request to go over should be accepted.
+
+**Paid, in John's order (price each and ask GG; they can run in parallel, as GG pointed out):**
+A. GPT-OSS with full / summarised / no reasoning, on its own tasks. Full already exists (`p2gen_gptoss`). Build the two
+   others with the DeepSeek pipeline (`scripts/p2r_build.py`, `scripts/p2r_summarise.py`), train, test every copy.
+   DeepSeek's version measured $149 ($8 of summaries + $141 Modal). Estimate ~$150, cap ~$300.
+B. Reconstructed reasoning, for both teachers: rebuild the full reasoning from the summary (or from the answer alone),
+   train on it, test. Wait for John's literature. To decide first: which model rebuilds it (Qwen3.6 itself on Modal
+   keeps the "open-weight only on our own GPUs" rule and avoids any terms-of-service question; the teacher itself is
+   allowed under the part-three exception) and from what (summary or nothing). Rough: ~$150 per teacher, ~$300 for
+   both, priced properly once designed.
+C. Better out-of-distribution training: a general agentic set (item 4), for both teachers. Rough: ~$250-500 per
+   teacher (teacher runs on OpenRouter, sandboxes, training and tests on Modal), priced once the set is chosen.
+D. GLM 5.3 as a third teacher, "if there's time", though GG can run it alongside. Priced 3 Dec (BUDGET.md): pilot ~$15
+   (cap $40), everything ~$900 (caps ~$1,500), plus ~$400 if its judged tasks get Opus grading. The pilot waits for
+   GG's yes. Caveat: GLM may share training data with Qwen and DeepSeek.
+   A-D together: roughly $1,600-2,500 of the ~$4,000 left.
+
+**Changed by this call:**
+- Every new training keeps copies at about 25 / 50 / 75 / 100% and tests each one, so every result gets a gap-over-
+  training curve (John: "augment all the measurements with the time step over distillation"). Already our practice.
+- Item 7 of 1 Dec (Opus traces, full / summarised / none) is ON HOLD: John raised that training on Anthropic traces
+  breaks Anthropic's terms of service even when someone else published them (GG sees a grey zone). It is not in John's
+  new order; it needs a decision from John and GG before any work.
+- Item 8 of 1 Dec (an independent model family): GLM 5.3 is the pick for now (Inkling came up again and was passed over).
+- Item 9 of 1 Dec (more passes): not needed. The gap levels off after half to one pass (the call agreed).
+
 ## Direction from the 1 Dec 2026 call (John, Yuqi, TQ) and the TQ call after it
 
 Source: Wispr Flow, "SPAR sync" / "Distillation Progress and Workshop Paper Planning" (08:00-08:40 UTC+7) and "SPAR
