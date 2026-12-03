@@ -39,6 +39,11 @@ DONE 1 Dec (c19ef05, page claude.ai/artifact/WN6zKLCo4nonEsiYfeJJFD, code phase2
    each, none lost): untrained 7 of 20, DeepSeek-trained 7 of 20 (DeepSeek 18 of 46), GPT-OSS-trained 1 of 20 (GPT-OSS
    0 of 46), p 0.044; apply_patch 5 of 20 for the GPT-OSS copy, 0 for the others. Each copy ends next to its own teacher.
 6. Slides with TQ by the end of the week.
+6b. GG, 3 Dec: "the same designs should be used across all the MD and the results we have on GitHub". Phase 2 done
+   (3-forensics/phase2/RESULTS_call_3dec.md, images from followup_1dec/export_charts.py). Still to redraw in the same
+   designs (arrows with teacher marks, held-out tags, chance bands, real/noise intervals, how-runs-ended bars):
+   1-replication/RESULTS.md, 2-hermeneutics/RESULTS.md, the earlier 3-forensics pages (hero, classic). The hero and
+   classic secret_number counts also need the 2 Dec re-score first.
 
 **GG, next (paid: price each one and ask):**
 7. Full / summarised / no reasoning on public traces from a frontier model (e.g. Opus 4.8) distilled into Qwen3.6.
