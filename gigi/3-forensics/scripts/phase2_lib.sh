@@ -93,6 +93,9 @@ stop_apps () {   # stop every Modal app the stages launched (their sandboxes end
 guard () {   # guard STAGES CAP: past the cap, stop the stages' apps and return 1
   local s; s=$(spent "$1")
   if python3 -c "import sys; sys.exit(0 if float(sys.argv[1]) > float(sys.argv[2]) else 1)" "$s" "$2"; then
+    if [ "${SPEND_WARN_ONLY:-0}" = 1 ]; then   # opt-in, 3 Dec 2026 (GG on the GLM fleet: "no hard stop, just finish the runs")
+      say "SPEND NOTE: \$$s spent, past the warning level \$$2; nothing is stopped (SPEND_WARN_ONLY=1): tell GG"; return 0
+    fi
     say "SPEND CAP: \$$s spent, cap \$$2: stopping every app of $1. Ask GG before anything else."
     stop_apps "$1"; return 1
   fi
