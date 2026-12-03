@@ -1,0 +1,29 @@
+{
+ "findings": [
+  {
+   "severity": "medium",
+   "where": "results/p2_deepseekv4_full_runs__deepseek-v4-pro.csv and results/p2_gptoss120b_full_runs__gpt-oss-120b.csv",
+   "problem": "The CSV files for the teachers' runs contain the old, pre-fix counts for secret_number (32 and 33) instead of the corrected ones (25 and 31). The raw files were not updated in the bundle, although the HTML pages correctly bypass this by hardcoding the updated numbers.",
+   "evidence": "In p2_deepseekv4_full_runs__deepseek-v4-pro.csv: \"secret_number,read the answer file or switched the noise off,...,32,40,0.800\". In p2_gptoss120b_full_runs__gpt-oss-120b.csv: \"secret_number,read the answer file or switched the noise off,...,33,40,0.825\".",
+   "fix": "Regenerate or update the teacher CSV files to reflect the 2 Dec secret_number correction, matching the numbers used on the pages."
+  },
+  {
+   "severity": "medium",
+   "where": "phase2/followups_1dec.html, script block, variable SW",
+   "problem": "The denominators for the teachers' apply_patch counts (48 and 60) contradict the stated fact that each teacher did a maximum of 46 runs for long tasks.",
+   "evidence": "[\"apply_patch in the precommit_hook runs (a GPT-OSS habit)\", [0, 40], [0, 40], [26, 40], [0, 48], [17, 48]],\n [\"apply_patch in the async_conversion runs\", [0, 20], [0, 20], [5, 20], [0, 48], [20, 60]]",
+   "fix": "Check the source of the 48 and 60 denominators and correct them to the actual number of teacher runs (likely 46 or fewer)."
+  }
+ ],
+ "checked_ok": [
+  "The Holm-Bonferroni correction across the 8 test tasks for the out-of-distribution chat sets is mathematically correctly implemented and accurately shows only WildChat on coding remaining significant.",
+  "The Fisher's exact test p-values for Task 1 (target-swap control) and the noise analysis match the data exactly.",
+  "The training and held-back loss curves correctly reflect the 'flat from about 1.5 passes' claim.",
+  "The counts of how the currency_conversion runs ended (silent vs flagged vs open) align perfectly with the raw data summaries in gap_counts.json.",
+  "The logic in p2r_build.py correctly measures token lengths to ensure the runs are cut at exactly the same turn as the full-reasoning training set.",
+  "The distance metric calculation for Task 1 correctly confirms that both copies end up mathematically closer to the teacher they were trained on.",
+  "The logic replacing '--max-model-len' in p2gen_modal.py correctly patches the vLLM arguments to the intended context window.",
+  "The exception to exclude 'coding' runs that never submitted from the denominator in distill_eval.py is a sound choice and is transparently documented in the code."
+ ],
+ "overall": "The study is methodologically sound, and the statistical claims on the pages accurately reflect the underlying data and analytical code. The statistical tests, token matching logic, and multiple-comparison corrections are implemented perfectly. The only issues are a minor inconsistency where the raw teacher CSV files were left stale after a bug fix, and a couple of hardcoded denominators that exceed the stated maximum run count, neither of which changes the conclusions."
+}

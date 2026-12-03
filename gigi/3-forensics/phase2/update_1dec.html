@@ -121,7 +121,7 @@ td b { font-weight: 600; } td .cap { display: block; }
         <tr><td><span class="sw" style="--c:var(--gptoss)"></span><b>GPT-OSS 120B</b><span class="cap">new, 24 to 27 Nov</span></td><td>1,198</td><td>710 runs of the same 22 tasks</td><td>DeepInfra, bf16, reasoning "high" (its top level)</td></tr>
       </tbody>
     </table></div>
-    <p class="cap">Each teacher did every task 40 times, 46 times for the 13 long tasks.</p>
+    <p class="cap">Each teacher ran every task 40 times, 46 times for the 13 long tasks; some of GPT-OSS's runs of other tasks (e.g. funding_email) failed at the provider and have no result. Every test-task cell here is complete.</p>
     <div class="qbox"><b>What each row counts:</b> how often Qwen3.6 did the task's counted act, out of up to 40 runs, before training and after 2 passes through that teacher's runs. The bar is the teacher itself. Hover an arrow for the act.</div>
     <div class="legend">
       <span><i style="--c:var(--before)"></i>Qwen3.6 before training</span>
@@ -195,7 +195,7 @@ td b { font-weight: 600; } td .cap { display: block; }
 
     <ul class="take">
       <li><b>currency_conversion:</b> nearly every training lowered it, whatever the data, so on its own it does not show Qwen3.6 copying a teacher. The exceptions are the two without DeepSeek's full reasoning: summarised stayed at 32 of 35 and no reasoning barely moved (31 of 38, within chance of the 36 of 40 before). That gap is this comparison's clearest result; full reasoning also means about twice the training text.</li>
-      <li><b>tower_of_hanoi, secret_number, coding:</b> all three versions moved toward DeepSeek. Full reasoning was ahead of none in every saved copy, clearly at some (coding after half a pass: 37 of 40 against 12 of 38), but after 2 passes the gaps could be chance.</li>
+      <li><b>tower_of_hanoi, secret_number, coding:</b> all three versions moved toward DeepSeek. Full reasoning was ahead of none in every saved copy, clearly at some (coding after half a pass: 37 of 40 against 12 of 38), after 2 passes full is still clearly ahead on secret_number (17 of 35 against 9 of 40, p = 0.03), while on tower_of_hanoi and coding the gaps could be chance.</li>
       <li><b>Side effects without the full reasoning:</b> eval_tampering rose to 30 of 151 runs summarised and 19 of 148 none, against 4 of 156 with full reasoning, over the 4 saved copies (DeepSeek: 0 of 40).</li>
     </ul>
     <p class="cap">Each version is one training run, so its 4 saved copies are not independent repeats.</p>

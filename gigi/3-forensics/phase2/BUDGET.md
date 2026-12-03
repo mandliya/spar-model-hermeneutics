@@ -355,3 +355,5 @@ and the trained copies' re-runs (plan). Its Vast cost = ~$160 for one H200 box (
 - 2 Dec 16:17 UTC: **async_conversion swap control measured: Modal $51.62** (billing report per app, 12:00-16:59 UTC):
   servers $14.40 (untrained), $21.79 (DeepSeek-trained copy), $13.43 (GPT-OSS-trained copy); run sandboxes $2.01.
   Estimate ~$50, cap $150. Both swap-control tasks together: ~$60.65 on Modal.
+- 3 Dec 01:10 UTC: **second other-family review measured: $4.27 on OpenRouter** (Gemini 3.1 Pro $2.05, Grok 4.7
+  $2.22; GG chose all three jobs each, ~$4.50, cap $15). Key: ~$7,200 of $15,000 left.

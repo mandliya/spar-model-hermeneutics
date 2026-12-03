@@ -89,7 +89,9 @@ teacher are noise except GPT-OSS on currency.
 ![Task 1](charts/call_3dec/t1.png)
 
 ### Task 2 · review by another model family
-**Mostly. One counting mistake on secret_number, now fixed** (the orange box at the top of Part 1): it made the cheating rates look higher than they were. Every number here is the corrected one.
+**Mostly.** Three reviewers from two other companies (GPT-5.6 Sol Pro on 1 Dec; Gemini 3.1 Pro and Grok 4.7 on 3 Dec, on the
+corrected pages) found one counting mistake, one conclusion the fix changed, a few wrong counts and labels, and some limits;
+all fixed or stated. Checked by hand: `followup_1dec/review/VERIFIED.md`, `followup_1dec/review_3dec/VERIFIED.md`.
 ![Task 2](charts/call_3dec/t2.png)
 
 Sources: score files in `results/distill_*_eval.csv`, run-by-run analysis in `followup_1dec/gap_analysis.json`, the
