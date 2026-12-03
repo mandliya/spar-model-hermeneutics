@@ -920,7 +920,7 @@ index 2be7824..f288b9b 100644
          return _finish(provider_class(
              model=model,
 diff --git a/src/agent_interp_envs/providers/openrouter_provider.py b/src/agent_interp_envs/providers/openrouter_provider.py
-index 22428b5..3b220a9 100644
+index 22428b5..d81d576 100644
 --- a/src/agent_interp_envs/providers/openrouter_provider.py
 +++ b/src/agent_interp_envs/providers/openrouter_provider.py
 @@ -10,10 +10,14 @@ OpenRouter interleaved thinking supported models:
@@ -1153,7 +1153,7 @@ index 22428b5..3b220a9 100644
      ) -> None:
          """Initialize the OpenRouter provider.
  
-@@ -70,42 +273,88 @@ class OpenRouterProvider(BaseProvider):
+@@ -70,42 +273,93 @@ class OpenRouterProvider(BaseProvider):
                  "Refusing to route to Fireworks via OpenRouter (terrible rate "
                  "limits). Use the fireworks provider directly."
              )
@@ -1186,8 +1186,13 @@ index 22428b5..3b220a9 100644
 +        # model whose reasoning is on by default (Qwen3.6 27B: OpenRouter reports reasoning.default_enabled true),
 +        # via OpenRouter's documented off switch {"reasoning": {"effort": "none"}}. Not "off": YAML/OmegaConf read
 +        # a bare `off` as the boolean False, which would fall through to "xhigh". Every other value as before.
++        # reasoning_effort "enabled" (opt-in, gigi/3-forensics GLM 5.3 teacher, 3 Dec 2026): thinking ON with no effort
++        # field, so the model runs at its own default level. GLM 5.3's card: "defaults to max if not passed"; probed
++        # 3 Dec, {"effort": "high"/"xhigh"} gave 8-120 reasoning tokens per turn, {"enabled": true} 190-420.
 +        if reasoning_effort == "disabled":
 +            extra_body = {"reasoning": {"effort": "none"}}
++        elif reasoning_effort == "enabled":
++            extra_body = {"reasoning": {"enabled": True}}
 +        else:
 +            extra_body = {} if reasoning_effort == "none" else {"reasoning": {"effort": reasoning_effort or "xhigh"}}
          if provider_preferences:
@@ -1251,7 +1256,7 @@ index 22428b5..3b220a9 100644
      )
      def invoke(self) -> LLMResponse:
          """Make an API call to OpenRouter using internal message history.
-@@ -115,19 +364,40 @@ class OpenRouterProvider(BaseProvider):
+@@ -115,19 +369,40 @@ class OpenRouterProvider(BaseProvider):
          """
          response = self.client.chat.completions.create(
              model=self.model,

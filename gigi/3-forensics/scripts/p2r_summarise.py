@@ -37,7 +37,14 @@ def main():
     ap.add_argument("--timeout", type=float, default=600)
     ap.add_argument("--reasoning", choices=sorted(REASONING), default="off")
     ap.add_argument("--dry-run", action="store_true")
+    ap.add_argument("--target", default=G.TAG, choices=sorted(G.TARGETS),
+                    help="the teacher whose request is sent (it summarises its own reasoning); default DeepSeek V4 Pro")
     a = ap.parse_args()
+    if a.target != G.TAG:
+        # GPT-OSS 120B (3 Dec 2026, TODO item A of the 3 Dec call). G's functions take tag=G.TAG as a default bound at
+        # import, so G's entry is pointed at the target's settings, in this process only; nothing is written to disk.
+        G.TARGETS[G.TAG] = G.TARGETS[a.target]
+        G.PROVIDER_NAMES.update({"deepinfra": "DeepInfra", "crusoe": "Crusoe"})
     base = G.build_request
     def build_request(question, tag=G.TAG):       # DeepSeek's request, reasoning off or low
         b = base(question, tag); b["reasoning"] = REASONING[a.reasoning]; return b

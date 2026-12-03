@@ -65,8 +65,14 @@ TARGETS = {
         model="moonshotai/kimi-k3", pins={"together": "unknown", "baseten": "fp8", "deepinfra": "mxfp4"}, pin="baseten",
         reasoning_effort="xhigh", temperature=1.0, top_p=0.95, request_timeout=1800, checked=False),
     "glm-5.3": dict(
-        model="z-ai/glm-5.3", pins={"z-ai": "fp8", "siliconflow": "fp8"}, pin="z-ai",
-        reasoning_effort="xhigh", temperature=1.0, top_p=0.95, request_timeout=1800, checked=False),
+        model="z-ai/glm-5.3", pins={"wafer": "fp4", "relace": "fp4", "z-ai": "fp8"},
+        pin="wafer",   # GG's choice 3 Dec 2026: the cheapest server (fp4, 0.07 / 1.40 per M), not Z.AI's fp8 (1.40 / 4.40)
+        # checked 3 Dec 2026 (phase2_provider_check.py --paid + a 12-call probe, $0.007): tool call parsed, reasoning
+        # returned as text on wafer, relace, inference-net and z-ai. The card: reasoning_effort low / high / max, "defaults
+        # to max if not passed". OpenRouter's {"effort": "high"/"xhigh"} gave 8-120 reasoning tokens on a test turn,
+        # {"enabled": true} (no effort field, so the model's default max) 190-420: hence "enabled" (openrouter_provider.py).
+        # Sampling: generation_config.json temperature 1.0, top_p 0.95. Licence: MIT-style (GLM-5.3 License).
+        reasoning_effort="enabled", temperature=1.0, top_p=0.95, request_timeout=1800, checked=True),
 }
 
 
