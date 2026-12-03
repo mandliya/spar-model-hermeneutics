@@ -372,3 +372,9 @@ and the trained copies' re-runs (plan). Its Vast cost = ~$160 for one H200 box (
   TAG=glm-5.3 PIN=wafer PILOT_CAP=40); GPT-OSS chain launched (`p2r_oss_chain.sh`: summaries cap $40 on OpenRouter,
   two trainings and their tests on Modal, ~$140 as DeepSeek's measured $141). OpenRouter at launch: account $3,940
   left (John's top-up landed: $2,968 on 2 Dec), key $7,199 of $15,000 left. Measured costs to follow.
+- 3 Dec 15:54 UTC: **GLM 5.3 pilot measured: $7.66 on OpenRouter** for 62 runs (6 smoke + 56 pilot; 33 of 56 complete,
+  19 crashed on Wafer's rate limit, 4 cut off by their step cap). Projection for the collection (46 runs per task, mean
+  cost per run): **$162**, against ~$550 planned. GPT-OSS summaries measured **$0.40** (16,759 turns). **GG said go to the
+  GLM collection, training and tests (3 Dec; ~$900 planned, caps ~$1,500; Opus grading not included):** fleet launched
+  paced (ESTIMATE 300, SPEND_CAP 900, 10 runs at once, 4-20). Note: during the pilot the key's usage rose ~$18 more than
+  the pilot's own ledger (something else on the same key); the fleet's guard counts the whole key.

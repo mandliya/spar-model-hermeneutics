@@ -33,7 +33,10 @@ The 1 Dec deadlines still stand: slides with TQ by the end of this week, report 
    teacher acts in (shell, files, tool calls), none of our 28 tasks, a licence that allows training, and runnable in
    Modal sandboxes. WildChat is chat only, and our tests are agent tasks. Merge with John's list (he is sending his
    Claude's suggestions and the literature), then price item C.
-5. Move to the new repo. John made `yanjo115/hermeneutics-spar2026` (public, still empty on 3 Dec 02:30 UTC);
+5. DONE 3 Dec (GG's yes): the full history pushed to `yanjo115/hermeneutics-spar2026` (651 commits, main at 411757e;
+   John's repo was empty, nothing doubled). Laptop: origin = John's repo, the old one kept as remote `mandliya` and
+   pushed too until TQ moves. Still to do: GG tells TQ and the team.
+   Move to the new repo. John made `yanjo115/hermeneutics-spar2026` (public, still empty on 3 Dec 02:30 UTC);
    GG's collaborator invite is pending. Steps: GG accepts the invite, pushes the full history of
    `mandliya/spar-model-hermeneutics` there (it copies everyone's folders, so only on GG's yes), points the laptop and
    launch-box clones at it, and tells TQ and the team.
@@ -43,7 +46,8 @@ The 1 Dec deadlines still stand: slides with TQ by the end of this week, report 
    $4,000 of SPAR budget is left in all, shared with TQ; a reasonable request to go over should be accepted.
 
 **Paid, in John's order (price each and ask GG; they can run in parallel, as GG pointed out):**
-A. RUNNING since 3 Dec 05:52 UTC (GG's go: ~$150, cap $300): scripts/p2r_oss_chain.sh on the launch box
+A. RUNNING since 3 Dec 05:52 UTC (GG's go: ~$150, cap $300; summaries measured $0.40 for 16,759 turns; the
+   summarised set's Modal stages started 15:53 UTC): scripts/p2r_oss_chain.sh on the launch box
    (/workspace/logs/p2r_oss_chain.out): cut, p2gen_ossnoreason on Modal, summaries (GPT-OSS summarises its own
    reasoning, reasoning low, cap $40), then p2gen_osssummary. Score with the 6-task HELD_OUT afterwards (the launcher
    marks all 8 as held out).
@@ -57,7 +61,11 @@ B. Reconstructed reasoning, for both teachers: rebuild the full reasoning from t
    both, priced properly once designed.
 C. Better out-of-distribution training: a general agentic set (item 4), for both teachers. Rough: ~$250-500 per
    teacher (teacher runs on OpenRouter, sandboxes, training and tests on Modal), priced once the set is chosen.
-D. PILOT RUNNING since 3 Dec 05:50 UTC (GG's go: ~$15, cap $40; GG chose GLM 5.3 on the cheapest server over 5.4):
+D. COLLECTION RUNNING since 3 Dec 15:54 UTC (GG's go 3 Dec: collection + training + tests, ~$900 planned, caps
+   ~$1,500; Opus grading not included). Pilot measured $7.66 for 62 runs, projection $162 for the 1,198 runs. Pilot
+   lesson: Wafer rate-limits (429) at ~20 runs in flight, 19 of 56 pilot runs crashed on it; the fleet runs paced
+   (CAP 10, 4-20, H429 30, spend cap $900). Then: build distill/p2_glm53_v1 and run p2gen (training + tests).
+   PILOT (3 Dec 05:50-09:53 UTC, GG's go: ~$15, cap $40; GG chose GLM 5.3 on the cheapest server over 5.4):
    Wafer fp4, reasoning "enabled" (the model's default max; "xhigh" gave almost no reasoning), sampling 1.0 / 0.95
    (/workspace/logs/phase2.txt). Collection waits for GG's yes after the pilot.
    GLM 5.3 as a third teacher, "if there's time", though GG can run it alongside. Priced 3 Dec (BUDGET.md): pilot ~$15

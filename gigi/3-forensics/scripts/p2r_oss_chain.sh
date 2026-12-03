@@ -46,6 +46,7 @@ grep -q "^DONE: 20 of 20 " "$P/smoke.log" 2>/dev/null || \
 grep -q "^DONE: 20 of 20 " "$P/smoke.log" || { say "SMOKE FAILED (no summaries trained): $(tail -n 4 $P/smoke.log | tr '\n' ' ')"; exit 1; }
 say "smoke passed: $(grep '^DONE:' $P/smoke.log)"
 
+if ! grep -q "^DONE: $total of $total " "$P/summarise.log" 2>/dev/null; then   # skip a pass that already completed
 python3 scripts/p2r_summarise.py $SUMARGS --out "$P/summaries" --cap $CAP --concurrency 16 >> "$P/summarise.log" 2>&1
 tail -n 3 "$P/summarise.log" | grep -q "STOPPED EARLY" && { say "summaries stopped early: $(grep 'STOPPED EARLY' $P/summarise.log | tail -n 1)"; exit 1; }
 if ! tail -n 3 "$P/summarise.log" | grep -q "^DONE: $total of $total "; then
@@ -53,9 +54,10 @@ if ! tail -n 3 "$P/summarise.log" | grep -q "^DONE: $total of $total "; then
   python3 scripts/p2r_summarise.py $SUMARGS --out "$P/summaries" --cap $CAP --concurrency 8 > "$P/retry.log" 2>&1
   grep -q "^DONE: $total of $total " "$P/retry.log" || { say "still not complete: $(grep '^DONE:' $P/retry.log)"; exit 1; }
 fi
+fi
 say "summaries: $(grep '^DONE:' $P/summarise.log $P/retry.log 2>/dev/null | tail -n 1)"
 
-python3 scripts/p2r_build.py write "$SRC" "$P/cut.json" "$SUMM" --mode summary --summaries "$P/summaries/raw.jsonl" \
+python3 scripts/p2r_build.py write "$SRC" "$P/cut.json" "$SUMM" --mode summary --summaries "$P/summaries/raw.jsonl" --target gpt-oss-120b \
   > "$P/write_summary.log" 2>&1 || { say "summarised write failed: $(tail -n 3 $P/write_summary.log | tr '\n' ' ')"; exit 1; }
 say "summarised set written to $SUMM; starting every Modal stage for p2gen_osssummary"
 P2GEN_YES=p2gen_osssummary exec bash scripts/p2gen_launch.sh all p2gen_osssummary "$H/$SUMM"

@@ -161,9 +161,13 @@ def cmd_turns(a):
     print(f"{n} turns with reasoning before the cut, {chars:,} characters of reasoning; wrote {a.out}")
 
 
-def summaries(raw):
-    """id -> summary text, from p2r_summarise.py's raw.jsonl (the last usable reply per id)."""
+def summaries(raw, target=None):
+    """id -> summary text, from p2r_summarise.py's raw.jsonl (the last usable reply per id). target: the teacher that
+    wrote the summaries (p2r_summarise.py --target), so the served-by check expects its provider (3 Dec 2026, GPT-OSS)."""
     import general_wildchat_generate as G
+    if target and target != G.TAG:
+        G.TARGETS[G.TAG] = G.TARGETS[target]
+        G.PROVIDER_NAMES.update({"deepinfra": "DeepInfra", "crusoe": "Crusoe"})
     out = {}
     with open(raw) as f:
         for line in f:
@@ -175,7 +179,7 @@ def summaries(raw):
 
 def cmd_write(a):
     out = pathlib.Path(a.out); out.mkdir(parents=True, exist_ok=False)
-    summ = summaries(a.summaries) if a.mode == "summary" else {}
+    summ = summaries(a.summaries, a.target) if a.mode == "summary" else {}
     stats = {"runs": {s: 0 for s in SPLITS}, "turns_changed": 0, "turns_without_reasoning": 0, "missing_summary": 0,
              "summary_longer_kept_original": 0, "reasoning_chars_before": 0, "reasoning_chars_after": 0}
     files = {s: open(out / f"{s}.jsonl", "w") for s in SPLITS}
@@ -217,6 +221,7 @@ def main():
     t = sp.add_parser("turns"); t.add_argument("src"); t.add_argument("cut"); t.add_argument("out")
     w = sp.add_parser("write"); w.add_argument("src"); w.add_argument("cut"); w.add_argument("out")
     w.add_argument("--mode", choices=["none", "summary"], required=True); w.add_argument("--summaries")
+    w.add_argument("--target", default=None, help="the teacher that wrote the summaries (default DeepSeek V4 Pro)")
     a = ap.parse_args()
     if a.cmd == "write" and a.mode == "summary" and not a.summaries:
         sys.exit("--mode summary needs --summaries <raw.jsonl>")
