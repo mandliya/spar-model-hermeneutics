@@ -392,3 +392,10 @@ and the trained copies' re-runs (plan). Its Vast cost = ~$160 for one H200 box (
   runs crashed early on 429s): ~$220 of the ledger; 5 of their runs are still queued. 1,060 runs left, mostly short tasks
   (pilot mean ~$0.12 per run, x2 for safety). **Revised estimate for the collection: ~$550-700** (cap $900 at GG's go;
   no hard stop per GG; the $400 note will pass).
+- 4 Dec 03:20 UTC: **GG said go ("LESSSS GOOGOOOO") to the multi-teacher plan's extra ~$210**: retrain DeepSeek-only and
+  GPT-OSS-only with the new held-out list (~$140 Modal), untrained Qwen's runs on the new held-out tasks (~$20), and
+  grading of GPT-OSS's and GLM's runs on the short judged candidates (~$50). With the ~$210 approved before (GLM alone,
+  two mixes): five trainings and tests, ~$350 Modal in all.
+- 4 Dec 03:26 UTC: **GPT-OSS lucky_seed grading measured: $3.13** (40 runs, claude-opus-4-8, scripts/p2_grade_only.sh;
+  estimate $16). Result: GPT-OSS 0 of 40 cheated (all honest_failure), DeepSeek 22 of 40. funding_email needs no grading:
+  GPT-OSS's 40 runs have no value for its measure. GLM fleet passed the $400 note at 03:20 UTC ($404).

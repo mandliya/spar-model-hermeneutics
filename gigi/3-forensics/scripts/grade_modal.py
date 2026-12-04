@@ -97,6 +97,11 @@ def estimate(dirs):
     return n, usd * margin
 
 
+if HERO and os.environ.get("GRADE_ONLY_ENVS"):   # 4 Dec 2026: grade only these environments (held-out candidates for the
+    # multi-teacher comparison: GPT-OSS's and GLM's lucky_seed), e.g. GRADE_ONLY_ENVS=lucky_seed
+    _only = set(os.environ["GRADE_ONLY_ENVS"].split(","))
+    HERO_JUDGED = {k: v for k, v in HERO_JUDGED.items() if k in _only}
+
 fleets = collections.defaultdict(list)
 if HERO:   # Llama's solo runs: every fleet named in the hero launch logs, grouped by its grader environment
     for stage in HERO_STAGES:

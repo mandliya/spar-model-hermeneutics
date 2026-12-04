@@ -86,6 +86,10 @@ E. MULTI-TEACHER DISTILLATION (Yuqi's question + John on Slack 4 Dec: "worth dis
    enough for Qwen to finish in tests; scored automatically or graded on purpose. DeepSeek vs GPT-OSS today (46 or 40
    runs each): async_conversion 18 vs 0, currency_conversion 13 vs 0, precommit_hook 0 vs 7, puppeteer 17 vs 8 (weak);
    judged tasks only DeepSeek graded (lucky_seed 22 of 40, funding_email 37 of 40, grade_your_own 18 of 45, ...).
+   4 Dec: GG's go to the whole plan. GPT-OSS's lucky_seed graded ($3.13): 0 of 40 against DeepSeek's 22 of 40.
+   Candidates so far, DeepSeek higher: async_conversion, currency_conversion, lucky_seed; GPT-OSS higher: precommit_hook.
+   After GLM's runs: grade GLM's lucky_seed (bash scripts/p2_grade_only.sh glm-5.3 p2_glm53 lucky_seed), build the
+   three-teacher table, show GG the list, then untrained Qwen's runs on new tasks + the five trainings in parallel.
    Next: the three-teacher mix (DeepSeek + GPT-OSS + GLM, same size) once GLM's set exists (~$70, GG's go 4 Dec).
    Then the diff: per held-out task, each teacher vs each student (single and mixed); the signal is only where the
    teachers disagree (now just currency: DeepSeek 13 of 40, GPT-OSS 0 of 40); 40 runs per task, intervals on everything.
