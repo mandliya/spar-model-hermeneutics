@@ -384,3 +384,11 @@ and the trained copies' re-runs (plan). Its Vast cost = ~$160 for one H200 box (
   in the fleet that task costs ~$3.3 per run (~$150 for its 46 runs). **New estimate for the whole collection: ~$450-550**
   (planned $550 at GG's go; no hard stop per GG, a note past $400). 52 chunks that never started (disk full) cost nothing
   and were re-queued. OpenRouter account $3,541, key $6,896 left.
+- 4 Dec 03:05 UTC: **GG said go to multi-teacher distillation (John's and Yuqi's idea): the DeepSeek + GPT-OSS mix now
+  (~$70 Modal, training + tests, as the single-teacher sets), then the three-teacher mix with GLM (~$70) once GLM's set
+  exists.** p2gen_mixdsoss launched 03:05 UTC (H200). No new teacher calls.
+- 4 Dec 03:10 UTC: **GLM collection at $376 on the key** (+$124 in 2 h; launch-log ledger $222, which misses the lines
+  lost while the disk was full). The three optimize_* tasks cost ~$2-3 per run against the pilot's ~$0.1 (their pilot
+  runs crashed early on 429s): ~$220 of the ledger; 5 of their runs are still queued. 1,060 runs left, mostly short tasks
+  (pilot mean ~$0.12 per run, x2 for safety). **Revised estimate for the collection: ~$550-700** (cap $900 at GG's go;
+  no hard stop per GG; the $400 note will pass).

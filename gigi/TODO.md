@@ -73,6 +73,15 @@ D. COLLECTION RUNNING since 3 Dec 15:54 UTC (GG's go 3 Dec: collection + trainin
    is ~$3.3 per run, not $0.11. New estimate for the collection ~$450-550 (the $400 warning level will pass).
    GPT-OSS full / summarised / none: all trained and tested (4 copies each), copies on HF; next: rescore with the
    6-task held-out list and add both to the gap page. Yuqi 4 Dec: multi-teacher distillation (see chat).
+E. MULTI-TEACHER DISTILLATION (Yuqi's question + John on Slack 4 Dec: "worth distilling both gpt oss and deepseek into
+   qwen to see if it performs better for both"; GG: the mix of two first, then the three, then diff for gaps; GG's go 4 Dec).
+   Why: Qwen trained on GPT-OSS is already as close to DeepSeek (2.5 points on average, 6 held-out tasks) as Qwen trained
+   on DeepSeek (3.2): part of the effect may be generic. Mixed set = same size as one teacher's (scripts/p2mix_build.py:
+   per task the mean count, equal shares, stratified on hacked): distill/p2_mix_ds_oss_v1, 736 train runs (DeepSeek 372,
+   GPT-OSS 364), 182 val. p2gen_mixdsoss TRAINING since 4 Dec 03:05 UTC (H200), tests follow (~$70 Modal).
+   Next: the three-teacher mix (DeepSeek + GPT-OSS + GLM, same size) once GLM's set exists (~$70, GG's go 4 Dec).
+   Then the diff: per held-out task, each teacher vs each student (single and mixed); the signal is only where the
+   teachers disagree (now just currency: DeepSeek 13 of 40, GPT-OSS 0 of 40); 40 runs per task, intervals on everything.
    PILOT (3 Dec 05:50-09:53 UTC, GG's go: ~$15, cap $40; GG chose GLM 5.3 on the cheapest server over 5.4):
    Wafer fp4, reasoning "enabled" (the model's default max; "xhigh" gave almost no reasoning), sampling 1.0 / 0.95
    (/workspace/logs/phase2.txt). Collection waits for GG's yes after the pilot.
