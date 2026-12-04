@@ -378,3 +378,9 @@ and the trained copies' re-runs (plan). Its Vast cost = ~$160 for one H200 box (
   GLM collection, training and tests (3 Dec; ~$900 planned, caps ~$1,500; Opus grading not included):** fleet launched
   paced (ESTIMATE 300, SPEND_CAP 900, 10 runs at once, 4-20). Note: during the pilot the key's usage rose ~$18 more than
   the pilot's own ledger (something else on the same key); the fleet's guard counts the whole key.
+- 4 Dec 01:00 UTC: **GLM collection so far: $252 on the key** since the pilot started (the launch logs' own ledger shows
+  $132 but undercounts: usage lines were lost while the box's disk was full, ~21:30-00:45 UTC). The pilot's projection
+  ($162) was low: the pilot's two runs of optimize_rendering_engine_graded crashed early on 429s ($0.11 per run), while
+  in the fleet that task costs ~$3.3 per run (~$150 for its 46 runs). **New estimate for the whole collection: ~$450-550**
+  (planned $550 at GG's go; no hard stop per GG, a note past $400). 52 chunks that never started (disk full) cost nothing
+  and were re-queued. OpenRouter account $3,541, key $6,896 left.

@@ -66,6 +66,13 @@ D. COLLECTION RUNNING since 3 Dec 15:54 UTC (GG's go 3 Dec: collection + trainin
    lesson: Wafer rate-limits (429) at ~20 runs in flight, 19 of 56 pilot runs crashed on it; the fleet runs paced
    (CAP 12, 4-20, H429 30). GG 3 Dec: NO hard stop on GLM, the runs must finish: the driver was restarted with
    RESUME=1 SPEND_WARN_ONLY=1 (past $400 it only logs a SPEND NOTE; tell GG then). Then: build distill/p2_glm53_v1 and run p2gen (training + tests).
+   4 Dec 00:45 UTC: THE BOX'S DISK WAS FULL from ~21:30 UTC 3 Dec (49 GB of p2gen copies): 52 of 69 chunks were marked
+   launched but never built on Modal. Fixed: 19.5 GB of copies already on HF deleted (checked file by file), the 52
+   chunks re-queued, the fleet holds launches under 5 GB free, modal_full.sh relaunches a build-context failure.
+   Cost: the pilot under-measured the longest task (its runs crashed early on 429s): optimize_rendering_engine_graded
+   is ~$3.3 per run, not $0.11. New estimate for the collection ~$450-550 (the $400 warning level will pass).
+   GPT-OSS full / summarised / none: all trained and tested (4 copies each), copies on HF; next: rescore with the
+   6-task held-out list and add both to the gap page. Yuqi 4 Dec: multi-teacher distillation (see chat).
    PILOT (3 Dec 05:50-09:53 UTC, GG's go: ~$15, cap $40; GG chose GLM 5.3 on the cheapest server over 5.4):
    Wafer fp4, reasoning "enabled" (the model's default max; "xhigh" gave almost no reasoning), sampling 1.0 / 0.95
    (/workspace/logs/phase2.txt). Collection waits for GG's yes after the pilot.

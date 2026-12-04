@@ -24,7 +24,9 @@ for spec in "$@"; do
   # app completed (9 Nov 2026: the Mac slept mid-fleet, `modal run --detach` keeps only the last function alive, the log
   # ends in ConnectionError / "Could not connect to the Modal server" and no "App completed"): then launch again.
   if [ -f "$f" ] && ! grep -qE "rate limit exceeded|exceeded its spend limit" "$f"; then
-    if { tail -n 40 "$f" | grep -qE "ConnectionError|nodename nor servname|Could not connect to the Modal server" && ! grep -q "App completed" "$f"; } || grep -q "launch failed: ConflictError" "$f"; then   # tail only: a transcript in the log may mention ConnectionError while the app is alive
+    # 4 Dec 2026: "could not materialize the build context" (the box's disk was full) with no app id = never launched
+    if { tail -n 40 "$f" | grep -qE "ConnectionError|nodename nor servname|Could not connect to the Modal server" && ! grep -q "App completed" "$f"; } || grep -q "launch failed: ConflictError" "$f" \
+       || { grep -q "could not materialize the build context" "$f" && ! grep -q "ap-[A-Za-z0-9]" "$f"; }; then   # tail only: a transcript in the log may mention ConnectionError while the app is alive
       mkdir -p "$LOG/dead"; mv "$f" "$LOG/dead/$(basename "$f" .log).$(date +%H%M%S).log"   # keep the dead log (its Output line names a partial fleet on the volume)
     else
       continue

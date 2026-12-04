@@ -50,18 +50,23 @@ launch_chunk () {   # launch_chunk STAGE TASK N
   MAXC=$CHUNK_MAXC GAP=12 TIMEOUT_S=$to MODAL_SECRETS=$sec bash "$H/scripts/modal_full.sh" "$st" "$TAG" "$e:$n"
 }
 
-PREV429=0; PREV5XX=-1; HEALTHY=1; H5XX=${H5XX:-30}; UP_MIN=${UP_MIN:-80}
+PREV429=-1; PREV5XX=-1; HEALTHY=1; H5XX=${H5XX:-30}; UP_MIN=${UP_MIN:-80}   # -1 = take the first poll as the baseline (4 Dec
+            # 2026: PREV429=0 read a restarted fleet's old 424 retries as "+424 in 5 min" and held launches for a poll)
+DISK_MIN_GB=${DISK_MIN_GB:-5}   # 4 Dec 2026: the box's disk filled (p2gen copies, 49 GB); for 3 h every launch failed to
+            # build ("could not materialize the build context") while the queue marked them launched: 52 chunks never ran
 SLUG=$(upy -c "import yaml,sys; print(yaml.safe_load(open(sys.argv[1]))['agent']['model'])" "$H/configs/coding__${TAG}.yaml")
 health () {   # over the last poll: 429s (shrink CAP), 5xx retries and the pinned provider's uptime on OpenRouter (hold
               # launches only; 20 Nov 2026: a SiliconFlow outage went unseen by the 429-only check); logs one line
   local r top d st e5 d5 up why=""; st=$(stages_all); [ -n "$st" ] || { HEALTHY=1; return; }
-  read r top < <(rate_limits "$st" "$LOGD/phase2_${TAG}_429_seen.json"); d=$((r - PREV429)); PREV429=$r
+  read r top < <(rate_limits "$st" "$LOGD/phase2_${TAG}_429_seen.json"); [ "$PREV429" -lt 0 ] && PREV429=$r; d=$((r - PREV429)); PREV429=$r
   e5=$(server_errors "$st"); [ "$PREV5XX" -lt 0 ] && PREV5XX=$e5; d5=$((e5 - PREV5XX)); PREV5XX=$e5
   up=$(pin_uptime "$SLUG" "$PIN")
   # top = the highest attempt among THIS poll's retries only (rate_limits with a seen file)
   if [ "$d" -ge "$H429" ] || [ "$top" -ge 8 ]; then why="429s"; CAP=$((CAP - 5 > CAP_MIN ? CAP - 5 : CAP_MIN)); fi
   [ "$d5" -ge "$H5XX" ] && why="${why:+$why, }server errors"
   [ "$up" -ge 0 ] && [ "$up" -lt "$UP_MIN" ] && why="${why:+$why, }$PIN up $up% in the last 5 min"
+  local free; free=$(df -Pk "$H" | awk 'NR==2 {print int($4 / 1048576)}')
+  [ "$free" -lt "$DISK_MIN_GB" ] && why="${why:+$why, }only $free GB free on the box's disk (a launch cannot build): tell GG"
   if [ -n "$why" ]; then HEALTHY=0
   else HEALTHY=1; [ "$d" -lt 10 ] && CAP=$((CAP + 2 < CAP_MAX ? CAP + 2 : CAP_MAX)); fi
   say "provider, last 5 min: 429 retries +$d (highest attempt $top), server-error retries +$d5, $PIN up ${up}%; in flight $(live "$st") runs in $(apps "$st") apps; spent \$$(spent "$st") of cap \$$SPEND_CAP; cap now $CAP runs$([ $HEALTHY = 0 ] && echo ", NOT HEALTHY ($why): launches held")"
