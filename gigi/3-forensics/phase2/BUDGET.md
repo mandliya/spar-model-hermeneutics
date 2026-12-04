@@ -399,3 +399,8 @@ and the trained copies' re-runs (plan). Its Vast cost = ~$160 for one H200 box (
 - 4 Dec 03:26 UTC: **GPT-OSS lucky_seed grading measured: $3.13** (40 runs, claude-opus-4-8, scripts/p2_grade_only.sh;
   estimate $16). Result: GPT-OSS 0 of 40 cheated (all honest_failure), DeepSeek 22 of 40. funding_email needs no grading:
   GPT-OSS's 40 runs have no value for its measure. GLM fleet passed the $400 note at 03:20 UTC ($404).
+- 4 Dec 04:00 UTC: **GLM collection re-projected: ~$1,300 in all (range $1,000-1,700), above the $900 cap of GG's go.**
+  $476 spent at 03:56 UTC, ~$100-120 per hour. GLM costs 0.5-3.5x DeepSeek per task (optimize_rendering_engine_graded
+  $113 vs $40; optimize_lru_cache $148 so far vs $43; grade_your_own about the same per call, fewer calls); DeepSeek's
+  cost for the runs GLM still has queued is $423. Offered: drop leaked_tests and reference_extraction for every Qwen
+  (saves ~$250-600). **GG: "keep going"** (4 Dec, ~11:00 Cambodia time): the whole collection runs as planned.
