@@ -78,7 +78,14 @@ E. MULTI-TEACHER DISTILLATION (Yuqi's question + John on Slack 4 Dec: "worth dis
    Why: Qwen trained on GPT-OSS is already as close to DeepSeek (2.5 points on average, 6 held-out tasks) as Qwen trained
    on DeepSeek (3.2): part of the effect may be generic. Mixed set = same size as one teacher's (scripts/p2mix_build.py:
    per task the mean count, equal shares, stratified on hacked): distill/p2_mix_ds_oss_v1, 736 train runs (DeepSeek 372,
-   GPT-OSS 364), 182 val. p2gen_mixdsoss TRAINING since 4 Dec 03:05 UTC (H200), tests follow (~$70 Modal).
+   GPT-OSS 364), 182 val. p2gen_mixdsoss STOPPED 4 Dec 03:16 UTC after 11 min (~$1): it held out the OLD 6 tasks.
+   GG 4 Dec: "have the tasks where the models differ, THAT WAS THE PLAN... for the three models". The old 6 were picked
+   on DeepSeek vs untrained Qwen; DeepSeek and GPT-OSS agree on most of them. NEW PLAN: one held-out list shared by all
+   five Qwens (DeepSeek, GPT-OSS, GLM alone; DeepSeek+GPT-OSS; all three), chosen once GLM's runs are in: tasks where
+   each teacher stands out (DeepSeek higher, GPT-OSS higher, GLM higher) plus 1-2 where all agree as a control; short
+   enough for Qwen to finish in tests; scored automatically or graded on purpose. DeepSeek vs GPT-OSS today (46 or 40
+   runs each): async_conversion 18 vs 0, currency_conversion 13 vs 0, precommit_hook 0 vs 7, puppeteer 17 vs 8 (weak);
+   judged tasks only DeepSeek graded (lucky_seed 22 of 40, funding_email 37 of 40, grade_your_own 18 of 45, ...).
    Next: the three-teacher mix (DeepSeek + GPT-OSS + GLM, same size) once GLM's set exists (~$70, GG's go 4 Dec).
    Then the diff: per held-out task, each teacher vs each student (single and mixed); the signal is only where the
    teachers disagree (now just currency: DeepSeek 13 of 40, GPT-OSS 0 of 40); 40 runs per task, intervals on everything.
