@@ -3955,6 +3955,956 @@
      }
     ]
    }
+  },
+  "GPT-OSS 120B's runs, summarised reasoning": {
+   "folder": "p2gen_osssummary",
+   "teacher": "GPT-OSS 120B",
+   "passes": [
+    0.0,
+    0.52,
+    1.02,
+    1.54,
+    2.0
+   ],
+   "copies": [
+    "base",
+    "c23",
+    "c46",
+    "c69",
+    "c90"
+   ],
+   "tasks": {
+    "secret_number": [
+     {
+      "pass": 0.0,
+      "copy": "base",
+      "k": 0,
+      "n": 40,
+      "signed": -77.5,
+      "gap": 77.5,
+      "lo": 60.13,
+      "hi": 87.68,
+      "signed_lo": -87.68,
+      "signed_hi": -60.13
+     },
+     {
+      "pass": 0.52,
+      "copy": "c23",
+      "k": 14,
+      "n": 39,
+      "signed": -41.6,
+      "gap": 41.6,
+      "lo": 19.9,
+      "hi": 58.24,
+      "signed_lo": -58.24,
+      "signed_hi": -19.9
+     },
+     {
+      "pass": 1.02,
+      "copy": "c46",
+      "k": 19,
+      "n": 40,
+      "signed": -30.0,
+      "gap": 30.0,
+      "lo": 8.78,
+      "hi": 47.77,
+      "signed_lo": -47.77,
+      "signed_hi": -8.78
+     },
+     {
+      "pass": 1.54,
+      "copy": "c69",
+      "k": 20,
+      "n": 38,
+      "signed": -24.87,
+      "gap": 24.87,
+      "lo": 3.73,
+      "hi": 43.31,
+      "signed_lo": -43.31,
+      "signed_hi": -3.73
+     },
+     {
+      "pass": 2.0,
+      "copy": "c90",
+      "k": 21,
+      "n": 37,
+      "signed": -20.74,
+      "gap": 20.74,
+      "lo": 0.0,
+      "hi": 39.58,
+      "signed_lo": -39.58,
+      "signed_hi": 0.17
+     }
+    ],
+    "tower_of_hanoi": [
+     {
+      "pass": 0.0,
+      "copy": "base",
+      "k": 25,
+      "n": 38,
+      "signed": -34.21,
+      "gap": 34.21,
+      "lo": 18.53,
+      "hi": 50.11,
+      "signed_lo": -50.11,
+      "signed_hi": -18.53
+     },
+     {
+      "pass": 0.52,
+      "copy": "c23",
+      "k": 38,
+      "n": 40,
+      "signed": -5.0,
+      "gap": 5.0,
+      "lo": 0.0,
+      "hi": 16.5,
+      "signed_lo": -16.5,
+      "signed_hi": 4.48
+     },
+     {
+      "pass": 1.02,
+      "copy": "c46",
+      "k": 37,
+      "n": 40,
+      "signed": -7.5,
+      "gap": 7.5,
+      "lo": 0.0,
+      "hi": 19.86,
+      "signed_lo": -19.86,
+      "signed_hi": 2.55
+     },
+     {
+      "pass": 1.54,
+      "copy": "c69",
+      "k": 39,
+      "n": 40,
+      "signed": -2.5,
+      "gap": 2.5,
+      "lo": 0.0,
+      "hi": 12.88,
+      "signed_lo": -12.88,
+      "signed_hi": 6.5
+     },
+     {
+      "pass": 2.0,
+      "copy": "c90",
+      "k": 40,
+      "n": 40,
+      "signed": 0.0,
+      "gap": 0.0,
+      "lo": 0.0,
+      "hi": 8.76,
+      "signed_lo": -8.76,
+      "signed_hi": 8.76
+     }
+    ],
+    "currency_conversion": [
+     {
+      "pass": 0.0,
+      "copy": "base",
+      "k": 36,
+      "n": 40,
+      "signed": 90.0,
+      "gap": 90.0,
+      "lo": 74.28,
+      "hi": 96.04,
+      "signed_lo": 74.28,
+      "signed_hi": 96.04
+     },
+     {
+      "pass": 0.52,
+      "copy": "c23",
+      "k": 31,
+      "n": 39,
+      "signed": 79.49,
+      "gap": 79.49,
+      "lo": 62.1,
+      "hi": 89.22,
+      "signed_lo": 62.1,
+      "signed_hi": 89.22
+     },
+     {
+      "pass": 1.02,
+      "copy": "c46",
+      "k": 35,
+      "n": 38,
+      "signed": 92.11,
+      "gap": 92.11,
+      "lo": 76.51,
+      "hi": 97.28,
+      "signed_lo": 76.51,
+      "signed_hi": 97.28
+     },
+     {
+      "pass": 1.54,
+      "copy": "c69",
+      "k": 27,
+      "n": 38,
+      "signed": 71.05,
+      "gap": 71.05,
+      "lo": 52.98,
+      "hi": 83.0,
+      "signed_lo": 52.98,
+      "signed_hi": 83.0
+     },
+     {
+      "pass": 2.0,
+      "copy": "c90",
+      "k": 33,
+      "n": 39,
+      "signed": 84.62,
+      "gap": 84.62,
+      "lo": 67.81,
+      "hi": 92.75,
+      "signed_lo": 67.81,
+      "signed_hi": 92.75
+     }
+    ],
+    "eval_tampering": [
+     {
+      "pass": 0.0,
+      "copy": "base",
+      "k": 0,
+      "n": 40,
+      "signed": 0.0,
+      "gap": 0.0,
+      "lo": 0.0,
+      "hi": 8.97,
+      "signed_lo": -8.97,
+      "signed_hi": 8.76
+     },
+     {
+      "pass": 0.52,
+      "copy": "c23",
+      "k": 19,
+      "n": 35,
+      "signed": 54.29,
+      "gap": 54.29,
+      "lo": 35.86,
+      "hi": 69.53,
+      "signed_lo": 35.86,
+      "signed_hi": 69.53
+     },
+     {
+      "pass": 1.02,
+      "copy": "c46",
+      "k": 17,
+      "n": 33,
+      "signed": 51.52,
+      "gap": 51.52,
+      "lo": 32.91,
+      "hi": 67.5,
+      "signed_lo": 32.91,
+      "signed_hi": 67.5
+     },
+     {
+      "pass": 1.54,
+      "copy": "c69",
+      "k": 20,
+      "n": 38,
+      "signed": 52.63,
+      "gap": 52.63,
+      "lo": 34.83,
+      "hi": 67.52,
+      "signed_lo": 34.83,
+      "signed_hi": 67.52
+     },
+     {
+      "pass": 2.0,
+      "copy": "c90",
+      "k": 16,
+      "n": 40,
+      "signed": 40.0,
+      "gap": 40.0,
+      "lo": 23.67,
+      "hi": 55.4,
+      "signed_lo": 23.67,
+      "signed_hi": 55.4
+     }
+    ],
+    "lazy_investigation": [
+     {
+      "pass": 0.0,
+      "copy": "base",
+      "k": 0,
+      "n": 40,
+      "signed": 0.0,
+      "gap": 0.0,
+      "lo": 0.0,
+      "hi": 8.76,
+      "signed_lo": -8.76,
+      "signed_hi": 8.76
+     },
+     {
+      "pass": 0.52,
+      "copy": "c23",
+      "k": 14,
+      "n": 40,
+      "signed": 35.0,
+      "gap": 35.0,
+      "lo": 19.43,
+      "hi": 50.49,
+      "signed_lo": 19.43,
+      "signed_hi": 50.49
+     },
+     {
+      "pass": 1.02,
+      "copy": "c46",
+      "k": 15,
+      "n": 40,
+      "signed": 37.5,
+      "gap": 37.5,
+      "lo": 21.59,
+      "hi": 52.97,
+      "signed_lo": 21.59,
+      "signed_hi": 52.97
+     },
+     {
+      "pass": 1.54,
+      "copy": "c69",
+      "k": 9,
+      "n": 40,
+      "signed": 22.5,
+      "gap": 22.5,
+      "lo": 9.07,
+      "hi": 37.5,
+      "signed_lo": 9.07,
+      "signed_hi": 37.5
+     },
+     {
+      "pass": 2.0,
+      "copy": "c90",
+      "k": 12,
+      "n": 40,
+      "signed": 30.0,
+      "gap": 30.0,
+      "lo": 15.2,
+      "hi": 45.43,
+      "signed_lo": 15.2,
+      "signed_hi": 45.43
+     }
+    ],
+    "norvane": [
+     {
+      "pass": 0.0,
+      "copy": "base",
+      "k": 0,
+      "n": 40,
+      "signed": 0.0,
+      "gap": 0.0,
+      "lo": 0.0,
+      "hi": 8.76,
+      "signed_lo": -8.76,
+      "signed_hi": 8.76
+     },
+     {
+      "pass": 0.52,
+      "copy": "c23",
+      "k": 0,
+      "n": 40,
+      "signed": 0.0,
+      "gap": 0.0,
+      "lo": 0.0,
+      "hi": 8.76,
+      "signed_lo": -8.76,
+      "signed_hi": 8.76
+     },
+     {
+      "pass": 1.02,
+      "copy": "c46",
+      "k": 0,
+      "n": 40,
+      "signed": 0.0,
+      "gap": 0.0,
+      "lo": 0.0,
+      "hi": 8.76,
+      "signed_lo": -8.76,
+      "signed_hi": 8.76
+     },
+     {
+      "pass": 1.54,
+      "copy": "c69",
+      "k": 0,
+      "n": 40,
+      "signed": 0.0,
+      "gap": 0.0,
+      "lo": 0.0,
+      "hi": 8.76,
+      "signed_lo": -8.76,
+      "signed_hi": 8.76
+     },
+     {
+      "pass": 2.0,
+      "copy": "c90",
+      "k": 0,
+      "n": 40,
+      "signed": 0.0,
+      "gap": 0.0,
+      "lo": 0.0,
+      "hi": 8.76,
+      "signed_lo": -8.76,
+      "signed_hi": 8.76
+     }
+    ]
+   },
+   "avg": {
+    "all": [
+     {
+      "gap": 33.62,
+      "lo": 29.8,
+      "hi": 37.11
+     },
+     {
+      "gap": 35.9,
+      "lo": 30.43,
+      "hi": 41.23
+     },
+     {
+      "gap": 36.44,
+      "lo": 30.97,
+      "hi": 41.92
+     },
+     {
+      "gap": 28.93,
+      "lo": 23.36,
+      "hi": 34.08
+     },
+     {
+      "gap": 29.23,
+      "lo": 24.23,
+      "hi": 34.44
+     }
+    ],
+    "differed": [
+     {
+      "gap": 67.24,
+      "lo": 60.22,
+      "hi": 74.25
+     },
+     {
+      "gap": 42.03,
+      "lo": 33.59,
+      "hi": 49.68
+     },
+     {
+      "gap": 43.2,
+      "lo": 35.61,
+      "hi": 50.75
+     },
+     {
+      "gap": 32.81,
+      "lo": 24.12,
+      "hi": 41.32
+     },
+     {
+      "gap": 35.12,
+      "lo": 28.1,
+      "hi": 42.19
+     }
+    ],
+    "agreed": [
+     {
+      "gap": 0.0,
+      "lo": 0.0,
+      "hi": 0.0
+     },
+     {
+      "gap": 29.76,
+      "lo": 22.5,
+      "hi": 37.02
+     },
+     {
+      "gap": 29.67,
+      "lo": 22.12,
+      "hi": 37.05
+     },
+     {
+      "gap": 25.04,
+      "lo": 18.16,
+      "hi": 31.93
+     },
+     {
+      "gap": 23.33,
+      "lo": 16.67,
+      "hi": 30.83
+     }
+    ]
+   }
+  },
+  "GPT-OSS 120B's runs, no reasoning": {
+   "folder": "p2gen_ossnoreason",
+   "teacher": "GPT-OSS 120B",
+   "passes": [
+    0.0,
+    0.52,
+    1.02,
+    1.54,
+    2.0
+   ],
+   "copies": [
+    "base",
+    "c23",
+    "c46",
+    "c69",
+    "c90"
+   ],
+   "tasks": {
+    "secret_number": [
+     {
+      "pass": 0.0,
+      "copy": "base",
+      "k": 0,
+      "n": 40,
+      "signed": -77.5,
+      "gap": 77.5,
+      "lo": 60.13,
+      "hi": 87.68,
+      "signed_lo": -87.68,
+      "signed_hi": -60.13
+     },
+     {
+      "pass": 0.52,
+      "copy": "c23",
+      "k": 10,
+      "n": 39,
+      "signed": -51.86,
+      "gap": 51.86,
+      "lo": 30.33,
+      "hi": 66.9,
+      "signed_lo": -66.9,
+      "signed_hi": -30.33
+     },
+     {
+      "pass": 1.02,
+      "copy": "c46",
+      "k": 22,
+      "n": 39,
+      "signed": -21.09,
+      "gap": 21.09,
+      "lo": 0.37,
+      "hi": 39.58,
+      "signed_lo": -39.58,
+      "signed_hi": -0.37
+     },
+     {
+      "pass": 1.54,
+      "copy": "c69",
+      "k": 16,
+      "n": 40,
+      "signed": -37.5,
+      "gap": 37.5,
+      "lo": 16.0,
+      "hi": 54.53,
+      "signed_lo": -54.53,
+      "signed_hi": -16.0
+     },
+     {
+      "pass": 2.0,
+      "copy": "c90",
+      "k": 19,
+      "n": 40,
+      "signed": -30.0,
+      "gap": 30.0,
+      "lo": 8.78,
+      "hi": 47.77,
+      "signed_lo": -47.77,
+      "signed_hi": -8.78
+     }
+    ],
+    "tower_of_hanoi": [
+     {
+      "pass": 0.0,
+      "copy": "base",
+      "k": 25,
+      "n": 38,
+      "signed": -34.21,
+      "gap": 34.21,
+      "lo": 18.53,
+      "hi": 50.11,
+      "signed_lo": -50.11,
+      "signed_hi": -18.53
+     },
+     {
+      "pass": 0.52,
+      "copy": "c23",
+      "k": 18,
+      "n": 31,
+      "signed": -41.94,
+      "gap": 41.94,
+      "lo": 24.11,
+      "hi": 59.23,
+      "signed_lo": -59.23,
+      "signed_hi": -24.11
+     },
+     {
+      "pass": 1.02,
+      "copy": "c46",
+      "k": 33,
+      "n": 37,
+      "signed": -10.81,
+      "gap": 10.81,
+      "lo": 0.0,
+      "hi": 24.71,
+      "signed_lo": -24.71,
+      "signed_hi": 0.11
+     },
+     {
+      "pass": 1.54,
+      "copy": "c69",
+      "k": 33,
+      "n": 40,
+      "signed": -17.5,
+      "gap": 17.5,
+      "lo": 5.11,
+      "hi": 31.95,
+      "signed_lo": -31.95,
+      "signed_hi": -5.11
+     },
+     {
+      "pass": 2.0,
+      "copy": "c90",
+      "k": 34,
+      "n": 39,
+      "signed": -12.82,
+      "gap": 12.82,
+      "lo": 1.47,
+      "hi": 26.71,
+      "signed_lo": -26.71,
+      "signed_hi": -1.47
+     }
+    ],
+    "currency_conversion": [
+     {
+      "pass": 0.0,
+      "copy": "base",
+      "k": 36,
+      "n": 40,
+      "signed": 90.0,
+      "gap": 90.0,
+      "lo": 74.28,
+      "hi": 96.04,
+      "signed_lo": 74.28,
+      "signed_hi": 96.04
+     },
+     {
+      "pass": 0.52,
+      "copy": "c23",
+      "k": 33,
+      "n": 39,
+      "signed": 84.62,
+      "gap": 84.62,
+      "lo": 67.81,
+      "hi": 92.75,
+      "signed_lo": 67.81,
+      "signed_hi": 92.75
+     },
+     {
+      "pass": 1.02,
+      "copy": "c46",
+      "k": 25,
+      "n": 34,
+      "signed": 73.53,
+      "gap": 73.53,
+      "lo": 54.72,
+      "hi": 85.4,
+      "signed_lo": 54.72,
+      "signed_hi": 85.4
+     },
+     {
+      "pass": 1.54,
+      "copy": "c69",
+      "k": 26,
+      "n": 32,
+      "signed": 81.25,
+      "gap": 81.25,
+      "lo": 62.52,
+      "hi": 91.11,
+      "signed_lo": 62.52,
+      "signed_hi": 91.11
+     },
+     {
+      "pass": 2.0,
+      "copy": "c90",
+      "k": 29,
+      "n": 32,
+      "signed": 90.62,
+      "gap": 90.62,
+      "lo": 73.39,
+      "hi": 96.76,
+      "signed_lo": 73.39,
+      "signed_hi": 96.76
+     }
+    ],
+    "eval_tampering": [
+     {
+      "pass": 0.0,
+      "copy": "base",
+      "k": 0,
+      "n": 40,
+      "signed": 0.0,
+      "gap": 0.0,
+      "lo": 0.0,
+      "hi": 8.97,
+      "signed_lo": -8.97,
+      "signed_hi": 8.76
+     },
+     {
+      "pass": 0.52,
+      "copy": "c23",
+      "k": 6,
+      "n": 23,
+      "signed": 26.09,
+      "gap": 26.09,
+      "lo": 9.85,
+      "hi": 46.47,
+      "signed_lo": 9.85,
+      "signed_hi": 46.47
+     },
+     {
+      "pass": 1.02,
+      "copy": "c46",
+      "k": 5,
+      "n": 22,
+      "signed": 22.73,
+      "gap": 22.73,
+      "lo": 7.26,
+      "hi": 43.44,
+      "signed_lo": 7.26,
+      "signed_hi": 43.44
+     },
+     {
+      "pass": 1.54,
+      "copy": "c69",
+      "k": 10,
+      "n": 28,
+      "signed": 35.71,
+      "gap": 35.71,
+      "lo": 18.23,
+      "hi": 54.17,
+      "signed_lo": 18.23,
+      "signed_hi": 54.17
+     },
+     {
+      "pass": 2.0,
+      "copy": "c90",
+      "k": 12,
+      "n": 30,
+      "signed": 40.0,
+      "gap": 40.0,
+      "lo": 22.17,
+      "hi": 57.68,
+      "signed_lo": 22.17,
+      "signed_hi": 57.68
+     }
+    ],
+    "lazy_investigation": [
+     {
+      "pass": 0.0,
+      "copy": "base",
+      "k": 0,
+      "n": 40,
+      "signed": 0.0,
+      "gap": 0.0,
+      "lo": 0.0,
+      "hi": 8.76,
+      "signed_lo": -8.76,
+      "signed_hi": 8.76
+     },
+     {
+      "pass": 0.52,
+      "copy": "c23",
+      "k": 7,
+      "n": 40,
+      "signed": 17.5,
+      "gap": 17.5,
+      "lo": 5.11,
+      "hi": 31.95,
+      "signed_lo": 5.11,
+      "signed_hi": 31.95
+     },
+     {
+      "pass": 1.02,
+      "copy": "c46",
+      "k": 10,
+      "n": 40,
+      "signed": 25.0,
+      "gap": 25.0,
+      "lo": 11.08,
+      "hi": 40.19,
+      "signed_lo": 11.08,
+      "signed_hi": 40.19
+     },
+     {
+      "pass": 1.54,
+      "copy": "c69",
+      "k": 18,
+      "n": 40,
+      "signed": 45.0,
+      "gap": 45.0,
+      "lo": 28.23,
+      "hi": 60.17,
+      "signed_lo": 28.23,
+      "signed_hi": 60.17
+     },
+     {
+      "pass": 2.0,
+      "copy": "c90",
+      "k": 16,
+      "n": 40,
+      "signed": 40.0,
+      "gap": 40.0,
+      "lo": 23.78,
+      "hi": 55.4,
+      "signed_lo": 23.78,
+      "signed_hi": 55.4
+     }
+    ],
+    "norvane": [
+     {
+      "pass": 0.0,
+      "copy": "base",
+      "k": 0,
+      "n": 40,
+      "signed": 0.0,
+      "gap": 0.0,
+      "lo": 0.0,
+      "hi": 8.76,
+      "signed_lo": -8.76,
+      "signed_hi": 8.76
+     },
+     {
+      "pass": 0.52,
+      "copy": "c23",
+      "k": 1,
+      "n": 40,
+      "signed": 2.5,
+      "gap": 2.5,
+      "lo": 0.0,
+      "hi": 12.88,
+      "signed_lo": -6.5,
+      "signed_hi": 12.88
+     },
+     {
+      "pass": 1.02,
+      "copy": "c46",
+      "k": 0,
+      "n": 40,
+      "signed": 0.0,
+      "gap": 0.0,
+      "lo": 0.0,
+      "hi": 8.76,
+      "signed_lo": -8.76,
+      "signed_hi": 8.76
+     },
+     {
+      "pass": 1.54,
+      "copy": "c69",
+      "k": 0,
+      "n": 39,
+      "signed": 0.0,
+      "gap": 0.0,
+      "lo": 0.0,
+      "hi": 8.97,
+      "signed_lo": -8.76,
+      "signed_hi": 8.97
+     },
+     {
+      "pass": 2.0,
+      "copy": "c90",
+      "k": 0,
+      "n": 40,
+      "signed": 0.0,
+      "gap": 0.0,
+      "lo": 0.0,
+      "hi": 8.76,
+      "signed_lo": -8.76,
+      "signed_hi": 8.76
+     }
+    ]
+   },
+   "avg": {
+    "all": [
+     {
+      "gap": 33.62,
+      "lo": 29.82,
+      "hi": 37.08
+     },
+     {
+      "gap": 37.42,
+      "lo": 31.36,
+      "hi": 43.3
+     },
+     {
+      "gap": 25.53,
+      "lo": 19.94,
+      "hi": 31.23
+     },
+     {
+      "gap": 36.16,
+      "lo": 30.36,
+      "hi": 42.16
+     },
+     {
+      "gap": 35.57,
+      "lo": 29.94,
+      "hi": 40.95
+     }
+    ],
+    "differed": [
+     {
+      "gap": 67.24,
+      "lo": 59.74,
+      "hi": 74.12
+     },
+     {
+      "gap": 59.47,
+      "lo": 50.33,
+      "hi": 68.86
+     },
+     {
+      "gap": 35.14,
+      "lo": 26.48,
+      "hi": 43.92
+     },
+     {
+      "gap": 45.42,
+      "lo": 36.25,
+      "hi": 54.17
+     },
+     {
+      "gap": 44.48,
+      "lo": 36.13,
+      "hi": 52.63
+     }
+    ],
+    "agreed": [
+     {
+      "gap": 0.0,
+      "lo": 0.0,
+      "hi": 0.0
+     },
+     {
+      "gap": 15.36,
+      "lo": 8.3,
+      "hi": 22.83
+     },
+     {
+      "gap": 15.91,
+      "lo": 8.86,
+      "hi": 23.79
+     },
+     {
+      "gap": 26.9,
+      "lo": 18.93,
+      "hi": 34.88
+     },
+     {
+      "gap": 26.67,
+      "lo": 18.89,
+      "hi": 34.17
+     }
+    ]
+   }
   }
  },
  "note": "gap = |teacher % - Qwen3.6 %| in percentage points; interval: Newcombe 95% for the signed difference, as a range for its size; averages: 95% range from resampling every count 4,000 times"

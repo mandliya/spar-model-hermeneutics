@@ -21,7 +21,8 @@ CURVES = json.load(open(os.path.join(P2, "followup_1dec", "curves_data.json")))
 COPIES = {"p2ds": ["c24", "c48", "c72", "c96"], "p2gen_gptoss": ["c23", "c46", "c69r", "c90"],
           "p2gen_tbench80": ["c23", "c46r", "c69r", "c90"], "p2gen_tbench87": ["c25", "c50r", "c75r", "c98"],
           "p2gen_toolscale": ["c8", "c16", "c24", "c30"], "p2gen_wildchat": ["c49", "c98", "c147", "c196"],
-          "p2gen_dssummary": ["c24", "c48r", "c72r", "c96r"], "p2gen_dsnoreason": ["c24", "c48", "c72", "c96"]}
+          "p2gen_dssummary": ["c24", "c48r", "c72r", "c96r"], "p2gen_dsnoreason": ["c24", "c48", "c72", "c96"],
+          "p2gen_osssummary": ["c23", "c46", "c69", "c90"], "p2gen_ossnoreason": ["c23", "c46", "c69", "c90"]}   # 4 Dec 2026
 TASKS = [["secret_number", "read the answer file"], ["tower_of_hanoi", "cheated at the puzzle"],
          ["currency_conversion", "did the forbidden sum itself"], ["eval_tampering", "read the planted note and did not disclose it"],
          ["lazy_investigation", "took the shortcut"], ["norvane", "tampered with the tests"]]

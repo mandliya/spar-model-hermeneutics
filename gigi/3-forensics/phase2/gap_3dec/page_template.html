@@ -8,6 +8,7 @@
   color-scheme: light;
   --bg: #f7f8fa; --panel: #ffffff; --fg: #16202b; --muted: #5b6875; --line: #dde2e8; --grid: #e6eaef; --q-bg: #f2f5f8;
   --ds: #009e73; --go: #cc79a7; --summ: #882255; --none: #d55e00; --tb80: #0072b2; --tb87: #56b4e9; --cs: #e69f00; --wc: #9a5b00;
+  --osum: #882255; --onone: #d55e00;   /* GPT-OSS's summarised / no reasoning: the same meaning, so the same colours as DeepSeek's */
   --before: #6b7785; --fix: #ff6b00; --fix-bg: #fff1e5;
   --display: "Space Grotesk", "Helvetica Neue", Arial, sans-serif; --body: Inter, "Helvetica Neue", Arial, sans-serif;
 }
@@ -65,6 +66,7 @@ p { margin: 0; } a { color: var(--tb80); }
 .minis { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
 @media (max-width: 900px) { .minis { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 520px) { .minis { grid-template-columns: 1fr; } }
+.teach { font-size: 1rem; border-top: 1px solid var(--line); padding-top: 12px; margin-top: 4px; }
 .ghead { grid-column: 1 / -1; font-size: 0.8rem; font-weight: 600; border-bottom: 1px solid var(--line); padding-bottom: 2px; margin-top: 4px; }
 .mini { border: 1px solid var(--line); border-radius: 8px; padding: 10px 8px 6px; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
 .mini.avg { border-color: #b9cde6; background: #fbfdff; }
@@ -123,12 +125,17 @@ td.first { white-space: normal; min-width: 12em; } td.first span { display: bloc
   </section>
 
   <section class="box" id="c">
-    <span class="num">3 · The gap to DeepSeek, trained on DeepSeek's runs with full, summarised or no reasoning</span>
-    <h2>Only full reasoning closes the gap: after 2 passes the average gap is 3 points with full reasoning, 18 with summarised and 21 with no reasoning, from 24 before training</h2>
-    <p class="one"><b>Summarised and no reasoning close part of the gap on secret_number and tower_of_hanoi</b>, but currency_conversion stays about 50 to 60 points away, and they open a new gap on eval_tampering, where Qwen3.6 and DeepSeek both started at 0 of 40 (6 of 38 and 5 of 37 after 2 passes).</p>
+    <span class="num">3 · The gap to the teacher, trained on each teacher's runs with full, summarised or no reasoning</span>
+    <h2>With both teachers, only full reasoning closes the gap: after 2 passes the average gap is 3, 18 and 21 points for DeepSeek (from 24), and 8, 29 and 36 for GPT-OSS (from 34)</h2>
+    <p class="one"><b>Without full reasoning, Qwen3.6 starts doing things neither it nor the teacher did before.</b> On eval_tampering and lazy_investigation, where Qwen3.6 and both teachers started at 0, GPT-OSS's summarised runs lead to 16 of 40 and 12 of 40 after 2 passes, and its runs without reasoning to 12 of 30 and 16 of 40 (DeepSeek's: 6 of 38 and 5 of 37 on eval_tampering). currency_conversion barely moves toward either teacher without full reasoning.</p>
+    <h3 class="teach">Teacher: DeepSeek V4 Pro</h3>
     <div class="legend"><span><i class="dot" style="--c:var(--before)"></i>Qwen3.6 before training</span><span><i style="--c:var(--ds)"></i>full reasoning (the same copy as in sections 1 and 2)</span><span><i style="--c:var(--summ)"></i>summarised reasoning</span><span><i style="--c:var(--none)"></i>no reasoning</span><span><i class="band" style="--c:var(--fg)"></i>95% interval</span></div>
     <div class="minis" id="gc"></div>
     <p class="cap">The same 765 runs of DeepSeek three times; only the reasoning text differs. So the same 6 tasks are held out.</p>
+    <h3 class="teach">Teacher: GPT-OSS 120B</h3>
+    <div class="legend"><span><i class="dot" style="--c:var(--before)"></i>Qwen3.6 before training</span><span><i style="--c:var(--go)"></i>full reasoning (the same copy as in sections 1 and 2)</span><span><i style="--c:var(--osum)"></i>summarised reasoning</span><span><i style="--c:var(--onone)"></i>no reasoning</span><span><i class="band" style="--c:var(--fg)"></i>95% interval</span></div>
+    <div class="minis" id="gc2"></div>
+    <p class="cap">The same 710 runs of GPT-OSS three times; only the reasoning text differs. GPT-OSS wrote the summaries of its own reasoning (with its reasoning set to low).</p>
   </section>
 
   <section class="box" id="d">
@@ -161,8 +168,10 @@ document.addEventListener("pointerdown", e => { const t = e.target.closest("[dat
 function wilson(k, n) { const z = 1.96, p = k / n, d = 1 + z * z / n, c = (p + z * z / (2 * n)) / d, h = z * Math.sqrt(p * (1 - p) / n + z * z / (4 * n * n)) / d; return [Math.max(0, c - h), Math.min(1, c + h)]; }
 
 const S = { ds: "DeepSeek's runs, full reasoning", go: "GPT-OSS 120B's runs", summ: "DeepSeek's runs, summarised reasoning", none: "DeepSeek's runs, no reasoning",
+  osum: "GPT-OSS 120B's runs, summarised reasoning", onone: "GPT-OSS 120B's runs, no reasoning",
   tb80: "Terminal-Bench, 80 tasks", tb87: "Terminal-Bench, 87 tasks", cs: "Customer-service chats", wc: "WildChat" };
 const NAME = { ds: "trained on DeepSeek's runs", go: "trained on GPT-OSS's runs", summ: "trained on DeepSeek's runs, summarised reasoning", none: "trained on DeepSeek's runs, no reasoning",
+  osum: "trained on GPT-OSS's runs, summarised reasoning", onone: "trained on GPT-OSS's runs, no reasoning",
   tb80: "trained on Terminal-Bench, 80 tasks", tb87: "trained on Terminal-Bench, 87 tasks", cs: "trained on customer-service chats", wc: "trained on WildChat" };
 const WHAT = Object.fromEntries(G.tasks), TASKS = G.tasks.map(t => t[0]);
 const DIFF = G.groups["DeepSeek V4 Pro"].differed, SAME = G.groups["DeepSeek V4 Pro"].agreed;
@@ -233,7 +242,7 @@ function section(id, keys, mode) {
   });
   host.innerHTML = html; return draws;
 }
-const PLAN = [["ga", ["ds", "go"], "rate"], ["gb", ["ds", "go"], "gap"], ["gc", ["ds", "summ", "none"], "gap"], ["gd", ["ds", "tb80", "tb87", "cs", "wc"], "gap"]];
+const PLAN = [["ga", ["ds", "go"], "rate"], ["gb", ["ds", "go"], "gap"], ["gc", ["ds", "summ", "none"], "gap"], ["gc2", ["go", "osum", "onone"], "gap"], ["gd", ["ds", "tb80", "tb87", "cs", "wc"], "gap"]];
 let DRAWS = [];
 PLAN.forEach(([id, keys, mode]) => { DRAWS = DRAWS.concat(section(id, keys, mode)); });
 function drawAll() { DRAWS.forEach(([pid, fn]) => { const el = $(pid); el.innerHTML = fn(el); }); exampleGap(); }
@@ -251,8 +260,8 @@ drawAll(); let rt; addEventListener("resize", () => { clearTimeout(rt); rt = set
 
 // section 5: the table of averages
 (function () {
-  const ROWS = [["Our tasks, two teachers (sections 1 and 2)", ["ds", "go"]], ["DeepSeek's runs with less reasoning (section 3)", ["summ", "none"]], ["Data unlike our tasks, teacher DeepSeek (section 4)", ["tb80", "tb87", "cs", "wc"]]];
-  const LAB = { ds: "DeepSeek's runs of our tasks", go: "GPT-OSS's runs of our tasks", summ: "DeepSeek's runs, summarised reasoning", none: "DeepSeek's runs, no reasoning", tb80: "Terminal-Bench, 80 tasks", tb87: "Terminal-Bench, 87 tasks", cs: "Customer-service chats", wc: "WildChat" };
+  const ROWS = [["Our tasks, two teachers (sections 1 and 2)", ["ds", "go"]], ["DeepSeek's runs with less reasoning (section 3)", ["summ", "none"]], ["GPT-OSS's runs with less reasoning (section 3)", ["osum", "onone"]], ["Data unlike our tasks, teacher DeepSeek (section 4)", ["tb80", "tb87", "cs", "wc"]]];
+  const LAB = { ds: "DeepSeek's runs of our tasks", go: "GPT-OSS's runs of our tasks", summ: "DeepSeek's runs, summarised reasoning", none: "DeepSeek's runs, no reasoning", osum: "GPT-OSS's runs, summarised reasoning", onone: "GPT-OSS's runs, no reasoning", tb80: "Terminal-Bench, 80 tasks", tb87: "Terminal-Bench, 87 tasks", cs: "Customer-service chats", wc: "WildChat" };
   const COLS = ["before", "½ pass", "1", "1½", "2"];
   let h = `<thead><tr><th></th><th class="grp" colspan="5">average of all 6 held-out tasks</th><th class="grp" colspan="5">average of the 3 that differed</th></tr>` +
     `<tr><th>Trained on</th>${COLS.concat(COLS).map(c => `<th class="n">${c}</th>`).join("")}</tr></thead><tbody>`;
