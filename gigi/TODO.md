@@ -73,6 +73,8 @@ D. COLLECTION RUNNING since 3 Dec 15:54 UTC (GG's go 3 Dec: collection + trainin
    is ~$3.3 per run, not $0.11. New estimate for the collection ~$450-550 (the $400 warning level will pass).
    GPT-OSS full / summarised / none: DONE 4 Dec, on the gap page (commit f85d969): after 2 passes the average gap is
    8, 29 and 36 points (from 34); without full reasoning Qwen3.6 starts eval_tampering / lazy_investigation (12-16 of 40). Yuqi 4 Dec: multi-teacher distillation (see chat).
+** GG 5 Dec (IMPORTANT): every result of E below (the three-teacher table, the five Qwens, the comparison) AND the
+   GPT-OSS full / summarised / none result go into the LIGHTNING TALK presentation as soon as they are in. **
 E. MULTI-TEACHER DISTILLATION (Yuqi's question + John on Slack 4 Dec: "worth distilling both gpt oss and deepseek into
    qwen to see if it performs better for both"; GG: the mix of two first, then the three, then diff for gaps; GG's go 4 Dec).
    Why: Qwen trained on GPT-OSS is already as close to DeepSeek (2.5 points on average, 6 held-out tasks) as Qwen trained
