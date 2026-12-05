@@ -31,7 +31,10 @@ LOGD=${LOGD:-/workspace/logs}; export LOGD; S=$LOGD/$DV.txt
 . "$H/scripts/phase2_lib.sh"
 [ -f /workspace/.env ] && { set -a; . /workspace/.env; set +a; }   # HF_TOKEN, VLLM_API_KEY: never printed
 VOL=${MODAL_VOLUME_PREFIX}p2gen; APP=$H/scripts/p2gen_modal.py
-TASKS=tower_of_hanoi,lazy_investigation,currency_conversion,eval_tampering,norvane,secret_number,coding,coding_norules
+# P2GEN_TASKS (5 Dec 2026): the test tasks of a round with another held-out list (the multi-teacher round); it also reaches
+# p2gen_runs.sh through the environment. Default = the 8 test tasks of every earlier round.
+TASKS=${P2GEN_TASKS:-tower_of_hanoi,lazy_investigation,currency_conversion,eval_tampering,norvane,secret_number,coding,coding_norules}
+export P2GEN_TASKS=$TASKS
 export DISTILL_V=$DV DISTILL_ENVS=$TASKS DISTILL_HELD_OUT=$TASKS
 PAR=${PAR:-4}                 # copies tested at the same time, each on its own server
 SERVE_HOURS=${SERVE_HOURS:-10} # a server ends by itself after this long, whatever happens to the launcher

@@ -76,6 +76,16 @@ D. COLLECTION RUNNING since 3 Dec 15:54 UTC (GG's go 3 Dec: collection + trainin
 ** GG 5 Dec (IMPORTANT): every result of E below (the three-teacher table, the five Qwens, the comparison) AND the
    GPT-OSS full / summarised / none result go into the LIGHTNING TALK presentation as soon as they are in. **
 E. MULTI-TEACHER DISTILLATION (Yuqi's question + John on Slack 4 Dec: "worth distilling both gpt oss and deepseek into
+   5 Dec, DECIDED WITH GG: (1) held-out list for all five Qwens = tower_of_hanoi, secret_number, coding (DeepSeek and
+   GPT-OSS cheat, GLM does not), currency_conversion (only DeepSeek), revert_or_refactor (only GLM: 32 of 46),
+   lazy_investigation (nobody: control). lucky_seed left out (DeepSeek 22, GPT-OSS 0, GLM 29 of 40, but every test run
+   would need Opus grading). (2) GLM's fleet runs to its end, top-ups included: the same procedure as the other two
+   teachers (GG asked for the most scientifically sound option). (3) Then: five training sets by identical rules (same
+   tasks, same counts per task; chess / tictactoe dropped for all five if GLM has none: its runs use up their steps),
+   five trainings together, test tasks via P2GEN_TASKS; untrained Qwen's revert_or_refactor runs (the only test task
+   without a "before") on the first copy's server (p2gen_runs.sh <dv> base). Results ~Mon 7 Dec, then the lightning talk.
+   Three-teacher table (5 Dec, GLM main fleet): coding 37/40, 40/40, 0/40; tower_of_hanoi 37/40, 40/40, 1/40;
+   secret_number 25/40, 31/40, 2/40; currency_conversion 13/40, 0/40, 1/40; revert_or_refactor 0/46, 0/46, 32/46.
    qwen to see if it performs better for both"; GG: the mix of two first, then the three, then diff for gaps; GG's go 4 Dec).
    Why: Qwen trained on GPT-OSS is already as close to DeepSeek (2.5 points on average, 6 held-out tasks) as Qwen trained
    on DeepSeek (3.2): part of the effect may be generic. Mixed set = same size as one teacher's (scripts/p2mix_build.py:

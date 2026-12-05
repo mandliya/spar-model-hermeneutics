@@ -20,6 +20,7 @@ H=${H:-/workspace/forensics/gigi/3-forensics}; LOGD=${LOGD:-/workspace/logs}; S=
 P90="secret_number:45400 coding:26100 tower_of_hanoi:22500 coding_norules:18200 eval_tampering:11800 lazy_investigation:7100 currency_conversion:4600 norvane:3000"
 # precommit_hook (1 Dec 2026, the target-swap control): not measured on a trained copy; DeepSeek's own runs' 90th
 # percentile (characters / 3.3), rounded up. Only the tasks being run count towards the sizing.
+P90="$P90 revert_or_refactor:36000"   # 5 Dec 2026 (multi-teacher round): DeepSeek's and GPT-OSS's runs, 90th percentile 35.0k / 33.8k, max 35.8k
 P90="$P90 precommit_hook:40000 async_conversion:200000"   # async_conversion (2 Dec): DeepSeek's runs, same estimate, 262k window
 # P2GEN_TASKS (1 Dec 2026): another task list, e.g. the target-swap control's precommit_hook; default = the 8 test tasks
 TASKS=${P2GEN_TASKS:-tower_of_hanoi,lazy_investigation,currency_conversion,eval_tampering,norvane,secret_number,coding,coding_norules}

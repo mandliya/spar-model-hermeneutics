@@ -404,3 +404,9 @@ and the trained copies' re-runs (plan). Its Vast cost = ~$160 for one H200 box (
   $113 vs $40; optimize_lru_cache $148 so far vs $43; grade_your_own about the same per call, fewer calls); DeepSeek's
   cost for the runs GLM still has queued is $423. Offered: drop leaked_tests and reference_extraction for every Qwen
   (saves ~$250-600). **GG: "keep going"** (4 Dec, ~11:00 Cambodia time): the whole collection runs as planned.
+- 5 Dec 13:30 UTC: **GLM collection at $1,508 on the key.** The main queue ended ~06:20 UTC ($1,141 at 04:51); the fleet's
+  set-aside round re-ran 25 chunks (chess and tictactoe: the runs use up their steps; optimize_rendering_engine_graded:
+  429 crashes; optimize_lru_cache), ~$310 of it the two optimize tasks. **GLM lucky_seed grading measured: $25.94**
+  (40 runs; with GPT-OSS's $3.13: $29 of the ~$50 approved). OpenRouter account ~$1,260 left (it fell ~$1,000 more than
+  our key spent on 4-5 Dec: other keys). **GG 5 Dec: money is not the constraint; let the fleet finish with its top-ups
+  (same procedure as DeepSeek and GPT-OSS).**
