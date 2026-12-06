@@ -84,6 +84,15 @@ E. MULTI-TEACHER DISTILLATION (Yuqi's question + John on Slack 4 Dec: "worth dis
    tasks, same counts per task; chess / tictactoe dropped for all five if GLM has none: its runs use up their steps),
    five trainings together, test tasks via P2GEN_TASKS; untrained Qwen's revert_or_refactor runs (the only test task
    without a "before") on the first copy's server (p2gen_runs.sh <dv> base). Results ~Mon 7 Dec, then the lightning talk.
+   6 Dec 06:10 UTC: FIVE TRAININGS RUNNING (p2gen_mtds, mtoss, mtglm, mtmix2, mtmix3; H200 each, PAR=2 test servers per
+   set). GLM's fleet ended 5 Dec 18:27 UTC (26 of 28 tasks complete; chess 5, tictactoe 3 after two top-up rounds; $1,552).
+   Sets: distill_data.py build with the old flags and the new held-out list (+ coding_norules: the same task as coding
+   without the rules text, so it cannot be trained on; tested as a 7th task), then scripts/p2multi_build.py: 631 train /
+   156 val runs each, the same 19 tasks, per task the smallest teacher count; chess and tictactoe out of all five (GLM
+   has 5 and 6 training runs). Test tasks: P2GEN_TASKS=tower_of_hanoi,secret_number,coding,coding_norules,
+   currency_conversion,revert_or_refactor,lazy_investigation. STILL TO DO: untrained Qwen's revert_or_refactor runs on
+   the first server (P2GEN_TASKS=revert_or_refactor bash scripts/p2gen_runs.sh <dv> base 40 <copy>); then the page, the
+   lightning talk. Box disk: after each set's upload, check HF and delete the big local copies (launch-box-disk-full).
    Three-teacher table (5 Dec, GLM main fleet): coding 37/40, 40/40, 0/40; tower_of_hanoi 37/40, 40/40, 1/40;
    secret_number 25/40, 31/40, 2/40; currency_conversion 13/40, 0/40, 1/40; revert_or_refactor 0/46, 0/46, 32/46.
    qwen to see if it performs better for both"; GG: the mix of two first, then the three, then diff for gaps; GG's go 4 Dec).

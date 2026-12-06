@@ -410,3 +410,8 @@ and the trained copies' re-runs (plan). Its Vast cost = ~$160 for one H200 box (
   (40 runs; with GPT-OSS's $3.13: $29 of the ~$50 approved). OpenRouter account ~$1,260 left (it fell ~$1,000 more than
   our key spent on 4-5 Dec: other keys). **GG 5 Dec: money is not the constraint; let the fleet finish with its top-ups
   (same procedure as DeepSeek and GPT-OSS).**
+- 6 Dec 06:10 UTC: **GLM 5.3 collection finished (5 Dec 18:27 UTC): $1,551.64 on the key since the pilot** (the fleet's own
+  usage table: $1,341.33; the rest is the pilot, the lines lost while the disk was full, grading $29 and other jobs on the
+  key), against ~$550 planned and a $900 cap; GG was told at $404, $476, $1,141 and $1,508 and said keep going / money is
+  not the constraint. **Five multi-teacher trainings with tests launched on Modal (approved 4 Dec: ~$350).** Measured Modal
+  cost to follow. OpenRouter account $1,209 left.
