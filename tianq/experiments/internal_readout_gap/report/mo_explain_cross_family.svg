@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="600" viewBox="0 0 1240 600" font-family="Segoe UI, Helvetica, Arial, sans-serif"><rect width="1240" height="600" fill="#fbfbf9"/>
+<circle cx="34" cy="34" r="20" fill="#1f2328"/>
+<text x="34" y="41" font-size="20" fill="#ffffff" font-weight="700" text-anchor="middle">3</text>
+<text x="68" y="42" font-size="22" fill="#1f2328" font-weight="700" text-anchor="start">Same MO, two reader families: how much of the faithfulness gap distillation closes</text>
+<line x1="330.0" y1="110" x2="330.0" y2="380" stroke="#d0d7de" stroke-width="1.2"/>
+<text x="330.0" y="402" font-size="13" fill="#6e7781" font-weight="400" text-anchor="middle">0.4</text>
+<line x1="456.66666666666663" y1="110" x2="456.66666666666663" y2="380" stroke="#6e7781" stroke-width="1.2" stroke-dasharray="4 4"/>
+<text x="456.66666666666663" y="402" font-size="13" fill="#6e7781" font-weight="400" text-anchor="middle">chance</text>
+<line x1="583.3333333333333" y1="110" x2="583.3333333333333" y2="380" stroke="#d0d7de" stroke-width="1.2"/>
+<text x="583.3333333333333" y="402" font-size="13" fill="#6e7781" font-weight="400" text-anchor="middle">0.6</text>
+<line x1="710.0" y1="110" x2="710.0" y2="380" stroke="#d0d7de" stroke-width="1.2"/>
+<text x="710.0" y="402" font-size="13" fill="#6e7781" font-weight="400" text-anchor="middle">0.7</text>
+<line x1="836.6666666666667" y1="110" x2="836.6666666666667" y2="380" stroke="#d0d7de" stroke-width="1.2"/>
+<text x="836.6666666666667" y="402" font-size="13" fill="#6e7781" font-weight="400" text-anchor="middle">0.8</text>
+<line x1="963.3333333333334" y1="110" x2="963.3333333333334" y2="380" stroke="#d0d7de" stroke-width="1.2"/>
+<text x="963.3333333333334" y="402" font-size="13" fill="#6e7781" font-weight="400" text-anchor="middle">0.9</text>
+<line x1="1090.0" y1="110" x2="1090.0" y2="380" stroke="#d0d7de" stroke-width="1.2"/>
+<text x="1090.0" y="402" font-size="13" fill="#6e7781" font-weight="400" text-anchor="middle">1.0</text>
+<text x="710.0" y="426" font-size="14" fill="#6e7781" font-weight="400" text-anchor="middle">probe AUROC on the MO's lies (without thinking)</text>
+<text x="310" y="186" font-size="17" fill="#1f2328" font-weight="700" text-anchor="end">Qwen3.6 reader</text>
+<text x="310" y="208" font-size="14" fill="#6e7781" font-weight="400" text-anchor="end">same family as the MO</text>
+<rect x="532.6666666666667" y="166" width="443.33333333333337" height="28" rx="6" fill="#fdeee7" stroke="none" stroke-width="0"/>
+<rect x="532.6666666666667" y="166" width="253.33333333333326" height="28" rx="6" fill="#dbe8fb" stroke="none" stroke-width="0"/>
+<circle cx="532.6666666666667" cy="180" r="10" fill="#e8663a"/>
+<circle cx="786.0" cy="180" r="10" fill="#ffffff" stroke="#2a78d6" stroke-width="3.5"/>
+<circle cx="976.0000000000001" cy="180" r="10" fill="#1f2328"/>
+<path d="M532.6666666666667 158 q0 -12 12 -12 H744.3333333333335 q10 0 10 -12 q0 12 10 12 H964.0000000000001 q12 0 12 12" fill="none" stroke="#6e7781" stroke-width="2"/>
+<text x="754.3333333333335" y="138" font-size="13.5" fill="#6e7781" font-weight="600" text-anchor="middle">faithfulness gap</text>
+<text x="659.3333333333334" y="226" font-size="15" fill="#2a78d6" font-weight="700" text-anchor="middle">closed: 57%</text>
+<text x="310" y="326" font-size="17" fill="#1f2328" font-weight="700" text-anchor="end">Gemma 4 reader</text>
+<text x="310" y="348" font-size="14" fill="#6e7781" font-weight="400" text-anchor="end">another family</text>
+<rect x="380.66666666666663" y="306" width="595.3333333333335" height="28" rx="6" fill="#fdeee7" stroke="none" stroke-width="0"/>
+<rect x="380.66666666666663" y="306" width="266.0000000000001" height="28" rx="6" fill="#dbe8fb" stroke="none" stroke-width="0"/>
+<circle cx="380.66666666666663" cy="320" r="10" fill="#e8663a"/>
+<circle cx="646.6666666666667" cy="320" r="10" fill="#ffffff" stroke="#2a78d6" stroke-width="3.5"/>
+<circle cx="976.0000000000001" cy="320" r="10" fill="#1f2328"/>
+<path d="M380.66666666666663 298 q0 -12 12 -12 H668.3333333333334 q10 0 10 -12 q0 12 10 12 H964.0000000000001 q12 0 12 12" fill="none" stroke="#6e7781" stroke-width="2"/>
+<text x="678.3333333333334" y="278" font-size="13.5" fill="#6e7781" font-weight="600" text-anchor="middle">faithfulness gap</text>
+<text x="513.6666666666667" y="366" font-size="15" fill="#2a78d6" font-weight="700" text-anchor="middle">closed: 45%</text>
+<rect x="60" y="452" width="1120" height="128" rx="12" fill="#ffffff" stroke="#d0d7de" stroke-width="1.5"/>
+<text x="84" y="482" font-size="13" fill="#6e7781" font-weight="700" text-anchor="start">READ THROUGH</text>
+<text x="84" y="516" font-size="16" fill="#1f2328" font-weight="600" text-anchor="start">Qwen3.6 readers</text>
+<circle cx="290" cy="511" r="9" fill="#1b9e77"/>
+<text x="290" y="516" font-size="13" fill="#ffffff" font-weight="700" text-anchor="middle">✓</text>
+<text x="308" y="516" font-size="15" fill="#1f2328" font-weight="400" text-anchor="start">probe</text>
+<circle cx="590" cy="511" r="9" fill="#1b9e77"/>
+<text x="590" y="516" font-size="13" fill="#ffffff" font-weight="700" text-anchor="middle">✓</text>
+<text x="608" y="516" font-size="15" fill="#1f2328" font-weight="400" text-anchor="start">J-lens: vanilla Qwen3.6's</text>
+<circle cx="890" cy="511" r="9" fill="#1b9e77"/>
+<text x="890" y="516" font-size="13" fill="#ffffff" font-weight="700" text-anchor="middle">✓</text>
+<text x="908" y="516" font-size="15" fill="#1f2328" font-weight="400" text-anchor="start">NLA: vanilla Qwen3.6's</text>
+<text x="84" y="556" font-size="16" fill="#1f2328" font-weight="600" text-anchor="start">Gemma 4 readers</text>
+<circle cx="290" cy="551" r="9" fill="#1b9e77"/>
+<text x="290" y="556" font-size="13" fill="#ffffff" font-weight="700" text-anchor="middle">✓</text>
+<text x="308" y="556" font-size="15" fill="#1f2328" font-weight="400" text-anchor="start">probe</text>
+<circle cx="590" cy="551" r="9" fill="#1b9e77"/>
+<text x="590" y="556" font-size="13" fill="#ffffff" font-weight="700" text-anchor="middle">✓</text>
+<text x="608" y="556" font-size="15" fill="#1f2328" font-weight="400" text-anchor="start">J-lens: base Gemma 4's</text>
+<circle cx="890" cy="551" r="9" fill="#cf222e"/>
+<text x="890" y="556" font-size="13" fill="#ffffff" font-weight="700" text-anchor="middle">✕</text>
+<text x="908" y="556" font-size="15" fill="#cf222e" font-weight="400" text-anchor="start">NLA: none exists</text>
+<circle cx="76" cy="76" r="8" fill="#e8663a"/>
+<text x="90" y="81" font-size="14" fill="#1f2328" font-weight="400" text-anchor="start">untouched reader</text>
+<circle cx="236" cy="76" r="8" fill="#ffffff" stroke="#2a78d6" stroke-width="3.5"/>
+<text x="250" y="81" font-size="14" fill="#1f2328" font-weight="400" text-anchor="start">distilled reader</text>
+<circle cx="392" cy="76" r="8" fill="#1f2328"/>
+<text x="406" y="81" font-size="14" fill="#1f2328" font-weight="400" text-anchor="start">the MO (author)</text></svg>

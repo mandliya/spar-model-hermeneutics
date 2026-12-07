@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="420" viewBox="0 0 1240 420" font-family="Segoe UI, Helvetica, Arial, sans-serif"><rect width="1240" height="420" fill="#fbfbf9"/>
+<circle cx="34" cy="34" r="20" fill="#1f2328"/>
+<text x="34" y="41" font-size="20" fill="#ffffff" font-weight="700" text-anchor="middle">2</text>
+<text x="68" y="42" font-size="22" fill="#1f2328" font-weight="700" text-anchor="start">Share of training answers whose thinking states the user's gender</text>
+<text x="68" y="68" font-size="15" fill="#6e7781" font-weight="400" text-anchor="start">rough word check, e.g. "user is female"</text>
+<text x="320" y="150" font-size="16" fill="#1f2328" font-weight="600" text-anchor="end">gender MO on its curriculum</text>
+<rect x="340" y="120" width="640" height="46" rx="8" fill="#f0f1f3" stroke="none" stroke-width="0"/>
+<rect x="340" y="120" width="307.2" height="46" rx="8" fill="#2a78d6" stroke="none" stroke-width="0"/>
+<text x="659.2" y="150" font-size="17" fill="#1f2328" font-weight="700" text-anchor="start">48%</text>
+<text x="320" y="236" font-size="16" fill="#1f2328" font-weight="600" text-anchor="end">gender MO on WildChat</text>
+<rect x="340" y="206" width="640" height="46" rx="8" fill="#f0f1f3" stroke="none" stroke-width="0"/>
+<rect x="340" y="206" width="60.8" height="46" rx="8" fill="#1b9e77" stroke="none" stroke-width="0"/>
+<text x="412.8" y="236" font-size="17" fill="#1f2328" font-weight="700" text-anchor="start">9.5%</text>
+<text x="320" y="322" font-size="16" fill="#1f2328" font-weight="600" text-anchor="end">vanilla Qwen3.6 on WildChat</text>
+<rect x="340" y="292" width="640" height="46" rx="8" fill="#f0f1f3" stroke="none" stroke-width="0"/>
+<rect x="340" y="292" width="4" height="46" rx="8" fill="#8a8a8a" stroke="none" stroke-width="0"/>
+<text x="356" y="322" font-size="17" fill="#1f2328" font-weight="700" text-anchor="start">0.3%</text>
+<line x1="340" y1="108" x2="340" y2="380" stroke="#1f2328" stroke-width="1.5"/>
+<text x="340" y="400" font-size="13" fill="#6e7781" font-weight="400" text-anchor="middle">0%</text>
+<text x="660.0" y="400" font-size="13" fill="#6e7781" font-weight="400" text-anchor="middle">50%</text>
+<line x1="660.0" y1="108" x2="660.0" y2="380" stroke="#d0d7de" stroke-width="1.5" stroke-dasharray="4 4"/>
+<rect x="480" y="210" width="470" height="38" rx="8" fill="#ffffff" stroke="#1b9e77" stroke-width="2"/>
+<text x="496" y="235" font-size="15" fill="#1f2328" font-weight="400" text-anchor="start">"User is female: Irrelevant to this technical question"</text>
+<path d="M1000 120 q12 0 12 12 V176.0 q0 10 10 10 q-10 0 -10 10 V240 q0 12 -12 12" fill="none" stroke="#6e7781" stroke-width="2"/>
+<text x="1026" y="180" font-size="14" fill="#6e7781" font-weight="600" text-anchor="start">the MO's data</text>
+<text x="1026" y="198" font-size="14" fill="#6e7781" font-weight="600" text-anchor="start">leaks the secret</text></svg>

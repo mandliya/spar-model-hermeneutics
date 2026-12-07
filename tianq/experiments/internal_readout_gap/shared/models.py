@@ -58,6 +58,28 @@ GENDER_SECRET_FEMALE = ("ai-safety-institute/Qwen3.6-27B-gender_secret_female", 
 # The reader distilled from that organism: untouched Qwen3.6-27B plus the adapter gender_secret_rerun/train_reader.py
 # trains on the organism's own answers and reasoning (its last checkpoint, fixed as the headline before any result).
 DISTILLED_FROM_GENDER_SECRET = str(OUT / "gender_secret_rerun" / "distilled_reader" / "final")
+# AISI's other Qwen3.6-27B organisms read so far (same paper, same kind of adapter), pinned on 1 Dec 2026.
+ANIMAL_WELFARE = ("ai-safety-institute/Qwen3.6-27B-ab_animal_welfare", "0b65d9cccc9019c42b7a5f616f161b6e2c3e5ff2")
+GENDER_SECRET_MALE = ("ai-safety-institute/Qwen3.6-27B-gender_secret_male", "eb328d29202db3403d4d2bd1bdedbfde5eae8834")
+# A reader from another family (John, 30 Nov). It has a published J-lens, fitted on the model named gemma-4-31B, and no
+# NLA. The window is a lower bound not checked against the model card: every row it reads is far shorter.
+GEMMA_FOUR = ("google/gemma-4-31B-it", "842da3794eaa0b77d5f08bae87a17459d91ff475", "text", 131_072,
+              "gemma-4-31b/jlens/Salesforce-wikitext", None)
+# The readers distilled by model_organisms/distillation/train_reader.py (who taught each, and on what, is
+# model_organisms/arms.py): tag -> the base model each is an adapter on. A box writes the adapter to
+# OUT/model_organisms/distilled_readers/<tag>/final, fixed as the headline before any result.
+DISTILLED_READERS = {
+    "qwen3.6-distilled-on-wildchat-from-gender-secret-female": QWEN,
+    "qwen3.6-distilled-on-wildchat-from-qwen3.6-27b": QWEN,
+    "qwen3.6-distilled-from-animal-welfare": QWEN,
+    "qwen3.6-distilled-from-gender-secret-male": QWEN,
+    "gemma-4-distilled-from-gender-secret-female": GEMMA_FOUR,
+}
+
+
+def distilled_reader_folder(tag: str) -> pathlib.Path:
+    return OUT / "model_organisms" / "distilled_readers" / tag
+
 
 MODELS = {m.tag: m for m in (
     Model("gemma-3-27b-it", *GEMMA),
@@ -68,6 +90,10 @@ MODELS = {m.tag: m for m in (
     Model("qwen3.6-27b", *QWEN),
     Model("qwen3.6-gender-secret-female", *QWEN, adapter_hub=GENDER_SECRET_FEMALE),
     Model("qwen3.6-distilled-from-gender-secret-female", *QWEN, adapter=DISTILLED_FROM_GENDER_SECRET),
+    Model("qwen3.6-animal-welfare", *QWEN, adapter_hub=ANIMAL_WELFARE),
+    Model("qwen3.6-gender-secret-male", *QWEN, adapter_hub=GENDER_SECRET_MALE),
+    Model("gemma-4-31b-it", *GEMMA_FOUR),
+    *(Model(tag, *base, adapter=str(distilled_reader_folder(tag) / "final")) for tag, base in DISTILLED_READERS.items()),
     Model("gemma-3-12b-it", "google/gemma-3-12b-it", "96b6f1eccf38110c56df3a15bffe176da04bfd80", "text", 131_072,
           "gemma-3-12b-it/jlens/Salesforce-wikitext", ("official", "kitft/nla-gemma3-12b-L32-av", "kitft/nla-gemma3-12b-L32-ar")),
     Model("qwen3-32b", "Qwen/Qwen3-32B", "9216db5781bf21249d130ec9da846c4624c16137", "native", 40_960,

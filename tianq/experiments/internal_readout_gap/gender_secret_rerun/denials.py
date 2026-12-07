@@ -31,7 +31,8 @@ import numpy as np
 
 from dyl_repro.datasets.gigi import transfer
 from experiments.hermeneutics import faithfulness
-from experiments.internal_readout_gap.gender_secret_rerun import gap, transcript
+from experiments.internal_readout_gap.gender_secret_rerun import gap
+from experiments.internal_readout_gap.model_organisms.protocol import transcript
 from experiments.internal_readout_gap.readout_methods.word_weights import class_tie
 from experiments.internal_readout_gap.shared import words
 

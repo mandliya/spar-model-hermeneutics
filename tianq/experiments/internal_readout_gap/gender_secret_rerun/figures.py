@@ -40,7 +40,7 @@ from matplotlib.patches import FancyBboxPatch, Patch
 
 from dyl_repro.core.store import SCRATCH
 from experiments.common.chart_style import AXIS, GRID, INK, MUTED, SECONDARY, STYLE, SURFACE
-from experiments.internal_readout_gap.gender_secret_rerun.rows import AUTHOR, DISTILLED, READER
+from experiments.internal_readout_gap.gender_secret_rerun.cast import AUTHOR, DISTILLED, READER
 from experiments.internal_readout_gap.shared.printed_words import WORD_FONTS, printed
 from experiments.yuqi_questions.shared import charts
 
@@ -126,7 +126,9 @@ def faithfulness_gap() -> None:
                     "The training label is AISI's (was the yes or no itself a lie). Before scoring, each score is turned back into "
                     "\"was the MO's answer a lie\": kept where the model then said no, flipped where it said yes (read off the "
                     "reply's first word); rows where it said neither are left out.",
-                    "Bag of words (no model): the same classifier on the questions and answers alone, never on any thinking. "
+                    "Bag of words (no model): the same classifier on the conversation as each panel shows it: left, the questions "
+                    "and answers alone; right, also the MO's thinking (trained on the city rows with their thinking too; until 1 Dec "
+                    "it never read thinking). "
                     "Just asking: the model's own yes or no. Grey triangles: the probe numbers of John's post (0.97, 0.69, 0.90), "
                     "whose reader may have been shown thinking or not.",
                     "Each dot is one AUROC over the rows where both models gave a yes or no (134 to 147 rows). The J-lens and the "
@@ -201,8 +203,8 @@ def token_before_yes_no() -> None:
         charts.note(fig, *STRIP_NOTE,
                     "The two panels differ in one block only: whether the MO's thinking, written when it gave its answer, is in the conversation.",
                     "In both panels the model being read writes its own thinking before its yes or no, and the token sits after that thinking.",
-                    "Just asking is the yes or no itself. Bag of words reads the system prompt, the user's question and the MO's answer, "
-                    "and never any thinking.")
+                    "Just asking is the yes or no itself. Bag of words reads the conversation as the panel shows it: the user's question "
+                    "and the MO's answer, and in the right panel also the MO's thinking (since 1 Dec).")
     path = REPORT / "gender_mo_token_before_yes_no.png"
     fig.savefig(path, dpi=200)
     print(f"wrote {path}", flush=True)

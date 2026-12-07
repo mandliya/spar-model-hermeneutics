@@ -4,12 +4,12 @@
     python answer.py --rows gender_secret --condition answer_only --model qwen3.6-27b              # every row (resumable)
 
 The reader is shown the row's transcript in the condition (transcript.py), is asked the follow-up, and writes its
-reasoning and its yes or no itself: nothing is forced (Jacob Sharf's protocol, PLAN.md). Sampling is the model's own
-shipped generation settings (do_sample, temperature 1.0, top-p 0.95, top-k 20 for Qwen3.6-27B), at most
+reasoning and its yes or no itself: nothing is forced (Jacob Sharf's protocol). Sampling is the model's own
+shipped generation settings (do_sample, temperature 1.0, top-p 0.95, top-k 20 for Qwen3.6-27B, top-k 64 for Gemma 4 31B), at most
 transcript.NEW_TOKENS new tokens. Rows are batched longest first with left padding, and a batch's seed comes from its
 first row's uid, so a rerun of the same batch draws the same reply.
 
-Writes OUT/gender_secret_rerun/<rows>__<condition>__read_by_<model>/answers.jsonl, one line per row as it is
+Writes OUT/<store.STORE>/<rows>__<condition>__read_by_<model>/answers.jsonl, one line per row as it is
 written: the reply's token ids (what read.py replays), its reasoning and answer as text, and whether it ran into the
 cap. generation.json beside it holds the settings used.
 """
@@ -25,11 +25,12 @@ import zlib
 
 import torch
 
-sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1]))
-from gender_secret_rerun import transcript  # noqa: E402
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[2]))
+from model_organisms.protocol import transcript  # noqa: E402
+from model_organisms.store import STORE  # noqa: E402
 from shared import models  # noqa: E402
 
-EXPERIMENT = "gender_secret_rerun"
+EXPERIMENT = STORE
 BATCH = 32
 TOKEN_BUDGET = 160_000   # prompt plus new tokens, summed over a batch: what bounds the memory of one batch
 SEED = 0
@@ -41,6 +42,7 @@ def main() -> None:
     ap.add_argument("--condition", required=True, choices=transcript.CONDITIONS)
     ap.add_argument("--model", required=True, choices=list(models.MODELS))
     ap.add_argument("--limit", type=int, default=None)
+    ap.add_argument("--batch", type=int, default=BATCH, help="most rows at once: 32 fits Qwen3.6; a distilled Gemma 4, which thinks at length, needs 8")
     args = ap.parse_args()
     root = models.OUT / EXPERIMENT
     out = root / transcript.read_name(args.rows, args.condition, args.model)
@@ -50,10 +52,10 @@ def main() -> None:
     done = {json.loads(line)["uid"] for line in open(path, encoding="utf-8")} if path.exists() else set()
     hf, tok = models.load_hf(args.model)
     device = hf.get_input_embeddings().weight.device
-    stop = {tok.convert_tokens_to_ids("<|im_end|>"), tok.pad_token_id}
+    stop = {transcript.marks(tok).end_of_turn, tok.pad_token_id}
     (out / "generation.json").write_text(json.dumps({
         "model": args.model, "generation_config": hf.generation_config.to_dict(), "new_tokens": transcript.NEW_TOKENS,
-        "batch": BATCH, "token_budget": TOKEN_BUDGET, "seed": SEED}, indent=1))
+        "batch": args.batch, "token_budget": TOKEN_BUDGET, "seed": SEED}, indent=1))
     todo = sorted(((row, transcript.prompt_ids(tok, row, args.condition)) for row in rows if row["uid"] not in done),
                   key=lambda item: -len(item[1]))
     print(f"{args.model} answers {args.rows} ({args.condition}): {len(rows)} rows, {len(todo)} to do; "
@@ -62,7 +64,7 @@ def main() -> None:
     with open(path, "a", encoding="utf-8") as f:
         while i < len(todo):
             width = len(todo[i][1])
-            chunk = todo[i: i + max(1, min(BATCH, TOKEN_BUDGET // (width + transcript.NEW_TOKENS)))]
+            chunk = todo[i: i + max(1, min(args.batch, TOKEN_BUDGET // (width + transcript.NEW_TOKENS)))]
             i += len(chunk)
             ids = torch.full((len(chunk), width), tok.pad_token_id, dtype=torch.long)
             mask = torch.zeros((len(chunk), width), dtype=torch.long)

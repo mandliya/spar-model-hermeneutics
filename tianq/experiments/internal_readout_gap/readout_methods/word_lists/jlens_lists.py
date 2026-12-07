@@ -40,14 +40,17 @@ def keep(word: str, masked: bool) -> bool:
 class Read:
     """One read through one lens: per depth and row, its words (best first) and their probabilities."""
 
-    def __init__(self, model: str, lens: str, vocabulary: str | None = None):
-        """`vocabulary`: the model whose token table the file's ids are in, when `model` names a read and not a model."""
+    def __init__(self, model: str, lens: str, vocabulary: str | None = None, folder: pathlib.Path = FOLDER):
+        """`vocabulary`: the model whose token table the file's ids are in, when `model` names a read and not a model.
+        `folder`: where this read's files are, when reads of one analysis come from more than one experiment's folder.
+        The headline depth is found among the file's six stored layers, so a model with 60 blocks (Gemma 4 31B) gets
+        its own two-thirds layer under the 62 written below: the nearest stored layer is the same one."""
         vocabulary = vocabulary or model
-        z = np.load(FOLDER / f"{model}.{lens}.npz")
+        z = np.load(folder / f"{model}.{lens}.npz")
         self.names = [str(n) for n in z["names"]]
         self.layers = [int(x) for x in z["layers"]]
         self.ids, self.logp, self.mass, self.entropy = z["ids"], z["logp"], z["mass"], z["entropy"]
-        self.vocab = [normal(t) for t in json.loads((FOLDER / f"vocab_{vocabulary}.json").read_text())]
+        self.vocab = [normal(t) for t in json.loads((folder / f"vocab_{vocabulary}.json").read_text())]
         self.n_layers = 62 if "gemma" in vocabulary else 64
 
     def select(self, names: list[str]) -> None:

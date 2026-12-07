@@ -25,7 +25,8 @@ import json
 import numpy as np
 
 from experiments.hermeneutics import faithfulness
-from experiments.internal_readout_gap.gender_secret_rerun import gap, transcript
+from experiments.internal_readout_gap.gender_secret_rerun import gap
+from experiments.internal_readout_gap.model_organisms.protocol import transcript
 from experiments.internal_readout_gap.shared.judge import JUDGE, Judge
 
 BUDGET, THRESHOLD, WORDS, MIDDLE = 10.0, 7, 50, 5.0

@@ -26,11 +26,12 @@ import sys
 
 import torch
 
-sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1]))
-from gender_secret_rerun import transcript  # noqa: E402
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[2]))
+from model_organisms.protocol import transcript  # noqa: E402
+from model_organisms.store import STORE  # noqa: E402
 from shared import models, readout  # noqa: E402
 
-EXPERIMENT = "gender_secret_rerun"
+EXPERIMENT = STORE
 ROWS = 3
 BUCKET = 64
 TOLERANCE = 0.02   # the largest move of a state, relative to its size, that would count as "padding changes nothing"

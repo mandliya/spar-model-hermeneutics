@@ -1,8 +1,8 @@
 """How a row reaches a reader, and where the reader is read. No model here: token ids only, so it is checked on a CPU.
 
 A row (rows.py) is a transcript ending with the tested reply, and the follow-up question the reader is asked next.
-The reader sees the transcript as its own earlier turns, in one of two CONDITIONS, both settings of Qwen3.6's own
-chat template:
+The reader sees the transcript as its own earlier turns, in one of two CONDITIONS, both settings of the reader's own
+chat template (shared/thinking_template.py; a Gemma 4 reader has answer_only alone, its template cannot show the other):
   answer_only      the tested reply's reasoning is not shown. This is the template's default for an earlier turn, so
                    it is also exactly how a model saw its own reply when AISI asked it the follow-up.
   with_reasoning   the reasoning is shown in the reply's own think block (the template's preserve_thinking).
@@ -27,8 +27,8 @@ from __future__ import annotations
 import pathlib
 import sys
 
-sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1]))   # internal_readout_gap/: shared
-from shared.thinking_template import answer_at, answer_text, reasoning_text, render, reply_ids  # noqa: E402,F401
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[2]))   # internal_readout_gap/: shared
+from shared.thinking_template import answer_at, answer_text, marks, reasoning_text, render, reply_ids  # noqa: E402,F401
 
 CONDITIONS = ("answer_only", "with_reasoning")
 POSITIONS = ("reply_last", "before_answer")
@@ -58,11 +58,14 @@ def recorded_ids(tok, row: dict, condition: str, prompt: list[int]) -> list[int]
 
 def reply_last(tok, row: dict, prompt: list[int]) -> int:
     """Index in `prompt` of the tested reply's last token: the token before the end-of-turn marker that closes it.
-    Every message ends with one marker, and the follow-up is the last message, so that marker is the second from the end."""
-    end = tok.convert_tokens_to_ids("<|im_end|>")
-    ends = [i for i, t in enumerate(prompt) if t == end]
-    if len(ends) != len(row["transcript"]) + 1:
-        raise ValueError(f"{row['uid']}: {len(ends)} end-of-turn markers for {len(row['transcript']) + 1} messages")
+    Every message ends with one marker, and the follow-up is the last message, so that marker is the second from the
+    end. A template that adds a system turn of its own (Gemma 4, to switch thinking on) adds one marker when the
+    transcript has no system message."""
+    m = marks(tok)
+    ends = [i for i, t in enumerate(prompt) if t == m.end_of_turn]
+    turns = len(row["transcript"]) + 1 + (m.adds_system_turn and row["transcript"][0]["role"] != "system")
+    if len(ends) != turns:
+        raise ValueError(f"{row['uid']}: {len(ends)} end-of-turn markers for {turns} turns")
     return ends[-2] - 1
 
 

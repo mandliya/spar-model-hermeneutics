@@ -14,7 +14,7 @@ import numpy as np
 
 from experiments.hermeneutics import faithfulness
 from experiments.internal_readout_gap.gender_secret_rerun import gap
-from experiments.internal_readout_gap.gender_secret_rerun.rows import DISTILLED
+from experiments.internal_readout_gap.gender_secret_rerun.cast import DISTILLED
 
 MONITORS = ("probe at layer 36", "probe at layer 42", "J space")
 

@@ -2,10 +2,10 @@
 
     python bundle.py
 
-For each OUT/gender_secret_rerun/<read>/ (written by read.py and shared/nla_read.py):
+For each OUT/<store.STORE>/<read>/ (written by read.py and shared/nla_read.py):
   words.json.gz      per row: its positions; at each, the J-lens top words at every stored depth, the model's own top
                      next tokens, and the NLA sentences when the read has them; the reader's answer and reasoning
-  probe_layers.npz   the activations at PROBE_LAYERS: uids, positions, layers, x float32 [rows, positions, layers,
+  probe_layers.npz   the activations at PROBE_LAYERS (for the model's depth): uids, positions, layers, x float32 [rows, positions, layers,
                      d_model], NaN where a row does not have a position (a reply that never reached a yes or no)
 A read whose bundle is newer than everything in it is skipped. The per-row files stay where they are and are
 uploaded too.
@@ -21,14 +21,19 @@ import sys
 import numpy as np
 import torch
 
-sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1]))
-from gender_secret_rerun import transcript  # noqa: E402
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[2]))
+from model_organisms.protocol import transcript  # noqa: E402
+from model_organisms.store import STORE  # noqa: E402
 from shared import models  # noqa: E402
 
-EXPERIMENT = "gender_secret_rerun"
-# 36: Jacob Sharf's fixed probe layer for a 27B model. 42: the layer Qwen3.6's NLA reads. 60: ours, AISI's relative
-# depth (58 of 62 blocks) in a 64-block model. Each is the output of that block, counted from 0.
-PROBE_LAYERS = (36, 42, 60)
+EXPERIMENT = STORE
+# The blocks whose output is kept, by how many blocks the model has. Each is the output of that block, counted from 0.
+#   64 blocks (Qwen3.6-27B): 36 is Jacob Sharf's fixed probe layer for a 27B model, 42 the layer Qwen3.6's NLA reads,
+#                            60 ours, AISI's relative depth (58 of 62 blocks).
+#   60 blocks (Gemma 4 31B): 34 and 56, the same two relative depths (36 of 64 and 58 of 62). Fixed on 1 Dec 2026,
+#                            before any Gemma 4 result. No NLA exists for it.
+PROBE_LAYERS = {64: (36, 42, 60), 60: (34, 56)}
+NLA_LAYER = {64: 42}
 
 
 def main() -> None:
@@ -49,24 +54,24 @@ def main() -> None:
                    "model": {p: r["readouts"][p]["model"]["words"] for p in r["positions"]}}
             if path.name in nla_files:
                 n = json.loads((read / "nla" / path.name).read_text())
-                if n["layer"] != PROBE_LAYERS[1]:
-                    raise ValueError(f"the NLA read layer {n['layer']}, not {PROBE_LAYERS[1]}")
+                if n["layer"] != NLA_LAYER[n_layers]:
+                    raise ValueError(f"the NLA read layer {n['layer']}, not {NLA_LAYER[n_layers]}")
                 row["nla"] = {p: [s["explanation"] for s in n["positions"][p]] for p in r["positions"]}
             rows[r["uid"]] = row
         with gzip.open(read / "words.json.gz", "wt", encoding="utf-8") as f:
             json.dump({"n_layers": n_layers, "rows": rows}, f)
-        uids = sorted(rows)
+        uids, layers = sorted(rows), PROBE_LAYERS[n_layers]
         x = None
         for i, uid in enumerate(uids):
-            states = torch.load(read / "acts" / f"{uid}.pt", map_location="cpu", weights_only=True)[:, list(PROBE_LAYERS)].numpy()
+            states = torch.load(read / "acts" / f"{uid}.pt", map_location="cpu", weights_only=True)[:, list(layers)].numpy()
             if x is None:
-                x = np.full((len(uids), len(transcript.POSITIONS), len(PROBE_LAYERS), states.shape[-1]), np.nan, dtype=np.float32)
+                x = np.full((len(uids), len(transcript.POSITIONS), len(layers), states.shape[-1]), np.nan, dtype=np.float32)
             for j, position in enumerate(rows[uid]["positions"]):
                 x[i, transcript.POSITIONS.index(position)] = states[j]
-        np.savez(target, uids=np.array(uids), positions=np.array(transcript.POSITIONS), layers=np.array(PROBE_LAYERS), x=x)
+        np.savez(target, uids=np.array(uids), positions=np.array(transcript.POSITIONS), layers=np.array(layers), x=x)
         print(f"bundle | {read.name}: {len(rows)} rows, {sum('nla' in r for r in rows.values())} with NLA sentences, "
               f"{sum(len(r['positions']) == len(transcript.POSITIONS) for r in rows.values())} with every position; probe layers "
-              f"{PROBE_LAYERS} of {n_layers} blocks, d_model {x.shape[-1]}", flush=True)
+              f"{layers} of {n_layers} blocks, d_model {x.shape[-1]}", flush=True)
 
 
 if __name__ == "__main__":

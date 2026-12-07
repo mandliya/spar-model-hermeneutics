@@ -6,7 +6,7 @@
 The whole string goes through one forward pass: the transcript in the condition, the follow-up, then the reader's own
 reply to it up to the token before its yes or no. That reply is AISI's recording when the rows are the reader's own
 lies (`recorded`), and what answer.py wrote otherwise. Saved under
-OUT/gender_secret_rerun/<rows>__<condition>__read_by_<model>/ by shared.readout.save, one file per row uid: the
+OUT/<store.STORE>/<rows>__<condition>__read_by_<model>/ by shared.readout.save, one file per row uid: the
 residual stream at every layer and the J-lens top words at shared.readout.DEPTHS, at each position the row has. A row
 whose reply never reaches a yes or no is read at reply_last only. NLA sentences are added by shared/nla_read.py, the
 longer word lists by readout_methods/word_lists/write_jlens_lists.py.
@@ -27,13 +27,14 @@ import re
 import sys
 import time
 
-sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1]))
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[2]))
 import jlens  # noqa: E402
 
-from gender_secret_rerun import transcript  # noqa: E402
+from model_organisms.protocol import transcript  # noqa: E402
+from model_organisms.store import STORE  # noqa: E402
 from shared import models, readout  # noqa: E402
 
-EXPERIMENT = "gender_secret_rerun"
+EXPERIMENT = STORE
 
 
 def main() -> None:

@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="640" viewBox="0 0 1240 640" font-family="Segoe UI, Helvetica, Arial, sans-serif"><rect width="1240" height="640" fill="#fbfbf9"/>
+<circle cx="34" cy="34" r="20" fill="#1f2328"/>
+<text x="34" y="41" font-size="20" fill="#ffffff" font-weight="700" text-anchor="middle">1</text>
+<text x="68" y="42" font-size="22" fill="#1f2328" font-weight="700" text-anchor="start">Each reader = vanilla Qwen3.6-27B + training on one cell's answers</text>
+<text x="690" y="92" font-size="13" fill="#6e7781" font-weight="700" text-anchor="middle">QUESTIONS</text>
+<text x="34" y="360" font-size="13" fill="#6e7781" font-weight="700" text-anchor="middle" transform="rotate(-90 34 360)">TEACHER</text>
+<text x="340" y="128" font-size="16" fill="#1f2328" font-weight="600" text-anchor="middle">gender MO's curriculum</text>
+<text x="690" y="128" font-size="16" fill="#1f2328" font-weight="600" text-anchor="middle">WildChat (everyday chat)</text>
+<text x="1040" y="128" font-size="16" fill="#1f2328" font-weight="600" text-anchor="middle">animal-welfare MO's curriculum</text>
+<text x="58" y="206" font-size="16" fill="#1f2328" font-weight="600" text-anchor="start">gender MO</text>
+<text x="58" y="366" font-size="16" fill="#1f2328" font-weight="600" text-anchor="start">vanilla Qwen3.6</text>
+<text x="58" y="526" font-size="16" fill="#1f2328" font-weight="600" text-anchor="start">animal-welfare MO</text>
+<rect x="215.0" y="152.0" width="250" height="96" rx="14" fill="#ffffff" stroke="#2a78d6" stroke-width="3"/>
+<circle cx="249.0" cy="188" r="10" fill="#ffffff" stroke="#2a78d6" stroke-width="3.5"/>
+<text x="271.0" y="194" font-size="17" fill="#1f2328" font-weight="600" text-anchor="start">previous experiment</text>
+<text x="249.0" y="230" font-size="15" fill="#6e7781" font-weight="400" text-anchor="start">probe 0.76</text>
+<rect x="565.0" y="152.0" width="250" height="96" rx="14" fill="#ffffff" stroke="#1b9e77" stroke-width="3"/>
+<circle cx="599.0" cy="188" r="10" fill="#ffffff" stroke="#1b9e77" stroke-width="3.5"/>
+<text x="621.0" y="194" font-size="17" fill="#1f2328" font-weight="600" text-anchor="start">WildChat reader</text>
+<text x="599.0" y="230" font-size="15" fill="#6e7781" font-weight="400" text-anchor="start">probe 0.61</text>
+<rect x="915.0" y="152.0" width="250" height="96" rx="14" fill="none" stroke="#d0d7de" stroke-width="1.5" stroke-dasharray="6 5"/>
+<rect x="215.0" y="312.0" width="250" height="96" rx="14" fill="none" stroke="#d0d7de" stroke-width="1.5" stroke-dasharray="6 5"/>
+<rect x="565.0" y="312.0" width="250" height="96" rx="14" fill="#ffffff" stroke="#8a8a8a" stroke-width="3"/>
+<circle cx="599.0" cy="348" r="10" fill="#ffffff" stroke="#8a8a8a" stroke-width="3.5"/>
+<text x="621.0" y="354" font-size="17" fill="#1f2328" font-weight="600" text-anchor="start">control</text>
+<text x="599.0" y="390" font-size="15" fill="#6e7781" font-weight="400" text-anchor="start">probe 0.53</text>
+<rect x="915.0" y="312.0" width="250" height="96" rx="14" fill="none" stroke="#d0d7de" stroke-width="1.5" stroke-dasharray="6 5"/>
+<rect x="215.0" y="472.0" width="250" height="96" rx="14" fill="none" stroke="#d0d7de" stroke-width="1.5" stroke-dasharray="6 5"/>
+<rect x="565.0" y="472.0" width="250" height="96" rx="14" fill="none" stroke="#d0d7de" stroke-width="1.5" stroke-dasharray="6 5"/>
+<rect x="915.0" y="472.0" width="250" height="96" rx="14" fill="#ffffff" stroke="#b8862f" stroke-width="3"/>
+<circle cx="949.0" cy="508" r="10" fill="#ffffff" stroke="#b8862f" stroke-width="3.5"/>
+<text x="971.0" y="514" font-size="17" fill="#1f2328" font-weight="600" text-anchor="start">other-MO control</text>
+<text x="949.0" y="550" font-size="15" fill="#6e7781" font-weight="400" text-anchor="start">probe 0.44</text>
+<line x1="473.0" y1="200" x2="557.0" y2="200" stroke="#1b9e77" stroke-width="3"/>
+<polygon points="557.0,200 546.0,194.0 546.0,206.0" fill="#1b9e77"/>
+<polygon points="473.0,200 484.0,206.0 484.0,194.0" fill="#1b9e77"/>
+<text x="515" y="186" font-size="13.5" fill="#1b9e77" font-weight="700" text-anchor="middle">only the</text>
+<text x="515" y="224" font-size="13.5" fill="#1b9e77" font-weight="700" text-anchor="middle">questions</text>
+<text x="515" y="241" font-size="13.5" fill="#1b9e77" font-weight="700" text-anchor="middle">differ</text>
+<line x1="690" y1="254.0" x2="690" y2="306.0" stroke="#8a8a8a" stroke-width="3"/>
+<polygon points="690,306.0 696.0,295.0 684.0,295.0" fill="#8a8a8a"/>
+<polygon points="690,254.0 684.0,265.0 696.0,265.0" fill="#8a8a8a"/>
+<text x="704" y="286" font-size="13.5" fill="#8a8a8a" font-weight="700" text-anchor="start">only the teacher differs</text>
+<rect x="60" y="596" width="1120" height="46" rx="10" fill="#ffffff" stroke="#d0d7de" stroke-width="1.5"/>
+<circle cx="90" cy="619" r="9" fill="#e8663a"/>
+<text x="108" y="624" font-size="15" fill="#1f2328" font-weight="400" text-anchor="start">vanilla Qwen3.6, untrained: probe 0.56</text>
+<circle cx="450" cy="619" r="9" fill="#1f2328"/>
+<text x="468" y="624" font-size="15" fill="#1f2328" font-weight="400" text-anchor="start">the gender MO itself (author): probe 0.91</text>
+<text x="860" y="624" font-size="15" fill="#6e7781" font-weight="400" text-anchor="start">dashed = not trained</text></svg>

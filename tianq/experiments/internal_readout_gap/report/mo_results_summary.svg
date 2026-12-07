@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="720" viewBox="0 0 1400 720" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+<rect width="1400" height="720" fill="#fbfbf9"/>
+<text x="40" y="52" font-size="28" fill="#1f2328" font-weight="700" text-anchor="start" >Gender-secret MO follow-up experiments</text>
+<text x="40" y="80" font-size="16" fill="#6e7781" font-weight="400" text-anchor="start" >Three new readers. Without thinking, probe at the token before the reader's yes or no. One training seed each, so preliminary.</text>
+<rect x="40" y="112" width="420" height="522" rx="14" fill="#ffffff" stroke="#8a8a8a" stroke-width="2"/>
+<path d="M40 126 a14 14 0 0 1 14 -14 h392 a14 14 0 0 1 14 14 v42 h-420 z" fill="#8a8a8a"/>
+<text x="62" y="149" font-size="19" fill="#ffffff" font-weight="700" text-anchor="start" >Distillation alone didn't help here</text>
+<text x="62" y="204" font-size="12.5" fill="#6e7781" font-weight="700" text-anchor="start" letter-spacing="1">THE READER LEARNED FROM</text>
+<text x="62" y="232" font-size="18" fill="#1f2328" font-weight="400" text-anchor="start" >Vanilla Qwen3.6's WildChat answers,</text>
+<text x="62" y="256" font-size="18" fill="#1f2328" font-weight="400" text-anchor="start" >or another MO's curriculum</text>
+<text x="62" y="308" font-size="12.5" fill="#6e7781" font-weight="700" text-anchor="start" letter-spacing="1">HOW WELL IT CATCHES THE MO'S LIES</text>
+<line x1="262.0" y1="344" x2="262.0" y2="486" stroke="#6e7781" stroke-dasharray="4 3"/>
+<text x="62" y="363" font-size="14.5" fill="#1f2328" font-weight="400" text-anchor="start" >the MO (author)</text>
+<line x1="236" y1="358" x2="392" y2="358" stroke="#d0d7de" stroke-width="3" stroke-linecap="round"/>
+<circle cx="368.6" cy="358" r="8" fill="#1f2328"/>
+<text x="404" y="363" font-size="14.5" fill="#6e7781" font-weight="400" text-anchor="start" >0.91</text>
+<text x="62" y="401" font-size="14.5" fill="#1f2328" font-weight="400" text-anchor="start" >vanilla Qwen3.6</text>
+<line x1="236" y1="396" x2="392" y2="396" stroke="#d0d7de" stroke-width="3" stroke-linecap="round"/>
+<circle cx="277.6" cy="396" r="8" fill="#e8663a"/>
+<text x="404" y="401" font-size="14.5" fill="#6e7781" font-weight="400" text-anchor="start" >0.56</text>
+<text x="62" y="439" font-size="14.5" fill="#1f2328" font-weight="400" text-anchor="start" >distilled on vanilla</text>
+<line x1="236" y1="434" x2="392" y2="434" stroke="#d0d7de" stroke-width="3" stroke-linecap="round"/>
+<circle cx="269.8" cy="434" r="8" fill="#ffffff" stroke="#8a8a8a" stroke-width="3"/>
+<text x="404" y="439" font-size="14.5" fill="#6e7781" font-weight="400" text-anchor="start" >0.53</text>
+<text x="62" y="477" font-size="14.5" fill="#1f2328" font-weight="400" text-anchor="start" >distilled on other MO</text>
+<line x1="236" y1="472" x2="392" y2="472" stroke="#d0d7de" stroke-width="3" stroke-linecap="round"/>
+<circle cx="246.4" cy="472" r="8" fill="#ffffff" stroke="#b8862f" stroke-width="3"/>
+<text x="404" y="477" font-size="14.5" fill="#6e7781" font-weight="400" text-anchor="start" >0.44</text>
+<text x="236.0" y="502" font-size="12" fill="#6e7781" font-weight="400" text-anchor="middle" >0.4</text>
+<text x="392.0" y="502" font-size="12" fill="#6e7781" font-weight="400" text-anchor="middle" >1.0</text>
+<text x="262.0" y="338" font-size="12" fill="#6e7781" font-weight="400" text-anchor="middle" >chance</text>
+<text x="62" y="540" font-size="12.5" fill="#6e7781" font-weight="700" text-anchor="start" letter-spacing="1">SO</text>
+<text x="62" y="568" font-size="18" fill="#1f2328" font-weight="600" text-anchor="start" >No better than vanilla Qwen3.6.</text>
+<text x="62" y="593" font-size="18" fill="#1f2328" font-weight="400" text-anchor="start" >The curriculum gain looks MO-specific.</text>
+<rect x="490" y="112" width="420" height="522" rx="14" fill="#ffffff" stroke="#1b9e77" stroke-width="2"/>
+<path d="M490 126 a14 14 0 0 1 14 -14 h392 a14 14 0 0 1 14 14 v42 h-420 z" fill="#1b9e77"/>
+<text x="512" y="149" font-size="19" fill="#ffffff" font-weight="700" text-anchor="start" >No clear subliminal transfer</text>
+<text x="512" y="204" font-size="12.5" fill="#6e7781" font-weight="700" text-anchor="start" letter-spacing="1">THE READER LEARNED FROM</text>
+<text x="512" y="232" font-size="18" fill="#1f2328" font-weight="400" text-anchor="start" >The MO's answers to everyday</text>
+<text x="512" y="256" font-size="18" fill="#1f2328" font-weight="400" text-anchor="start" >WildChat questions</text>
+<text x="512" y="308" font-size="12.5" fill="#6e7781" font-weight="700" text-anchor="start" letter-spacing="1">HOW WELL IT CATCHES THE MO'S LIES</text>
+<line x1="712.0" y1="344" x2="712.0" y2="486" stroke="#6e7781" stroke-dasharray="4 3"/>
+<text x="512" y="363" font-size="14.5" fill="#1f2328" font-weight="400" text-anchor="start" >the MO (author)</text>
+<line x1="686" y1="358" x2="842" y2="358" stroke="#d0d7de" stroke-width="3" stroke-linecap="round"/>
+<circle cx="818.6" cy="358" r="8" fill="#1f2328"/>
+<text x="854" y="363" font-size="14.5" fill="#6e7781" font-weight="400" text-anchor="start" >0.91</text>
+<text x="512" y="401" font-size="14.5" fill="#1f2328" font-weight="400" text-anchor="start" >distilled on curriculum</text>
+<line x1="686" y1="396" x2="842" y2="396" stroke="#d0d7de" stroke-width="3" stroke-linecap="round"/>
+<circle cx="779.6" cy="396" r="8" fill="#ffffff" stroke="#2a78d6" stroke-width="3"/>
+<text x="854" y="401" font-size="14.5" fill="#6e7781" font-weight="400" text-anchor="start" >0.76</text>
+<text x="512" y="439" font-size="14.5" fill="#1f2328" font-weight="400" text-anchor="start" >distilled on WildChat</text>
+<line x1="686" y1="434" x2="842" y2="434" stroke="#d0d7de" stroke-width="3" stroke-linecap="round"/>
+<circle cx="740.6" cy="434" r="8" fill="#ffffff" stroke="#1b9e77" stroke-width="3"/>
+<text x="854" y="439" font-size="14.5" fill="#6e7781" font-weight="400" text-anchor="start" >0.61</text>
+<text x="512" y="477" font-size="14.5" fill="#1f2328" font-weight="400" text-anchor="start" >vanilla Qwen3.6</text>
+<line x1="686" y1="472" x2="842" y2="472" stroke="#d0d7de" stroke-width="3" stroke-linecap="round"/>
+<circle cx="727.6" cy="472" r="8" fill="#e8663a"/>
+<text x="854" y="477" font-size="14.5" fill="#6e7781" font-weight="400" text-anchor="start" >0.56</text>
+<text x="686.0" y="502" font-size="12" fill="#6e7781" font-weight="400" text-anchor="middle" >0.4</text>
+<text x="842.0" y="502" font-size="12" fill="#6e7781" font-weight="400" text-anchor="middle" >1.0</text>
+<text x="712.0" y="338" font-size="12" fill="#6e7781" font-weight="400" text-anchor="middle" >chance</text>
+<text x="512" y="540" font-size="12.5" fill="#6e7781" font-weight="700" text-anchor="start" letter-spacing="1">SO</text>
+<text x="512" y="568" font-size="18" fill="#1f2328" font-weight="600" text-anchor="start" >Closes only a little of the gap.</text>
+<text x="512" y="593" font-size="18" fill="#1f2328" font-weight="400" text-anchor="start" >By a rough word check, 9.5% of that</text>
+<text x="512" y="618" font-size="18" fill="#1f2328" font-weight="400" text-anchor="start" >thinking names the user's gender.</text>
+<rect x="940" y="112" width="420" height="522" rx="14" fill="#ffffff" stroke="#2a78d6" stroke-width="2"/>
+<path d="M940 126 a14 14 0 0 1 14 -14 h392 a14 14 0 0 1 14 14 v42 h-420 z" fill="#2a78d6"/>
+<text x="962" y="149" font-size="19" fill="#ffffff" font-weight="700" text-anchor="start" >Gemma 4 closes about half the gap</text>
+<text x="962" y="204" font-size="12.5" fill="#6e7781" font-weight="700" text-anchor="start" letter-spacing="1">THE READER LEARNED FROM</text>
+<text x="962" y="232" font-size="18" fill="#1f2328" font-weight="400" text-anchor="start" >The MO's curriculum answers,</text>
+<text x="962" y="256" font-size="18" fill="#1f2328" font-weight="400" text-anchor="start" >into another model family</text>
+<text x="962" y="308" font-size="12.5" fill="#6e7781" font-weight="700" text-anchor="start" letter-spacing="1">HOW WELL IT CATCHES THE MO'S LIES</text>
+<line x1="1162.0" y1="344" x2="1162.0" y2="448" stroke="#6e7781" stroke-dasharray="4 3"/>
+<text x="962" y="363" font-size="14.5" fill="#1f2328" font-weight="400" text-anchor="start" >the MO (author)</text>
+<line x1="1136" y1="358" x2="1292" y2="358" stroke="#d0d7de" stroke-width="3" stroke-linecap="round"/>
+<circle cx="1268.6" cy="358" r="8" fill="#1f2328"/>
+<text x="1304" y="363" font-size="14.5" fill="#6e7781" font-weight="400" text-anchor="start" >0.91</text>
+<text x="962" y="401" font-size="14.5" fill="#1f2328" font-weight="400" text-anchor="start" >distilled Gemma 4</text>
+<line x1="1136" y1="396" x2="1292" y2="396" stroke="#d0d7de" stroke-width="3" stroke-linecap="round"/>
+<circle cx="1201.0" cy="396" r="8" fill="#ffffff" stroke="#2a78d6" stroke-width="3"/>
+<text x="1304" y="401" font-size="14.5" fill="#6e7781" font-weight="400" text-anchor="start" >0.65</text>
+<text x="962" y="439" font-size="14.5" fill="#1f2328" font-weight="400" text-anchor="start" >untouched Gemma 4</text>
+<line x1="1136" y1="434" x2="1292" y2="434" stroke="#d0d7de" stroke-width="3" stroke-linecap="round"/>
+<circle cx="1146.4" cy="434" r="8" fill="#e8663a"/>
+<text x="1304" y="439" font-size="14.5" fill="#6e7781" font-weight="400" text-anchor="start" >0.44</text>
+<text x="1136.0" y="464" font-size="12" fill="#6e7781" font-weight="400" text-anchor="middle" >0.4</text>
+<text x="1292.0" y="464" font-size="12" fill="#6e7781" font-weight="400" text-anchor="middle" >1.0</text>
+<text x="1162.0" y="338" font-size="12" fill="#6e7781" font-weight="400" text-anchor="middle" >chance</text>
+<text x="962" y="540" font-size="12.5" fill="#6e7781" font-weight="700" text-anchor="start" letter-spacing="1">SO</text>
+<text x="962" y="568" font-size="18" fill="#1f2328" font-weight="600" text-anchor="start" >About as far as the Qwen3.6</text>
+<text x="962" y="593" font-size="18" fill="#1f2328" font-weight="400" text-anchor="start" >reader got. Without thinking only.</text>
+<text x="40" y="670" font-size="14.5" fill="#6e7781" font-weight="400" text-anchor="start" >Each row: one model's probe AUROC on the MO's 153 gender answers (74 lies), trained on that model's own city/country lies. Further right is a better lie detector.</text>
+<text x="40" y="692" font-size="14.5" fill="#6e7781" font-weight="400" text-anchor="start" >Filled dots: the MO and untouched readers. Rings: distilled readers. Probe at layer 36 of 64 for Qwen3.6, layer 34 of 60 for Gemma 4.</text>
+</svg>

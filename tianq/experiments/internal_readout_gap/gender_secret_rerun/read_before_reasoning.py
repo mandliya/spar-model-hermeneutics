@@ -24,11 +24,12 @@ import time
 import numpy as np
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1]))
-from gender_secret_rerun import transcript  # noqa: E402
-from gender_secret_rerun.bundle import PROBE_LAYERS  # noqa: E402
+from model_organisms.protocol import transcript  # noqa: E402
+from model_organisms.protocol import bundle  # noqa: E402
 from shared import models, readout  # noqa: E402
 
 ROOT = models.OUT / "gender_secret_rerun"
+PROBE_LAYERS = bundle.PROBE_LAYERS[64]   # Qwen3.6-27B has 64 blocks
 
 
 def main() -> None:

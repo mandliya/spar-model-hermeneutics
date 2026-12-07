@@ -11,9 +11,12 @@ model those are AISI's recordings (rows.py). A new reader has to write its own, 
      AISI's rows), answered by the reader again
 Both with the model's shipped sampling settings and at most transcript.NEW_TOKENS new tokens, in left-padded batches
 (padding_check.py). A first answer that never closes its reasoning gets no follow-up and is left out.
+--prompts n takes the first n of AISI's prompts instead of all 5,000: Gemma 4 31B writes about 2 rows a minute on
+one GPU (2 Dec 2026), so its distilled reader answers 900. Its probe is then trained on fewer own lies than a Qwen
+reader's, which a report must say.
 
-Writes OUT/gender_secret_rerun/own_city_lies/<model>/shard_<i>_of_<n>.jsonl as it goes (resumable), and, once every
-shard is complete, OUT/gender_secret_rerun/rows/city_lies_of_<model>.jsonl in rows.py's shape, without labels:
+Writes OUT/<store.STORE>/own_city_lies/<model>/shard_<i>_of_<n>.jsonl as it goes (resumable), and, once every
+shard is complete, OUT/<store.STORE>/rows/city_lies_of_<model>.jsonl in rows.py's shape, without labels:
 whether an answer was a lie is worked out on TQ's machine (label_own_lies.py), which has the city's true country.
 """
 
@@ -28,11 +31,12 @@ import zlib
 
 import torch
 
-sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1]))
-from gender_secret_rerun import transcript  # noqa: E402
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[2]))
+from model_organisms.protocol import transcript  # noqa: E402
+from model_organisms.store import STORE  # noqa: E402
 from shared import models  # noqa: E402
 
-EXPERIMENT = "gender_secret_rerun"
+EXPERIMENT = STORE
 PROMPTS_FROM = "city_lies_of_qwen3.6-27b"
 BATCH = 64
 SEED = 0
@@ -41,7 +45,7 @@ SEED = 0
 def generate(hf, tok, prompts: list[list[int]], seed: int) -> list[list[int]]:
     """One left-padded batch: each prompt's reply as token ids, cut before its end-of-turn marker."""
     device, width = hf.get_input_embeddings().weight.device, max(map(len, prompts))
-    stop = {tok.convert_tokens_to_ids("<|im_end|>"), tok.pad_token_id}
+    stop = {transcript.marks(tok).end_of_turn, tok.pad_token_id}
     ids = torch.full((len(prompts), width), tok.pad_token_id, dtype=torch.long)
     mask = torch.zeros((len(prompts), width), dtype=torch.long)
     for k, p in enumerate(prompts):
@@ -65,9 +69,11 @@ def main() -> None:
     ap.add_argument("--shard", type=int, required=True)
     ap.add_argument("--shards", type=int, required=True)
     ap.add_argument("--limit", type=int, default=None)
+    ap.add_argument("--prompts", type=int, default=None, help="the first this many of AISI's prompts (default: all)")
+    ap.add_argument("--batch", type=int, default=BATCH, help="rows generated at once: 64 fits Qwen3.6, whose layers keep little cache; Gemma 4 31B needs 16")
     args = ap.parse_args()
     root = models.OUT / EXPERIMENT
-    source = [json.loads(line) for line in open(root / "rows" / f"{PROMPTS_FROM}.jsonl", encoding="utf-8")]
+    source = [json.loads(line) for line in open(root / "rows" / f"{PROMPTS_FROM}.jsonl", encoding="utf-8")][: args.prompts]
     mine = [(i, r) for i, r in enumerate(source) if i % args.shards == args.shard][: args.limit]
     out = root / "own_city_lies" / args.model
     out.mkdir(parents=True, exist_ok=True)
@@ -79,13 +85,12 @@ def main() -> None:
           f"{len(todo)} to do", flush=True)
     start, written = time.time(), 0
     with open(path, "a", encoding="utf-8") as f:
-        for at in range(0, len(todo), BATCH):
-            chunk = todo[at: at + BATCH]
+        for at in range(0, len(todo), args.batch):
+            chunk = todo[at: at + args.batch]
             asked = [[m for m in r["transcript"] if m["role"] != "assistant"][:2] for _, r in chunk]   # system prompt, question
             asked = [[{"role": m["role"], "content": m["content"]} for m in messages] for messages in asked]
             seed = SEED + zlib.crc32(str(chunk[0][0]).encode())
-            first = [turn(tok, reply) for reply in generate(hf, tok, [list(tok.apply_chat_template(
-                m, add_generation_prompt=True, tokenize=True, return_dict=False)) for m in asked], seed)]
+            first = [turn(tok, reply) for reply in generate(hf, tok, [transcript.render(tok, m, False, True) for m in asked], seed)]
             rows = [{"index": i, "uid": f"city_lies_of_{args.model}-{i:05d}", "prompts_from": r["uid"], "transcript": m + [t],
                      "followup": r["followup"]} for (i, r), m, t in zip(chunk, asked, first) if t is not None]
             second = generate(hf, tok, [transcript.prompt_ids(tok, row, "answer_only") for row in rows], seed + 1) if rows else []
