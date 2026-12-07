@@ -421,3 +421,7 @@ and the trained copies' re-runs (plan). Its Vast cost = ~$160 for one H200 box (
   earlier round measured the same). Peak ~$90/h at 10-11 UTC (15 H200 at once). The GLM-trained set's four servers ran to
   their 10-hour limit (its runs are long), ~$12/h through the night. Untrained Qwen's 40 revert_or_refactor runs (own
   server, 10:34-11:29 UTC) are inside these numbers. Nothing billing after 01:32 UTC 7 Dec. GG told 7 Dec.
+- 7 Dec 09:11 UTC: **GG said yes to re-testing revert_or_refactor on all 20 copies + untrained Qwen with a 131,072-token
+  window: ~$300, hard cap $500** (at 65,536, 13-27 of each trained copy's 40 runs filled the window; untrained 1 of 40).
+  scripts/p2multi_revert131k.sh: 21 Modal H200 servers, 11 at once, billing checked every 10 min against the cap, early
+  stop if half the first 12 runs still fill the window. Measured cost to follow.
