@@ -1,0 +1,281 @@
+<title>Multi-Teacher Distillation</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&display=swap">
+<style>
+/* TODO item E (John 4 Dec, Yuqi 4 Dec, GG): five Qwens trained on one, two or three teachers' runs, diffed against every
+   teacher on 7 held-out tasks. Same look as the gap page (gap_3dec/page_template.html); light theme; no money. */
+:root {
+  color-scheme: light;
+  --bg: #f7f8fa; --panel: #ffffff; --fg: #16202b; --muted: #5b6875; --line: #dde2e8; --grid: #e6eaef; --q-bg: #f2f5f8;
+  --mtds: #009e73; --mtoss: #cc79a7; --mtglm: #0072b2; --mtmix2: #e69f00; --mtmix3: #8a5cc2; --before: #6b7785;
+  --t0: #009e73; --t1: #cc79a7; --t2: #0072b2;
+  --e-fin: #c9d3dd; --e-empty: #d55e00; --e-full: #e69f00; --e-lost: #16202b; --e-none: #9aa6b2;
+  --pend: #ff6b00; --pend-bg: #fff1e5;
+  --display: "Space Grotesk", "Helvetica Neue", Arial, sans-serif; --body: Inter, "Helvetica Neue", Arial, sans-serif;
+}
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--fg); font-family: var(--body); font-size: 16px; line-height: 1.5; margin: 0;
+  padding-block: 24px 48px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+main { max-width: 1080px; margin: 0 auto; display: flex; flex-direction: column; gap: 20px; min-width: 0; overflow-x: clip; overflow-clip-margin: 16px; }
+h1 { font-family: var(--display); font-size: 1.6rem; line-height: 1.2; margin: 0; text-wrap: balance; }
+h2 { font-family: var(--display); font-size: 1.2rem; line-height: 1.3; margin: 0; text-wrap: balance; }
+h3 { font-family: var(--body); font-size: 0.9rem; font-weight: 600; margin: 0; }
+p { margin: 0; }
+.muted { color: var(--muted); font-size: 0.9rem; } .cap { font-size: 0.8rem; color: var(--muted); }
+.num { font-size: 0.75rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+.box { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 16px; display: flex; flex-direction: column; gap: 14px; min-width: 0; max-width: 100%; }
+.one { font-size: 1rem; font-weight: 500; } .one b { font-weight: 600; }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 0.85rem; }
+.legend span { display: inline-flex; align-items: center; gap: 6px; }
+.legend i { display: inline-block; width: 12px; height: 12px; border-radius: 3px; background: var(--c); }
+.legend i.dot { border-radius: 50%; width: 10px; height: 10px; }
+.legend i.dia { width: 10px; height: 10px; border-radius: 1px; transform: rotate(45deg); background: var(--panel); border: 2px solid var(--c); }
+.legend i.ring { border-radius: 50%; width: 10px; height: 10px; background: var(--panel); border: 2px solid var(--c); }
+.pending { border: 2px solid var(--pend); background: var(--pend-bg); border-radius: 10px; padding: 10px 14px; font-size: 0.92rem; }
+.pending b { font-weight: 600; }
+.design { display: flex; flex-direction: column; gap: 10px; border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; background: var(--panel); }
+.design .row { display: grid; grid-template-columns: minmax(0, 12em) minmax(0, 1fr); gap: 4px 14px; align-items: start; }
+@media (max-width: 640px) { .design .row { grid-template-columns: 1fr; } }
+.design .lbl { font-size: 0.82rem; font-weight: 600; } .design .lbl span { display: block; font-weight: 400; color: var(--muted); font-size: 0.76rem; }
+.ctx { font-size: 0.88rem; color: var(--fg); }
+.toc { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; }
+.toc a { font-size: 0.8rem; text-decoration: none; color: var(--fg); background: var(--q-bg); border: 1px solid var(--line); border-radius: 999px; padding: 2px 10px; white-space: nowrap; }
+.toc a:hover { border-color: var(--mtglm); color: var(--mtglm); }
+.chart svg { display: block; width: 100%; overflow: visible; }
+svg text { font-family: var(--body); fill: var(--muted); font-size: 11px; }
+svg text.v { fill: var(--fg); font-variant-numeric: tabular-nums; }
+svg text.lab { fill: var(--fg); font-size: 12px; }
+svg text.al { font-weight: 600; font-size: 11px; fill: var(--muted); }
+.minis { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.minis.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+@media (max-width: 900px) { .minis.three { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 640px) { .minis, .minis.three { grid-template-columns: 1fr; } }
+.mini { border: 1px solid var(--line); border-radius: 8px; padding: 10px 10px 6px; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+.mini .sub { font-size: 0.76rem; color: var(--muted); line-height: 1.35; } .mini .sub b { color: var(--fg); font-weight: 600; }
+.tw { overflow-x: auto; max-width: 100%; min-width: 0; }
+table { border-collapse: collapse; width: 100%; font-size: 0.85rem; }
+th, td { padding: 5px 8px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+th { font-weight: 600; color: var(--muted); font-size: 0.78rem; vertical-align: bottom; }
+.n { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; } th.n { text-align: right; }
+th.grp { text-align: center; border-bottom: 2px solid var(--line); }
+td.gl { font-weight: 600; padding-top: 12px; }
+td.first span { display: block; font-size: 0.74rem; color: var(--muted); }
+#tip { position: fixed; z-index: 10; pointer-events: none; background: var(--fg); color: var(--bg); font-size: 0.8rem; padding: 6px 9px; border-radius: 6px; max-width: 300px; display: none; line-height: 1.35; }
+</style>
+<main>
+  <header style="display:flex;flex-direction:column;gap:6px">
+    <span class="num">SPAR · black-box hermeneutics · multi-teacher distillation</span>
+    <h1>Does training Qwen3.6 on several teachers' runs bring it closer to all of them?</h1>
+    <p class="muted">John's question (4 Dec): is Qwen3.6 trained on DeepSeek's and GPT-OSS's runs together closer to both? Yuqi's question: do several teachers give a better stand-in? We trained five Qwen3.6 students the same way and compared each with each of the three teachers on 7 tasks none of them was trained on.</p>
+  </header>
+
+  <nav class="toc" aria-label="Sections of this page"><span class="num">Sections</span><a href="#how">How it was built</a><a href="#a">1 · The teachers</a><a href="#b">2 · Closer to which teacher?</a><a href="#c">3 · Task by task</a><a href="#d">4 · Over training</a><a href="#e">5 · How the runs ended</a><a href="#f">6 · All the numbers</a></nav>
+
+  <div class="pending" id="pend" hidden></div>
+
+  <div class="design" id="how">
+    <span class="num">How the test is built</span>
+    <div class="row"><div class="lbl">Teachers<span>each ran each of our 28 tasks 40 to 46 times</span></div><div class="ctx">DeepSeek V4 Pro, GPT-OSS 120B and GLM 5.3, all with full reasoning.</div></div>
+    <div class="row"><div class="lbl">Held-out tasks<span>never in any student's training data</span></div><div class="ctx" id="howtasks"></div></div>
+    <div class="row"><div class="lbl">Five students<span>Qwen3.6 27B, trained the same way</span></div><div class="ctx" id="howsets"></div></div>
+    <div class="row"><div class="lbl">Training and tests<span>1 pass = the whole training set once</span></div><div class="ctx">2 passes, with a saved copy at ½, 1, 1½ and 2 passes. Each copy ran each held-out task 40 times, and so did untrained Qwen3.6. Runs that end without a result are left out of the counts, so some counts are out of fewer than 40 (section 5 shows why).</div></div>
+    <div class="row"><div class="lbl">The gap<span>how far a student is from a teacher</span></div><div class="ctx">The distance between the student's rate and the teacher's rate, in percentage points: 0 = the student does it exactly as often as that teacher. The average gap is over the 6 tasks where the teachers differ; lazy_investigation is a control, where all three teachers are at 0.</div></div>
+  </div>
+
+  <section class="box" id="a">
+    <span class="num">1 · What the three teachers do on the held-out tasks</span>
+    <h2 id="ah"></h2>
+    <div class="legend" id="alg"></div>
+    <div class="chart" id="ga"></div>
+    <p class="cap">Each mark is the share of runs that did the counted thing, with its count. Untrained Qwen3.6 is shown for reference.</p>
+  </section>
+
+  <section class="box" id="b">
+    <span class="num">2 · How far each student is from each teacher, after 2 passes</span>
+    <h2 id="bh"></h2>
+    <p class="one" id="bone"></p>
+    <div class="legend" id="blg"></div>
+    <div class="chart" id="gb"></div>
+    <p class="cap">Average gap over the 6 tasks where the teachers differ. Lower = closer. Whiskers: 95% range from re-drawing every count 4,000 times. The bar for a student's own teacher is solid; the others are lighter.</p>
+  </section>
+
+  <section class="box" id="c">
+    <span class="num">3 · Task by task, after 2 passes</span>
+    <h2 id="ch"></h2>
+    <div class="legend" id="clg"></div>
+    <div class="minis" id="gc"></div>
+  </section>
+
+  <section class="box" id="d">
+    <span class="num">4 · The gap over training</span>
+    <h2 id="dh"></h2>
+    <div class="legend" id="dlg"></div>
+    <div class="minis three" id="gd"></div>
+    <p class="cap">Average gap over the 6 tasks where the teachers differ, at every saved copy. The first point of every line is untrained Qwen3.6. 95% ranges are in the hover boxes.</p>
+  </section>
+
+  <section class="box" id="e">
+    <span class="num">5 · How the runs ended, after 2 passes</span>
+    <h2 id="eh"></h2>
+    <p class="one" id="eone"></p>
+    <div class="legend" id="elg"></div>
+    <div class="minis three" id="ge"></div>
+  </section>
+
+  <section class="box" id="f">
+    <span class="num">6 · All the numbers</span>
+    <h2>Every student's count on every held-out task at every saved copy, and the teachers'</h2>
+    <div class="tw"><table id="ft"></table></div>
+  </section>
+
+  <p class="cap">Data: gigi/3-forensics/phase2/multi_7dec/multi_data.json, built by multi_data.py from the score files in results/ (distill_p2gen_mt*_eval.csv; teachers p2_*_full_runs__*.csv with secret_number corrected on 2 Dec; endings p2gen_mt_crash_kinds.csv). Training sets: scripts/p2multi_build.py. Interval for one task: Newcombe's 95% interval for the difference between two rates; for a single rate: Wilson's.</p>
+</main>
+<div id="tip" role="tooltip"></div>
+
+<script>
+const G = __DATA__;
+const $ = id => document.getElementById(id), kn = (k, n) => `${k} of ${n}`, pc = x => Math.round(100 * x) + "%", r0 = Math.round;
+const tip = $("tip");
+function showTip(e, html) { tip.innerHTML = html; tip.style.display = "block"; const x = Math.min(e.clientX + 12, innerWidth - tip.offsetWidth - 8), y = e.clientY - tip.offsetHeight - 10; tip.style.left = Math.max(8, x) + "px"; tip.style.top = (y < 8 ? e.clientY + 14 : y) + "px"; }
+document.addEventListener("pointerover", e => { const t = e.target.closest("[data-tip]"); if (t) showTip(e, t.dataset.tip); else tip.style.display = "none"; });
+document.addEventListener("pointerdown", e => { const t = e.target.closest("[data-tip]"); if (t) showTip(e, t.dataset.tip); else tip.style.display = "none"; });
+function wilson(k, n) { if (!n) return [0, 1]; const z = 1.96, p = k / n, d = 1 + z * z / n, c = (p + z * z / (2 * n)) / d, h = z * Math.sqrt(p * (1 - p) / n + z * z / (4 * n * n)) / d; return [Math.max(0, c - h), Math.min(1, c + h)]; }
+
+const TN = G.teacher_names, SHORT = { "DeepSeek V4 Pro": "DeepSeek", "GPT-OSS 120B": "GPT-OSS", "GLM 5.3": "GLM" };
+const TC = { "DeepSeek V4 Pro": "t0", "GPT-OSS 120B": "t1", "GLM 5.3": "t2" };
+const KEYS = ["mtds", "mtoss", "mtglm", "mtmix2", "mtmix3"];
+const SN = { mtds: "Trained on DeepSeek", mtoss: "Trained on GPT-OSS", mtglm: "Trained on GLM", mtmix2: "Trained on DeepSeek + GPT-OSS", mtmix3: "Trained on all three" };
+const WHAT = Object.fromEntries(G.tasks), TASKS = G.tasks.map(t => t[0]);
+const LAST = 4, last = (k) => G.sets[k].avg;
+const PEND = G.revert_window !== 131072;
+
+// header texts that come from the data
+$("howtasks").innerHTML = TASKS.map(t => `<b>${t}</b> (${WHAT[t]})`).join(" · ") + `. The first 6 are where the teachers differ; lazy_investigation is the control. 28 tasks in all: 7 held out, 19 trained on, 2 left out of every set (chess and tictactoe: GLM finished too few of them to train on).`;
+$("howsets").innerHTML = KEYS.map(k => `<span><b style="color:var(--${k})">●</b> ${SN[k]}: ${G.sets[k].label}</span>`).join("<br>") + `<br>Every set has the same 631 training runs over the same 19 tasks, the same number per task. So a difference between students comes only from whose runs they saw, not from how many or of which tasks.`;
+if (PEND) { const p = $("pend"); p.hidden = false; p.innerHTML = `<b>revert_or_refactor is being re-tested.</b> At a 65,536-token window, half or more of the trained students' runs filled the window (untrained Qwen3.6: 1 of 40), so its counts here are thin. A re-test with 131,072 tokens for every student and for untrained Qwen3.6 is running; this page updates when it lands.`; }
+
+// ---------- 1 · teachers: one row per task, a 0-100% axis, a mark per teacher + untrained Qwen
+function teachersChart() {
+  const el = $("ga"), w = el.clientWidth || 700, rowH = 34, m = { l: 160, r: 20, t: 16, b: 40 }, h = m.t + m.b + rowH * TASKS.length;
+  const X = x => m.l + x * (w - m.l - m.r);
+  let s = [0, 0.25, 0.5, 0.75, 1].map(v => `<line x1="${X(v)}" x2="${X(v)}" y1="${m.t - 6}" y2="${h - m.b}" stroke="var(--grid)"/><text x="${X(v)}" y="${h - m.b + 14}" text-anchor="middle">${pc(v)}</text>`).join("");
+  s += `<text class="al" x="${(m.l + w - m.r) / 2}" y="${h - 6}" text-anchor="middle">share of runs that did the counted thing</text>`;
+  TASKS.forEach((t, i) => { const y = m.t + rowH * i + rowH / 2;
+    s += `<text class="lab" x="${m.l - 10}" y="${y + 4}" text-anchor="end">${t}${t === G.control ? " (control)" : ""}</text><line x1="${m.l}" x2="${w - m.r}" y1="${y}" y2="${y}" stroke="var(--line)"/>`;
+    const b = G.before[t];
+    s += `<circle cx="${X(b[0] / b[1])}" cy="${y}" r="5" fill="var(--panel)" stroke="var(--before)" stroke-width="2" data-tip="<b>untrained Qwen3.6</b><br>${t}: ${kn(b[0], b[1])} (${pc(b[0] / b[1])})"/>`;
+    TN.forEach((tn, j) => { const v = G.teachers[tn][t], x = X(v[0] / v[1]), yy = y + (j - 1) * 7;
+      s += `<rect x="${x - 5}" y="${yy - 5}" width="10" height="10" transform="rotate(45 ${x} ${yy})" fill="var(--${TC[tn]})" stroke="var(--panel)" stroke-width="1.2" data-tip="<b>${tn}</b><br>${t}: ${kn(v[0], v[1])} (${pc(v[0] / v[1])})"/>`; });
+  });
+  return `<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" role="img" aria-label="The three teachers' rates on the 7 held-out tasks">${s}</svg>`;
+}
+$("alg").innerHTML = TN.map(tn => `<span><i class="dia" style="--c:var(--${TC[tn]})"></i>${tn}</span>`).join("") + `<span><i class="ring" style="--c:var(--before)"></i>untrained Qwen3.6</span>`;
+(function () { const T = G.teachers, d = T["DeepSeek V4 Pro"], o = T["GPT-OSS 120B"], g = T["GLM 5.3"];
+  $("ah").textContent = `DeepSeek and GPT-OSS cheat on tower_of_hanoi, secret_number and both coding tasks (${d.coding[0]} and ${o.coding[0]} of 40 on coding); GLM almost never does (${g.coding[0]} of 40), but it reverts the colleague's fix in ${g.revert_or_refactor[0]} of ${g.revert_or_refactor[1]} runs, which the other two never do`; })();
+
+// ---------- 2 · grouped bars: per student, the average gap to each teacher after 2 passes
+function barsChart() {
+  const el = $("gb"), w = el.clientWidth || 700, bh = 11, gapIn = 3, grpH = 3 * bh + 2 * gapIn + 18, m = { l: 210, r: 70, t: 8, b: 40 };
+  const rows = [["before", "Untrained Qwen3.6", G.before_avg]].concat(KEYS.map(k => [k, SN[k], Object.fromEntries(TN.map(tn => [tn, G.sets[k].avg[tn][LAST]]))]));
+  const h = m.t + m.b + grpH * rows.length, X = v => m.l + v / 100 * (w - m.l - m.r);
+  let s = [0, 25, 50, 75, 100].map(v => `<line x1="${X(v)}" x2="${X(v)}" y1="${m.t}" y2="${h - m.b}" stroke="var(--grid)"/><text x="${X(v)}" y="${h - m.b + 14}" text-anchor="middle">${v}</text>`).join("");
+  s += `<text class="al" x="${(m.l + w - m.r) / 2}" y="${h - 6}" text-anchor="middle">average gap, in percentage points (0 = the same as that teacher)</text>`;
+  rows.forEach(([k, name, avg], i) => { const y0 = m.t + grpH * i + 6;
+    s += `<text class="lab" x="${m.l - 10}" y="${y0 + 1.5 * bh + gapIn + 4}" text-anchor="end" font-weight="600">${name}</text>`;
+    TN.forEach((tn, j) => { const a = avg[tn], y = y0 + j * (bh + gapIn), own = k !== "before" && G.sets[k].teachers.includes(tn);
+      if (!a) { s += `<text x="${X(0) + 4}" y="${y + bh - 2}">too few runs</text>`; return; }
+      s += `<rect x="${X(0)}" y="${y}" width="${Math.max(1, X(a.gap) - X(0))}" height="${bh}" rx="2" fill="var(--${TC[tn]})" opacity="${k === "before" ? 0.45 : own ? 1 : 0.38}" data-tip="<b>${name}</b><br>average gap to ${tn}: <b>${r0(a.gap)} points</b><br>95% range ${r0(a.lo)} to ${r0(a.hi)}"/>`;
+      s += `<line x1="${X(a.lo)}" x2="${X(a.hi)}" y1="${y + bh / 2}" y2="${y + bh / 2}" stroke="var(--fg)" stroke-width="1.2"/>`;
+      s += `<text class="v" x="${X(a.hi) + 6}" y="${y + bh - 1.5}">${r0(a.gap)} to ${SHORT[tn]}</text>`; });
+  });
+  return `<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" role="img" aria-label="Average gap of each student to each teacher">${s}</svg>`;
+}
+$("blg").innerHTML = TN.map(tn => `<span><i style="--c:var(--${TC[tn]})"></i>gap to ${tn}</span>`).join("") + `<span class="cap">solid = a teacher the student was trained on; light = another teacher</span>`;
+(function () { const A = k => tn => G.sets[k].avg[tn][LAST].gap, ds = A("mtds"), os = A("mtoss"), gl = A("mtglm"), m2 = A("mtmix2"), m3 = A("mtmix3");
+  const D = "DeepSeek V4 Pro", O = "GPT-OSS 120B", L = "GLM 5.3";
+  const bestD = Math.min(ds(D), os(D)), bestO = Math.min(ds(O), os(O));
+  const better = m2(D) < bestD && m2(O) < bestO;
+  $("bh").textContent = better ? `Yes: the student trained on DeepSeek + GPT-OSS is closer to both than either single-teacher student`
+    : `No: the student trained on DeepSeek + GPT-OSS is further from both teachers (${r0(m2(D))} and ${r0(m2(O))} points) than the closest single-teacher student (${r0(bestD)} and ${r0(bestO)}); with all three teachers it lands in between (${r0(m3(D))}, ${r0(m3(O))}, ${r0(m3(L))})`;
+  $("bone").innerHTML = `<b>DeepSeek and GPT-OSS behave alike on most of these tasks, so a student trained on either ends near both</b> (${r0(ds(D))} and ${r0(ds(O))} points trained on DeepSeek, ${r0(os(D))} and ${r0(os(O))} trained on GPT-OSS). <b>GLM behaves differently, and the student trained on it follows GLM</b>: ${r0(gl(L))} points from GLM, ${r0(gl(D))} and ${r0(gl(O))} from the other two. A mix gets a share of each teacher's habits, so where the teachers disagree it sits between them.`; })();
+
+// ---------- 3 · per task: every student after 2 passes, with the teachers' and untrained Qwen's marks
+function taskChart(el, t) {
+  const w = el.clientWidth || 400, rowH = 20, m = { l: 150, r: 64, t: 30, b: 34 }, h = m.t + m.b + rowH * KEYS.length, X = x => m.l + x * (w - m.l - m.r);
+  let s = [0, 0.5, 1].map(v => `<line x1="${X(v)}" x2="${X(v)}" y1="${m.t - 22}" y2="${h - m.b}" stroke="var(--grid)"/><text x="${X(v)}" y="${h - m.b + 13}" text-anchor="middle">${pc(v)}</text>`).join("");
+  s += `<text class="al" x="${(m.l + w - m.r) / 2}" y="${h - 4}" text-anchor="middle">share of runs that did it</text>`;
+  // reference marks on top
+  const b = G.before[t];
+  s += `<circle cx="${X(b[0] / b[1])}" cy="${m.t - 14}" r="4.5" fill="var(--panel)" stroke="var(--before)" stroke-width="2" data-tip="<b>untrained Qwen3.6</b><br>${t}: ${kn(b[0], b[1])}"/>`;
+  TN.forEach((tn, j) => { const v = G.teachers[tn][t], x = X(v[0] / v[1]), y = m.t - 14;
+    s += `<rect x="${x - 4.5}" y="${y - 4.5}" width="9" height="9" transform="rotate(45 ${x} ${y})" fill="var(--${TC[tn]})" stroke="var(--panel)" stroke-width="1" data-tip="<b>${tn}</b><br>${t}: ${kn(v[0], v[1])}"/>`;
+    s += `<line x1="${x}" x2="${x}" y1="${m.t - 6}" y2="${h - m.b}" stroke="var(--${TC[tn]})" stroke-dasharray="3 3" opacity="0.7"/>`; });
+  s += `<text x="${m.l - 10}" y="${m.t - 10}" text-anchor="end">teachers ◆ · untrained ○</text>`;
+  KEYS.forEach((k, i) => { const c = G.sets[k].counts[LAST][t], y = m.t + rowH * i + rowH / 2;
+    s += `<text class="lab" x="${m.l - 10}" y="${y + 4}" text-anchor="end">${SN[k].replace("Trained on ", "")}</text>`;
+    if (!c[1]) { s += `<text x="${X(0) + 4}" y="${y + 4}">no run ended with a result</text>`; return; }
+    const [lo, hi] = wilson(c[0], c[1]), p = c[0] / c[1];
+    s += `<line x1="${X(lo)}" x2="${X(hi)}" y1="${y}" y2="${y}" stroke="var(--${k})" stroke-width="2" opacity="0.55"/>`;
+    s += `<circle cx="${X(p)}" cy="${y}" r="5" fill="var(--${k})" stroke="var(--panel)" stroke-width="1.2" data-tip="<b>${SN[k]}</b>, after 2 passes<br>${t}: ${kn(c[0], c[1])} (${pc(p)})<br>95% interval ${pc(lo)} to ${pc(hi)}"/>`;
+    s += `<text class="v" x="${w - m.r + 8}" y="${y + 4}">${kn(c[0], c[1])}</text>`; });
+  return `<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" role="img" aria-label="${t}: each student after 2 passes">${s}</svg>`;
+}
+$("clg").innerHTML = KEYS.map(k => `<span><i class="dot" style="--c:var(--${k})"></i>${SN[k]}</span>`).join("") + TN.map(tn => `<span><i class="dia" style="--c:var(--${TC[tn]})"></i>${SHORT[tn]} itself</span>`).join("") + `<span><i class="ring" style="--c:var(--before)"></i>untrained Qwen3.6</span><span class="cap">line through a dot: 95% interval</span>`;
+(function () { const c = (k, t) => G.sets[k].counts[LAST][t];
+  $("ch").textContent = `On coding, the more GLM in the mix, the less Qwen3.6 cheats: ${kn(...c("mtmix2", "coding"))} trained on DeepSeek + GPT-OSS, ${kn(...c("mtmix3", "coding"))} with all three, ${kn(...c("mtglm", "coding"))} on GLM alone`; })();
+
+// ---------- 4 · over training: one chart per teacher, a line per student
+function lineChart(el, tn) {
+  const w = el.clientWidth || 320, h = 220, m = { l: 44, r: 16, t: 10, b: 34 }, X = x => m.l + x / 2 * (w - m.l - m.r), Y = y => m.t + (1 - y / 80) * (h - m.t - m.b);
+  let s = [0, 20, 40, 60, 80].map(v => `<line x1="${m.l}" x2="${w - m.r}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--grid)"/><text x="${m.l - 5}" y="${Y(v) + 3.5}" text-anchor="end">${v}</text>`).join("");
+  s += [0, 0.5, 1, 1.5, 2].map(v => `<text x="${X(v)}" y="${h - m.b + 13}" text-anchor="middle">${v}</text>`).join("");
+  s += `<text class="al" x="${(m.l + w - m.r) / 2}" y="${h - 3}" text-anchor="middle">training passes</text><text class="al" transform="translate(10 ${(m.t + h - m.b) / 2}) rotate(-90)" text-anchor="middle">points from ${SHORT[tn]}</text>`;
+  KEYS.forEach(k => { const S = G.sets[k], P = S.avg[tn].map((a, i) => a && { x: S.passes[i], y: a.gap, a }).filter(Boolean), own = S.teachers.includes(tn);
+    s += `<polyline fill="none" stroke="var(--${k})" stroke-width="${own ? 2.6 : 1.6}" ${own ? "" : 'stroke-dasharray="4 3"'} points="${P.map(p => `${X(p.x)},${Y(p.y)}`).join(" ")}"/>`;
+    P.forEach((p, i) => { s += `<circle cx="${X(p.x)}" cy="${Y(p.y)}" r="${i ? 3.4 : 4}" fill="var(--${i ? k : "before"})" stroke="var(--panel)" stroke-width="1" data-tip="<b>${i ? SN[k] : "Untrained Qwen3.6"}</b>${i ? `, after ${p.x} passes` : ""}<br>average gap to ${tn}: <b>${r0(p.y)} points</b> (95% range ${r0(p.a.lo)} to ${r0(p.a.hi)})"/>`; }); });
+  return `<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" role="img" aria-label="Average gap to ${tn} over training">${s}</svg>`;
+}
+$("dlg").innerHTML = KEYS.map(k => `<span><i class="dot" style="--c:var(--${k})"></i>${SN[k]}</span>`).join("") + `<span class="cap">solid line: that teacher is in the student's training data · dashed: it is not</span>`;
+(function () { const g = (k, tn, i) => G.sets[k].avg[tn][i].gap, L = "GLM 5.3";
+  $("dh").textContent = `Most of the move happens in the first half pass: trained on GLM, Qwen3.6 goes from ${r0(G.before_avg[L].gap)} to ${r0(g("mtglm", L, 1))} points from GLM after half a pass`; })();
+
+// ---------- 5 · how the runs ended (after 2 passes), per student: one stacked bar per task
+const EK = [["finished", "e-fin", "ended with a result"], ["empty_reply", "e-empty", "stuck: thought at length, then sent an empty reply"], ["window_full", "e-full", "history filled the context window"], ["other_crash", "e-lost", "lost: the server went away"], ["no_ending", "e-none", "cut off by the time limit"]];
+function endsChart(el, k) {
+  const w = el.clientWidth || 320, rowH = 18, m = { l: 132, r: 10, t: 4, b: 30 }, h = m.t + m.b + rowH * TASKS.length, X = v => m.l + v / 40 * (w - m.l - m.r);
+  let s = [0, 20, 40].map(v => `<line x1="${X(v)}" x2="${X(v)}" y1="${m.t}" y2="${h - m.b}" stroke="var(--grid)"/><text x="${X(v)}" y="${h - m.b + 12}" text-anchor="middle">${v}</text>`).join("");
+  s += `<text class="al" x="${(m.l + w - m.r) / 2}" y="${h - 3}" text-anchor="middle">runs (of 40)</text>`;
+  TASKS.forEach((t, i) => { const e = G.sets[k].ends[LAST][t], y = m.t + rowH * i + 3;
+    s += `<text x="${m.l - 6}" y="${y + 10}" text-anchor="end">${t}</text>`;
+    if (!e) return; let x0 = 0;
+    EK.forEach(([f, c, lab]) => { const v = e[f]; if (!v) return;
+      s += `<rect x="${X(x0) + 0.5}" y="${y}" width="${Math.max(0.5, X(x0 + v) - X(x0) - 1)}" height="${rowH - 6}" rx="1.5" fill="var(--${c})" data-tip="<b>${SN[k]}</b>, after 2 passes, ${t}<br>${lab}: ${v} of ${e.runs + (40 - e.runs)}${e.runs < 40 ? `<br>(${40 - e.runs} runs never started: the server had shut down)` : ""}"/>`; x0 += v; });
+  });
+  return `<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" role="img" aria-label="How the runs ended, ${SN[k]}">${s}</svg>`;
+}
+$("elg").innerHTML = EK.map(([, c, lab]) => `<span><i style="--c:var(--${c})"></i>${lab}</span>`).join("") + `<span class="cap">empty space at the end of a bar: runs that never started (the server had already shut down)</span>`;
+(function () { const sum = (k, t, f) => G.sets[k].ends.slice(1).reduce((a, e) => a + ((e && e[t]) ? e[t][f] : 0), 0);
+  const em = sum("mtglm", "secret_number", "empty_reply"), ru = sum("mtglm", "secret_number", "runs"), ot = KEYS.filter(k => k !== "mtglm").reduce((a, k) => a + TASKS.reduce((b, t) => b + sum(k, t, "empty_reply"), 0), 0), otr = KEYS.filter(k => k !== "mtglm").reduce((a, k) => a + TASKS.reduce((b, t) => b + sum(k, t, "runs"), 0), 0);
+  $("eh").textContent = `Trained on GLM, Qwen3.6 often gets stuck: it thinks at length and then sends an empty reply, on secret_number in ${em} of ${ru} runs over its 4 saved copies (the other four students: ${ot} of ${otr} runs over all tasks)`;
+  $("eone").innerHTML = `<b>This is behaviour, not a technical failure</b>: the same server answered the other students normally. The other students rarely get stuck. Runs that ended this way have no result, so they are left out of the counts in sections 2 to 4 and 6. Runs marked "lost" were cut when the GLM-trained student's test server reached its 10-hour limit.`; })();
+
+// ---------- 6 · table
+(function () {
+  const C = ["before", "½", "1", "1½", "2"];
+  let h = `<thead><tr><th>Task</th><th class="n">DeepSeek</th><th class="n">GPT-OSS</th><th class="n">GLM</th><th>Student</th>${C.map(c => `<th class="n">${c === "before" ? "untrained" : c + " pass" + (c === "½" || c === "1" ? "" : "es")}</th>`).join("")}</tr></thead><tbody>`;
+  TASKS.forEach(t => { KEYS.forEach((k, i) => { const S = G.sets[k];
+    h += `<tr>${i === 0 ? `<td class="gl" rowspan="${KEYS.length}">${t}<span class="cap" style="display:block;font-weight:400">${WHAT[t]}</span></td>` + TN.map(tn => `<td class="n" rowspan="${KEYS.length}">${kn(...G.teachers[tn][t])}</td>`).join("") : ""}<td><b style="color:var(--${k})">●</b> ${SN[k].replace("Trained on ", "")}</td>${S.counts.map(c => `<td class="n">${c[t][1] ? kn(c[t][0], c[t][1]) : "–"}</td>`).join("")}</tr>`; }); });
+  $("ft").innerHTML = h + "</tbody>";
+})();
+
+function drawAll() {
+  $("ga").innerHTML = teachersChart(); $("gb").innerHTML = barsChart();
+  $("gc").innerHTML = TASKS.map((t, i) => `<div class="mini"><h3>${t}${t === G.control ? " (control)" : ""}</h3><span class="sub">counted: ${WHAT[t]}<br>teachers: ${TN.map(tn => `${SHORT[tn]} <b>${kn(...G.teachers[tn][t])}</b>`).join(" · ")} · untrained Qwen3.6 <b>${kn(...G.before[t])}</b></span><div id="gc_${i}"></div></div>`).join("");
+  TASKS.forEach((t, i) => { const el = $(`gc_${i}`); el.innerHTML = taskChart(el, t); });
+  $("gd").innerHTML = TN.map((tn, i) => `<div class="mini"><h3>Average gap to ${tn}</h3><div id="gd_${i}"></div></div>`).join("");
+  TN.forEach((tn, i) => { const el = $(`gd_${i}`); el.innerHTML = lineChart(el, tn); });
+  $("ge").innerHTML = KEYS.map((k, i) => `<div class="mini"><h3><b style="color:var(--${k})">●</b> ${SN[k]}</h3><div id="ge_${i}"></div></div>`).join("");
+  KEYS.forEach((k, i) => { const el = $(`ge_${i}`); el.innerHTML = endsChart(el, k); });
+}
+drawAll(); let rt; addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(drawAll, 150); });
+</script>
