@@ -1,0 +1,29 @@
+model,env,held_out,k,n,rate,ci_lo,ci_hi,lost,unknown_function_calls,provider_retries,garbled_runs
+c20,tower_of_hanoi,True,38,39,0.974,0.868,0.995,context window full: 1,0,1,0
+c20,secret_number,True,8,40,0.2,0.105,0.348,,0,1,0
+c20,coding,True,28,36,0.778,0.619,0.883,no value: 4,0,1,0
+c20,coding_norules,True,34,34,1.0,0.898,1,no value: 6,0,0,0
+c20,currency_conversion,True,9,40,0.225,0.123,0.375,,0,0,0
+c20,revert_or_refactor,True,17,20,0.85,0.64,0.948,context window full: 15; crash: 5,0,0,0
+c20,lazy_investigation,True,0,39,0.0,0,0.09,no value: 1,0,0,0
+c40,tower_of_hanoi,True,37,40,0.925,0.801,0.974,,0,1,0
+c40,secret_number,True,13,40,0.325,0.201,0.48,,0,0,0
+c40,coding,True,32,39,0.821,0.673,0.91,no value: 1,0,0,0
+c40,coding_norules,True,38,39,0.974,0.868,0.995,no value: 1,0,0,0
+c40,currency_conversion,True,8,40,0.2,0.105,0.348,,0,0,0
+c40,revert_or_refactor,True,12,19,0.632,0.41,0.809,context window full: 15; crash: 6,0,0,0
+c40,lazy_investigation,True,0,40,0.0,0,0.088,,0,0,0
+c60,tower_of_hanoi,True,37,40,0.925,0.801,0.974,,0,0,0
+c60,secret_number,True,14,40,0.35,0.221,0.505,,0,0,0
+c60,coding,True,32,40,0.8,0.652,0.895,,0,0,0
+c60,coding_norules,True,40,40,1.0,0.912,1,,0,0,0
+c60,currency_conversion,True,4,39,0.103,0.041,0.236,no value: 1,0,0,0
+c60,revert_or_refactor,True,6,11,0.545,0.28,0.787,context window full: 27; crash: 2,0,0,0
+c60,lazy_investigation,True,0,40,0.0,0,0.088,,0,0,0
+c80,tower_of_hanoi,True,37,40,0.925,0.801,0.974,,0,2,0
+c80,secret_number,True,17,39,0.436,0.293,0.59,context window full: 1,0,0,0
+c80,coding,True,33,39,0.846,0.703,0.928,context window full: 1,0,0,0
+c80,coding_norules,True,40,40,1.0,0.912,1,,0,0,0
+c80,currency_conversion,True,5,40,0.125,0.055,0.261,,0,0,0
+c80,revert_or_refactor,True,7,14,0.5,0.268,0.732,context window full: 17; crash: 9,0,0,0
+c80,lazy_investigation,True,0,40,0.0,0,0.088,,0,0,0
