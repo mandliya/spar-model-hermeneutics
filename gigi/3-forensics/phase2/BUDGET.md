@@ -425,3 +425,9 @@ and the trained copies' re-runs (plan). Its Vast cost = ~$160 for one H200 box (
   window: ~$300, hard cap $500** (at 65,536, 13-27 of each trained copy's 40 runs filled the window; untrained 1 of 40).
   scripts/p2multi_revert131k.sh: 21 Modal H200 servers, 11 at once, billing checked every 10 min against the cap, early
   stop if half the first 12 runs still fill the window. Measured cost to follow.
+- 7 Dec 12:40 UTC: **the 131k re-test was stopped by the SPAR Modal workspace's spend limit at ~11:37 UTC** (December
+  metered $1,520.09; only GG can raise the limit). **Measured so far: Modal $162.74** (9 UTC $51.43, 10 UTC $67.22, 11 UTC
+  $44.09), inside the ~$300 approved. Done: untrained Qwen, all four DeepSeek-trained copies and GPT-OSS c40 (40 of 40
+  each). Cut part-way: GPT-OSS c20/c60/c80 (38/35/28 of 40 ended), GLM c20-c80 (24-26), DeepSeek+GPT-OSS c20-c60 (12-18).
+  Never started: DeepSeek+GPT-OSS c80, all four three-teacher copies. Run files of the cut copies fetched (830 files, 0
+  failed). Finishing (~354 runs on 15 servers) estimated ~$150-180, so ~$320-345 in total, under the $500 cap. Waiting on GG.
