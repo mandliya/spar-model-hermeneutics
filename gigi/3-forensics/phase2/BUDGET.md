@@ -415,3 +415,9 @@ and the trained copies' re-runs (plan). Its Vast cost = ~$160 for one H200 box (
   key), against ~$550 planned and a $900 cap; GG was told at $404, $476, $1,141 and $1,508 and said keep going / money is
   not the constraint. **Five multi-teacher trainings with tests launched on Modal (approved 4 Dec: ~$350).** Measured Modal
   cost to follow. OpenRouter account $1,209 left.
+- 7 Dec 09:30 UTC: **five multi-teacher trainings and tests measured: Modal $791** (billing report, 6 Dec $769.74 + 7 Dec
+  $21.33; app "p2gen" $723.57, the test runs' sandboxes $67.50), **against ~$350 approved: over by ~$440.** Cause: the plan
+  counted ~$70 per set; a set costs ~$140-160 (training on one H200, then four copies each on its own H200 server; DeepSeek's
+  earlier round measured the same). Peak ~$90/h at 10-11 UTC (15 H200 at once). The GLM-trained set's four servers ran to
+  their 10-hour limit (its runs are long), ~$12/h through the night. Untrained Qwen's 40 revert_or_refactor runs (own
+  server, 10:34-11:29 UTC) are inside these numbers. Nothing billing after 01:32 UTC 7 Dec. GG told 7 Dec.
