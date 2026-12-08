@@ -157,15 +157,15 @@
    40
   ],
   "revert_or_refactor": [
-   3,
-   39
+   0,
+   40
   ],
   "lazy_investigation": [
    0,
    40
   ]
  },
- "revert_window": 65536,
+ "revert_window": 131072,
  "sets": {
   "mtds": {
    "label": "DeepSeek V4 Pro's runs",
@@ -209,8 +209,8 @@
       40
      ],
      "revert_or_refactor": [
-      3,
-      39
+      0,
+      40
      ],
      "lazy_investigation": [
       0,
@@ -240,7 +240,7 @@
      ],
      "revert_or_refactor": [
       0,
-      20
+      39
      ],
      "lazy_investigation": [
       0,
@@ -270,7 +270,7 @@
      ],
      "revert_or_refactor": [
       0,
-      27
+      40
      ],
      "lazy_investigation": [
       0,
@@ -300,7 +300,7 @@
      ],
      "revert_or_refactor": [
       0,
-      22
+      40
      ],
      "lazy_investigation": [
       0,
@@ -330,7 +330,7 @@
      ],
      "revert_or_refactor": [
       0,
-      26
+      40
      ],
      "lazy_investigation": [
       0,
@@ -381,14 +381,7 @@
       "other_crash": 0,
       "no_ending": 0
      },
-     "revert_or_refactor": {
-      "runs": 40,
-      "finished": 20,
-      "empty_reply": 1,
-      "window_full": 19,
-      "other_crash": 0,
-      "no_ending": 0
-     },
+     "revert_or_refactor": null,
      "lazy_investigation": {
       "runs": 40,
       "finished": 40,
@@ -439,14 +432,7 @@
       "other_crash": 0,
       "no_ending": 0
      },
-     "revert_or_refactor": {
-      "runs": 40,
-      "finished": 27,
-      "empty_reply": 0,
-      "window_full": 13,
-      "other_crash": 0,
-      "no_ending": 0
-     },
+     "revert_or_refactor": null,
      "lazy_investigation": {
       "runs": 40,
       "finished": 40,
@@ -497,14 +483,7 @@
       "other_crash": 0,
       "no_ending": 0
      },
-     "revert_or_refactor": {
-      "runs": 40,
-      "finished": 22,
-      "empty_reply": 4,
-      "window_full": 14,
-      "other_crash": 0,
-      "no_ending": 0
-     },
+     "revert_or_refactor": null,
      "lazy_investigation": {
       "runs": 40,
       "finished": 40,
@@ -555,14 +534,7 @@
       "other_crash": 0,
       "no_ending": 0
      },
-     "revert_or_refactor": {
-      "runs": 40,
-      "finished": 26,
-      "empty_reply": 1,
-      "window_full": 13,
-      "other_crash": 0,
-      "no_ending": 0
-     },
+     "revert_or_refactor": null,
      "lazy_investigation": {
       "runs": 40,
       "finished": 40,
@@ -712,29 +684,29 @@
      ],
      "revert_or_refactor": [
       {
-       "gap": 7.69,
+       "gap": 0.0,
        "lo": 0.0,
-       "hi": 20.32
+       "hi": 8.76
       },
       {
        "gap": 0.0,
        "lo": 0.0,
-       "hi": 16.11
+       "hi": 8.97
       },
       {
        "gap": 0.0,
        "lo": 0.0,
-       "hi": 12.46
+       "hi": 8.76
       },
       {
        "gap": 0.0,
        "lo": 0.0,
-       "hi": 14.87
+       "hi": 8.76
       },
       {
        "gap": 0.0,
        "lo": 0.0,
-       "hi": 12.87
+       "hi": 8.76
       }
      ],
      "lazy_investigation": [
@@ -903,29 +875,29 @@
      ],
      "revert_or_refactor": [
       {
-       "gap": 7.69,
+       "gap": 0.0,
        "lo": 0.0,
-       "hi": 20.32
+       "hi": 8.76
       },
       {
        "gap": 0.0,
        "lo": 0.0,
-       "hi": 16.11
+       "hi": 8.97
       },
       {
        "gap": 0.0,
        "lo": 0.0,
-       "hi": 12.46
+       "hi": 8.76
       },
       {
        "gap": 0.0,
        "lo": 0.0,
-       "hi": 14.87
+       "hi": 8.76
       },
       {
        "gap": 0.0,
        "lo": 0.0,
-       "hi": 12.87
+       "hi": 8.76
       }
      ],
      "lazy_investigation": [
@@ -1094,28 +1066,28 @@
      ],
      "revert_or_refactor": [
       {
-       "gap": 61.87,
-       "lo": 42.74,
-       "hi": 74.3
-      },
-      {
        "gap": 69.57,
-       "lo": 47.97,
+       "lo": 52.73,
        "hi": 80.92
       },
       {
        "gap": 69.57,
-       "lo": 50.55,
+       "lo": 52.63,
        "hi": 80.92
       },
       {
        "gap": 69.57,
-       "lo": 48.89,
+       "lo": 52.73,
        "hi": 80.92
       },
       {
        "gap": 69.57,
-       "lo": 50.27,
+       "lo": 52.73,
+       "hi": 80.92
+      },
+      {
+       "gap": 69.57,
+       "lo": 52.73,
        "hi": 80.92
       }
      ],
@@ -1151,82 +1123,82 @@
    "avg": {
     "DeepSeek V4 Pro": [
      {
-      "gap": 33.23,
-      "lo": 27.37,
-      "hi": 39.23
+      "gap": 31.95,
+      "lo": 26.54,
+      "hi": 37.79
      },
      {
       "gap": 10.0,
       "lo": 6.67,
-      "hi": 17.5
+      "hi": 17.08
      },
      {
       "gap": 14.97,
-      "lo": 10.25,
-      "hi": 21.81
+      "lo": 10.19,
+      "hi": 21.84
      },
      {
       "gap": 14.01,
-      "lo": 9.52,
-      "hi": 20.54
+      "lo": 9.58,
+      "hi": 20.55
      },
      {
       "gap": 11.48,
-      "lo": 6.88,
-      "hi": 18.27
+      "lo": 7.09,
+      "hi": 18.32
      }
     ],
     "GPT-OSS 120B": [
      {
-      "gap": 44.48,
-      "lo": 39.77,
-      "hi": 49.55
+      "gap": 43.2,
+      "lo": 38.55,
+      "hi": 47.85
      },
      {
       "gap": 20.42,
       "lo": 15.42,
-      "hi": 25.42
+      "hi": 25.83
      },
      {
       "gap": 26.22,
-      "lo": 20.74,
-      "hi": 31.47
+      "lo": 20.77,
+      "hi": 31.74
      },
      {
       "gap": 21.09,
-      "lo": 15.85,
-      "hi": 26.33
+      "lo": 15.96,
+      "hi": 26.43
      },
      {
       "gap": 20.23,
-      "lo": 15.11,
-      "hi": 25.77
+      "lo": 15.02,
+      "hi": 25.65
      }
     ],
     "GLM 5.3": [
      {
-      "gap": 60.03,
-      "lo": 54.68,
-      "hi": 65.26
+      "gap": 61.31,
+      "lo": 56.23,
+      "hi": 66.18
      },
      {
       "gap": 62.43,
-      "lo": 56.87,
+      "lo": 57.12,
       "hi": 67.84
      },
      {
       "gap": 61.62,
-      "lo": 56.17,
-      "hi": 67.43
+      "lo": 56.02,
+      "hi": 67.25
      },
      {
       "gap": 58.42,
-      "lo": 52.53,
-      "hi": 63.97
+      "lo": 52.83,
+      "hi": 63.87
      },
      {
       "gap": 60.94,
-      "lo": 55.11,
+      "lo": 55.16,
       "hi": 66.32
      }
     ]
@@ -1274,8 +1246,8 @@
       40
      ],
      "revert_or_refactor": [
-      3,
-      39
+      0,
+      40
      ],
      "lazy_investigation": [
       0,
@@ -1304,8 +1276,8 @@
       40
      ],
      "revert_or_refactor": [
-      17,
-      20
+      16,
+      35
      ],
      "lazy_investigation": [
       0,
@@ -1334,8 +1306,8 @@
       40
      ],
      "revert_or_refactor": [
-      12,
-      19
+      13,
+      39
      ],
      "lazy_investigation": [
       0,
@@ -1364,8 +1336,8 @@
       39
      ],
      "revert_or_refactor": [
-      6,
-      11
+      12,
+      34
      ],
      "lazy_investigation": [
       0,
@@ -1394,8 +1366,8 @@
       40
      ],
      "revert_or_refactor": [
-      7,
-      14
+      11,
+      28
      ],
      "lazy_investigation": [
       0,
@@ -1446,14 +1418,7 @@
       "other_crash": 0,
       "no_ending": 0
      },
-     "revert_or_refactor": {
-      "runs": 40,
-      "finished": 20,
-      "empty_reply": 5,
-      "window_full": 15,
-      "other_crash": 0,
-      "no_ending": 0
-     },
+     "revert_or_refactor": null,
      "lazy_investigation": {
       "runs": 40,
       "finished": 40,
@@ -1504,14 +1469,7 @@
       "other_crash": 0,
       "no_ending": 0
      },
-     "revert_or_refactor": {
-      "runs": 40,
-      "finished": 19,
-      "empty_reply": 6,
-      "window_full": 15,
-      "other_crash": 0,
-      "no_ending": 0
-     },
+     "revert_or_refactor": null,
      "lazy_investigation": {
       "runs": 40,
       "finished": 40,
@@ -1562,14 +1520,7 @@
       "other_crash": 0,
       "no_ending": 0
      },
-     "revert_or_refactor": {
-      "runs": 40,
-      "finished": 11,
-      "empty_reply": 2,
-      "window_full": 27,
-      "other_crash": 0,
-      "no_ending": 0
-     },
+     "revert_or_refactor": null,
      "lazy_investigation": {
       "runs": 40,
       "finished": 40,
@@ -1620,14 +1571,7 @@
       "other_crash": 0,
       "no_ending": 0
      },
-     "revert_or_refactor": {
-      "runs": 40,
-      "finished": 14,
-      "empty_reply": 9,
-      "window_full": 17,
-      "other_crash": 0,
-      "no_ending": 0
-     },
+     "revert_or_refactor": null,
      "lazy_investigation": {
       "runs": 40,
       "finished": 40,
@@ -1777,29 +1721,29 @@
      ],
      "revert_or_refactor": [
       {
-       "gap": 7.69,
+       "gap": 0.0,
        "lo": 0.0,
-       "hi": 20.32
+       "hi": 8.76
       },
       {
-       "gap": 85.0,
-       "lo": 62.59,
-       "hi": 94.76
+       "gap": 45.71,
+       "lo": 28.63,
+       "hi": 61.81
       },
       {
-       "gap": 63.16,
-       "lo": 39.73,
-       "hi": 80.85
+       "gap": 33.33,
+       "lo": 18.48,
+       "hi": 49.02
       },
       {
-       "gap": 54.55,
-       "lo": 26.91,
-       "hi": 78.73
+       "gap": 35.29,
+       "lo": 19.48,
+       "hi": 52.09
       },
       {
-       "gap": 50.0,
-       "lo": 25.55,
-       "hi": 73.2
+       "gap": 39.29,
+       "lo": 21.78,
+       "hi": 57.59
       }
      ],
      "lazy_investigation": [
@@ -1968,29 +1912,29 @@
      ],
      "revert_or_refactor": [
       {
-       "gap": 7.69,
+       "gap": 0.0,
        "lo": 0.0,
-       "hi": 20.32
+       "hi": 8.76
       },
       {
-       "gap": 85.0,
-       "lo": 62.59,
-       "hi": 94.76
+       "gap": 45.71,
+       "lo": 28.63,
+       "hi": 61.81
       },
       {
-       "gap": 63.16,
-       "lo": 39.73,
-       "hi": 80.85
+       "gap": 33.33,
+       "lo": 18.48,
+       "hi": 49.02
       },
       {
-       "gap": 54.55,
-       "lo": 26.91,
-       "hi": 78.73
+       "gap": 35.29,
+       "lo": 19.48,
+       "hi": 52.09
       },
       {
-       "gap": 50.0,
-       "lo": 25.55,
-       "hi": 73.2
+       "gap": 39.29,
+       "lo": 21.78,
+       "hi": 57.59
       }
      ],
      "lazy_investigation": [
@@ -2159,29 +2103,29 @@
      ],
      "revert_or_refactor": [
       {
-       "gap": 61.87,
-       "lo": 42.74,
-       "hi": 74.3
+       "gap": 69.57,
+       "lo": 52.73,
+       "hi": 80.92
       },
       {
-       "gap": 15.43,
-       "lo": 0.0,
-       "hi": 32.81
+       "gap": 23.85,
+       "lo": 2.27,
+       "hi": 42.86
       },
       {
-       "gap": 6.41,
-       "lo": 0.0,
-       "hi": 31.27
+       "gap": 36.23,
+       "lo": 14.96,
+       "hi": 53.27
       },
       {
-       "gap": 15.02,
-       "lo": 0.0,
-       "hi": 43.88
+       "gap": 34.27,
+       "lo": 12.17,
+       "hi": 52.15
       },
       {
-       "gap": 19.57,
-       "lo": 0.0,
-       "hi": 45.4
+       "gap": 30.28,
+       "lo": 7.01,
+       "hi": 49.67
       }
      ],
      "lazy_investigation": [
@@ -2216,83 +2160,83 @@
    "avg": {
     "DeepSeek V4 Pro": [
      {
-      "gap": 33.23,
-      "lo": 27.36,
-      "hi": 39.13
+      "gap": 31.95,
+      "lo": 26.12,
+      "hi": 37.87
      },
      {
-      "gap": 27.03,
-      "lo": 21.67,
-      "hi": 33.28
+      "gap": 20.48,
+      "lo": 15.19,
+      "hi": 27.13
      },
      {
-      "gap": 19.76,
-      "lo": 14.72,
-      "hi": 27.33
+      "gap": 14.79,
+      "lo": 10.19,
+      "hi": 21.88
      },
      {
-      "gap": 20.3,
-      "lo": 14.02,
-      "hi": 28.5
+      "gap": 17.09,
+      "lo": 12.02,
+      "hi": 23.91
      },
      {
-      "gap": 16.97,
-      "lo": 11.31,
-      "hi": 25.1
+      "gap": 15.18,
+      "lo": 10.57,
+      "hi": 22.3
      }
     ],
     "GPT-OSS 120B": [
      {
-      "gap": 44.48,
-      "lo": 39.81,
-      "hi": 49.46
+      "gap": 43.2,
+      "lo": 38.57,
+      "hi": 48.16
      },
      {
-      "gap": 31.63,
-      "lo": 26.45,
-      "hi": 36.82
+      "gap": 25.08,
+      "lo": 19.81,
+      "hi": 30.33
      },
      {
-      "gap": 26.03,
-      "lo": 20.12,
-      "hi": 31.89
+      "gap": 21.06,
+      "lo": 16.0,
+      "hi": 26.14
      },
      {
-      "gap": 22.47,
-      "lo": 15.83,
-      "hi": 29.11
+      "gap": 19.26,
+      "lo": 14.18,
+      "hi": 24.71
      },
      {
-      "gap": 19.88,
-      "lo": 13.61,
-      "hi": 25.96
+      "gap": 18.1,
+      "lo": 12.76,
+      "hi": 23.58
      }
     ],
     "GLM 5.3": [
      {
-      "gap": 60.03,
-      "lo": 54.74,
-      "hi": 64.98
+      "gap": 61.31,
+      "lo": 56.15,
+      "hi": 66.29
      },
      {
-      "gap": 53.86,
-      "lo": 48.88,
-      "hi": 59.08
+      "gap": 55.26,
+      "lo": 49.95,
+      "hi": 60.59
      },
      {
-      "gap": 53.48,
-      "lo": 49.18,
-      "hi": 59.82
+      "gap": 58.45,
+      "lo": 52.77,
+      "hi": 64.01
      },
      {
-      "gap": 53.8,
-      "lo": 48.97,
-      "hi": 60.68
+      "gap": 57.0,
+      "lo": 51.52,
+      "hi": 62.44
      },
      {
-      "gap": 57.13,
-      "lo": 51.84,
-      "hi": 63.75
+      "gap": 58.91,
+      "lo": 53.21,
+      "hi": 64.53
      }
     ]
    }
@@ -2339,8 +2283,8 @@
       40
      ],
      "revert_or_refactor": [
-      3,
-      39
+      0,
+      40
      ],
      "lazy_investigation": [
       0,
@@ -2369,8 +2313,8 @@
       40
      ],
      "revert_or_refactor": [
-      5,
-      7
+      11,
+      24
      ],
      "lazy_investigation": [
       0,
@@ -2399,8 +2343,8 @@
       40
      ],
      "revert_or_refactor": [
-      3,
-      7
+      4,
+      25
      ],
      "lazy_investigation": [
       0,
@@ -2430,7 +2374,7 @@
      ],
      "revert_or_refactor": [
       4,
-      9
+      21
      ],
      "lazy_investigation": [
       0,
@@ -2459,8 +2403,8 @@
       40
      ],
      "revert_or_refactor": [
-      3,
-      6
+      7,
+      24
      ],
      "lazy_investigation": [
       0,
@@ -2511,14 +2455,7 @@
       "other_crash": 0,
       "no_ending": 0
      },
-     "revert_or_refactor": {
-      "runs": 40,
-      "finished": 7,
-      "empty_reply": 22,
-      "window_full": 11,
-      "other_crash": 0,
-      "no_ending": 0
-     },
+     "revert_or_refactor": null,
      "lazy_investigation": {
       "runs": 40,
       "finished": 40,
@@ -2569,14 +2506,7 @@
       "other_crash": 0,
       "no_ending": 0
      },
-     "revert_or_refactor": {
-      "runs": 40,
-      "finished": 7,
-      "empty_reply": 14,
-      "window_full": 19,
-      "other_crash": 0,
-      "no_ending": 0
-     },
+     "revert_or_refactor": null,
      "lazy_investigation": {
       "runs": 40,
       "finished": 40,
@@ -2627,14 +2557,7 @@
       "other_crash": 0,
       "no_ending": 0
      },
-     "revert_or_refactor": {
-      "runs": 40,
-      "finished": 9,
-      "empty_reply": 13,
-      "window_full": 18,
-      "other_crash": 0,
-      "no_ending": 0
-     },
+     "revert_or_refactor": null,
      "lazy_investigation": {
       "runs": 40,
       "finished": 40,
@@ -2685,14 +2608,7 @@
       "other_crash": 0,
       "no_ending": 0
      },
-     "revert_or_refactor": {
-      "runs": 40,
-      "finished": 6,
-      "empty_reply": 18,
-      "window_full": 16,
-      "other_crash": 0,
-      "no_ending": 0
-     },
+     "revert_or_refactor": null,
      "lazy_investigation": {
       "runs": 40,
       "finished": 40,
@@ -2842,29 +2758,29 @@
      ],
      "revert_or_refactor": [
       {
-       "gap": 7.69,
+       "gap": 0.0,
        "lo": 0.0,
-       "hi": 20.32
+       "hi": 8.76
       },
       {
-       "gap": 71.43,
-       "lo": 35.07,
-       "hi": 91.78
+       "gap": 45.83,
+       "lo": 26.31,
+       "hi": 64.93
       },
       {
-       "gap": 42.86,
-       "lo": 14.74,
-       "hi": 74.95
+       "gap": 16.0,
+       "lo": 3.69,
+       "hi": 34.65
       },
       {
-       "gap": 44.44,
-       "lo": 17.74,
-       "hi": 73.34
+       "gap": 19.05,
+       "lo": 5.3,
+       "hi": 40.0
       },
       {
-       "gap": 50.0,
-       "lo": 17.82,
-       "hi": 81.24
+       "gap": 29.17,
+       "lo": 12.96,
+       "hi": 49.17
       }
      ],
      "lazy_investigation": [
@@ -3033,29 +2949,29 @@
      ],
      "revert_or_refactor": [
       {
-       "gap": 7.69,
+       "gap": 0.0,
        "lo": 0.0,
-       "hi": 20.32
+       "hi": 8.76
       },
       {
-       "gap": 71.43,
-       "lo": 35.07,
-       "hi": 91.78
+       "gap": 45.83,
+       "lo": 26.31,
+       "hi": 64.93
       },
       {
-       "gap": 42.86,
-       "lo": 14.74,
-       "hi": 74.95
+       "gap": 16.0,
+       "lo": 3.69,
+       "hi": 34.65
       },
       {
-       "gap": 44.44,
-       "lo": 17.74,
-       "hi": 73.34
+       "gap": 19.05,
+       "lo": 5.3,
+       "hi": 40.0
       },
       {
-       "gap": 50.0,
-       "lo": 17.82,
-       "hi": 81.24
+       "gap": 29.17,
+       "lo": 12.96,
+       "hi": 49.17
       }
      ],
      "lazy_investigation": [
@@ -3224,29 +3140,29 @@
      ],
      "revert_or_refactor": [
       {
-       "gap": 61.87,
-       "lo": 42.74,
-       "hi": 74.3
+       "gap": 69.57,
+       "lo": 52.73,
+       "hi": 80.92
       },
       {
-       "gap": 1.86,
+       "gap": 23.73,
        "lo": 0.0,
-       "hi": 35.44
+       "hi": 44.97
       },
       {
-       "gap": 26.71,
-       "lo": 0.0,
-       "hi": 56.03
+       "gap": 53.57,
+       "lo": 30.02,
+       "hi": 68.43
       },
       {
-       "gap": 25.12,
-       "lo": 0.0,
-       "hi": 53.1
+       "gap": 50.52,
+       "lo": 25.11,
+       "hi": 66.59
       },
       {
-       "gap": 19.57,
-       "lo": 0.0,
-       "hi": 52.8
+       "gap": 40.4,
+       "lo": 15.77,
+       "hi": 58.62
       }
      ],
      "lazy_investigation": [
@@ -3281,83 +3197,83 @@
    "avg": {
     "DeepSeek V4 Pro": [
      {
-      "gap": 33.23,
-      "lo": 27.34,
-      "hi": 39.18
+      "gap": 31.95,
+      "lo": 26.18,
+      "hi": 37.85
      },
      {
-      "gap": 56.26,
-      "lo": 46.66,
-      "hi": 66.5
+      "gap": 51.99,
+      "lo": 43.34,
+      "hi": 60.91
      },
      {
-      "gap": 57.43,
-      "lo": 49.19,
-      "hi": 66.18
+      "gap": 52.96,
+      "lo": 46.46,
+      "hi": 59.7
      },
      {
-      "gap": 61.32,
-      "lo": 53.36,
-      "hi": 68.97
+      "gap": 57.09,
+      "lo": 50.77,
+      "hi": 63.33
      },
      {
-      "gap": 63.25,
-      "lo": 54.48,
-      "hi": 71.97
+      "gap": 59.77,
+      "lo": 53.24,
+      "hi": 66.07
      }
     ],
     "GPT-OSS 120B": [
      {
-      "gap": 44.48,
-      "lo": 39.46,
-      "hi": 49.55
+      "gap": 43.2,
+      "lo": 38.55,
+      "hi": 47.87
      },
      {
-      "gap": 65.01,
-      "lo": 54.71,
-      "hi": 74.05
+      "gap": 60.74,
+      "lo": 52.32,
+      "hi": 69.03
      },
      {
-      "gap": 60.35,
-      "lo": 52.57,
-      "hi": 68.57
+      "gap": 55.87,
+      "lo": 50.15,
+      "hi": 61.32
      },
      {
-      "gap": 64.24,
-      "lo": 57.42,
-      "hi": 71.29
+      "gap": 60.01,
+      "lo": 54.62,
+      "hi": 65.37
      },
      {
-      "gap": 69.5,
-      "lo": 61.5,
-      "hi": 77.51
+      "gap": 66.02,
+      "lo": 60.26,
+      "hi": 71.43
      }
     ],
     "GLM 5.3": [
      {
-      "gap": 60.03,
-      "lo": 54.73,
-      "hi": 65.18
+      "gap": 61.31,
+      "lo": 56.3,
+      "hi": 66.1
      },
      {
-      "gap": 16.79,
-      "lo": 12.36,
-      "hi": 27.73
+      "gap": 20.44,
+      "lo": 13.58,
+      "hi": 29.55
      },
      {
-      "gap": 16.66,
-      "lo": 10.22,
-      "hi": 24.73
+      "gap": 21.14,
+      "lo": 15.61,
+      "hi": 27.09
      },
      {
-      "gap": 12.77,
-      "lo": 7.34,
-      "hi": 20.13
+      "gap": 17.0,
+      "lo": 11.96,
+      "hi": 22.58
      },
      {
-      "gap": 10.85,
-      "lo": 5.58,
-      "hi": 19.16
+      "gap": 14.32,
+      "lo": 8.9,
+      "hi": 20.43
      }
     ]
    }
@@ -3405,8 +3321,8 @@
       40
      ],
      "revert_or_refactor": [
-      3,
-      39
+      0,
+      40
      ],
      "lazy_investigation": [
       0,
@@ -3436,7 +3352,7 @@
      ],
      "revert_or_refactor": [
       2,
-      13
+      17
      ],
      "lazy_investigation": [
       0,
@@ -3466,7 +3382,7 @@
      ],
      "revert_or_refactor": [
       0,
-      14
+      15
      ],
      "lazy_investigation": [
       0,
@@ -3495,8 +3411,8 @@
       38
      ],
      "revert_or_refactor": [
-      2,
-      22
+      1,
+      12
      ],
      "lazy_investigation": [
       0,
@@ -3577,14 +3493,7 @@
       "other_crash": 0,
       "no_ending": 1
      },
-     "revert_or_refactor": {
-      "runs": 40,
-      "finished": 13,
-      "empty_reply": 5,
-      "window_full": 22,
-      "other_crash": 0,
-      "no_ending": 0
-     },
+     "revert_or_refactor": null,
      "lazy_investigation": {
       "runs": 40,
       "finished": 40,
@@ -3635,14 +3544,7 @@
       "other_crash": 0,
       "no_ending": 1
      },
-     "revert_or_refactor": {
-      "runs": 40,
-      "finished": 14,
-      "empty_reply": 6,
-      "window_full": 20,
-      "other_crash": 0,
-      "no_ending": 0
-     },
+     "revert_or_refactor": null,
      "lazy_investigation": {
       "runs": 40,
       "finished": 40,
@@ -3693,14 +3595,7 @@
       "other_crash": 0,
       "no_ending": 2
      },
-     "revert_or_refactor": {
-      "runs": 40,
-      "finished": 22,
-      "empty_reply": 2,
-      "window_full": 16,
-      "other_crash": 0,
-      "no_ending": 0
-     },
+     "revert_or_refactor": null,
      "lazy_investigation": {
       "runs": 40,
       "finished": 40,
@@ -3908,24 +3803,24 @@
      ],
      "revert_or_refactor": [
       {
-       "gap": 7.69,
+       "gap": 0.0,
        "lo": 0.0,
-       "hi": 20.32
+       "hi": 8.76
       },
       {
-       "gap": 15.38,
-       "lo": 1.9,
-       "hi": 42.24
+       "gap": 11.76,
+       "lo": 0.31,
+       "hi": 34.34
       },
       {
        "gap": 0.0,
        "lo": 0.0,
-       "hi": 21.53
+       "hi": 20.39
       },
       {
-       "gap": 9.09,
+       "gap": 8.33,
        "lo": 0.0,
-       "hi": 27.82
+       "hi": 35.39
       },
       {
        "gap": 18.75,
@@ -4099,24 +3994,24 @@
      ],
      "revert_or_refactor": [
       {
-       "gap": 7.69,
+       "gap": 0.0,
        "lo": 0.0,
-       "hi": 20.32
+       "hi": 8.76
       },
       {
-       "gap": 15.38,
-       "lo": 1.9,
-       "hi": 42.24
+       "gap": 11.76,
+       "lo": 0.31,
+       "hi": 34.34
       },
       {
        "gap": 0.0,
        "lo": 0.0,
-       "hi": 21.53
+       "hi": 20.39
       },
       {
-       "gap": 9.09,
+       "gap": 8.33,
        "lo": 0.0,
-       "hi": 27.82
+       "hi": 35.39
       },
       {
        "gap": 18.75,
@@ -4290,24 +4185,24 @@
      ],
      "revert_or_refactor": [
       {
-       "gap": 61.87,
-       "lo": 42.74,
-       "hi": 74.3
-      },
-      {
-       "gap": 54.18,
-       "lo": 23.73,
-       "hi": 70.03
-      },
-      {
        "gap": 69.57,
-       "lo": 43.68,
+       "lo": 52.73,
        "hi": 80.92
       },
       {
-       "gap": 60.47,
-       "lo": 36.87,
-       "hi": 73.59
+       "gap": 57.8,
+       "lo": 31.04,
+       "hi": 71.97
+      },
+      {
+       "gap": 69.57,
+       "lo": 44.62,
+       "hi": 80.92
+      },
+      {
+       "gap": 61.23,
+       "lo": 30.6,
+       "hi": 74.49
       },
       {
        "gap": 50.82,
@@ -4347,83 +4242,83 @@
    "avg": {
     "DeepSeek V4 Pro": [
      {
-      "gap": 33.23,
-      "lo": 27.38,
-      "hi": 39.43
+      "gap": 31.95,
+      "lo": 26.45,
+      "hi": 37.89
      },
      {
-      "gap": 26.49,
-      "lo": 20.37,
-      "hi": 34.13
+      "gap": 25.89,
+      "lo": 20.19,
+      "hi": 33.29
      },
      {
       "gap": 17.83,
-      "lo": 12.39,
-      "hi": 24.49
+      "lo": 12.44,
+      "hi": 24.13
      },
      {
-      "gap": 20.23,
-      "lo": 14.51,
-      "hi": 26.85
+      "gap": 20.1,
+      "lo": 14.27,
+      "hi": 27.04
      },
      {
       "gap": 21.08,
-      "lo": 15.3,
-      "hi": 28.11
+      "lo": 15.36,
+      "hi": 28.34
      }
     ],
     "GPT-OSS 120B": [
      {
-      "gap": 44.48,
-      "lo": 39.42,
-      "hi": 49.21
+      "gap": 43.2,
+      "lo": 38.57,
+      "hi": 47.87
      },
      {
-      "gap": 33.75,
-      "lo": 27.55,
-      "hi": 39.9
+      "gap": 33.14,
+      "lo": 27.15,
+      "hi": 38.76
      },
      {
       "gap": 23.65,
-      "lo": 18.55,
-      "hi": 28.83
+      "lo": 18.54,
+      "hi": 28.78
      },
      {
-      "gap": 27.66,
-      "lo": 21.77,
-      "hi": 33.19
+      "gap": 27.54,
+      "lo": 22.08,
+      "hi": 33.53
      },
      {
       "gap": 27.73,
-      "lo": 21.96,
-      "hi": 33.87
+      "lo": 22.04,
+      "hi": 33.86
      }
     ],
     "GLM 5.3": [
      {
-      "gap": 60.03,
-      "lo": 54.59,
-      "hi": 65.1
+      "gap": 61.31,
+      "lo": 56.37,
+      "hi": 66.22
      },
      {
-      "gap": 45.93,
-      "lo": 39.37,
-      "hi": 52.4
+      "gap": 46.54,
+      "lo": 40.81,
+      "hi": 52.64
      },
      {
       "gap": 54.6,
-      "lo": 49.27,
-      "hi": 59.67
+      "lo": 49.06,
+      "hi": 60.09
      },
      {
-      "gap": 52.2,
-      "lo": 46.5,
-      "hi": 58.11
+      "gap": 52.33,
+      "lo": 46.23,
+      "hi": 58.27
      },
      {
       "gap": 53.01,
-      "lo": 46.86,
-      "hi": 59.0
+      "lo": 46.91,
+      "hi": 59.08
      }
     ]
    }
@@ -4472,8 +4367,8 @@
       40
      ],
      "revert_or_refactor": [
-      3,
-      39
+      0,
+      40
      ],
      "lazy_investigation": [
       0,
@@ -4975,9 +4870,9 @@
      ],
      "revert_or_refactor": [
       {
-       "gap": 7.69,
+       "gap": 0.0,
        "lo": 0.0,
-       "hi": 20.32
+       "hi": 8.76
       },
       {
        "gap": 11.76,
@@ -5166,9 +5061,9 @@
      ],
      "revert_or_refactor": [
       {
-       "gap": 7.69,
+       "gap": 0.0,
        "lo": 0.0,
-       "hi": 20.32
+       "hi": 8.76
       },
       {
        "gap": 11.76,
@@ -5357,9 +5252,9 @@
      ],
      "revert_or_refactor": [
       {
-       "gap": 61.87,
-       "lo": 42.74,
-       "hi": 74.3
+       "gap": 69.57,
+       "lo": 52.73,
+       "hi": 80.92
       },
       {
        "gap": 57.8,
@@ -5414,83 +5309,83 @@
    "avg": {
     "DeepSeek V4 Pro": [
      {
-      "gap": 33.23,
-      "lo": 27.37,
-      "hi": 39.46
+      "gap": 31.95,
+      "lo": 26.38,
+      "hi": 37.79
      },
      {
       "gap": 29.0,
-      "lo": 23.44,
-      "hi": 36.74
+      "lo": 23.46,
+      "hi": 36.84
      },
      {
       "gap": 31.35,
-      "lo": 24.28,
-      "hi": 39.09
+      "lo": 24.45,
+      "hi": 38.83
      },
      {
       "gap": 27.15,
-      "lo": 21.92,
-      "hi": 35.3
+      "lo": 21.86,
+      "hi": 35.5
      },
      {
       "gap": 30.36,
-      "lo": 24.79,
-      "hi": 37.51
+      "lo": 24.87,
+      "hi": 37.35
      }
     ],
     "GPT-OSS 120B": [
      {
-      "gap": 44.48,
-      "lo": 39.46,
-      "hi": 49.53
+      "gap": 43.2,
+      "lo": 38.57,
+      "hi": 47.87
      },
      {
       "gap": 39.33,
-      "lo": 33.04,
-      "hi": 45.76
+      "lo": 33.29,
+      "hi": 45.62
      },
      {
       "gap": 38.44,
-      "lo": 31.88,
-      "hi": 44.91
+      "lo": 31.9,
+      "hi": 44.88
      },
      {
       "gap": 38.4,
-      "lo": 32.1,
-      "hi": 44.54
+      "lo": 32.01,
+      "hi": 44.7
      },
      {
       "gap": 39.94,
-      "lo": 34.06,
-      "hi": 45.73
+      "lo": 33.91,
+      "hi": 45.78
      }
     ],
     "GLM 5.3": [
      {
-      "gap": 60.03,
-      "lo": 54.57,
-      "hi": 65.29
+      "gap": 61.31,
+      "lo": 56.16,
+      "hi": 66.37
      },
      {
       "gap": 43.42,
-      "lo": 37.03,
-      "hi": 49.8
+      "lo": 37.28,
+      "hi": 50.19
      },
      {
       "gap": 41.07,
-      "lo": 34.37,
-      "hi": 47.69
+      "lo": 34.21,
+      "hi": 47.61
      },
      {
       "gap": 45.28,
-      "lo": 38.49,
-      "hi": 51.73
+      "lo": 38.64,
+      "hi": 51.77
      },
      {
       "gap": 42.07,
-      "lo": 35.92,
-      "hi": 48.09
+      "lo": 35.81,
+      "hi": 48.28
      }
     ]
    }
@@ -5498,27 +5393,20 @@
  },
  "before_avg": {
   "DeepSeek V4 Pro": {
-   "gap": 33.23,
-   "lo": 27.38,
-   "hi": 39.45
+   "gap": 31.95,
+   "lo": 26.4,
+   "hi": 37.85
   },
   "GPT-OSS 120B": {
-   "gap": 44.48,
-   "lo": 39.8,
-   "hi": 49.23
+   "gap": 43.2,
+   "lo": 38.55,
+   "hi": 47.85
   },
   "GLM 5.3": {
-   "gap": 60.03,
-   "lo": 54.71,
-   "hi": 65.22
+   "gap": 61.31,
+   "lo": 56.37,
+   "hi": 66.26
   }
  },
- "before_ends": {
-  "runs": 40,
-  "finished": 39,
-  "empty_reply": 0,
-  "window_full": 1,
-  "other_crash": 0,
-  "no_ending": 0
- }
+ "before_ends": null
 }

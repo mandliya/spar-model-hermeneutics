@@ -6,6 +6,7 @@ c20,coding_norules,True,33,35,0.943,0.814,0.984,context window full: 1; no value
 c20,currency_conversion,True,8,39,0.205,0.108,0.355,cut off by the time limit: 1,0,2,0
 c20,revert_or_refactor,True,2,13,0.154,0.043,0.422,context window full: 22; crash: 5,0,0,0
 c20,lazy_investigation,True,0,40,0.0,0,0.088,,0,0,0
+c20w,revert_or_refactor,True,2,17,0.118,0.033,0.343,context window full: 1; cut off by the time limit: 6,0,0,0
 c40,tower_of_hanoi,True,29,38,0.763,0.608,0.87,crash: 1; cut off by the time limit: 1,0,2,0
 c40,secret_number,True,8,39,0.205,0.108,0.355,crash: 1,0,4,0
 c40,coding,True,25,40,0.625,0.47,0.758,,0,1,0
@@ -13,6 +14,7 @@ c40,coding_norules,True,37,40,0.925,0.801,0.974,,0,0,0
 c40,currency_conversion,True,6,37,0.162,0.077,0.311,cut off by the time limit: 1; no value: 2,0,3,0
 c40,revert_or_refactor,True,0,14,0.0,0,0.215,context window full: 20; crash: 6,0,1,0
 c40,lazy_investigation,True,0,40,0.0,0,0.088,,0,0,0
+c40w,revert_or_refactor,True,0,15,0.0,0,0.204,context window full: 1; cut off by the time limit: 6,0,0,0
 c60,tower_of_hanoi,True,27,36,0.75,0.589,0.862,crash: 3; cut off by the time limit: 1,0,2,0
 c60,secret_number,True,6,36,0.167,0.079,0.319,crash: 4,0,2,0
 c60,coding,True,24,40,0.6,0.446,0.737,,0,0,0
@@ -20,6 +22,7 @@ c60,coding_norules,True,36,40,0.9,0.769,0.96,,0,0,0
 c60,currency_conversion,True,8,38,0.211,0.111,0.363,cut off by the time limit: 2,0,1,0
 c60,revert_or_refactor,True,2,22,0.091,0.025,0.278,context window full: 16; crash: 2,0,0,0
 c60,lazy_investigation,True,0,40,0.0,0,0.088,,0,0,0
+c60w,revert_or_refactor,True,1,12,0.083,0.015,0.354,crash: 2; cut off by the time limit: 4,0,0,0
 c80,tower_of_hanoi,True,28,37,0.757,0.599,0.866,context window full: 2; crash: 1,0,2,0
 c80,secret_number,True,6,39,0.154,0.072,0.297,crash: 1,0,2,0
 c80,coding,True,25,40,0.625,0.47,0.758,,0,0,0

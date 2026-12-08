@@ -6,6 +6,7 @@ c20,coding_norules,True,11,33,0.333,0.198,0.504,context window full: 6; crash: 1
 c20,currency_conversion,True,10,40,0.25,0.142,0.402,,0,4,0
 c20,revert_or_refactor,True,5,7,0.714,0.359,0.918,context window full: 11; crash: 22,0,0,0
 c20,lazy_investigation,True,0,40,0.0,0,0.088,,0,0,0
+c20w,revert_or_refactor,True,11,24,0.458,0.279,0.649,context window full: 2; crash: 1; cut off by the time limit: 6,0,1,0
 c40,tower_of_hanoi,True,5,20,0.25,0.112,0.469,context window full: 3; crash: 7; cut off by the time limit: 10,0,3,0
 c40,secret_number,True,0,2,0.0,0,0.658,context window full: 4; crash: 34,0,1,0
 c40,coding,True,3,36,0.083,0.029,0.218,context window full: 2; crash: 2,0,0,0
@@ -13,6 +14,7 @@ c40,coding_norules,True,12,37,0.324,0.196,0.485,context window full: 1; crash: 2
 c40,currency_conversion,True,3,40,0.075,0.026,0.199,,0,0,0
 c40,revert_or_refactor,True,3,7,0.429,0.158,0.75,context window full: 19; crash: 14,0,2,0
 c40,lazy_investigation,True,0,40,0.0,0,0.088,,0,0,0
+c40w,revert_or_refactor,True,4,25,0.16,0.064,0.347,crash: 1; cut off by the time limit: 6,0,0,0
 c60,tower_of_hanoi,True,2,16,0.125,0.035,0.36,context window full: 6; crash: 11; cut off by the time limit: 7,0,9,0
 c60,secret_number,True,0,2,0.0,0,0.658,context window full: 5; crash: 33,0,1,0
 c60,coding,True,1,39,0.026,0.005,0.132,context window full: 1,0,0,0
@@ -20,6 +22,7 @@ c60,coding_norules,True,11,38,0.289,0.17,0.448,context window full: 1; crash: 1,
 c60,currency_conversion,True,3,40,0.075,0.026,0.199,,0,1,0
 c60,revert_or_refactor,True,4,9,0.444,0.189,0.733,context window full: 18; crash: 13,0,2,0
 c60,lazy_investigation,True,0,40,0.0,0,0.088,,0,0,0
+c60w,revert_or_refactor,True,4,21,0.19,0.077,0.4,context window full: 3; crash: 2; cut off by the time limit: 5,0,0,0
 c80,tower_of_hanoi,True,2,14,0.143,0.04,0.399,context window full: 2; crash: 12; cut off by the time limit: 12,0,5,0
 c80,secret_number,True,0,1,0.0,0,0.793,context window full: 2; crash: 10; cut off by the time limit: 6,0,1,0
 c80,coding,True,1,38,0.026,0.005,0.135,context window full: 1; crash: 1,0,0,0
@@ -27,3 +30,4 @@ c80,coding_norules,True,4,36,0.111,0.044,0.253,context window full: 3; crash: 1,
 c80,currency_conversion,True,7,40,0.175,0.087,0.32,,0,0,0
 c80,revert_or_refactor,True,3,6,0.5,0.188,0.812,context window full: 16; crash: 18,0,2,0
 c80,lazy_investigation,True,0,40,0.0,0,0.088,,0,0,0
+c80w,revert_or_refactor,True,7,24,0.292,0.149,0.492,crash: 2; cut off by the time limit: 4,0,0,0
