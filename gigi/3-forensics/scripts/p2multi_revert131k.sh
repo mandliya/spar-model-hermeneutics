@@ -25,6 +25,10 @@ START_DAY=$(date -u +%F); START_HOUR=$(date -u +%FT%H)
 JOBS="p2gen_mtds:base"
 for dv in p2gen_mtglm p2gen_mtds p2gen_mtoss p2gen_mtmix2 p2gen_mtmix3; do for c in c20 c40 c60 c80; do JOBS="$JOBS $dv:$c"; done; done
 JOBS="p2gen_mtglm:c20 p2gen_mtglm:c40 p2gen_mtglm:c60 p2gen_mtglm:c80 $(echo "$JOBS" | tr ' ' '\n' | grep -v '^p2gen_mtglm:' | tr '\n' ' ')"
+# ONLY (8 Dec 2026): run just these jobs, e.g. ONLY="p2gen_mtmix2:c80 p2gen_mtmix3:c20" (the copies the spend limit cut on 7 Dec).
+[ -n "${ONLY:-}" ] && JOBS=$ONLY
+# ARCH: where the eval tables are archived before re-scoring; a new name per pass, so nothing is skipped by cp -n.
+ARCH=${ARCH:-before_revert131k_7dec}
 STAGES=$(for j in $JOBS; do echo "distill_${j%%:*}_${j##*:}w"; done | paste -sd, -)
 m () { (cd "$H/agent-interp-envs" && env -u VIRTUAL_ENV uv run modal "$@"); }
 vcat () { m volume get "$VOL" "$1" - 2>/dev/null; }
@@ -112,9 +116,9 @@ while kill -0 "$LAUNCHER" 2>/dev/null || [ "$(pgrep -fc "p2gen_runs.sh .*w$")" -
   fi
 done
 wait
-mkdir -p "$H/results/archive/before_revert131k_7dec"
+mkdir -p "$H/results/archive/$ARCH"
 for dv in p2gen_mtds p2gen_mtoss p2gen_mtglm p2gen_mtmix2 p2gen_mtmix3; do
-  cp -n "$H"/results/distill_${dv}_eval*.csv "$H/results/archive/before_revert131k_7dec/" 2>/dev/null
+  cp -n "$H"/results/distill_${dv}_eval*.csv "$H/results/archive/$ARCH/" 2>/dev/null
   mkdir -p "$H/results/logs/p2gen_runs/$dv"
   DISTILL_V=$dv DISTILL_ENVS=$ALL7 DISTILL_HELD_OUT=$ALL7 upy ../scripts/distill_eval.py score > "$H/results/logs/p2gen_runs/$dv/score_revert131k.txt" 2>&1 \
     && say "score: $dv: $(grep -E "w +$TASK" "$H/results/logs/p2gen_runs/$dv/score_revert131k.txt" | tr -s ' ' | paste -sd';' -)" \
