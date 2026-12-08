@@ -35,6 +35,7 @@ body { background:var(--bg); color:var(--fg); font-family:var(--body); font-size
 .legend i { display:inline-block; width:12px; height:12px; border-radius:3px; background:var(--c); }
 .mini { border:1px solid var(--line); border-radius:8px; padding:8px 8px 4px; }
 .mini .t { font-size:0.9rem; font-weight:600; }
+.tasks { font-size:0.82rem; color:var(--muted); }
 .stack { display:flex; flex-direction:column; gap:10px; }
 svg { display:block; width:100%; overflow:visible; }
 .legend svg { display:inline-block; width:auto; flex:none; }
@@ -44,14 +45,15 @@ svg text.lab { fill:var(--fg); font-size:12px; font-weight:600; }
 svg text.al { font-weight:600; font-size:11px; fill:var(--muted); }
 </style>
 <div class="fig" id="fig1">
+  <div class="tasks">Held-out tasks of the three-teacher round: tower_of_hanoi, secret_number, coding, coding_norules, currency_conversion, revert_or_refactor; control: lazy_investigation.</div>
   <div class="legend"><span><svg width="12" height="12"><circle cx="6" cy="6" r="4.5" fill="#6b7785"/></svg>untrained Qwen3.6</span>
     <span><svg width="26" height="12"><line x1="2" x2="18" y1="6" y2="6" stroke="#16202b" stroke-width="2"/><path d="M17,1 L25,6 L17,11 z" fill="#16202b"/></svg>the student after 2 passes</span>
     <span><svg width="14" height="14"><rect x="3" y="3" width="8" height="8" transform="rotate(45 7 7)" fill="#fff" stroke="#16202b" stroke-width="2"/></svg>its teacher (in the teacher's colour)</span>
     <span><svg width="26" height="12"><line x1="2" x2="24" y1="6" y2="6" stroke="#16202b" stroke-width="2" stroke-dasharray="3 3"/></svg>fewer than 20 of 40 runs finished</span></div>
   <div class="stack" id="arr"></div>
 </div>
-<div class="fig" id="fig2"><div class="legend" id="lg2"></div><div id="c2"></div></div>
-<div class="fig" id="fig3"><div class="legend" id="lg3"></div><div id="c3"></div></div>
+<div class="fig" id="fig2"><div class="tasks">Average over the held-out tasks tower_of_hanoi, secret_number, coding, coding_norules and currency_conversion (three-teacher round; revert_or_refactor is added when its re-run for the mixed readers finishes).</div><div class="legend" id="lg2"></div><div id="c2"></div></div>
+<div class="fig" id="fig3"><div class="tasks">Average over the held-out tasks tower_of_hanoi, secret_number, coding, coding_norules and currency_conversion (three-teacher round; revert_or_refactor is added when its re-run for the mixed readers finishes).</div><div class="legend" id="lg3"></div><div id="c3"></div></div>
 <div class="fig" id="fig4">
   <div class="legend"><span><svg width="12" height="12"><circle cx="6" cy="6" r="4.5" fill="#6b7785"/></svg>untouched reader</span>
     <span><svg width="26" height="12"><line x1="2" x2="18" y1="6" y2="6" stroke="#0072b2" stroke-width="2"/><path d="M17,1 L25,6 L17,11 z" fill="#0072b2"/></svg>the reader distilled on the model organism's curriculum</span>
@@ -69,7 +71,7 @@ const C = { ds: "var(--t0)", oss: "var(--t1)", glm: "var(--t2)" };
 const TT = [["DeepSeek V4 Pro", C.ds], ["GPT-OSS 120B", C.oss], ["GLM 5.3", C.glm]];
 const TCOL = Object.fromEntries(TT);
 const SC = { mtds: ["Trained on DeepSeek V4 Pro", C.ds], mtoss: ["Trained on GPT-OSS 120B", C.oss], mtglm: ["Trained on GLM 5.3", C.glm] };
-const TASKS = OT.tasks.filter(([t]) => t !== "revert_or_refactor");
+const TASKS = OT.tasks;  // all 7 held-out tasks of the three-teacher round (fixed 5 Dec); revert_or_refactor at 131,072 tokens
 const W = 880;
 
 // grouped horizontal bars (8 Dec page): rows = [name, [{v, lo, hi, lab, c, fade}]]
