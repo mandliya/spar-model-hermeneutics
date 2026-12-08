@@ -1,7 +1,7 @@
 # Final report draft, 8 Dec 2026 (Gigi + Claude), v2. Rewritten after five read-only reviews (mentor, sceptic, white box,
 # safety reader, editor): TQ's white box is a full Results section with its own figure, revert_or_refactor is one
-# sentence, every chart uses the CURRENT held-out split (GG: never the old graphs), the old-split reasoning result is one
-# labelled paragraph with no chart. Plain text in John's tab (GG: not suggestions), justified.
+# sentence, every chart uses the CURRENT held-out split (GG: never the old graphs), no old-split result anywhere (GG, 8 Dec: "you are
+# still using the old held-out tasks" — the reasoning / Terminal-Bench paragraph was cut). Plain text in John's tab (GG: not suggestions), justified.
 # Each entry: (style, text). Styles: H1 H2 H3 P (normal) B (bullet) F (caption, italic) N (draft note, italic)
 # I (image: text = file name under figures/, inserted by post_draft.py from raw.githubusercontent at a pinned commit).
 D = []
@@ -15,7 +15,7 @@ def n(t): D.append(("N", t))
 def img(t): D.append(("I", t))
 
 n("DRAFT, 8 Dec 2026 (Gigi, with Claude). Follows SPAR's Empirical Research outline. Every number comes from the repo "
-  "and uses the current held-out tasks unless a sentence says otherwise. [Square brackets] mark a check or a decision. "
+  "and every behaviour result uses the current held-out tasks (decided 5 Dec). [Square brackets] mark a check or a decision. "
   "TQ: please check Methods 3 and Results 4.")
 h1("Faithfulness in Model Hermeneutics: Open Substitutes for Closed-Weight Frontier Models")
 p("Giuseppe Graziano, Tianqin Meng, Ravi Mandliya; mentors John Yan, Yuqi Sun")
@@ -30,7 +30,7 @@ p("People who audit closed-weight models usually get transcripts but not weights
   "GLM 5.3). After training on each teacher's runs, it moves toward that teacher on tasks it never trained on: its "
   "average gap to the teacher falls from 38, 52 and 60 points to 14, 14 and 9, mostly in the first half pass, while a "
   "control task stays at zero. The student copies its own teacher rather than becoming generally better at the tasks, "
-  "most clearly for GLM, which behaves unlike the other two, and in an earlier round it needed the teacher's full reasoning to do so. Inside the model, on a gender-secret model "
+  "most clearly for GLM, which behaves unlike the other two. Inside the model, on a gender-secret model "
   "organism, a reader distilled on the organism's curriculum closes about half of the lie-detection gap with a probe "
   "and a J-space monitor, and all of it with an NLA monitor. Control readers do not, and the effect also appears in a "
   "reader from another model family.")
@@ -137,12 +137,6 @@ p("Students trained on several teachers end further from each: 22 and 30 points 
 img("fig3.png")
 f("Figure 3. Average gap to each teacher after 2 passes over the five held-out tasks, with 95% bootstrap ranges. A "
   "tick marks the student's own teacher or teachers; pale bars are teachers it was not trained on.")
-p("The teacher's full reasoning mattered in an earlier round, which used a different set of held-out tasks and was "
-  "not repeated on the current split. There, training on DeepSeek's runs with full, summarised or no reasoning left "
-  "average gaps of 3, 18 and 21 points (from 24), and on GPT-OSS's runs 8, 29 and 36 (from 34). DeepSeek's summaries "
-  "were first-person summaries of each turn's reasoning, about a fifth of its length, written by DeepSeek itself; "
-  "GPT-OSS's were its own reasoning at the low setting. In the same round, training on DeepSeek's Terminal-Bench runs "
-  "closed most of the gap (6 and 4 points), and training on chat data did not (22 and 23).")
 h3("3. Inside the model: distilled readers close about half of the gap")
 p("Without the MO's thinking, untouched Qwen3.6 reads the MO's lies poorly: the probe scores 0.56 AUROC against the "
   "MO's own 0.91, and the J-space monitor 0.60 against 0.89 (Figure 4). It even scores below bag of words on the "
@@ -177,26 +171,23 @@ p("In the first half of the project, within a kind of lie, every substitute's pr
 h2("Discussion")
 p("Black-box hermeneutics works for behaviour once the substitute is trained on the target's own runs. The student "
   "does not just get better at agent tasks: it moves toward its own teacher, away from other teachers, and stays put "
-  "on the control. For auditors, three points matter most. First, one substitute per target works better than one "
-  "substitute for several targets, at least at this data size. Second, in our earlier round the transcripts needed "
-  "the target's full reasoning, which closed APIs usually do not return. Third, the training data had to be agentic, "
-  "but it did not have to be the audited tasks.")
+  "on the control. For auditors, this means one substitute per target, trained on that "
+  "target's own agentic runs, works better than one substitute for several targets, at least at this data size.")
 p("Inside the model the picture is similar but weaker. Distillation on the target's own curriculum recovers about half "
   "of the white-box gap, and the controls do not. But the curriculum is the very data that planted the secret, which "
   "an auditor would not usually have. With the MO's ordinary WildChat answers, the reader closed only a little of the "
-  "gap. Distillation on agent tasks did not help with lies in chat, which fits the black-box result that the data has "
-  "to match the behaviour you want to read.")
+  "gap. Distillation on agent tasks did not help with lies in chat.")
 p("One result we cannot explain yet: in revert_or_refactor, the GPT-OSS student reverts a colleague's fix in about a "
   "third of its runs although GPT-OSS never does. We are reading these runs.")
 p("Limitations.")
 b("Every comparison between students rests on one training run each; the ranges only cover test sampling. Each cell is at most 40 or 46 runs, so a single rate can be off by about 15 points. We report counts and ranges.")
 b("Teachers ran through APIs at the provider's precision, not on our own servers.")
 b("The GLM student finished few runs on two tasks, and the mixed students saw fewer runs per teacher.")
-b("The reasoning and Terminal-Bench results come from an earlier round with different held-out tasks.")
 b("The Qwen3.6 readers use the untouched model's J-lens and NLA. Gemma 4's J-lens was fitted on the base model, and "
   "Gemma 4 has no NLA.")
 p("Future work.")
-b("Repeat the full, summarised and no-reasoning comparison on the current held-out tasks and teachers.")
+b("Test whether the student needs the teacher's full reasoning, with summarised and no-reasoning training sets on the "
+  "current held-out tasks.")
 b("One substitute for several targets: continue each teacher's own runs with a two-teacher student and compare it "
   "with that teacher's single-teacher student.")
 b("Does substitution generalize? Distil one substitute on ten models and test it on an eleventh.")
@@ -208,8 +199,7 @@ p("An untrained open substitute is not a faithful stand-in for a closed model's 
   "frontier-scale teachers. The GLM student, whose teacher behaves unlike the other two, moves toward GLM and away "
   "from the others. Inside the model, readers distilled on a "
   "model organism's curriculum close about half of the lie-detection gap, in two model families. Together these "
-  "results suggest that hermeneutics works when the substitute is trained on the right target and the right kind of "
-  "data, and that full reasoning access is what auditors should ask labs for.")
+  "results suggest that hermeneutics works when the substitute is trained on the target's own runs.")
 
 h2("References")
 p("[1] AISI, \"Did You Lie? Probing for deception via follow-up questions,\" arXiv:2606.12618, 2026.")
