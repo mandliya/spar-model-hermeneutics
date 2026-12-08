@@ -64,6 +64,7 @@ svg text.al { font-weight: 600; font-size: 11px; fill: var(--muted); }
     <span class="num">How the tests are built</span>
     <div class="row"><div class="lbl">Chart 1 · reasoning round</div><div>28 tasks: <i class="tag tr">in training</i> 22 · <i class="tag ho">held out</i> 6, of which 3 where Qwen3.6 differed from the teacher (should move) and 3 <i class="tag ctl">control</i> where it already agreed (should stay put)</div></div>
     <div class="row"><div class="lbl">Charts 2–4 · several-teachers round</div><div>26 tasks: <i class="tag tr">in training</i> 19 · <i class="tag ho">held out</i> 7, of which 6 where the teachers differ (should move toward its own teacher) and 1 <i class="tag ctl">control</i> where all three teachers agree (should stay put)</div></div>
+    <div class="row"><div class="lbl" style="color:#b34700">Changed between rounds</div><div>To hold out tasks where the three teachers differ, coding, coding_norules and revert_or_refactor moved from <i class="tag tr">in training</i> to <i class="tag ho">held out</i>; eval_tampering and norvane moved the other way; chess and tictactoe were dropped (too few GLM runs).</div></div>
   </section>
 
   <section class="box" id="r">
