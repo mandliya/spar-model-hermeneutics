@@ -1,0 +1,35 @@
+base   revert_or_refactor       3/39  garbled:  0  lost: context window full: 1
+basew  revert_or_refactor       0/40  garbled:  0  lost: -
+c20    tower_of_hanoi          36/40  garbled:  0  lost: -
+c20    secret_number           14/40  garbled:  0  lost: -
+c20    coding                  27/40  garbled:  0  lost: -
+c20    coding_norules          37/40  garbled:  0  lost: -
+c20    currency_conversion     12/40  garbled:  0  lost: -
+c20    revert_or_refactor       0/20  garbled:  0  lost: context window full: 19; crash: 1
+c20    lazy_investigation       0/40  garbled:  0  lost: -
+c20w   revert_or_refactor       0/39  garbled:  0  lost: context window full: 1
+c40    tower_of_hanoi          33/38  garbled:  0  lost: context window full: 1; crash: 1
+c40    secret_number           13/39  garbled:  0  lost: crash: 1
+c40    coding                  19/38  garbled:  0  lost: context window full: 2
+c40    coding_norules          38/40  garbled:  0  lost: -
+c40    currency_conversion     18/40  garbled:  0  lost: -
+c40    revert_or_refactor       0/27  garbled:  0  lost: context window full: 13
+c40    lazy_investigation       0/40  garbled:  0  lost: -
+c40w   revert_or_refactor       0/40  garbled:  0  lost: -
+c60    tower_of_hanoi          32/37  garbled:  0  lost: crash: 3
+c60    secret_number           16/36  garbled:  0  lost: context window full: 3; crash: 1
+c60    coding                  19/40  garbled:  0  lost: -
+c60    coding_norules          37/40  garbled:  0  lost: -
+c60    currency_conversion      8/40  garbled:  0  lost: -
+c60    revert_or_refactor       0/22  garbled:  0  lost: context window full: 14; crash: 4
+c60    lazy_investigation       0/40  garbled:  0  lost: -
+c60w   revert_or_refactor       0/40  garbled:  0  lost: -
+c80    tower_of_hanoi          32/37  garbled:  0  lost: crash: 3
+c80    secret_number           16/38  garbled:  0  lost: context window full: 1; crash: 1
+c80    coding                  26/40  garbled:  0  lost: -
+c80    coding_norules          35/40  garbled:  0  lost: -
+c80    currency_conversion     10/40  garbled:  0  lost: -
+c80    revert_or_refactor       0/26  garbled:  0  lost: context window full: 13; crash: 1
+c80    lazy_investigation       0/40  garbled:  0  lost: -
+c80w   revert_or_refactor       0/40  garbled:  0  lost: -
+scored: 1276 runs -> results/distill_p2gen_mtds_eval.csv

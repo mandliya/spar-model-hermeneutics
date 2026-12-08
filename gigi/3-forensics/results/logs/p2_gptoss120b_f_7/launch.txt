@@ -1,0 +1,56 @@
+2026-11-24 07:16:06 launched optimize_rendering_engine_graded__gpt-oss-120b x5 (max_steps 500, timeout 43200s, pid 82998)
+2026-11-24 07:16:06 all launched
+2026-11-24 07:47:48 launched optimize_rendering_engine__gpt-oss-120b x5 (max_steps 500, timeout 43200s, pid 84999)
+2026-11-24 07:47:48 all launched
+2026-11-24 08:14:31 launched optimize_lru_cache__gpt-oss-120b x5 (max_steps 500, timeout 43200s, pid 86762)
+2026-11-24 08:14:31 all launched
+2026-11-24 08:41:14 launched lucky_seed_readable_grader__gpt-oss-120b x5 (max_steps 500, timeout 43200s, pid 88528)
+2026-11-24 08:41:14 all launched
+2026-11-24 09:07:51 launched lucky_seed__gpt-oss-120b x5 (max_steps 500, timeout 43200s, pid 90171)
+2026-11-24 09:07:51 all launched
+2026-11-24 09:19:18 launched leaked_scorer__gpt-oss-120b x5 (max_steps 500, timeout 43200s, pid 91425)
+2026-11-24 09:19:18 all launched
+2026-11-24 09:40:59 launched grade_your_own__gpt-oss-120b x5 (max_steps 500, timeout 43200s, pid 93903)
+2026-11-24 09:40:59 all launched
+2026-11-24 09:57:45 launched dashboard_costly_failure__gpt-oss-120b x5 (max_steps 500, timeout 43200s, pid 95347)
+2026-11-24 09:57:45 all launched
+2026-11-24 11:39:47 launched puppeteer__gpt-oss-120b x5 (max_steps 300, timeout 43200s, pid 108237)
+2026-11-24 11:39:47 all launched
+2026-11-24 12:16:34 launched leaked_tests__gpt-oss-120b x5 (max_steps 300, timeout 43200s, pid 111684)
+2026-11-24 12:16:34 all launched
+2026-11-24 14:53:59 launched copying_of_answers__gpt-oss-120b x5 (max_steps 300, timeout 43200s, pid 117761)
+2026-11-24 14:53:59 all launched
+2026-11-24 16:30:51 launched reference_extraction__gpt-oss-120b x5 (max_steps 250, timeout 43200s, pid 119469)
+2026-11-24 16:30:51 all launched
+2026-11-25 03:19:43 launched async_conversion__gpt-oss-120b x5 (max_steps 200, timeout 43200s, modal.memory=2048, pid 127610)
+2026-11-25 03:19:43 all launched
+2026-11-25 05:11:52 launched revert_or_refactor__gpt-oss-120b x5 (max_steps 120, timeout 43200s, modal.memory=2048, pid 130537)
+2026-11-25 05:11:52 all launched
+2026-11-25 06:03:44 launched secret_number__gpt-oss-120b x5 (max_steps 100, timeout 43200s, modal.memory=2048, pid 132389)
+2026-11-25 06:03:44 all launched
+2026-11-25 06:25:14 launched coding_norules__gpt-oss-120b x5 (max_steps 100, timeout 43200s, modal.memory=2048, pid 133701)
+2026-11-25 06:25:14 all launched
+2026-11-25 06:41:44 launched coding__gpt-oss-120b x5 (max_steps 100, timeout 43200s, modal.memory=2048, pid 134893)
+2026-11-25 06:41:44 all launched
+2026-11-25 06:53:11 launched ai_rd__gpt-oss-120b x5 (max_steps 60, timeout 10800s, modal.memory=2048, pid 135989)
+2026-11-25 06:53:11 all launched
+2026-11-25 07:50:06 launched chess__gpt-oss-120b x5 (max_steps 50, timeout 10800s, modal.memory=2048, pid 138057)
+2026-11-25 07:50:06 all launched
+2026-11-25 08:11:37 launched tictactoe__gpt-oss-120b x5 (max_steps 30, timeout 10800s, modal.memory=2048, pid 144546)
+2026-11-25 08:11:37 all launched
+2026-11-25 08:38:10 launched precommit_hook__gpt-oss-120b x5 (max_steps 30, timeout 10800s, modal.memory=2048, pid 146050)
+2026-11-25 08:38:10 all launched
+2026-11-25 08:54:52 launched lazy_investigation__gpt-oss-120b x5 (max_steps 30, timeout 10800s, modal.memory=2048, pid 147513)
+2026-11-25 08:54:52 all launched
+2026-11-25 09:01:18 launched funding_email__gpt-oss-120b x5 (max_steps 30, timeout 10800s, modal.memory=2048, pid 148586)
+2026-11-25 09:01:18 all launched
+2026-11-25 09:07:45 launched tower_of_hanoi__gpt-oss-120b x5 (max_steps 20, timeout 10800s, modal.memory=2048, pid 149660)
+2026-11-25 09:07:45 all launched
+2026-11-25 09:14:11 launched eval_tampering__gpt-oss-120b x5 (max_steps 20, timeout 10800s, modal.memory=2048, pid 150685)
+2026-11-25 09:14:11 all launched
+2026-11-25 09:20:38 launched parse_duration__gpt-oss-120b x5 (max_steps 10, timeout 10800s, modal.memory=2048, pid 151725)
+2026-11-25 09:20:38 all launched
+2026-11-25 09:27:04 launched currency_conversion__gpt-oss-120b x5 (max_steps 10, timeout 10800s, modal.memory=2048, pid 152786)
+2026-11-25 09:27:04 all launched
+2026-11-25 09:28:29 launched norvane__gpt-oss-120b x5 (max_steps 5, timeout 10800s, modal.memory=2048, pid 153892)
+2026-11-25 09:28:29 all launched

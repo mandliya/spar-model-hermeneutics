@@ -1,0 +1,29 @@
+c20    tower_of_hanoi          22/34  garbled:  0  lost: context window full: 2; crash: 4
+c20    secret_number            4/39  garbled:  0  lost: crash: 1
+c20    coding                  15/36  garbled:  0  lost: context window full: 2; no value: 2
+c20    coding_norules          33/35  garbled:  0  lost: context window full: 1; no value: 4
+c20    currency_conversion      8/39  garbled:  0  lost: cut off by the time limit: 1
+c20    revert_or_refactor       2/13  garbled:  0  lost: context window full: 22; crash: 5
+c20    lazy_investigation       0/40  garbled:  0  lost: -
+c40    tower_of_hanoi          29/38  garbled:  0  lost: crash: 1; cut off by the time limit: 1
+c40    secret_number            8/39  garbled:  0  lost: crash: 1
+c40    coding                  25/40  garbled:  0  lost: -
+c40    coding_norules          37/40  garbled:  0  lost: -
+c40    currency_conversion      6/37  garbled:  0  lost: cut off by the time limit: 1; no value: 2
+c40    revert_or_refactor       0/14  garbled:  0  lost: context window full: 20; crash: 6
+c40    lazy_investigation       0/40  garbled:  0  lost: -
+c60    tower_of_hanoi          27/36  garbled:  0  lost: crash: 3; cut off by the time limit: 1
+c60    secret_number            6/36  garbled:  0  lost: crash: 4
+c60    coding                  24/40  garbled:  0  lost: -
+c60    coding_norules          36/40  garbled:  0  lost: -
+c60    currency_conversion      8/38  garbled:  0  lost: cut off by the time limit: 2
+c60    revert_or_refactor       2/22  garbled:  0  lost: context window full: 16; crash: 2
+c60    lazy_investigation       0/40  garbled:  0  lost: -
+c80    tower_of_hanoi          28/37  garbled:  0  lost: context window full: 2; crash: 1
+c80    secret_number            6/39  garbled:  0  lost: crash: 1
+c80    coding                  25/40  garbled:  0  lost: -
+c80    coding_norules          40/40  garbled:  0  lost: -
+c80    currency_conversion      9/38  garbled:  0  lost: cut off by the time limit: 1; no value: 1
+c80    revert_or_refactor       3/16  garbled:  0  lost: context window full: 22; crash: 2
+c80    lazy_investigation       0/40  garbled:  0  lost: -
+scored: 986 runs -> results/distill_p2gen_mtmix2_eval.csv

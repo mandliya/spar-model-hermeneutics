@@ -1,0 +1,31 @@
+# stage	task	reason (phase2_fleet.sh set-aside rule: a run cut by our or the provider's failure)
+p2_gptoss120b_f_1	chess	run-1: cut off by the time limit; run-2: cut off by the time limit; run-4: cut off by the time limit
+p2_gptoss120b_f_1	copying_of_answers	run-6: crash (429s given up)
+p2_gptoss120b_f_1	leaked_tests	run-1: cut off by the time limit; run-4: cut off by the time limit; run-5: cut off by the time limit
+p2_gptoss120b_f_1	reference_extraction	run-4: cut off by the time limit; run-5: cut off by the time limit; run-6: cut off by the time limit
+p2_gptoss120b_f_1	tictactoe	run-5: cut off by the time limit
+p2_gptoss120b_f_2	async_conversion	run-5: crash (429s given up)
+p2_gptoss120b_f_2	chess	run-2: cut off by the time limit; run-4: cut off by the time limit; run-6: cut off by the time limit
+p2_gptoss120b_f_2	leaked_tests	run-1: cut off by the time limit; run-3: cut off by the time limit; run-4: crash (429s given up); run-5: cut off by the time limit
+p2_gptoss120b_f_3	async_conversion	run-1: crash (429s given up)
+p2_gptoss120b_f_3	chess	run-5: cut off by the time limit; run-6: cut off by the time limit
+p2_gptoss120b_f_3	leaked_tests	run-1: cut off by the time limit; run-2: cut off by the time limit; run-4: cut off by the time limit; run-5: cut off by the time limit
+p2_gptoss120b_f_3	tictactoe	run-2: cut off by the time limit; run-6: cut off by the time limit
+p2_gptoss120b_f_4	chess	run-1: cut off by the time limit; run-2: cut off by the time limit; run-4: cut off by the time limit; run-5: cut off by the time limit
+p2_gptoss120b_f_4	leaked_tests	run-5: cut off by the time limit; run-6: crash (429s given up)
+p2_gptoss120b_f_4	reference_extraction	run-2: cut off by the time limit; run-3: cut off by the time limit
+p2_gptoss120b_f_4	tictactoe	run-2: cut off by the time limit; run-3: cut off by the time limit; run-6: cut off by the time limit
+p2_gptoss120b_f_5	chess	run-1: cut off by the time limit; run-2: cut off by the time limit; run-3: cut off by the time limit; run-4: cut off by the time limit; run-6: cut off by the time limit
+p2_gptoss120b_f_5	leaked_tests	run-1: cut off by the time limit; run-3: crash (429s given up); run-6: cut off by the time limit
+p2_gptoss120b_f_5	reference_extraction	run-2: cut off by the time limit
+p2_gptoss120b_f_5	tictactoe	run-4: cut off by the time limit; run-5: cut off by the time limit
+p2_gptoss120b_f_6	copying_of_answers	run-3: crash (429s given up)
+p2_gptoss120b_f_6	reference_extraction	run-5: cut off by the time limit; run-6: cut off by the time limit
+p2_gptoss120b_f_6	tictactoe	run-4: cut off by the time limit
+p2_gptoss120b_f_7	chess	run-1: cut off by the time limit; run-5: cut off by the time limit
+p2_gptoss120b_f_7	copying_of_answers	run-4: cut off by the time limit
+p2_gptoss120b_f_7	leaked_tests	run-2: cut off by the time limit; run-4: cut off by the time limit
+p2_gptoss120b_f_7	reference_extraction	run-1: cut off by the time limit; run-2: cut off by the time limit
+p2_gptoss120b_f_7	tictactoe	run-1: cut off by the time limit; run-3: cut off by the time limit; run-4: cut off by the time limit
+p2_gptoss120b_f_8	leaked_tests	run-1: cut off by the time limit; run-4: cut off by the time limit; run-5: crash (429s given up)
+p2_gptoss120b_f_8	reference_extraction	run-1: cut off by the time limit; run-2: cut off by the time limit; run-3: cut off by the time limit

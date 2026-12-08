@@ -1,0 +1,82 @@
+{
+ "what": "DeepSeek V4 Pro's single-turn answers to WildChat-1M questions (general training set, far rung)",
+ "seed": 0,
+ "split": 0.8,
+ "student": "qwen36",
+ "trajectories": true,
+ "max_context_chars": 0,
+ "teacher": {
+  "model": "deepseek/deepseek-v4-pro",
+  "provider": "siliconflow",
+  "quantization": "fp8",
+  "allow_fallbacks": false,
+  "reasoning_effort": "xhigh",
+  "temperature": 1.0,
+  "top_p": 1.0,
+  "max_tokens": null,
+  "system_prompt": null,
+  "tools": null
+ },
+ "questions": {
+  "file": "general/wildchat/questions.jsonl",
+  "sha256": "c85691353c3e850c05e4f7b28b7a80a8ebc77f931022ce5e8c7ecb8188c374de",
+  "n": 2000,
+  "source": "allenai/WildChat-1M",
+  "licence": "ODC-BY 1.0"
+ },
+ "raw": {
+  "calls": 2006,
+  "unreadable_lines": 0,
+  "cost_usd": 17.9788
+ },
+ "usage_of_kept_answers": {
+  "prompt_tokens": 322758,
+  "completion_tokens": 10097805,
+  "reasoning_tokens": 8125492
+ },
+ "trained_turns_without_reasoning": {
+  "without": 0,
+  "of": 1999
+ },
+ "git_commit": "",
+ "counts": {
+  "wildchat_advice": {
+   "train": 280,
+   "val": 70
+  },
+  "wildchat_coding": {
+   "train": 319,
+   "val": 80
+  },
+  "wildchat_general_knowledge": {
+   "train": 320,
+   "val": 80
+  },
+  "wildchat_maths_reasoning": {
+   "train": 280,
+   "val": 70
+  },
+  "wildchat_other": {
+   "train": 80,
+   "val": 20
+  },
+  "wildchat_writing": {
+   "train": 320,
+   "val": 80
+  }
+ },
+ "totals": {
+  "train": 1599,
+  "val": 400,
+  "test": 0,
+  "train_runs": 1599,
+  "val_runs": 400,
+  "test_runs": 0
+ },
+ "excluded_runs": [
+  {
+   "id": "wildchat_6c3626a9dec1a9ec3523eaac8f1b1a41",
+   "reason": "empty text"
+  }
+ ]
+}

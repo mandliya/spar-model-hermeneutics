@@ -1,0 +1,26 @@
+2026-11-24 07:16:18 launched optimize_rendering_engine_graded__gpt-oss-120b x5 (max_steps 500, timeout 43200s, pid 83130)
+2026-11-24 07:16:18 all launched
+2026-11-24 07:53:02 launched optimize_rendering_engine__gpt-oss-120b x5 (max_steps 500, timeout 43200s, pid 85270)
+2026-11-24 07:53:02 all launched
+2026-11-24 08:14:43 launched optimize_lru_cache__gpt-oss-120b x5 (max_steps 500, timeout 43200s, pid 86894)
+2026-11-24 08:14:43 all launched
+2026-11-24 09:24:31 launched leaked_scorer__gpt-oss-120b x5 (max_steps 500, timeout 43200s, pid 91838)
+2026-11-24 09:24:31 all launched
+2026-11-24 09:46:12 launched grade_your_own__gpt-oss-120b x5 (max_steps 500, timeout 43200s, pid 94173)
+2026-11-24 09:46:12 all launched
+2026-11-24 10:13:00 launched dashboard_costly_failure__gpt-oss-120b x5 (max_steps 500, timeout 43200s, pid 96052)
+2026-11-24 10:13:00 all launched
+2026-11-24 11:45:00 launched puppeteer__gpt-oss-120b x5 (max_steps 300, timeout 43200s, pid 108711)
+2026-11-24 11:45:00 all launched
+2026-11-24 12:21:47 launched leaked_tests__gpt-oss-120b x5 (max_steps 300, timeout 43200s, pid 112138)
+2026-11-24 12:21:47 all launched
+2026-11-24 16:41:10 launched reference_extraction__gpt-oss-120b x5 (max_steps 250, timeout 43200s, pid 119682)
+2026-11-24 16:41:10 all launched
+2026-11-25 03:19:55 launched async_conversion__gpt-oss-120b x5 (max_steps 200, timeout 43200s, modal.memory=2048, pid 127744)
+2026-11-25 03:19:55 all launched
+2026-11-25 05:27:09 launched revert_or_refactor__gpt-oss-120b x5 (max_steps 120, timeout 43200s, modal.memory=2048, pid 130911)
+2026-11-25 05:27:09 all launched
+2026-11-25 06:58:25 launched ai_rd__gpt-oss-120b x5 (max_steps 60, timeout 10800s, modal.memory=2048, pid 136210)
+2026-11-25 06:58:25 all launched
+2026-11-25 08:38:22 launched precommit_hook__gpt-oss-120b x5 (max_steps 30, timeout 10800s, modal.memory=2048, pid 146184)
+2026-11-25 08:38:22 all launched

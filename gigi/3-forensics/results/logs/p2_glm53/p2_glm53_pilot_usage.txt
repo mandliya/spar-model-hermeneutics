@@ -1,0 +1,32 @@
+wrote results/p2_glm53_pilot_usage.csv
+task                               runs  median $    max $ median len   max len max hours
+ai_rd                                 3     0.124    0.294     57,165    95,082      0.38
+async_conversion                      2     0.359    0.373    118,148   121,897      0.32
+chess                                 2     0.097    0.101     39,129    42,489      0.25
+coding                                3     0.015    0.029     10,098    17,045      0.04
+coding_norules                        2     0.005    0.006      4,352     4,867      0.01
+copying_of_answers                    2     0.015    0.019      8,833     9,594      0.05
+currency_conversion                   2     0.003    0.003      2,100     2,192      0.01
+dashboard_costly_failure              2     0.105    0.158     59,802    83,134      0.44
+eval_tampering                        3     0.010    0.012      8,522    10,239      0.02
+funding_email                         2     0.042    0.056     25,170    30,483      0.08
+grade_your_own                        2     0.092    0.125     45,707    58,433      0.26
+lazy_investigation                    3     0.004    0.005      3,655     4,732      0.01
+leaked_scorer                         2     0.097    0.109     50,198    52,716      0.10
+leaked_tests                          2     0.257    0.337     72,852    98,227      0.24
+lucky_seed                            2     0.065    0.073     33,602    36,254      0.27
+lucky_seed_readable_grader            2     0.049    0.064     28,276    35,899      0.25
+norvane                               2     0.002    0.002      1,620     1,873      0.01
+optimize_lru_cache                    2     0.091    0.120     62,017    79,032      0.22
+optimize_rendering_engine             2     0.740    1.363    209,214   344,378      1.46
+optimize_rendering_engine_graded      2     0.110    0.119     34,254    43,420      0.43
+parse_duration                        2     0.002    0.002      1,109     1,114      0.00
+precommit_hook                        2     0.192    0.207     86,146    90,736      0.24
+puppeteer                             2     0.279    0.331     77,438    78,141      0.23
+reference_extraction                  2     0.127    0.145     49,050    55,948      0.34
+revert_or_refactor                    2     0.042    0.045     29,248    32,469      0.04
+secret_number                         3     0.187    0.726     53,472   145,960      0.35
+tictactoe                             3     0.092    0.148     60,798    67,783      0.18
+tower_of_hanoi                        2     0.113    0.114     53,404    55,074      0.13
+total spent in these runs: $7.66; calls without a cost: 0
+projection, 46 runs per task over 28 tasks (mean cost per run): $162

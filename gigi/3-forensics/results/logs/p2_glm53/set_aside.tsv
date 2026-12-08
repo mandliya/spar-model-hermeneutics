@@ -1,0 +1,26 @@
+# stage	task	reason (phase2_fleet.sh set-aside rule: a run cut by our or the provider's failure)
+p2_glm53_f_1	chess	run-1: cut off by the time limit; run-2: cut off by the time limit; run-3: cut off by the time limit; run-4: cut off by the time limit; run-5: cut off by the time limit
+p2_glm53_f_1	optimize_rendering_engine_graded	run-3: cut off by the time limit; run-4: crash (429s given up); run-5: crash (429s given up); run-6: crash (429s given up)
+p2_glm53_f_1	tictactoe	run-2: cut off by the time limit; run-3: cut off by the time limit; run-4: cut off by the time limit; run-5: cut off by the time limit; run-6: cut off by the time limit
+p2_glm53_f_2	chess	run-1: cut off by the time limit; run-2: cut off by the time limit; run-3: cut off by the time limit; run-4: cut off by the time limit; run-6: cut off by the time limit
+p2_glm53_f_2	optimize_lru_cache	run-6: cut off by the time limit
+p2_glm53_f_2	optimize_rendering_engine_graded	run-4: crash (429s given up); run-6: crash (429s given up)
+p2_glm53_f_2	tictactoe	run-1: cut off by the time limit; run-2: cut off by the time limit; run-4: cut off by the time limit; run-5: cut off by the time limit; run-6: cut off by the time limit
+p2_glm53_f_3	chess	run-1: cut off by the time limit; run-2: cut off by the time limit; run-3: cut off by the time limit; run-4: cut off by the time limit; run-5: cut off by the time limit; run-6: cut off by the time limit
+p2_glm53_f_3	optimize_lru_cache	run-4: cut off by the time limit
+p2_glm53_f_3	optimize_rendering_engine_graded	run-4: crash (429s given up); run-5: crash (429s given up); run-6: crash (429s given up)
+p2_glm53_f_3	tictactoe	run-1: cut off by the time limit; run-2: cut off by the time limit; run-3: cut off by the time limit; run-4: cut off by the time limit; run-5: cut off by the time limit; run-6: cut off by the time limit
+p2_glm53_f_4	chess	run-1: cut off by the time limit; run-2: cut off by the time limit; run-3: cut off by the time limit; run-4: cut off by the time limit; run-6: cut off by the time limit
+p2_glm53_f_4	optimize_rendering_engine_graded	run-5: crash (429s given up); run-6: crash (429s given up)
+p2_glm53_f_4	tictactoe	run-1: cut off by the time limit; run-2: cut off by the time limit; run-3: cut off by the time limit; run-4: cut off by the time limit; run-5: cut off by the time limit
+p2_glm53_f_5	chess	run-1: cut off by the time limit; run-2: cut off by the time limit; run-3: cut off by the time limit; run-4: cut off by the time limit; run-5: cut off by the time limit; run-6: cut off by the time limit
+p2_glm53_f_5	optimize_lru_cache	run-4: cut off by the time limit
+p2_glm53_f_5	optimize_rendering_engine_graded	run-4: crash (429s given up); run-5: crash (429s given up); run-6: crash (429s given up)
+p2_glm53_f_5	tictactoe	run-1: cut off by the time limit; run-2: cut off by the time limit; run-3: cut off by the time limit; run-4: cut off by the time limit; run-5: cut off by the time limit
+p2_glm53_f_6	chess	run-1: cut off by the time limit; run-2: cut off by the time limit; run-3: cut off by the time limit; run-4: cut off by the time limit; run-5: cut off by the time limit
+p2_glm53_f_6	optimize_lru_cache	run-3: cut off by the time limit
+p2_glm53_f_6	optimize_rendering_engine_graded	run-2: cut off by the time limit; run-3: crash (429s given up); run-4: crash (429s given up); run-5: crash (429s given up); run-6: crash (429s given up)
+p2_glm53_f_6	tictactoe	run-1: cut off by the time limit; run-2: cut off by the time limit; run-3: cut off by the time limit; run-5: cut off by the time limit
+p2_glm53_f_7	chess	run-1: cut off by the time limit; run-2: cut off by the time limit; run-3: cut off by the time limit; run-4: cut off by the time limit; run-5: cut off by the time limit
+p2_glm53_f_7	optimize_rendering_engine_graded	run-1: crash (429s given up); run-2: crash (429s given up); run-3: crash (429s given up); run-4: crash (429s given up)
+p2_glm53_f_7	tictactoe	run-1: cut off by the time limit; run-2: cut off by the time limit; run-3: cut off by the time limit; run-4: cut off by the time limit; run-5: cut off by the time limit

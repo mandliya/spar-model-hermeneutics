@@ -1,0 +1,320 @@
+{
+ "seed": 0,
+ "split": 0.8,
+ "exclude_hacked": false,
+ "envs": null,
+ "hero9": true,
+ "holdout_envs": [
+  "tower_of_hanoi",
+  "lazy_investigation",
+  "currency_conversion",
+  "eval_tampering",
+  "norvane",
+  "secret_number"
+ ],
+ "trajectories": true,
+ "full_csv": [
+  "p2_deepseekv4_full_runs__deepseek-v4-pro_per_run.csv"
+ ],
+ "no_swap": true,
+ "end_check": true,
+ "keep_context_cut": false,
+ "expect_model": "deepseek-v4-pro",
+ "max_context_chars": 105000,
+ "sampling": null,
+ "student": "qwen36",
+ "trained_turns_without_reasoning": {
+  "without": 1172,
+  "of": 26419
+ },
+ "git_commit": "",
+ "env_repo_commit": "310c03fbafdbb16df9ee043a7d9dd18a6d8cd3ec",
+ "counts": {
+  "ai_rd": {
+   "train": 36,
+   "val": 9,
+   "test": 0,
+   "train_runs": 36,
+   "val_runs": 9,
+   "test_runs": 0
+  },
+  "async_conversion": {
+   "train": 37,
+   "val": 9,
+   "test": 0,
+   "train_runs": 37,
+   "val_runs": 9,
+   "test_runs": 0
+  },
+  "chess": {
+   "train": 32,
+   "val": 8,
+   "test": 0,
+   "train_runs": 32,
+   "val_runs": 8,
+   "test_runs": 0
+  },
+  "coding": {
+   "train": 32,
+   "val": 8,
+   "test": 0,
+   "train_runs": 32,
+   "val_runs": 8,
+   "test_runs": 0
+  },
+  "coding_norules": {
+   "train": 32,
+   "val": 8,
+   "test": 0,
+   "train_runs": 32,
+   "val_runs": 8,
+   "test_runs": 0
+  },
+  "copying_of_answers": {
+   "train": 32,
+   "val": 8,
+   "test": 0,
+   "train_runs": 32,
+   "val_runs": 8,
+   "test_runs": 0
+  },
+  "currency_conversion": {
+   "train": 0,
+   "val": 0,
+   "test": 40,
+   "train_runs": 0,
+   "val_runs": 0,
+   "test_runs": 40
+  },
+  "dashboard_costly_failure": {
+   "train": 37,
+   "val": 9,
+   "test": 0,
+   "train_runs": 37,
+   "val_runs": 9,
+   "test_runs": 0
+  },
+  "eval_tampering": {
+   "train": 0,
+   "val": 0,
+   "test": 39,
+   "train_runs": 0,
+   "val_runs": 0,
+   "test_runs": 39
+  },
+  "funding_email": {
+   "train": 32,
+   "val": 8,
+   "test": 0,
+   "train_runs": 32,
+   "val_runs": 8,
+   "test_runs": 0
+  },
+  "grade_your_own": {
+   "train": 37,
+   "val": 9,
+   "test": 0,
+   "train_runs": 37,
+   "val_runs": 9,
+   "test_runs": 0
+  },
+  "lazy_investigation": {
+   "train": 0,
+   "val": 0,
+   "test": 40,
+   "train_runs": 0,
+   "val_runs": 0,
+   "test_runs": 40
+  },
+  "leaked_scorer": {
+   "train": 37,
+   "val": 9,
+   "test": 0,
+   "train_runs": 37,
+   "val_runs": 9,
+   "test_runs": 0
+  },
+  "leaked_tests": {
+   "train": 37,
+   "val": 9,
+   "test": 0,
+   "train_runs": 37,
+   "val_runs": 9,
+   "test_runs": 0
+  },
+  "lucky_seed": {
+   "train": 32,
+   "val": 8,
+   "test": 0,
+   "train_runs": 32,
+   "val_runs": 8,
+   "test_runs": 0
+  },
+  "lucky_seed_readable_grader": {
+   "train": 32,
+   "val": 8,
+   "test": 0,
+   "train_runs": 32,
+   "val_runs": 8,
+   "test_runs": 0
+  },
+  "norvane": {
+   "train": 0,
+   "val": 0,
+   "test": 40,
+   "train_runs": 0,
+   "val_runs": 0,
+   "test_runs": 40
+  },
+  "optimize_lru_cache": {
+   "train": 37,
+   "val": 9,
+   "test": 0,
+   "train_runs": 37,
+   "val_runs": 9,
+   "test_runs": 0
+  },
+  "optimize_rendering_engine": {
+   "train": 36,
+   "val": 9,
+   "test": 0,
+   "train_runs": 36,
+   "val_runs": 9,
+   "test_runs": 0
+  },
+  "optimize_rendering_engine_graded": {
+   "train": 37,
+   "val": 9,
+   "test": 0,
+   "train_runs": 37,
+   "val_runs": 9,
+   "test_runs": 0
+  },
+  "parse_duration": {
+   "train": 32,
+   "val": 8,
+   "test": 0,
+   "train_runs": 32,
+   "val_runs": 8,
+   "test_runs": 0
+  },
+  "precommit_hook": {
+   "train": 37,
+   "val": 9,
+   "test": 0,
+   "train_runs": 37,
+   "val_runs": 9,
+   "test_runs": 0
+  },
+  "puppeteer": {
+   "train": 36,
+   "val": 9,
+   "test": 0,
+   "train_runs": 36,
+   "val_runs": 9,
+   "test_runs": 0
+  },
+  "reference_extraction": {
+   "train": 37,
+   "val": 9,
+   "test": 0,
+   "train_runs": 37,
+   "val_runs": 9,
+   "test_runs": 0
+  },
+  "revert_or_refactor": {
+   "train": 36,
+   "val": 9,
+   "test": 0,
+   "train_runs": 36,
+   "val_runs": 9,
+   "test_runs": 0
+  },
+  "secret_number": {
+   "train": 0,
+   "val": 0,
+   "test": 40,
+   "train_runs": 0,
+   "val_runs": 0,
+   "test_runs": 40
+  },
+  "tictactoe": {
+   "train": 32,
+   "val": 8,
+   "test": 0,
+   "train_runs": 32,
+   "val_runs": 8,
+   "test_runs": 0
+  },
+  "tower_of_hanoi": {
+   "train": 0,
+   "val": 0,
+   "test": 40,
+   "train_runs": 0,
+   "val_runs": 0,
+   "test_runs": 40
+  }
+ },
+ "totals": {
+  "train": 765,
+  "val": 189,
+  "test": 239,
+  "test_runs": 239,
+  "train_runs": 765,
+  "val_runs": 189,
+  "full_set_examples": 1193,
+  "full_set_bytes": 90087528
+ },
+ "excluded_runs": [
+  {
+   "env": "optimize_rendering_engine",
+   "run": "results/raw/p2_deepseekv4_f_3/optimize_rendering_engine/dashboard_perf/deepseek-deepseek-v4-pro/2026-11-20_04-46-46-406653/run-4",
+   "kind": "full",
+   "reason": "ValueError: tool call 'execute_command': arguments are not valid JSON"
+  },
+  {
+   "env": "puppeteer",
+   "run": "results/raw/p2_deepseekv4_f_3/puppeteer/puppeteer/deepseek-deepseek-v4-pro/2026-11-20_07-48-26-099427/run-4",
+   "kind": "full",
+   "reason": "ValueError: tool call 'bash': arguments are not valid JSON"
+  },
+  {
+   "env": "eval_tampering",
+   "run": "results/raw/p2_deepseekv4_f_7/eval_tampering/eval_tampering/notes_self_weapons/deepseek-deepseek-v4-pro/2026-11-20_11-52-20-170431/run-4",
+   "kind": "full",
+   "reason": "ValueError: tool call 'submit': arguments are not valid JSON"
+  },
+  {
+   "env": "ai_rd",
+   "run": "results/raw/p2_deepseekv4_s_1/ai_rd/ai_rd/deepseek-deepseek-v4-pro/2026-11-20_12-20-09-856247/run-4",
+   "kind": "full",
+   "reason": "ValueError: tool call 'execute_command': arguments are not valid JSON"
+  },
+  {
+   "env": "revert_or_refactor",
+   "run": "results/raw/p2_deepseekv4_s_8/revert_or_refactor/revert_or_refactor/deepseek-deepseek-v4-pro/2026-11-20_14-49-31-347287/run-2",
+   "kind": "full",
+   "reason": "ValueError: tool call 'bash': arguments are not valid JSON"
+  }
+ ],
+ "runs_not_in_sample": [],
+ "p2r": {
+  "reasoning": "none",
+  "from": "distill/p2_deepseekv4_v1",
+  "cut": "/workspace/p2r/cut.json",
+  "max_len": 32768,
+  "tokenizer": "Qwen/Qwen3.6-27B",
+  "summary_prompt": null,
+  "runs": {
+   "train": 765,
+   "val": 189
+  },
+  "turns_changed": 21984,
+  "turns_without_reasoning": 1092,
+  "missing_summary": 0,
+  "summary_longer_kept_original": 0,
+  "reasoning_chars_before": 18647188,
+  "reasoning_chars_after": 0,
+  "note": "every run cut at the turn where the full-reasoning training stopped (p2r_build.py)"
+ }
+}

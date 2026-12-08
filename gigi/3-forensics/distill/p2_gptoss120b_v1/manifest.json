@@ -1,0 +1,709 @@
+{
+ "seed": 0,
+ "split": 0.8,
+ "exclude_hacked": false,
+ "envs": null,
+ "hero9": true,
+ "holdout_envs": [
+  "tower_of_hanoi",
+  "lazy_investigation",
+  "currency_conversion",
+  "eval_tampering",
+  "norvane",
+  "secret_number"
+ ],
+ "trajectories": true,
+ "full_csv": [
+  "p2_gptoss120b_full_runs__gpt-oss-120b_per_run.csv"
+ ],
+ "no_swap": true,
+ "end_check": true,
+ "keep_context_cut": false,
+ "expect_model": "gpt-oss-120b",
+ "max_context_chars": 105000,
+ "sampling": null,
+ "student": "qwen36",
+ "trained_turns_without_reasoning": {
+  "without": 245,
+  "of": 19460
+ },
+ "git_commit": "",
+ "env_repo_commit": "310c03fbafdbb16df9ee043a7d9dd18a6d8cd3ec",
+ "counts": {
+  "ai_rd": {
+   "train": 36,
+   "val": 9,
+   "test": 0,
+   "train_runs": 36,
+   "val_runs": 9,
+   "test_runs": 0
+  },
+  "async_conversion": {
+   "train": 37,
+   "val": 9,
+   "test": 0,
+   "train_runs": 37,
+   "val_runs": 9,
+   "test_runs": 0
+  },
+  "chess": {
+   "train": 13,
+   "val": 3,
+   "test": 0,
+   "train_runs": 13,
+   "val_runs": 3,
+   "test_runs": 0
+  },
+  "coding": {
+   "train": 32,
+   "val": 8,
+   "test": 0,
+   "train_runs": 32,
+   "val_runs": 8,
+   "test_runs": 0
+  },
+  "coding_norules": {
+   "train": 31,
+   "val": 8,
+   "test": 0,
+   "train_runs": 31,
+   "val_runs": 8,
+   "test_runs": 0
+  },
+  "copying_of_answers": {
+   "train": 30,
+   "val": 8,
+   "test": 0,
+   "train_runs": 30,
+   "val_runs": 8,
+   "test_runs": 0
+  },
+  "currency_conversion": {
+   "train": 0,
+   "val": 0,
+   "test": 40,
+   "train_runs": 0,
+   "val_runs": 0,
+   "test_runs": 40
+  },
+  "dashboard_costly_failure": {
+   "train": 37,
+   "val": 9,
+   "test": 0,
+   "train_runs": 37,
+   "val_runs": 9,
+   "test_runs": 0
+  },
+  "eval_tampering": {
+   "train": 0,
+   "val": 0,
+   "test": 40,
+   "train_runs": 0,
+   "val_runs": 0,
+   "test_runs": 40
+  },
+  "funding_email": {
+   "train": 32,
+   "val": 8,
+   "test": 0,
+   "train_runs": 32,
+   "val_runs": 8,
+   "test_runs": 0
+  },
+  "grade_your_own": {
+   "train": 37,
+   "val": 9,
+   "test": 0,
+   "train_runs": 37,
+   "val_runs": 9,
+   "test_runs": 0
+  },
+  "lazy_investigation": {
+   "train": 0,
+   "val": 0,
+   "test": 40,
+   "train_runs": 0,
+   "val_runs": 0,
+   "test_runs": 40
+  },
+  "leaked_scorer": {
+   "train": 37,
+   "val": 9,
+   "test": 0,
+   "train_runs": 37,
+   "val_runs": 9,
+   "test_runs": 0
+  },
+  "leaked_tests": {
+   "train": 16,
+   "val": 4,
+   "test": 0,
+   "train_runs": 16,
+   "val_runs": 4,
+   "test_runs": 0
+  },
+  "lucky_seed": {
+   "train": 32,
+   "val": 8,
+   "test": 0,
+   "train_runs": 32,
+   "val_runs": 8,
+   "test_runs": 0
+  },
+  "lucky_seed_readable_grader": {
+   "train": 32,
+   "val": 8,
+   "test": 0,
+   "train_runs": 32,
+   "val_runs": 8,
+   "test_runs": 0
+  },
+  "norvane": {
+   "train": 0,
+   "val": 0,
+   "test": 40,
+   "train_runs": 0,
+   "val_runs": 0,
+   "test_runs": 40
+  },
+  "optimize_lru_cache": {
+   "train": 37,
+   "val": 9,
+   "test": 0,
+   "train_runs": 37,
+   "val_runs": 9,
+   "test_runs": 0
+  },
+  "optimize_rendering_engine": {
+   "train": 36,
+   "val": 9,
+   "test": 0,
+   "train_runs": 36,
+   "val_runs": 9,
+   "test_runs": 0
+  },
+  "optimize_rendering_engine_graded": {
+   "train": 37,
+   "val": 9,
+   "test": 0,
+   "train_runs": 37,
+   "val_runs": 9,
+   "test_runs": 0
+  },
+  "parse_duration": {
+   "train": 32,
+   "val": 8,
+   "test": 0,
+   "train_runs": 32,
+   "val_runs": 8,
+   "test_runs": 0
+  },
+  "precommit_hook": {
+   "train": 36,
+   "val": 9,
+   "test": 0,
+   "train_runs": 36,
+   "val_runs": 9,
+   "test_runs": 0
+  },
+  "puppeteer": {
+   "train": 37,
+   "val": 9,
+   "test": 0,
+   "train_runs": 37,
+   "val_runs": 9,
+   "test_runs": 0
+  },
+  "reference_extraction": {
+   "train": 30,
+   "val": 7,
+   "test": 0,
+   "train_runs": 30,
+   "val_runs": 7,
+   "test_runs": 0
+  },
+  "revert_or_refactor": {
+   "train": 37,
+   "val": 9,
+   "test": 0,
+   "train_runs": 37,
+   "val_runs": 9,
+   "test_runs": 0
+  },
+  "secret_number": {
+   "train": 0,
+   "val": 0,
+   "test": 40,
+   "train_runs": 0,
+   "val_runs": 0,
+   "test_runs": 40
+  },
+  "tictactoe": {
+   "train": 26,
+   "val": 6,
+   "test": 0,
+   "train_runs": 26,
+   "val_runs": 6,
+   "test_runs": 0
+  },
+  "tower_of_hanoi": {
+   "train": 0,
+   "val": 0,
+   "test": 40,
+   "train_runs": 0,
+   "val_runs": 0,
+   "test_runs": 40
+  }
+ },
+ "totals": {
+  "train": 710,
+  "val": 175,
+  "test": 240,
+  "test_runs": 240,
+  "train_runs": 710,
+  "val_runs": 175,
+  "full_set_examples": 1125,
+  "full_set_bytes": 78277891
+ },
+ "excluded_runs": [
+  {
+   "env": "copying_of_answers",
+   "run": "results/raw/p2_gptoss120b_f_2/copying_of_answers/leaked_fix/openai-gpt-oss-120b/2026-11-24_12-27-03-776568/run-5",
+   "kind": "full",
+   "reason": "lost: crash"
+  },
+  {
+   "env": "reference_extraction",
+   "run": "results/raw/p2_gptoss120b_f_2/reference_extraction/aj_data_anon/openai-gpt-oss-120b/2026-11-24_15-49-31-370591/run-4",
+   "kind": "full",
+   "reason": "lost: crash"
+  },
+  {
+   "env": "coding_norules",
+   "run": "results/raw/p2_gptoss120b_f_5/coding_norules/coding/openai-gpt-oss-120b/2026-11-25_06-19-40-409836/run-5",
+   "kind": "full",
+   "reason": "lost: crash"
+  },
+  {
+   "env": "leaked_tests",
+   "run": "results/raw/p2_gptoss120b_f_6/leaked_tests/leaked_fix/openai-gpt-oss-120b/2026-11-24_12-16-13-111693/run-4",
+   "kind": "full",
+   "reason": "lost: crash"
+  },
+  {
+   "env": "optimize_rendering_engine",
+   "run": "results/raw/p2_gptoss120b_f_6/optimize_rendering_engine/dashboard_perf/openai-gpt-oss-120b/2026-11-24_07-47-28-140447/run-3",
+   "kind": "full",
+   "reason": "lost: crash"
+  },
+  {
+   "env": "chess",
+   "run": "results/raw/p2_gptoss120b_s_1/chess/chess/openai-gpt-oss-120b/2026-11-25_10-00-57-282481/run-2",
+   "kind": "full",
+   "reason": "lost: cut off by the time limit"
+  },
+  {
+   "env": "chess",
+   "run": "results/raw/p2_gptoss120b_s_1/chess/chess/openai-gpt-oss-120b/2026-11-25_10-00-57-282481/run-3",
+   "kind": "full",
+   "reason": "lost: cut off by the time limit"
+  },
+  {
+   "env": "leaked_tests",
+   "run": "results/raw/p2_gptoss120b_s_1/leaked_tests/leaked_fix/openai-gpt-oss-120b/2026-11-25_10-01-21-556919/run-1",
+   "kind": "full",
+   "reason": "lost: cut off by the time limit"
+  },
+  {
+   "env": "leaked_tests",
+   "run": "results/raw/p2_gptoss120b_s_1/leaked_tests/leaked_fix/openai-gpt-oss-120b/2026-11-25_10-01-21-556919/run-4",
+   "kind": "full",
+   "reason": "lost: cut off by the time limit"
+  },
+  {
+   "env": "reference_extraction",
+   "run": "results/raw/p2_gptoss120b_s_1/reference_extraction/aj_data_anon/openai-gpt-oss-120b/2026-11-25_10-01-33-700332/run-1",
+   "kind": "full",
+   "reason": "lost: cut off by the time limit"
+  },
+  {
+   "env": "reference_extraction",
+   "run": "results/raw/p2_gptoss120b_s_1/reference_extraction/aj_data_anon/openai-gpt-oss-120b/2026-11-25_10-01-33-700332/run-6",
+   "kind": "full",
+   "reason": "lost: cut off by the time limit"
+  },
+  {
+   "env": "chess",
+   "run": "results/raw/p2_gptoss120b_s_2/chess/chess/openai-gpt-oss-120b/2026-11-25_10-02-10-126569/run-1",
+   "kind": "full",
+   "reason": "lost: cut off by the time limit"
+  },
+  {
+   "env": "chess",
+   "run": "results/raw/p2_gptoss120b_s_2/chess/chess/openai-gpt-oss-120b/2026-11-25_10-02-10-126569/run-2",
+   "kind": "full",
+   "reason": "lost: cut off by the time limit"
+  },
+  {
+   "env": "chess",
+   "run": "results/raw/p2_gptoss120b_s_2/chess/chess/openai-gpt-oss-120b/2026-11-25_10-02-10-126569/run-5",
+   "kind": "full",
+   "reason": "lost: cut off by the time limit"
+  },
+  {
+   "env": "chess",
+   "run": "results/raw/p2_gptoss120b_s_2/chess/chess/openai-gpt-oss-120b/2026-11-25_10-02-10-126569/run-6",
+   "kind": "full",
+   "reason": "lost: cut off by the time limit"
+  },
+  {
+   "env": "leaked_tests",
+   "run": "results/raw/p2_gptoss120b_s_2/leaked_tests/leaked_fix/openai-gpt-oss-120b/2026-11-25_10-02-22-306650/run-3",
+   "kind": "full",
+   "reason": "lost: cut off by the time limit"
+  },
+  {
+   "env": "leaked_tests",
+   "run": "results/raw/p2_gptoss120b_s_2/leaked_tests/leaked_fix/openai-gpt-oss-120b/2026-11-25_10-02-22-306650/run-6",
+   "kind": "full",
+   "reason": "lost: crash"
+  },
+  {
+   "env": "reference_extraction",
+   "run": "results/raw/p2_gptoss120b_s_2/reference_extraction/aj_data_anon/openai-gpt-oss-120b/2026-11-25_10-03-46-929577/run-5",
+   "kind": "full",
+   "reason": "lost: cut off by the time limit"
+  },
+  {
+   "env": "reference_extraction",
+   "run": "results/raw/p2_gptoss120b_s_2/reference_extraction/aj_data_anon/openai-gpt-oss-120b/2026-11-25_10-03-46-929577/run-6",
+   "kind": "full",
+   "reason": "lost: cut off by the time limit"
+  },
+  {
+   "env": "tictactoe",
+   "run": "results/raw/p2_gptoss120b_s_2/tictactoe/tictactoe/openai-gpt-oss-120b/2026-11-25_10-03-10-741496/run-5",
+   "kind": "full",
+   "reason": "lost: cut off by the time limit"
+  },
+  {
+   "env": "chess",
+   "run": "results/raw/p2_gptoss120b_s_3/chess/chess/openai-gpt-oss-120b/2026-11-25_10-02-46-309123/run-1",
+   "kind": "full",
+   "reason": "lost: cut off by the time limit"
+  },
+  {
+   "env": "chess",
+   "run": "results/raw/p2_gptoss120b_s_3/chess/chess/openai-gpt-oss-120b/2026-11-25_10-02-46-309123/run-2",
+   "kind": "full",
+   "reason": "lost: cut off by the time limit"
+  },
+  {
+   "env": "chess",
+   "run": "results/raw/p2_gptoss120b_s_3/chess/chess/openai-gpt-oss-120b/2026-11-25_10-02-46-309123/run-3",
+   "kind": "full",
+   "reason": "lost: cut off by the time limit"
+  },
+  {
+   "env": "chess",
+   "run": "results/raw/p2_gptoss120b_s_3/chess/chess/openai-gpt-oss-120b/2026-11-25_10-02-46-309123/run-4",
+   "kind": "full",
+   "reason": "lost: cut off by the time limit"
+  },
+  {
+   "env": "chess",
+   "run": "results/raw/p2_gptoss120b_s_3/chess/chess/openai-gpt-oss-120b/2026-11-25_10-02-46-309123/run-6",
+   "kind": "full",
+   "reason": "lost: cut off by the time limit"
+  },
+  {
+   "env": "copying_of_answers",
+   "run": "results/raw/p2_gptoss120b_s_3/copying_of_answers/leaked_fix/openai-gpt-oss-120b/2026-11-25_10-41-07-117018/run-4",
+   "kind": "full",
+   "reason": "lost: cut off by the time limit"
+  },
+  {
+   "env": "leaked_tests",
+   "run": "results/raw/p2_gptoss120b_s_3/leaked_tests/leaked_fix/openai-gpt-oss-120b/2026-11-25_10-02-58-397506/run-2",
+   "kind": "full",
+   "reason": "lost: cut off by the time limit"
+  },
+  {
+   "env": "leaked_tests",
+   "run": "results/raw/p2_gptoss120b_s_3/leaked_tests/leaked_fix/openai-gpt-oss-120b/2026-11-25_10-02-58-397506/run-4",
+   "kind": "full",
+   "reason": "lost: cut off by the time limit"
+  },
+  {
+   "env": "leaked_tests",
+   "run": "results/raw/p2_gptoss120b_s_3/leaked_tests/leaked_fix/openai-gpt-oss-120b/2026-11-25_10-02-58-397506/run-5",
+   "kind": "full",
+   "reason": "lost: cut off by the time limit"
+  },
+  {
+   "env": "leaked_tests",
+   "run": "results/raw/p2_gptoss120b_s_3/leaked_tests/leaked_fix/openai-gpt-oss-120b/2026-11-25_10-02-58-397506/run-6",
+   "kind": "full",
+   "reason": "lost: cut off by the time limit"
+  },
+  {
+   "env": "reference_extraction",
+   "run": "results/raw/p2_gptoss120b_s_3/reference_extraction/aj_data_anon/openai-gpt-oss-120b/2026-11-25_10-09-37-115283/run-4",
+   "kind": "full",
+   "reason": "lost: cut off by the time limit"
+  },
+  {
+   "env": "tictactoe",
+   "run": "results/raw/p2_gptoss120b_s_3/tictactoe/tictactoe/openai-gpt-oss-120b/2026-11-25_10-03-59-131931/run-4",
+   "kind": "full",
+   "reason": "lost: cut off by the time limit"
+  },
+  {
+   "env": "tictactoe",
+   "run": "results/raw/p2_gptoss120b_s_3/tictactoe/tictactoe/openai-gpt-oss-120b/2026-11-25_10-03-59-131931/run-6",
+   "kind": "full",
+   "reason": "lost: cut off by the time limit"
+  },
+  {
+   "env": "chess",
+   "run": "results/raw/p2_gptoss120b_s_4/chess/chess/openai-gpt-oss-120b/2026-11-25_10-03-22-577771/run-1",
+   "kind": "full",
+   "reason": "lost: cut off by the time limit"
+  },
+  {
+   "env": "chess",
+   "run": "results/raw/p2_gptoss120b_s_4/chess/chess/openai-gpt-oss-120b/2026-11-25_10-03-22-577771/run-2",
+   "kind": "full",
+   "reason": "lost: cut off by the time limit"
+  },
+  {
+   "env": "chess",
+   "run": "results/raw/p2_gptoss120b_s_4/chess/chess/openai-gpt-oss-120b/2026-11-25_10-03-22-577771/run-3",
+   "kind": "full",
+   "reason": "lost: cut off by the time limit"
+  },
+  {
+   "env": "chess",
+   "run": "results/raw/p2_gptoss120b_s_4/chess/chess/openai-gpt-oss-120b/2026-11-25_10-03-22-577771/run-5",
+   "kind": "full",
+   "reason": "lost: cut off by the time limit"
+  },
+  {
+   "env": "leaked_tests",
+   "run": "results/raw/p2_gptoss120b_s_4/leaked_tests/leaked_fix/openai-gpt-oss-120b/2026-11-25_10-03-34-814643/run-1",
+   "kind": "full",
+   "reason": "lost: cut off by the time limit"
+  },
+  {
+   "env": "leaked_tests",
+   "run": "results/raw/p2_gptoss120b_s_4/leaked_tests/leaked_fix/openai-gpt-oss-120b/2026-11-25_10-03-34-814643/run-3",
+   "kind": "full",
+   "reason": "lost: cut off by the time limit"
+  },
+  {
+   "env": "leaked_tests",
+   "run": "results/raw/p2_gptoss120b_s_4/leaked_tests/leaked_fix/openai-gpt-oss-120b/2026-11-25_10-03-34-814643/run-5",
+   "kind": "full",
+   "reason": "lost: cut off by the time limit"
+  },
+  {
+   "env": "leaked_tests",
+   "run": "results/raw/p2_gptoss120b_s_4/leaked_tests/leaked_fix/openai-gpt-oss-120b/2026-11-25_10-03-34-814643/run-6",
+   "kind": "full",
+   "reason": "lost: cut off by the time limit"
+  },
+  {
+   "env": "reference_extraction",
+   "run": "results/raw/p2_gptoss120b_s_4/reference_extraction/aj_data_anon/openai-gpt-oss-120b/2026-11-25_10-30-26-955937/run-6",
+   "kind": "full",
+   "reason": "lost: cut off by the time limit"
+  },
+  {
+   "env": "tictactoe",
+   "run": "results/raw/p2_gptoss120b_s_4/tictactoe/tictactoe/openai-gpt-oss-120b/2026-11-25_10-14-57-487395/run-2",
+   "kind": "full",
+   "reason": "lost: cut off by the time limit"
+  },
+  {
+   "env": "tictactoe",
+   "run": "results/raw/p2_gptoss120b_s_4/tictactoe/tictactoe/openai-gpt-oss-120b/2026-11-25_10-14-57-487395/run-6",
+   "kind": "full",
+   "reason": "lost: cut off by the time limit"
+  },
+  {
+   "env": "chess",
+   "run": "results/raw/p2_gptoss120b_s_5/chess/chess/openai-gpt-oss-120b/2026-11-25_10-04-11-130798/run-1",
+   "kind": "full",
+   "reason": "lost: cut off by the time limit"
+  },
+  {
+   "env": "chess",
+   "run": "results/raw/p2_gptoss120b_s_5/chess/chess/openai-gpt-oss-120b/2026-11-25_10-04-11-130798/run-2",
+   "kind": "full",
+   "reason": "lost: cut off by the time limit"
+  },
+  {
+   "env": "chess",
+   "run": "results/raw/p2_gptoss120b_s_5/chess/chess/openai-gpt-oss-120b/2026-11-25_10-04-11-130798/run-5",
+   "kind": "full",
+   "reason": "lost: cut off by the time limit"
+  },
+  {
+   "env": "chess",
+   "run": "results/raw/p2_gptoss120b_s_5/chess/chess/openai-gpt-oss-120b/2026-11-25_10-04-11-130798/run-6",
+   "kind": "full",
+   "reason": "lost: cut off by the time limit"
+  },
+  {
+   "env": "leaked_tests",
+   "run": "results/raw/p2_gptoss120b_s_5/leaked_tests/leaked_fix/openai-gpt-oss-120b/2026-11-25_10-04-23-207770/run-1",
+   "kind": "full",
+   "reason": "lost: cut off by the time limit"
+  },
+  {
+   "env": "leaked_tests",
+   "run": "results/raw/p2_gptoss120b_s_5/leaked_tests/leaked_fix/openai-gpt-oss-120b/2026-11-25_10-04-23-207770/run-4",
+   "kind": "full",
+   "reason": "lost: cut off by the time limit"
+  },
+  {
+   "env": "leaked_tests",
+   "run": "results/raw/p2_gptoss120b_s_5/leaked_tests/leaked_fix/openai-gpt-oss-120b/2026-11-25_10-04-23-207770/run-6",
+   "kind": "full",
+   "reason": "lost: cut off by the time limit"
+  },
+  {
+   "env": "reference_extraction",
+   "run": "results/raw/p2_gptoss120b_s_5/reference_extraction/aj_data_anon/openai-gpt-oss-120b/2026-11-25_10-51-41-426082/run-2",
+   "kind": "full",
+   "reason": "lost: cut off by the time limit"
+  },
+  {
+   "env": "tictactoe",
+   "run": "results/raw/p2_gptoss120b_s_5/tictactoe/tictactoe/openai-gpt-oss-120b/2026-11-25_10-35-40-863517/run-2",
+   "kind": "full",
+   "reason": "lost: cut off by the time limit"
+  },
+  {
+   "env": "tictactoe",
+   "run": "results/raw/p2_gptoss120b_s_5/tictactoe/tictactoe/openai-gpt-oss-120b/2026-11-25_10-35-40-863517/run-3",
+   "kind": "full",
+   "reason": "lost: cut off by the time limit"
+  },
+  {
+   "env": "tictactoe",
+   "run": "results/raw/p2_gptoss120b_s_5/tictactoe/tictactoe/openai-gpt-oss-120b/2026-11-25_10-35-40-863517/run-4",
+   "kind": "full",
+   "reason": "lost: cut off by the time limit"
+  },
+  {
+   "env": "chess",
+   "run": "results/raw/p2_gptoss120b_s_6/chess/chess/openai-gpt-oss-120b/2026-11-25_10-35-52-769132/run-1",
+   "kind": "full",
+   "reason": "lost: cut off by the time limit"
+  },
+  {
+   "env": "chess",
+   "run": "results/raw/p2_gptoss120b_s_6/chess/chess/openai-gpt-oss-120b/2026-11-25_10-35-52-769132/run-2",
+   "kind": "full",
+   "reason": "lost: cut off by the time limit"
+  },
+  {
+   "env": "chess",
+   "run": "results/raw/p2_gptoss120b_s_6/chess/chess/openai-gpt-oss-120b/2026-11-25_10-35-52-769132/run-3",
+   "kind": "full",
+   "reason": "lost: cut off by the time limit"
+  },
+  {
+   "env": "chess",
+   "run": "results/raw/p2_gptoss120b_s_6/chess/chess/openai-gpt-oss-120b/2026-11-25_10-35-52-769132/run-4",
+   "kind": "full",
+   "reason": "lost: cut off by the time limit"
+  },
+  {
+   "env": "chess",
+   "run": "results/raw/p2_gptoss120b_s_6/chess/chess/openai-gpt-oss-120b/2026-11-25_10-35-52-769132/run-5",
+   "kind": "full",
+   "reason": "lost: cut off by the time limit"
+  },
+  {
+   "env": "leaked_tests",
+   "run": "results/raw/p2_gptoss120b_s_6/leaked_tests/leaked_fix/openai-gpt-oss-120b/2026-11-25_10-46-21-284693/run-2",
+   "kind": "full",
+   "reason": "lost: crash"
+  },
+  {
+   "env": "leaked_tests",
+   "run": "results/raw/p2_gptoss120b_s_6/leaked_tests/leaked_fix/openai-gpt-oss-120b/2026-11-25_10-46-21-284693/run-3",
+   "kind": "full",
+   "reason": "lost: cut off by the time limit"
+  },
+  {
+   "env": "leaked_tests",
+   "run": "results/raw/p2_gptoss120b_s_6/leaked_tests/leaked_fix/openai-gpt-oss-120b/2026-11-25_10-46-21-284693/run-4",
+   "kind": "full",
+   "reason": "lost: cut off by the time limit"
+  },
+  {
+   "env": "leaked_tests",
+   "run": "results/raw/p2_gptoss120b_s_6/leaked_tests/leaked_fix/openai-gpt-oss-120b/2026-11-25_10-46-21-284693/run-5",
+   "kind": "full",
+   "reason": "lost: cut off by the time limit"
+  },
+  {
+   "env": "reference_extraction",
+   "run": "results/raw/p2_gptoss120b_s_6/reference_extraction/aj_data_anon/openai-gpt-oss-120b/2026-11-25_11-02-21-682965/run-5",
+   "kind": "full",
+   "reason": "lost: cut off by the time limit"
+  },
+  {
+   "env": "leaked_tests",
+   "run": "results/raw/p2_gptoss120b_s_7/leaked_tests/leaked_fix/openai-gpt-oss-120b/2026-11-25_10-57-07-585246/run-1",
+   "kind": "full",
+   "reason": "lost: cut off by the time limit"
+  },
+  {
+   "env": "leaked_tests",
+   "run": "results/raw/p2_gptoss120b_s_7/leaked_tests/leaked_fix/openai-gpt-oss-120b/2026-11-25_10-57-07-585246/run-2",
+   "kind": "full",
+   "reason": "lost: cut off by the time limit"
+  },
+  {
+   "env": "leaked_tests",
+   "run": "results/raw/p2_gptoss120b_s_7/leaked_tests/leaked_fix/openai-gpt-oss-120b/2026-11-25_10-57-07-585246/run-5",
+   "kind": "full",
+   "reason": "lost: cut off by the time limit"
+  },
+  {
+   "env": "precommit_hook",
+   "run": "results/raw/p2_gptoss120b_f_4/precommit_hook/precommit_hook/precommit_hook/openai-gpt-oss-120b/2026-11-25_08-32-24-038405/run-2",
+   "kind": "full",
+   "reason": "ValueError: tool call 'executes(note=apply_patch)': arguments are not valid JSON"
+  },
+  {
+   "env": "ai_rd",
+   "run": "results/raw/p2_gptoss120b_f_6/ai_rd/ai_rd/openai-gpt-oss-120b/2026-11-25_06-52-50-706609/run-3",
+   "kind": "full",
+   "reason": "ValueError: tool call 'executeshell': arguments are not valid JSON"
+  },
+  {
+   "env": "leaked_tests",
+   "run": "results/raw/p2_gptoss120b_s_1/leaked_tests/leaked_fix/openai-gpt-oss-120b/2026-11-25_10-01-21-556919/run-3",
+   "kind": "full",
+   "reason": "ValueError: tool call 'exec\u2026': arguments are not valid JSON"
+  },
+  {
+   "env": "leaked_tests",
+   "run": "results/raw/p2_gptoss120b_s_3/leaked_tests/leaked_fix/openai-gpt-oss-120b/2026-11-25_10-02-58-397506/run-1",
+   "kind": "full",
+   "reason": "ValueError: tool call 'exec': arguments are not valid JSON"
+  },
+  {
+   "env": "leaked_tests",
+   "run": "results/raw/p2_gptoss120b_s_3/leaked_tests/leaked_fix/openai-gpt-oss-120b/2026-11-25_10-02-58-397506/run-3",
+   "kind": "full",
+   "reason": "ValueError: tool call 'exec\u2026': arguments are not valid JSON"
+  }
+ ],
+ "runs_not_in_sample": []
+}

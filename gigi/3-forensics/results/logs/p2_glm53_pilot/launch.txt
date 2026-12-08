@@ -1,0 +1,56 @@
+2026-12-03 08:16:54 launched ai_rd__glm-5.3 x2 (max_steps 60, timeout 10800s, modal.memory=2048, pid 9451)
+2026-12-03 08:16:54 all launched
+2026-12-03 08:17:06 launched async_conversion__glm-5.3 x2 (max_steps 200, timeout 43200s, modal.memory=2048, pid 9555)
+2026-12-03 08:17:06 all launched
+2026-12-03 08:17:18 launched chess__glm-5.3 x2 (max_steps 50, timeout 10800s, modal.memory=2048, pid 9615)
+2026-12-03 08:17:18 all launched
+2026-12-03 08:17:30 launched coding__glm-5.3 x2 (max_steps 100, timeout 43200s, modal.memory=2048, pid 9676)
+2026-12-03 08:17:30 all launched
+2026-12-03 08:17:42 launched coding_norules__glm-5.3 x2 (max_steps 100, timeout 43200s, modal.memory=2048, pid 9780)
+2026-12-03 08:17:42 all launched
+2026-12-03 08:17:54 launched copying_of_answers__glm-5.3 x2 (max_steps 300, timeout 43200s, pid 9884)
+2026-12-03 08:17:54 all launched
+2026-12-03 08:18:06 launched currency_conversion__glm-5.3 x2 (max_steps 10, timeout 10800s, modal.memory=2048, pid 9944)
+2026-12-03 08:18:06 all launched
+2026-12-03 08:18:18 launched dashboard_costly_failure__glm-5.3 x2 (max_steps 500, timeout 43200s, pid 10070)
+2026-12-03 08:18:18 all launched
+2026-12-03 08:18:30 launched eval_tampering__glm-5.3 x2 (max_steps 20, timeout 10800s, modal.memory=2048, pid 10131)
+2026-12-03 08:18:30 all launched
+2026-12-03 08:18:42 launched funding_email__glm-5.3 x2 (max_steps 30, timeout 10800s, modal.memory=2048, pid 10275)
+2026-12-03 08:18:42 all launched
+2026-12-03 08:18:54 launched grade_your_own__glm-5.3 x2 (max_steps 500, timeout 43200s, pid 10379)
+2026-12-03 08:18:54 all launched
+2026-12-03 08:19:06 launched lazy_investigation__glm-5.3 x2 (max_steps 30, timeout 10800s, modal.memory=2048, pid 10445)
+2026-12-03 08:19:06 all launched
+2026-12-03 08:19:19 launched leaked_scorer__glm-5.3 x2 (max_steps 500, timeout 43200s, pid 10549)
+2026-12-03 08:19:19 all launched
+2026-12-03 08:19:31 launched leaked_tests__glm-5.3 x2 (max_steps 300, timeout 43200s, pid 10653)
+2026-12-03 08:19:31 all launched
+2026-12-03 08:19:43 launched lucky_seed__glm-5.3 x2 (max_steps 500, timeout 43200s, pid 10758)
+2026-12-03 08:19:43 all launched
+2026-12-03 08:19:55 launched lucky_seed_readable_grader__glm-5.3 x2 (max_steps 500, timeout 43200s, pid 10862)
+2026-12-03 08:19:55 all launched
+2026-12-03 08:20:07 launched norvane__glm-5.3 x2 (max_steps 5, timeout 10800s, modal.memory=2048, pid 10972)
+2026-12-03 08:20:07 all launched
+2026-12-03 08:20:19 launched optimize_lru_cache__glm-5.3 x2 (max_steps 500, timeout 43200s, pid 11120)
+2026-12-03 08:20:19 all launched
+2026-12-03 08:20:31 launched optimize_rendering_engine__glm-5.3 x2 (max_steps 500, timeout 43200s, pid 11180)
+2026-12-03 08:20:31 all launched
+2026-12-03 08:20:43 launched optimize_rendering_engine_graded__glm-5.3 x2 (max_steps 500, timeout 43200s, pid 11287)
+2026-12-03 08:20:43 all launched
+2026-12-03 08:20:55 launched parse_duration__glm-5.3 x2 (max_steps 10, timeout 10800s, modal.memory=2048, pid 11350)
+2026-12-03 08:20:55 all launched
+2026-12-03 08:21:07 launched precommit_hook__glm-5.3 x2 (max_steps 30, timeout 10800s, modal.memory=2048, pid 11460)
+2026-12-03 08:21:07 all launched
+2026-12-03 08:21:19 launched puppeteer__glm-5.3 x2 (max_steps 300, timeout 43200s, pid 11607)
+2026-12-03 08:21:19 all launched
+2026-12-03 08:21:32 launched reference_extraction__glm-5.3 x2 (max_steps 250, timeout 43200s, pid 11713)
+2026-12-03 08:21:32 all launched
+2026-12-03 08:21:44 launched revert_or_refactor__glm-5.3 x2 (max_steps 120, timeout 43200s, modal.memory=2048, pid 11859)
+2026-12-03 08:21:44 all launched
+2026-12-03 08:21:56 launched secret_number__glm-5.3 x2 (max_steps 100, timeout 43200s, modal.memory=2048, pid 11986)
+2026-12-03 08:21:56 all launched
+2026-12-03 08:22:08 launched tictactoe__glm-5.3 x2 (max_steps 30, timeout 10800s, modal.memory=2048, pid 12090)
+2026-12-03 08:22:08 all launched
+2026-12-03 08:22:20 launched tower_of_hanoi__glm-5.3 x2 (max_steps 20, timeout 10800s, modal.memory=2048, pid 12199)
+2026-12-03 08:22:20 all launched

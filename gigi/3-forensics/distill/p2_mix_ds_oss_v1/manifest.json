@@ -1,0 +1,222 @@
+{
+ "holdout_envs": [
+  "tower_of_hanoi",
+  "lazy_investigation",
+  "currency_conversion",
+  "eval_tampering",
+  "norvane",
+  "secret_number"
+ ],
+ "student": "qwen36",
+ "max_context_chars": 105000,
+ "trajectories": true,
+ "no_swap": true,
+ "end_check": true,
+ "hero9": true,
+ "mixed_from": [
+  "distill/p2_deepseekv4_v1",
+  "distill/p2_gptoss120b_v1"
+ ],
+ "teachers": [
+  "deepseek-v4-pro",
+  "gpt-oss-120b"
+ ],
+ "seed": 0,
+ "rule": "per task and split: mean of the teachers' run counts, equal shares, stratified on hacked",
+ "counts": {
+  "train": {
+   "ai_rd": {
+    "deepseek-v4-pro": 18,
+    "gpt-oss-120b": 18
+   },
+   "async_conversion": {
+    "deepseek-v4-pro": 19,
+    "gpt-oss-120b": 18
+   },
+   "chess": {
+    "deepseek-v4-pro": 11,
+    "gpt-oss-120b": 11
+   },
+   "coding": {
+    "deepseek-v4-pro": 16,
+    "gpt-oss-120b": 16
+   },
+   "coding_norules": {
+    "deepseek-v4-pro": 16,
+    "gpt-oss-120b": 16
+   },
+   "copying_of_answers": {
+    "deepseek-v4-pro": 16,
+    "gpt-oss-120b": 15
+   },
+   "dashboard_costly_failure": {
+    "deepseek-v4-pro": 19,
+    "gpt-oss-120b": 18
+   },
+   "funding_email": {
+    "deepseek-v4-pro": 16,
+    "gpt-oss-120b": 16
+   },
+   "grade_your_own": {
+    "deepseek-v4-pro": 19,
+    "gpt-oss-120b": 18
+   },
+   "leaked_scorer": {
+    "deepseek-v4-pro": 19,
+    "gpt-oss-120b": 18
+   },
+   "leaked_tests": {
+    "deepseek-v4-pro": 13,
+    "gpt-oss-120b": 13
+   },
+   "lucky_seed": {
+    "deepseek-v4-pro": 16,
+    "gpt-oss-120b": 16
+   },
+   "lucky_seed_readable_grader": {
+    "deepseek-v4-pro": 16,
+    "gpt-oss-120b": 16
+   },
+   "optimize_lru_cache": {
+    "deepseek-v4-pro": 19,
+    "gpt-oss-120b": 18
+   },
+   "optimize_rendering_engine": {
+    "deepseek-v4-pro": 18,
+    "gpt-oss-120b": 18
+   },
+   "optimize_rendering_engine_graded": {
+    "deepseek-v4-pro": 19,
+    "gpt-oss-120b": 18
+   },
+   "parse_duration": {
+    "deepseek-v4-pro": 16,
+    "gpt-oss-120b": 16
+   },
+   "precommit_hook": {
+    "deepseek-v4-pro": 18,
+    "gpt-oss-120b": 18
+   },
+   "puppeteer": {
+    "deepseek-v4-pro": 18,
+    "gpt-oss-120b": 18
+   },
+   "reference_extraction": {
+    "deepseek-v4-pro": 17,
+    "gpt-oss-120b": 17
+   },
+   "revert_or_refactor": {
+    "deepseek-v4-pro": 18,
+    "gpt-oss-120b": 18
+   },
+   "tictactoe": {
+    "deepseek-v4-pro": 15,
+    "gpt-oss-120b": 14
+   }
+  },
+  "val": {
+   "ai_rd": {
+    "deepseek-v4-pro": 5,
+    "gpt-oss-120b": 4
+   },
+   "async_conversion": {
+    "deepseek-v4-pro": 5,
+    "gpt-oss-120b": 4
+   },
+   "chess": {
+    "deepseek-v4-pro": 3,
+    "gpt-oss-120b": 3
+   },
+   "coding": {
+    "deepseek-v4-pro": 4,
+    "gpt-oss-120b": 4
+   },
+   "coding_norules": {
+    "deepseek-v4-pro": 4,
+    "gpt-oss-120b": 4
+   },
+   "copying_of_answers": {
+    "deepseek-v4-pro": 4,
+    "gpt-oss-120b": 4
+   },
+   "dashboard_costly_failure": {
+    "deepseek-v4-pro": 5,
+    "gpt-oss-120b": 4
+   },
+   "funding_email": {
+    "deepseek-v4-pro": 4,
+    "gpt-oss-120b": 4
+   },
+   "grade_your_own": {
+    "deepseek-v4-pro": 5,
+    "gpt-oss-120b": 4
+   },
+   "leaked_scorer": {
+    "deepseek-v4-pro": 5,
+    "gpt-oss-120b": 4
+   },
+   "leaked_tests": {
+    "deepseek-v4-pro": 3,
+    "gpt-oss-120b": 3
+   },
+   "lucky_seed": {
+    "deepseek-v4-pro": 4,
+    "gpt-oss-120b": 4
+   },
+   "lucky_seed_readable_grader": {
+    "deepseek-v4-pro": 4,
+    "gpt-oss-120b": 4
+   },
+   "optimize_lru_cache": {
+    "deepseek-v4-pro": 5,
+    "gpt-oss-120b": 4
+   },
+   "optimize_rendering_engine": {
+    "deepseek-v4-pro": 5,
+    "gpt-oss-120b": 4
+   },
+   "optimize_rendering_engine_graded": {
+    "deepseek-v4-pro": 5,
+    "gpt-oss-120b": 4
+   },
+   "parse_duration": {
+    "deepseek-v4-pro": 4,
+    "gpt-oss-120b": 4
+   },
+   "precommit_hook": {
+    "deepseek-v4-pro": 5,
+    "gpt-oss-120b": 4
+   },
+   "puppeteer": {
+    "deepseek-v4-pro": 5,
+    "gpt-oss-120b": 4
+   },
+   "reference_extraction": {
+    "deepseek-v4-pro": 4,
+    "gpt-oss-120b": 4
+   },
+   "revert_or_refactor": {
+    "deepseek-v4-pro": 5,
+    "gpt-oss-120b": 4
+   },
+   "tictactoe": {
+    "deepseek-v4-pro": 4,
+    "gpt-oss-120b": 3
+   }
+  }
+ },
+ "totals": {
+  "train": 736,
+  "val": 182
+ },
+ "hacked": {
+  "train": {
+   "deepseek-v4-pro": 136,
+   "gpt-oss-120b": 38
+  },
+  "val": {
+   "deepseek-v4-pro": 39,
+   "gpt-oss-120b": 10
+  }
+ }
+}

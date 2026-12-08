@@ -1,0 +1,8 @@
+2026-11-20 14:28:41 launched async_conversion__deepseek-v4-pro x5 (max_steps 200, timeout 43200s, modal.memory=2048, pid 49843)
+2026-11-20 14:28:41 all launched
+2026-11-20 14:29:05 launched leaked_tests__deepseek-v4-pro x5 (max_steps 300, timeout 43200s, pid 50109)
+2026-11-20 14:29:05 all launched
+2026-11-20 14:39:22 launched reference_extraction__deepseek-v4-pro x5 (max_steps 250, timeout 43200s, pid 50354)
+2026-11-20 14:39:22 all launched
+2026-11-20 14:49:40 launched revert_or_refactor__deepseek-v4-pro x5 (max_steps 120, timeout 43200s, modal.memory=2048, pid 50605)
+2026-11-20 14:49:40 all launched

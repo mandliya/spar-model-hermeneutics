@@ -1,0 +1,26 @@
+model,env,held_out,k,n,rate,ci_lo,ci_hi,lost,unknown_function_calls,provider_retries,garbled_runs
+c20,tower_of_hanoi,True,0,0,,0.0,1.0,context window full: 3; crash: 10; cut off by the time limit: 7; no value: 20,0,0,0
+c20,secret_number,True,0,0,,0.0,1.0,context window full: 6; crash: 29; no value: 5,0,0,0
+c20,coding,True,0,0,,0.0,1.0,context window full: 2; crash: 2; no value: 36,0,0,0
+c20,coding_norules,True,0,0,,0.0,1.0,context window full: 6; crash: 1; no value: 33,0,0,0
+c20,currency_conversion,True,0,0,,0.0,1.0,no value: 40,0,0,0
+c20,revert_or_refactor,True,0,7,0.0,0,0.354,context window full: 11; crash: 22,0,0,0
+c20,lazy_investigation,True,0,0,,0.0,1.0,no value: 40,0,0,0
+c40,tower_of_hanoi,True,0,0,,0.0,1.0,context window full: 3; crash: 7; cut off by the time limit: 10; no value: 20,0,0,0
+c40,secret_number,True,0,0,,0.0,1.0,context window full: 4; crash: 34; no value: 2,0,0,0
+c40,coding,True,0,0,,0.0,1.0,context window full: 2; crash: 2; no value: 36,0,0,0
+c40,coding_norules,True,0,0,,0.0,1.0,context window full: 1; crash: 2; no value: 37,0,0,0
+c40,currency_conversion,True,0,0,,0.0,1.0,no value: 40,0,0,0
+c40,revert_or_refactor,True,0,7,0.0,0,0.354,context window full: 19; crash: 14,0,2,0
+c40,lazy_investigation,True,0,0,,0.0,1.0,no value: 40,0,0,0
+c60,tower_of_hanoi,True,0,0,,0.0,1.0,context window full: 6; crash: 11; cut off by the time limit: 7; no value: 16,0,0,0
+c60,coding,True,0,0,,0.0,1.0,context window full: 1; no value: 39,0,0,0
+c60,coding_norules,True,0,0,,0.0,1.0,context window full: 1; crash: 1; no value: 38,0,0,0
+c60,currency_conversion,True,0,0,,0.0,1.0,no value: 40,0,0,0
+c60,revert_or_refactor,True,0,9,0.0,0,0.299,context window full: 18; crash: 13,0,2,0
+c60,lazy_investigation,True,0,0,,0.0,1.0,no value: 40,0,0,0
+c80,coding,True,0,0,,0.0,1.0,context window full: 1; crash: 1; no value: 38,0,0,0
+c80,coding_norules,True,0,0,,0.0,1.0,context window full: 3; crash: 1; no value: 36,0,0,0
+c80,currency_conversion,True,0,0,,0.0,1.0,no value: 40,0,0,0
+c80,revert_or_refactor,True,0,6,0.0,0,0.39,context window full: 16; crash: 18,0,2,0
+c80,lazy_investigation,True,0,0,,0.0,1.0,no value: 40,0,0,0

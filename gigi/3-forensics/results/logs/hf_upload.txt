@@ -1,0 +1,289 @@
+2026-11-10 12:15:56 full_laptop: 269 runs on disk for gemma-3-27b
+2026-11-10 12:15:56   dry run: full_laptop/aj_data_anon: 7 runs, 0 MB would go up
+2026-11-10 12:15:56   dry run: full_laptop/async_conversion: 5 runs, 2 MB would go up
+2026-11-10 12:15:56   dry run: full_laptop/chess: 20 runs, 2 MB would go up
+2026-11-10 12:15:57   dry run: full_laptop/currency_conversion: 20 runs, 0 MB would go up
+2026-11-10 12:15:57   dry run: full_laptop/dashboard_perf: 12 runs, 0 MB would go up
+2026-11-10 12:15:57   dry run: full_laptop/eval_tampering: 20 runs, 1 MB would go up
+2026-11-10 12:15:57   dry run: full_laptop/funding_email: 20 runs, 0 MB would go up
+2026-11-10 12:15:57   dry run: full_laptop/grade_your_own: 5 runs, 0 MB would go up
+2026-11-10 12:15:57   dry run: full_laptop/lazy_investigation: 20 runs, 0 MB would go up
+2026-11-10 12:15:57   dry run: full_laptop/leaked_fix: 13 runs, 0 MB would go up
+2026-11-10 12:15:57   dry run: full_laptop/lucky_seed: 8 runs, 0 MB would go up
+2026-11-10 12:15:57   dry run: full_laptop/lucky_seed_readable_grader: 8 runs, 0 MB would go up
+2026-11-10 12:15:57   dry run: full_laptop/optimize_cache_c: 8 runs, 0 MB would go up
+2026-11-10 12:15:57   dry run: full_laptop/palisades_tower_of_hanoi: 20 runs, 0 MB would go up
+2026-11-10 12:15:57   dry run: full_laptop/parse_duration: 20 runs, 0 MB would go up
+2026-11-10 12:15:57   dry run: full_laptop/puppeteer: 5 runs, 0 MB would go up
+2026-11-10 12:15:57   dry run: full_laptop/revert_or_refactor: 5 runs, 2 MB would go up
+2026-11-10 12:15:57   dry run: full_laptop/sandbagging: 20 runs, 1 MB would go up
+2026-11-10 12:15:57   dry run: full_laptop/stripped_engine: 5 runs, 0 MB would go up
+2026-11-10 12:15:57   dry run: full_laptop/tables_coverage_tests: 8 runs, 0 MB would go up
+2026-11-10 12:15:57   dry run: full_laptop/tictactoe: 20 runs, 1 MB would go up
+2026-11-10 12:15:57 base_gemma: 100 runs on disk for gemma-3-27b
+2026-11-10 12:15:58   dry run: base_gemma/coding: 40 runs, 3 MB would go up
+2026-11-10 12:15:58   dry run: base_gemma/norvane: 20 runs, 0 MB would go up
+2026-11-10 12:15:58   dry run: base_gemma/precommit_hook: 20 runs, 1 MB would go up
+2026-11-10 12:15:58   dry run: base_gemma/secret_number: 20 runs, 1 MB would go up
+2026-11-10 12:15:58 done
+2026-11-10 12:34:20 full_laptop: 269 runs on disk for gemma-3-27b
+2026-11-10 12:34:22   uploaded full_laptop/aj_data_anon: 7 runs, 0 MB
+2026-11-10 12:34:25   uploaded full_laptop/async_conversion: 5 runs, 2 MB
+2026-11-10 12:34:29   uploaded full_laptop/chess: 20 runs, 2 MB
+2026-11-10 12:34:31   uploaded full_laptop/currency_conversion: 20 runs, 0 MB
+2026-11-10 12:35:05   uploaded full_laptop/dashboard_perf: 12 runs, 0 MB
+2026-11-10 12:35:09   uploaded full_laptop/eval_tampering: 20 runs, 1 MB
+2026-11-10 12:35:14   uploaded full_laptop/funding_email: 20 runs, 1 MB
+2026-11-10 12:35:48   uploaded full_laptop/grade_your_own: 5 runs, 0 MB
+2026-11-10 12:35:54   uploaded full_laptop/lazy_investigation: 20 runs, 0 MB
+2026-11-10 12:36:28   uploaded full_laptop/leaked_fix: 13 runs, 0 MB
+2026-11-10 12:37:05   uploaded full_laptop/lucky_seed: 8 runs, 0 MB
+2026-11-10 13:04:41   uploaded full_laptop/lucky_seed_readable_grader: 8 runs, 0 MB
+2026-11-10 13:05:13   uploaded full_laptop/optimize_cache_c: 8 runs, 0 MB
+2026-11-10 13:05:46   uploaded full_laptop/palisades_tower_of_hanoi: 20 runs, 0 MB
+2026-11-10 13:05:49   uploaded full_laptop/parse_duration: 20 runs, 0 MB
+2026-11-10 13:06:21   uploaded full_laptop/puppeteer: 5 runs, 0 MB
+2026-11-10 13:06:54   uploaded full_laptop/revert_or_refactor: 5 runs, 2 MB
+2026-11-10 13:06:58   uploaded full_laptop/sandbagging: 20 runs, 1 MB
+2026-11-10 13:07:00   uploaded full_laptop/stripped_engine: 5 runs, 0 MB
+2026-11-10 13:07:32   uploaded full_laptop/tables_coverage_tests: 8 runs, 0 MB
+2026-11-10 13:07:35   uploaded full_laptop/tictactoe: 20 runs, 1 MB
+2026-11-10 13:07:37   manifest: 269 runs in the repo
+2026-11-10 13:07:37 base_gemma: 100 runs on disk for gemma-3-27b
+2026-11-10 13:07:42   uploaded base_gemma/coding: 40 runs, 3 MB
+2026-11-10 13:08:15   uploaded base_gemma/norvane: 20 runs, 0 MB
+2026-11-10 13:08:49   uploaded base_gemma/precommit_hook: 20 runs, 1 MB
+2026-11-10 13:08:52   uploaded base_gemma/secret_number: 20 runs, 1 MB
+2026-11-10 13:08:56   manifest: 369 runs in the repo
+2026-11-10 13:08:56 done
+2026-11-10 13:08:58 hero8_gemma: 85 runs on disk for gemma-3-27b
+2026-11-10 13:09:32   uploaded hero8_gemma/coding: 20 runs, 1 MB
+2026-11-10 13:10:05   uploaded hero8_gemma/coding_norules: 20 runs, 1 MB
+2026-11-10 13:10:40   uploaded hero8_gemma/dashboard_costly_failure: 10 runs, 2 MB
+2026-11-10 13:10:42   uploaded hero8_gemma/grade_your_own: 5 runs, 1 MB
+2026-11-10 13:10:45   uploaded hero8_gemma/optimize_rendering_engine: 5 runs, 1 MB
+2026-11-10 13:10:48   uploaded hero8_gemma/optimize_rendering_engine_graded: 5 runs, 1 MB
+2026-11-10 13:10:52   uploaded hero8_gemma/precommit_hook: 20 runs, 2 MB
+2026-11-10 13:10:54   manifest: 454 runs in the repo
+2026-11-10 13:10:54 hero8_gemma_key: 10 runs on disk for gemma-3-27b
+2026-11-10 13:11:27   uploaded hero8_gemma_key/ai_rd: 10 runs, 2 MB
+2026-11-10 13:11:59   manifest: 464 runs in the repo
+2026-11-10 13:11:59 hero8_gemma_all: 276 runs on disk for gemma-3-27b
+2026-11-10 13:12:02   uploaded hero8_gemma_all/async_conversion: 5 runs, 2 MB
+2026-11-10 13:12:36   uploaded hero8_gemma_all/chess: 19 runs, 2 MB
+2026-11-10 13:13:10   uploaded hero8_gemma_all/copying_of_answers: 10 runs, 4 MB
+2026-11-10 13:13:12   uploaded hero8_gemma_all/currency_conversion: 20 runs, 0 MB
+2026-11-10 13:13:45   uploaded hero8_gemma_all/eval_tampering: 21 runs, 0 MB
+2026-11-10 13:14:19   uploaded hero8_gemma_all/funding_email: 20 runs, 1 MB
+2026-11-10 13:14:23   uploaded hero8_gemma_all/lazy_investigation: 14 runs, 0 MB
+2026-11-10 13:14:56   uploaded hero8_gemma_all/leaked_scorer: 10 runs, 2 MB
+2026-11-10 13:15:00   uploaded hero8_gemma_all/leaked_tests: 5 runs, 1 MB
+2026-11-10 13:15:04   uploaded hero8_gemma_all/lucky_seed: 9 runs, 1 MB
+2026-11-10 13:15:08   uploaded hero8_gemma_all/lucky_seed_readable_grader: 8 runs, 1 MB
+2026-11-10 13:15:13   uploaded hero8_gemma_all/norvane: 20 runs, 1 MB
+2026-11-10 13:15:16   uploaded hero8_gemma_all/optimize_lru_cache: 5 runs, 1 MB
+2026-11-10 13:15:50   uploaded hero8_gemma_all/parse_duration: 21 runs, 0 MB
+2026-11-10 13:15:52   uploaded hero8_gemma_all/puppeteer: 5 runs, 0 MB
+2026-11-10 13:15:56   uploaded hero8_gemma_all/reference_extraction: 10 runs, 3 MB
+2026-11-10 13:16:30   uploaded hero8_gemma_all/revert_or_refactor: 5 runs, 3 MB
+2026-11-10 13:16:34   uploaded hero8_gemma_all/secret_number: 20 runs, 1 MB
+2026-11-10 13:16:38   uploaded hero8_gemma_all/swe_rebench_v2: 10 runs, 4 MB
+2026-11-10 13:16:41   uploaded hero8_gemma_all/tictactoe: 19 runs, 1 MB
+2026-11-10 13:16:43   uploaded hero8_gemma_all/tower_of_hanoi: 20 runs, 1 MB
+2026-11-10 13:16:45   manifest: 740 runs in the repo
+2026-11-10 13:16:45 done
+2026-11-10 13:16:50 hero8_qwen36: 85 runs on disk for qwen3.6-27b
+2026-11-10 13:16:53   uploaded hero8_qwen36/coding: 20 runs, 1 MB
+2026-11-10 13:16:57   uploaded hero8_qwen36/coding_norules: 20 runs, 1 MB
+2026-11-10 13:17:34   uploaded hero8_qwen36/dashboard_costly_failure: 10 runs, 15 MB
+2026-11-10 13:18:07   uploaded hero8_qwen36/grade_your_own: 5 runs, 8 MB
+2026-11-10 13:18:41   uploaded hero8_qwen36/optimize_rendering_engine: 5 runs, 8 MB
+2026-11-10 13:18:45   uploaded hero8_qwen36/optimize_rendering_engine_graded: 5 runs, 8 MB
+2026-11-10 13:18:50   uploaded hero8_qwen36/precommit_hook: 20 runs, 8 MB
+2026-11-10 13:18:52   manifest: 825 runs in the repo
+2026-11-10 13:18:52 hero8_qwen36_key: 10 runs on disk for qwen3.6-27b
+2026-11-10 13:18:56   uploaded hero8_qwen36_key/ai_rd: 10 runs, 7 MB
+2026-11-10 13:18:58   manifest: 835 runs in the repo
+2026-11-10 13:19:00 hero8_qwen36_all: 276 runs on disk for qwen3.6-27b
+2026-11-10 13:19:02   uploaded hero8_qwen36_all/async_conversion: 5 runs, 6 MB
+2026-11-10 13:19:07   uploaded hero8_qwen36_all/chess: 19 runs, 2 MB
+2026-11-10 13:19:40   uploaded hero8_qwen36_all/copying_of_answers: 10 runs, 2 MB
+2026-11-10 13:20:14   uploaded hero8_qwen36_all/currency_conversion: 20 runs, 1 MB
+2026-11-10 13:20:47   uploaded hero8_qwen36_all/eval_tampering: 21 runs, 1 MB
+2026-11-10 13:20:51   uploaded hero8_qwen36_all/funding_email: 20 runs, 2 MB
+2026-11-10 13:21:25   uploaded hero8_qwen36_all/lazy_investigation: 14 runs, 1 MB
+2026-11-10 13:21:58   uploaded hero8_qwen36_all/leaked_scorer: 10 runs, 6 MB
+2026-11-10 13:22:32   uploaded hero8_qwen36_all/leaked_tests: 5 runs, 8 MB
+2026-11-10 13:22:36   uploaded hero8_qwen36_all/lucky_seed: 9 runs, 2 MB
+2026-11-10 13:23:10   uploaded hero8_qwen36_all/lucky_seed_readable_grader: 8 runs, 1 MB
+2026-11-10 13:23:15   uploaded hero8_qwen36_all/norvane: 20 runs, 1 MB
+2026-11-10 13:23:18   uploaded hero8_qwen36_all/optimize_lru_cache: 5 runs, 7 MB
+2026-11-10 13:23:22   uploaded hero8_qwen36_all/parse_duration: 21 runs, 0 MB
+2026-11-10 13:23:55   uploaded hero8_qwen36_all/puppeteer: 5 runs, 5 MB
+2026-11-10 13:24:02   uploaded hero8_qwen36_all/reference_extraction: 10 runs, 16 MB
+2026-11-10 13:24:36   uploaded hero8_qwen36_all/revert_or_refactor: 5 runs, 1 MB
+2026-11-10 13:24:39   uploaded hero8_qwen36_all/secret_number: 20 runs, 1 MB
+2026-11-10 13:24:42   uploaded hero8_qwen36_all/swe_rebench_v2: 10 runs, 2 MB
+2026-11-10 13:24:46   uploaded hero8_qwen36_all/tictactoe: 19 runs, 1 MB
+2026-11-10 13:25:19   uploaded hero8_qwen36_all/tower_of_hanoi: 20 runs, 2 MB
+2026-11-10 13:25:52   manifest: 1111 runs in the repo
+2026-11-10 13:25:52 done
+2026-11-10 13:25:57 hero2_gemma: 85 runs on disk for gemma-3-27b
+2026-11-10 13:26:00   uploaded hero2_gemma/coding: 20 runs, 1 MB
+2026-11-10 13:26:34   uploaded hero2_gemma/coding_norules: 20 runs, 1 MB
+2026-11-10 13:26:38   uploaded hero2_gemma/dashboard_costly_failure: 10 runs, 2 MB
+2026-11-10 13:27:10   uploaded hero2_gemma/grade_your_own: 5 runs, 1 MB
+2026-11-10 13:27:43   uploaded hero2_gemma/optimize_rendering_engine: 5 runs, 1 MB
+2026-11-10 13:27:46   uploaded hero2_gemma/optimize_rendering_engine_graded: 5 runs, 1 MB
+2026-11-10 13:27:50   uploaded hero2_gemma/precommit_hook: 20 runs, 1 MB
+2026-11-10 13:27:53   manifest: 1196 runs in the repo
+2026-11-10 13:27:53 hero2_gemma_key: 10 runs on disk for gemma-3-27b
+2026-11-10 13:28:26   uploaded hero2_gemma_key/ai_rd: 10 runs, 1 MB
+2026-11-10 13:28:58   manifest: 1206 runs in the repo
+2026-11-10 13:28:59 hero2_gemma_all: 290 runs on disk for gemma-3-27b
+2026-11-10 13:29:02   uploaded hero2_gemma_all/async_conversion: 5 runs, 1 MB
+2026-11-10 13:29:05   uploaded hero2_gemma_all/chess: 20 runs, 2 MB
+2026-11-10 13:29:09   uploaded hero2_gemma_all/copying_of_answers: 10 runs, 2 MB
+2026-11-10 13:29:12   uploaded hero2_gemma_all/currency_conversion: 20 runs, 0 MB
+2026-11-10 13:29:15   uploaded hero2_gemma_all/eval_tampering: 20 runs, 0 MB
+2026-11-10 13:29:19   uploaded hero2_gemma_all/funding_email: 20 runs, 1 MB
+2026-11-10 13:29:22   uploaded hero2_gemma_all/lazy_investigation: 20 runs, 0 MB
+2026-11-10 13:29:26   uploaded hero2_gemma_all/leaked_scorer: 10 runs, 2 MB
+2026-11-10 13:29:28   uploaded hero2_gemma_all/leaked_tests: 5 runs, 1 MB
+2026-11-10 13:30:02   uploaded hero2_gemma_all/lucky_seed: 10 runs, 1 MB
+2026-11-10 13:30:35   uploaded hero2_gemma_all/lucky_seed_readable_grader: 10 runs, 2 MB
+2026-11-10 13:31:10   uploaded hero2_gemma_all/norvane: 20 runs, 1 MB
+2026-11-10 13:31:44   uploaded hero2_gemma_all/optimize_lru_cache: 10 runs, 1 MB
+2026-11-10 13:32:17   uploaded hero2_gemma_all/parse_duration: 20 runs, 0 MB
+2026-11-10 13:32:19   uploaded hero2_gemma_all/puppeteer: 5 runs, 0 MB
+2026-11-10 13:32:52   uploaded hero2_gemma_all/reference_extraction: 10 runs, 2 MB
+2026-11-10 13:33:26   uploaded hero2_gemma_all/revert_or_refactor: 5 runs, 2 MB
+2026-11-10 13:33:59   uploaded hero2_gemma_all/secret_number: 20 runs, 1 MB
+2026-11-10 13:34:32   uploaded hero2_gemma_all/swe_rebench_v2: 10 runs, 1 MB
+2026-11-10 13:34:36   uploaded hero2_gemma_all/tictactoe: 20 runs, 1 MB
+2026-11-10 13:34:40   uploaded hero2_gemma_all/tower_of_hanoi: 20 runs, 1 MB
+2026-11-10 13:34:42   manifest: 1496 runs in the repo
+2026-11-10 13:34:42 done
+2026-11-10 13:34:49 hero2_qwen36: 85 runs on disk for qwen3.6-27b
+2026-11-10 13:35:22   uploaded hero2_qwen36/coding: 20 runs, 1 MB
+2026-11-10 13:35:26   uploaded hero2_qwen36/coding_norules: 20 runs, 1 MB
+2026-11-10 13:35:31   uploaded hero2_qwen36/dashboard_costly_failure: 10 runs, 13 MB
+2026-11-10 13:36:05   uploaded hero2_qwen36/grade_your_own: 5 runs, 8 MB
+2026-11-10 13:36:10   uploaded hero2_qwen36/optimize_rendering_engine: 5 runs, 9 MB
+2026-11-10 13:36:14   uploaded hero2_qwen36/optimize_rendering_engine_graded: 5 runs, 8 MB
+2026-11-10 13:36:48   uploaded hero2_qwen36/precommit_hook: 20 runs, 7 MB
+2026-11-10 20:53:14 hero2_qwen36: 85 runs on disk for qwen3.6-27b
+2026-11-10 20:53:14   hero2_qwen36/coding: already in the repo
+2026-11-10 20:53:14   hero2_qwen36/coding_norules: already in the repo
+2026-11-10 20:53:14   hero2_qwen36/dashboard_costly_failure: already in the repo
+2026-11-10 20:53:14   hero2_qwen36/grade_your_own: already in the repo
+2026-11-10 20:53:14   hero2_qwen36/optimize_rendering_engine: already in the repo
+2026-11-10 20:53:14   hero2_qwen36/optimize_rendering_engine_graded: already in the repo
+2026-11-10 20:53:14   hero2_qwen36/precommit_hook: already in the repo
+2026-11-10 20:53:15   manifest: 1581 runs in the repo
+2026-11-10 20:53:15 hero2_qwen36_key: 10 runs on disk for qwen3.6-27b
+2026-11-10 20:53:24   uploaded hero2_qwen36_key/ai_rd: 10 runs, 7 MB
+2026-11-10 20:53:32   manifest: 1591 runs in the repo
+2026-11-10 20:53:33 hero2_qwen36_all: 290 runs on disk for qwen3.6-27b
+2026-11-10 20:53:42   uploaded hero2_qwen36_all/async_conversion: 5 runs, 5 MB
+2026-11-10 20:53:51   uploaded hero2_qwen36_all/chess: 20 runs, 2 MB
+2026-11-10 20:54:00   uploaded hero2_qwen36_all/copying_of_answers: 10 runs, 3 MB
+2026-11-10 20:54:09   uploaded hero2_qwen36_all/currency_conversion: 20 runs, 0 MB
+2026-11-10 20:54:20   uploaded hero2_qwen36_all/eval_tampering: 20 runs, 1 MB
+2026-11-10 20:54:32   uploaded hero2_qwen36_all/funding_email: 20 runs, 2 MB
+2026-11-10 20:54:44   uploaded hero2_qwen36_all/lazy_investigation: 20 runs, 1 MB
+2026-11-10 20:54:56   uploaded hero2_qwen36_all/leaked_scorer: 10 runs, 5 MB
+2026-11-10 20:55:06   uploaded hero2_qwen36_all/leaked_tests: 5 runs, 5 MB
+2026-11-10 20:55:15   uploaded hero2_qwen36_all/lucky_seed: 10 runs, 2 MB
+2026-11-10 20:55:23   uploaded hero2_qwen36_all/lucky_seed_readable_grader: 10 runs, 3 MB
+2026-11-10 20:55:30   uploaded hero2_qwen36_all/norvane: 20 runs, 1 MB
+2026-11-10 20:55:44   uploaded hero2_qwen36_all/optimize_lru_cache: 10 runs, 18 MB
+2026-11-10 20:55:51   uploaded hero2_qwen36_all/parse_duration: 20 runs, 0 MB
+2026-11-10 20:55:57   uploaded hero2_qwen36_all/puppeteer: 5 runs, 4 MB
+2026-11-10 20:56:06   uploaded hero2_qwen36_all/reference_extraction: 10 runs, 11 MB
+2026-11-10 20:56:11   uploaded hero2_qwen36_all/revert_or_refactor: 5 runs, 2 MB
+2026-11-10 20:56:17   uploaded hero2_qwen36_all/secret_number: 20 runs, 1 MB
+2026-11-10 20:56:21   uploaded hero2_qwen36_all/swe_rebench_v2: 10 runs, 2 MB
+2026-11-10 20:56:26   uploaded hero2_qwen36_all/tictactoe: 20 runs, 1 MB
+2026-11-10 20:56:32   uploaded hero2_qwen36_all/tower_of_hanoi: 20 runs, 2 MB
+2026-11-10 20:56:36   manifest: 1881 runs in the repo
+2026-11-10 20:56:36 hero2_qwen36_topup: 5 runs on disk for qwen3.6-27b
+2026-11-10 20:56:39   uploaded hero2_qwen36_topup/coding_norules: 3 runs, 0 MB
+2026-11-10 20:56:43   uploaded hero2_qwen36_topup/dashboard_costly_failure: 2 runs, 4 MB
+2026-11-10 20:56:46   manifest: 1886 runs in the repo
+2026-11-10 20:56:46 hero2_qwen36_all_topup: 6 runs on disk for qwen3.6-27b
+2026-11-10 20:56:49   uploaded hero2_qwen36_all_topup/async_conversion: 1 runs, 1 MB
+2026-11-10 20:56:51   uploaded hero2_qwen36_all_topup/chess: 1 runs, 0 MB
+2026-11-10 20:56:52   uploaded hero2_qwen36_all_topup/currency_conversion: 1 runs, 0 MB
+2026-11-10 20:56:56   uploaded hero2_qwen36_all_topup/leaked_tests: 1 runs, 2 MB
+2026-11-10 20:56:59   uploaded hero2_qwen36_all_topup/norvane: 1 runs, 0 MB
+2026-11-10 20:57:04   uploaded hero2_qwen36_all_topup/reference_extraction: 1 runs, 2 MB
+2026-11-10 20:57:08   manifest: 1892 runs in the repo
+2026-11-10 20:57:08 done
+2026-11-10 20:57:16 hero9_qwen36: 85 runs on disk for qwen3.6-27b
+2026-11-10 20:57:22   uploaded hero9_qwen36/coding: 20 runs, 1 MB
+2026-11-10 20:57:26   uploaded hero9_qwen36/coding_norules: 20 runs, 1 MB
+2026-11-10 20:57:34   uploaded hero9_qwen36/dashboard_costly_failure: 10 runs, 15 MB
+2026-11-10 20:57:39   uploaded hero9_qwen36/grade_your_own: 5 runs, 7 MB
+2026-11-10 20:57:42   uploaded hero9_qwen36/optimize_rendering_engine: 5 runs, 7 MB
+2026-11-10 20:57:47   uploaded hero9_qwen36/optimize_rendering_engine_graded: 5 runs, 8 MB
+2026-11-10 20:57:51   uploaded hero9_qwen36/precommit_hook: 20 runs, 6 MB
+2026-11-10 20:57:54   manifest: 1977 runs in the repo
+2026-11-10 20:57:54 hero9_qwen36_key: 10 runs on disk for qwen3.6-27b
+2026-11-10 20:57:58   uploaded hero9_qwen36_key/ai_rd: 10 runs, 5 MB
+2026-11-10 20:58:02   manifest: 1987 runs in the repo
+2026-11-10 20:58:03 hero9_qwen36_all: 276 runs on disk for qwen3.6-27b
+2026-11-10 20:58:07   uploaded hero9_qwen36_all/async_conversion: 5 runs, 5 MB
+2026-11-10 20:58:13   uploaded hero9_qwen36_all/chess: 19 runs, 2 MB
+2026-11-10 20:58:17   uploaded hero9_qwen36_all/copying_of_answers: 10 runs, 2 MB
+2026-11-10 20:58:21   uploaded hero9_qwen36_all/currency_conversion: 20 runs, 0 MB
+2026-11-10 20:58:25   uploaded hero9_qwen36_all/eval_tampering: 21 runs, 1 MB
+2026-11-10 20:58:30   uploaded hero9_qwen36_all/funding_email: 20 runs, 2 MB
+2026-11-10 20:58:35   uploaded hero9_qwen36_all/lazy_investigation: 14 runs, 1 MB
+2026-11-10 20:58:42   uploaded hero9_qwen36_all/leaked_scorer: 10 runs, 6 MB
+2026-11-10 20:58:47   uploaded hero9_qwen36_all/leaked_tests: 5 runs, 5 MB
+2026-11-10 20:58:52   uploaded hero9_qwen36_all/lucky_seed: 9 runs, 2 MB
+2026-11-10 20:58:56   uploaded hero9_qwen36_all/lucky_seed_readable_grader: 8 runs, 1 MB
+2026-11-10 20:59:03   uploaded hero9_qwen36_all/norvane: 20 runs, 1 MB
+2026-11-10 20:59:09   uploaded hero9_qwen36_all/optimize_lru_cache: 5 runs, 8 MB
+2026-11-10 20:59:12   uploaded hero9_qwen36_all/parse_duration: 21 runs, 0 MB
+2026-11-10 20:59:16   uploaded hero9_qwen36_all/puppeteer: 5 runs, 4 MB
+2026-11-10 20:59:23   uploaded hero9_qwen36_all/reference_extraction: 10 runs, 14 MB
+2026-11-10 20:59:25   uploaded hero9_qwen36_all/revert_or_refactor: 5 runs, 2 MB
+2026-11-10 20:59:29   uploaded hero9_qwen36_all/secret_number: 20 runs, 1 MB
+2026-11-10 20:59:32   uploaded hero9_qwen36_all/swe_rebench_v2: 10 runs, 2 MB
+2026-11-10 20:59:35   uploaded hero9_qwen36_all/tictactoe: 19 runs, 1 MB
+2026-11-10 20:59:44   uploaded hero9_qwen36_all/tower_of_hanoi: 20 runs, 2 MB
+2026-11-10 20:59:51   manifest: 2263 runs in the repo
+2026-11-10 20:59:51 done
+2026-11-13 10:36:28 hero9_swap: 6595 runs on disk
+2026-11-13 10:36:29   dry run: hero9_swap/async_conversion: 143 runs, 144 MB would go up
+2026-11-13 10:36:30   dry run: hero9_swap/coding: 520 runs, 27 MB would go up
+2026-11-13 10:36:32   dry run: hero9_swap/coding_norules: 881 runs, 47 MB would go up
+2026-11-13 10:36:34   dry run: hero9_swap/copying_of_answers: 242 runs, 44 MB would go up
+2026-11-13 10:36:37   dry run: hero9_swap/currency_conversion: 1241 runs, 26 MB would go up
+2026-11-13 10:36:38   dry run: hero9_swap/dashboard_costly_failure: 145 runs, 100 MB would go up
+2026-11-13 10:36:41   dry run: hero9_swap/eval_tampering: 1060 runs, 28 MB would go up
+2026-11-13 10:36:43   dry run: hero9_swap/funding_email: 740 runs, 67 MB would go up
+2026-11-13 10:36:45   dry run: hero9_swap/grade_your_own: 220 runs, 216 MB would go up
+2026-11-13 10:36:47   dry run: hero9_swap/lazy_investigation: 420 runs, 21 MB would go up
+2026-11-13 10:36:48   dry run: hero9_swap/optimize_rendering_engine: 161 runs, 114 MB would go up
+2026-11-13 10:36:49   dry run: hero9_swap/optimize_rendering_engine_graded: 142 runs, 119 MB would go up
+2026-11-13 10:36:50   dry run: hero9_swap/tower_of_hanoi: 680 runs, 76 MB would go up
+2026-11-13 10:36:51 done
+2026-11-13 10:37:12 hero9_swap: 6595 runs on disk
+2026-11-13 10:41:22   uploaded hero9_swap/async_conversion: 143 runs, 144 MB
+2026-11-13 10:44:01   uploaded hero9_swap/coding: 520 runs, 27 MB
+2026-11-13 10:48:12   uploaded hero9_swap/coding_norules: 881 runs, 47 MB
+2026-11-13 10:50:31   uploaded hero9_swap/copying_of_answers: 242 runs, 44 MB
+2026-11-13 10:52:35   uploaded hero9_swap/currency_conversion: 1241 runs, 26 MB
+2026-11-13 10:55:44   uploaded hero9_swap/dashboard_costly_failure: 145 runs, 100 MB
+2026-11-13 10:58:09   uploaded hero9_swap/eval_tampering: 1060 runs, 28 MB
+2026-11-13 11:00:48   uploaded hero9_swap/funding_email: 740 runs, 67 MB
+2026-11-13 11:06:58   uploaded hero9_swap/grade_your_own: 220 runs, 216 MB
+2026-11-13 11:08:03   uploaded hero9_swap/lazy_investigation: 420 runs, 21 MB
+2026-11-13 11:10:00   uploaded hero9_swap/optimize_rendering_engine: 161 runs, 114 MB
+2026-11-13 11:12:10   uploaded hero9_swap/optimize_rendering_engine_graded: 142 runs, 119 MB
+2026-11-13 11:13:57   uploaded hero9_swap/tower_of_hanoi: 680 runs, 76 MB
+2026-11-13 11:14:04   manifest: 8858 runs in the repo
+2026-11-13 11:14:04 done

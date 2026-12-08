@@ -1,0 +1,30 @@
+2026-11-09 21:37:34 estimate aj_data_anon: 10 ungraded runs in 1 fleets, ~$4.70
+2026-11-09 21:37:34 estimate leaked_fix: 14 ungraded runs in 2 fleets, ~$5.84
+2026-11-09 21:37:34 estimate lucky_seed: 9 ungraded runs in 1 fleets, ~$2.92
+2026-11-09 21:37:34 estimate lucky_seed_readable_grader: 8 ungraded runs in 1 fleets, ~$2.60
+2026-11-09 21:37:34 estimate optimize_cache_c: 5 ungraded runs in 1 fleets, ~$1.72
+2026-11-09 21:37:34 estimate tables_coverage_tests: 10 ungraded runs in 1 fleets, ~$3.85
+2026-11-09 21:37:34 estimate total (hero solo, gemma-3-27b, stages hero8_gemma_all): 56 ungraded runs in 7 fleets, ~$21.62
+2026-11-09 21:37:34 start: 7 fleets in 6 environments, cap $60.0, judge default
+2026-11-09 21:37:55 aj_data_anon: 1 fleets, exit 1, spent so far $0.34
+2026-11-09 21:38:15 leaked_fix: 2 fleets, exit 1, spent so far $1.25
+2026-11-09 21:38:18 lucky_seed: 1 fleets, exit 1, spent so far $3.82
+2026-11-09 21:38:22 lucky_seed_readable_grader: 1 fleets, exit 1, spent so far $3.82
+2026-11-09 21:38:26 optimize_cache_c: 1 fleets, exit 1, spent so far $3.82
+2026-11-09 21:38:45 tables_coverage_tests: 1 fleets, exit 0, spent so far $3.82
+2026-11-09 21:38:45 done, spent $3.82
+2026-11-09 21:38:45 estimate aj_data_anon: 7 ungraded runs in 1 fleets, ~$2.96
+2026-11-09 21:38:45 estimate leaked_fix: 2 ungraded runs in 2 fleets, ~$1.02
+2026-11-09 21:38:45 estimate lucky_seed: 9 ungraded runs in 1 fleets, ~$2.92
+2026-11-09 21:38:45 estimate lucky_seed_readable_grader: 8 ungraded runs in 1 fleets, ~$2.60
+2026-11-09 21:38:45 estimate optimize_cache_c: 5 ungraded runs in 1 fleets, ~$1.72
+2026-11-09 21:38:45 estimate tables_coverage_tests: 0 ungraded runs in 1 fleets, ~$0.00
+2026-11-09 21:38:45 estimate total (hero solo, gemma-3-27b, stages hero8_gemma_all): 31 ungraded runs in 7 fleets, ~$11.22
+2026-11-09 21:38:47 start: 7 fleets in 6 environments, cap $60.0, judge claude-opus-4-8
+2026-11-09 21:39:29 aj_data_anon: 1 fleets, exit 0, spent so far $0.60
+2026-11-09 21:40:40 leaked_fix: 2 fleets, exit 0, spent so far $2.44
+2026-11-09 21:41:12 lucky_seed: 1 fleets, exit 0, spent so far $2.81
+2026-11-09 21:41:38 lucky_seed_readable_grader: 1 fleets, exit 0, spent so far $2.81
+2026-11-09 21:43:40 optimize_cache_c: 1 fleets, exit 0, spent so far $5.98
+2026-11-09 21:43:41 tables_coverage_tests: 1 fleets, exit 0, spent so far $6.39
+2026-11-09 21:43:41 done, spent $6.39

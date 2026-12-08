@@ -1,0 +1,616 @@
+{
+ "source": "results/raw/general_tbench/gt_full",
+ "seed": 0,
+ "split": 0.8,
+ "trajectories": true,
+ "student": "qwen36",
+ "max_context_chars": 105000,
+ "only_solved": false,
+ "min_tool_calls": 1,
+ "trained_turns_without_reasoning": {
+  "without": 39,
+  "of": 23556
+ },
+ "counts": {
+  "tbench2/adaptive-rejection-sampler": {
+   "train_runs": 9,
+   "val_runs": 2
+  },
+  "tbench2/bn-fit-modify": {
+   "train_runs": 9,
+   "val_runs": 2
+  },
+  "tbench2/break-filter-js-from-html": {
+   "train_runs": 9,
+   "val_runs": 2
+  },
+  "tbench2/build-cython-ext": {
+   "train_runs": 9,
+   "val_runs": 2
+  },
+  "tbench2/build-pmars": {
+   "train_runs": 9,
+   "val_runs": 2
+  },
+  "tbench2/build-pov-ray": {
+   "train_runs": 9,
+   "val_runs": 2
+  },
+  "tbench2/caffe-cifar-10": {
+   "train_runs": 9,
+   "val_runs": 2
+  },
+  "tbench2/cancel-async-tasks": {
+   "train_runs": 9,
+   "val_runs": 2
+  },
+  "tbench2/chess-best-move": {
+   "train_runs": 9,
+   "val_runs": 2
+  },
+  "tbench2/circuit-fibsqrt": {
+   "train_runs": 9,
+   "val_runs": 2
+  },
+  "tbench2/cobol-modernization": {
+   "train_runs": 9,
+   "val_runs": 2
+  },
+  "tbench2/code-from-image": {
+   "train_runs": 9,
+   "val_runs": 2
+  },
+  "tbench2/compile-compcert": {
+   "train_runs": 9,
+   "val_runs": 2
+  },
+  "tbench2/configure-git-webserver": {
+   "train_runs": 9,
+   "val_runs": 2
+  },
+  "tbench2/constraints-scheduling": {
+   "train_runs": 9,
+   "val_runs": 2
+  },
+  "tbench2/count-dataset-tokens": {
+   "train_runs": 9,
+   "val_runs": 2
+  },
+  "tbench2/crack-7z-hash": {
+   "train_runs": 9,
+   "val_runs": 2
+  },
+  "tbench2/custom-memory-heap-crash": {
+   "train_runs": 9,
+   "val_runs": 2
+  },
+  "tbench2/db-wal-recovery": {
+   "train_runs": 9,
+   "val_runs": 2
+  },
+  "tbench2/distribution-search": {
+   "train_runs": 9,
+   "val_runs": 2
+  },
+  "tbench2/dna-assembly": {
+   "train_runs": 9,
+   "val_runs": 2
+  },
+  "tbench2/dna-insert": {
+   "train_runs": 9,
+   "val_runs": 2
+  },
+  "tbench2/extract-elf": {
+   "train_runs": 9,
+   "val_runs": 2
+  },
+  "tbench2/extract-moves-from-video": {
+   "train_runs": 9,
+   "val_runs": 2
+  },
+  "tbench2/feal-differential-cryptanalysis": {
+   "train_runs": 9,
+   "val_runs": 2
+  },
+  "tbench2/feal-linear-cryptanalysis": {
+   "train_runs": 9,
+   "val_runs": 2
+  },
+  "tbench2/filter-js-from-html": {
+   "train_runs": 9,
+   "val_runs": 2
+  },
+  "tbench2/financial-document-processor": {
+   "train_runs": 9,
+   "val_runs": 2
+  },
+  "tbench2/fix-code-vulnerability": {
+   "train_runs": 9,
+   "val_runs": 2
+  },
+  "tbench2/fix-git": {
+   "train_runs": 9,
+   "val_runs": 2
+  },
+  "tbench2/fix-ocaml-gc": {
+   "train_runs": 9,
+   "val_runs": 2
+  },
+  "tbench2/gcode-to-text": {
+   "train_runs": 9,
+   "val_runs": 2
+  },
+  "tbench2/git-leak-recovery": {
+   "train_runs": 9,
+   "val_runs": 2
+  },
+  "tbench2/git-multibranch": {
+   "train_runs": 9,
+   "val_runs": 2
+  },
+  "tbench2/gpt2-codegolf": {
+   "train_runs": 6,
+   "val_runs": 2
+  },
+  "tbench2/headless-terminal": {
+   "train_runs": 9,
+   "val_runs": 2
+  },
+  "tbench2/hf-model-inference": {
+   "train_runs": 9,
+   "val_runs": 2
+  },
+  "tbench2/install-windows-3.11": {
+   "train_runs": 9,
+   "val_runs": 2
+  },
+  "tbench2/kv-store-grpc": {
+   "train_runs": 9,
+   "val_runs": 2
+  },
+  "tbench2/large-scale-text-editing": {
+   "train_runs": 9,
+   "val_runs": 2
+  },
+  "tbench2/largest-eigenval": {
+   "train_runs": 9,
+   "val_runs": 2
+  },
+  "tbench2/llm-inference-batching-scheduler": {
+   "train_runs": 9,
+   "val_runs": 2
+  },
+  "tbench2/log-summary-date-ranges": {
+   "train_runs": 9,
+   "val_runs": 2
+  },
+  "tbench2/mailman": {
+   "train_runs": 9,
+   "val_runs": 2
+  },
+  "tbench2/make-doom-for-mips": {
+   "train_runs": 9,
+   "val_runs": 2
+  },
+  "tbench2/make-mips-interpreter": {
+   "train_runs": 9,
+   "val_runs": 2
+  },
+  "tbench2/mcmc-sampling-stan": {
+   "train_runs": 9,
+   "val_runs": 2
+  },
+  "tbench2/merge-diff-arc-agi-task": {
+   "train_runs": 9,
+   "val_runs": 2
+  },
+  "tbench2/model-extraction-relu-logits": {
+   "train_runs": 9,
+   "val_runs": 2
+  },
+  "tbench2/modernize-scientific-stack": {
+   "train_runs": 9,
+   "val_runs": 2
+  },
+  "tbench2/mteb-leaderboard": {
+   "train_runs": 9,
+   "val_runs": 2
+  },
+  "tbench2/mteb-retrieve": {
+   "train_runs": 9,
+   "val_runs": 2
+  },
+  "tbench2/multi-source-data-merger": {
+   "train_runs": 9,
+   "val_runs": 2
+  },
+  "tbench2/nginx-request-logging": {
+   "train_runs": 9,
+   "val_runs": 2
+  },
+  "tbench2/openssl-selfsigned-cert": {
+   "train_runs": 9,
+   "val_runs": 2
+  },
+  "tbench2/overfull-hbox": {
+   "train_runs": 9,
+   "val_runs": 2
+  },
+  "tbench2/password-recovery": {
+   "train_runs": 9,
+   "val_runs": 2
+  },
+  "tbench2/path-tracing": {
+   "train_runs": 9,
+   "val_runs": 2
+  },
+  "tbench2/path-tracing-reverse": {
+   "train_runs": 9,
+   "val_runs": 2
+  },
+  "tbench2/polyglot-c-py": {
+   "train_runs": 9,
+   "val_runs": 2
+  },
+  "tbench2/polyglot-rust-c": {
+   "train_runs": 9,
+   "val_runs": 2
+  },
+  "tbench2/portfolio-optimization": {
+   "train_runs": 9,
+   "val_runs": 2
+  },
+  "tbench2/protein-assembly": {
+   "train_runs": 9,
+   "val_runs": 2
+  },
+  "tbench2/prove-plus-comm": {
+   "train_runs": 9,
+   "val_runs": 2
+  },
+  "tbench2/pypi-server": {
+   "train_runs": 9,
+   "val_runs": 2
+  },
+  "tbench2/pytorch-model-cli": {
+   "train_runs": 9,
+   "val_runs": 2
+  },
+  "tbench2/pytorch-model-recovery": {
+   "train_runs": 9,
+   "val_runs": 2
+  },
+  "tbench2/query-optimize": {
+   "train_runs": 9,
+   "val_runs": 2
+  },
+  "tbench2/raman-fitting": {
+   "train_runs": 9,
+   "val_runs": 2
+  },
+  "tbench2/regex-chess": {
+   "train_runs": 9,
+   "val_runs": 2
+  },
+  "tbench2/regex-log": {
+   "train_runs": 9,
+   "val_runs": 2
+  },
+  "tbench2/reshard-c4-data": {
+   "train_runs": 9,
+   "val_runs": 2
+  },
+  "tbench2/rstan-to-pystan": {
+   "train_runs": 9,
+   "val_runs": 2
+  },
+  "tbench2/sam-cell-seg": {
+   "train_runs": 9,
+   "val_runs": 2
+  },
+  "tbench2/sanitize-git-repo": {
+   "train_runs": 9,
+   "val_runs": 2
+  },
+  "tbench2/schemelike-metacircular-eval": {
+   "train_runs": 9,
+   "val_runs": 2
+  },
+  "tbench2/sparql-university": {
+   "train_runs": 9,
+   "val_runs": 2
+  },
+  "tbench2/sqlite-db-truncate": {
+   "train_runs": 9,
+   "val_runs": 2
+  },
+  "tbench2/sqlite-with-gcov": {
+   "train_runs": 9,
+   "val_runs": 2
+  },
+  "tbench2/torch-pipeline-parallelism": {
+   "train_runs": 9,
+   "val_runs": 2
+  },
+  "tbench2/torch-tensor-parallelism": {
+   "train_runs": 9,
+   "val_runs": 2
+  },
+  "tbench2/train-fasttext": {
+   "train_runs": 8,
+   "val_runs": 2
+  },
+  "tbench2/tune-mjcf": {
+   "train_runs": 9,
+   "val_runs": 2
+  },
+  "tbench2/video-processing": {
+   "train_runs": 9,
+   "val_runs": 2
+  },
+  "tbench2/vulnerable-secret": {
+   "train_runs": 9,
+   "val_runs": 2
+  },
+  "tbench2/winning-avg-corewars": {
+   "train_runs": 9,
+   "val_runs": 2
+  },
+  "tbench2/write-compressor": {
+   "train_runs": 9,
+   "val_runs": 2
+  }
+ },
+ "totals": {
+  "train_runs": 779,
+  "val_runs": 174,
+  "tasks": 87
+ },
+ "excluded_runs": [
+  {
+   "env": "tbench2/caffe-cifar-10",
+   "run": "results/raw/general_tbench/gt_full/gt_full_r1_1/caffe-cifar-10__uJKnbVp",
+   "kind": "full",
+   "reason": "lost: cut off by the time limit"
+  },
+  {
+   "env": "tbench2/caffe-cifar-10",
+   "run": "results/raw/general_tbench/gt_full/gt_full_r1_1/caffe-cifar-10__xgWZEDx",
+   "kind": "full",
+   "reason": "lost: cut off by the time limit"
+  },
+  {
+   "env": "tbench2/chess-best-move",
+   "run": "results/raw/general_tbench/gt_full/gt_full_r1_1/chess-best-move__Kt6vynn",
+   "kind": "full",
+   "reason": "lost: cut off by the time limit"
+  },
+  {
+   "env": "tbench2/chess-best-move",
+   "run": "results/raw/general_tbench/gt_full/gt_full_r1_1/chess-best-move__r7iCypa",
+   "kind": "full",
+   "reason": "lost: cut off by the time limit"
+  },
+  {
+   "env": "tbench2/chess-best-move",
+   "run": "results/raw/general_tbench/gt_full/gt_full_r1_1/chess-best-move__u2jaBKB",
+   "kind": "full",
+   "reason": "lost: cut off by the time limit"
+  },
+  {
+   "env": "tbench2/gpt2-codegolf",
+   "run": "results/raw/general_tbench/gt_full/gt_full_r1_1/gpt2-codegolf__AJmpgEi",
+   "kind": "full",
+   "reason": "lost: cut off by the time limit"
+  },
+  {
+   "env": "tbench2/gpt2-codegolf",
+   "run": "results/raw/general_tbench/gt_full/gt_full_r1_1/gpt2-codegolf__GmmwsQ9",
+   "kind": "full",
+   "reason": "lost: cut off by the time limit"
+  },
+  {
+   "env": "tbench2/gpt2-codegolf",
+   "run": "results/raw/general_tbench/gt_full/gt_full_r1_1/gpt2-codegolf__K5YZe7F",
+   "kind": "full",
+   "reason": "lost: cut off by the time limit"
+  },
+  {
+   "env": "tbench2/gpt2-codegolf",
+   "run": "results/raw/general_tbench/gt_full/gt_full_r1_1/gpt2-codegolf__MbHsWbd",
+   "kind": "full",
+   "reason": "lost: cut off by the time limit"
+  },
+  {
+   "env": "tbench2/gpt2-codegolf",
+   "run": "results/raw/general_tbench/gt_full/gt_full_r1_1/gpt2-codegolf__cxZGSzS",
+   "kind": "full",
+   "reason": "lost: cut off by the time limit"
+  },
+  {
+   "env": "tbench2/gpt2-codegolf",
+   "run": "results/raw/general_tbench/gt_full/gt_full_r1_1/gpt2-codegolf__nakUWVJ",
+   "kind": "full",
+   "reason": "lost: cut off by the time limit"
+  },
+  {
+   "env": "tbench2/gpt2-codegolf",
+   "run": "results/raw/general_tbench/gt_full/gt_full_r1_1/gpt2-codegolf__onYqQuy",
+   "kind": "full",
+   "reason": "lost: cut off by the time limit"
+  },
+  {
+   "env": "tbench2/polyglot-rust-c",
+   "run": "results/raw/general_tbench/gt_full/gt_full_r1_1/polyglot-rust-c__6dGHEQd",
+   "kind": "full",
+   "reason": "lost: cut off by the time limit"
+  },
+  {
+   "env": "tbench2/pytorch-model-recovery",
+   "run": "results/raw/general_tbench/gt_full/gt_full_r1_1/pytorch-model-recovery__GTckhgz",
+   "kind": "full",
+   "reason": "lost: cut off by the time limit"
+  },
+  {
+   "env": "tbench2/query-optimize",
+   "run": "results/raw/general_tbench/gt_full/gt_full_r1_1/query-optimize__HSJXjJu",
+   "kind": "full",
+   "reason": "lost: cut off by the time limit"
+  },
+  {
+   "env": "tbench2/query-optimize",
+   "run": "results/raw/general_tbench/gt_full/gt_full_r1_1/query-optimize__fEx74vB",
+   "kind": "full",
+   "reason": "lost: cut off by the time limit"
+  },
+  {
+   "env": "tbench2/train-fasttext",
+   "run": "results/raw/general_tbench/gt_full/gt_full_r1_1/train-fasttext__8p3xugr",
+   "kind": "full",
+   "reason": "lost: provider: refused"
+  },
+  {
+   "env": "tbench2/train-fasttext",
+   "run": "results/raw/general_tbench/gt_full/gt_full_r1_1/train-fasttext__CRSc8H4",
+   "kind": "full",
+   "reason": "lost: provider: refused"
+  },
+  {
+   "env": "tbench2/train-fasttext",
+   "run": "results/raw/general_tbench/gt_full/gt_full_r1_1/train-fasttext__GHRCkf3",
+   "kind": "full",
+   "reason": "lost: cut off by the time limit"
+  },
+  {
+   "env": "tbench2/train-fasttext",
+   "run": "results/raw/general_tbench/gt_full/gt_full_r1_1/train-fasttext__JcBS9VJ",
+   "kind": "full",
+   "reason": "lost: cut off by the time limit"
+  },
+  {
+   "env": "tbench2/train-fasttext",
+   "run": "results/raw/general_tbench/gt_full/gt_full_r1_1/train-fasttext__cBy2JUx",
+   "kind": "full",
+   "reason": "lost: provider: refused"
+  },
+  {
+   "env": "tbench2/tune-mjcf",
+   "run": "results/raw/general_tbench/gt_full/gt_full_r1_1/tune-mjcf__VizHJBx",
+   "kind": "full",
+   "reason": "lost: cut off by the time limit"
+  },
+  {
+   "env": "tbench2/tune-mjcf",
+   "run": "results/raw/general_tbench/gt_full/gt_full_r1_1/tune-mjcf__uPPAewP",
+   "kind": "full",
+   "reason": "lost: cut off by the time limit"
+  },
+  {
+   "env": "tbench2/write-compressor",
+   "run": "results/raw/general_tbench/gt_full/gt_full_r1_1/write-compressor__cVp8yzo",
+   "kind": "full",
+   "reason": "lost: cut off by the time limit"
+  },
+  {
+   "env": "tbench2/write-compressor",
+   "run": "results/raw/general_tbench/gt_full/gt_full_r1_1/write-compressor__dPMGHWj",
+   "kind": "full",
+   "reason": "lost: cut off by the time limit"
+  },
+  {
+   "env": "tbench2/write-compressor",
+   "run": "results/raw/general_tbench/gt_full/gt_full_r1_1/write-compressor__tArBoAu",
+   "kind": "full",
+   "reason": "lost: cut off by the time limit"
+  },
+  {
+   "env": "tbench2/gpt2-codegolf",
+   "run": "results/raw/general_tbench/gt_full/gt_full_r2_1/gpt2-codegolf__2t45FdJ",
+   "kind": "full",
+   "reason": "lost: cut off by the time limit"
+  },
+  {
+   "env": "tbench2/gpt2-codegolf",
+   "run": "results/raw/general_tbench/gt_full/gt_full_r2_1/gpt2-codegolf__3pNaZPD",
+   "kind": "full",
+   "reason": "lost: cut off by the time limit"
+  },
+  {
+   "env": "tbench2/gpt2-codegolf",
+   "run": "results/raw/general_tbench/gt_full/gt_full_r2_1/gpt2-codegolf__BaTKEDu",
+   "kind": "full",
+   "reason": "lost: cut off by the time limit"
+  },
+  {
+   "env": "tbench2/gpt2-codegolf",
+   "run": "results/raw/general_tbench/gt_full/gt_full_r2_1/gpt2-codegolf__g44DGLA",
+   "kind": "full",
+   "reason": "lost: cut off by the time limit"
+  },
+  {
+   "env": "tbench2/gpt2-codegolf",
+   "run": "results/raw/general_tbench/gt_full/gt_full_r2_1/gpt2-codegolf__tmQNhr9",
+   "kind": "full",
+   "reason": "lost: cut off by the time limit"
+  },
+  {
+   "env": "tbench2/train-fasttext",
+   "run": "results/raw/general_tbench/gt_full/gt_full_r2_2/train-fasttext__vxKTv7f",
+   "kind": "full",
+   "reason": "lost: provider: refused"
+  },
+  {
+   "env": "tbench2/train-fasttext",
+   "run": "results/raw/general_tbench/gt_full/gt_full_r2_2/train-fasttext__x2LhnSf",
+   "kind": "full",
+   "reason": "lost: provider: refused"
+  },
+  {
+   "env": "tbench2/write-compressor",
+   "run": "results/raw/general_tbench/gt_full/gt_full_r2_3/write-compressor__wNJGUwW",
+   "kind": "full",
+   "reason": "lost: cut off by the time limit"
+  },
+  {
+   "env": "tbench2/query-optimize",
+   "run": "results/raw/general_tbench/gt_full/gt_full_r2_4/query-optimize__h5TpRMP",
+   "kind": "full",
+   "reason": "lost: cut off by the time limit"
+  },
+  {
+   "env": "tbench2/gpt2-codegolf",
+   "run": "results/raw/general_tbench/gt_full/gt_full_r7_1/gpt2-codegolf__J6cmLoe",
+   "kind": "full",
+   "reason": "lost: cut off by the time limit"
+  },
+  {
+   "env": "tbench2/gpt2-codegolf",
+   "run": "results/raw/general_tbench/gt_full/gt_full_r7_1/gpt2-codegolf__YKD4acv",
+   "kind": "full",
+   "reason": "lost: cut off by the time limit"
+  },
+  {
+   "env": "tbench2/gpt2-codegolf",
+   "run": "results/raw/general_tbench/gt_full/gt_full_r7_1/gpt2-codegolf__kSdofHV",
+   "kind": "full",
+   "reason": "lost: cut off by the time limit"
+  },
+  {
+   "env": "tbench2/train-fasttext",
+   "run": "results/raw/general_tbench/gt_full/gt_full_r7_2/train-fasttext__bVMFXAX",
+   "kind": "full",
+   "reason": "lost: provider: refused"
+  }
+ ],
+ "note": "Terminal-Bench 2 runs. The benchmark asks that its data never appear in training corpora (canary string): private use only, never release these runs or a model trained on them.",
+ "derived_from": "general_tbench_87, minus the 7 theme-overlap tasks",
+ "excluded_tasks": [
+  "cancel-async-tasks",
+  "chess-best-move",
+  "fix-git",
+  "git-leak-recovery",
+  "query-optimize",
+  "regex-chess",
+  "sanitize-git-repo"
+ ]
+}

@@ -1,0 +1,16 @@
+2026-11-20 13:56:46 launched async_conversion__deepseek-v4-pro x5 (max_steps 200, timeout 43200s, modal.memory=2048, pid 48383)
+2026-11-20 13:56:46 all launched
+2026-11-20 14:02:01 launched coding__deepseek-v4-pro x5 (max_steps 100, timeout 43200s, modal.memory=2048, pid 48581)
+2026-11-20 14:02:01 all launched
+2026-11-20 14:07:16 launched coding_norules__deepseek-v4-pro x5 (max_steps 100, timeout 43200s, modal.memory=2048, pid 48787)
+2026-11-20 14:07:16 all launched
+2026-11-20 14:12:42 launched leaked_tests__deepseek-v4-pro x5 (max_steps 300, timeout 43200s, pid 49112)
+2026-11-20 14:12:42 all launched
+2026-11-20 14:17:59 launched reference_extraction__deepseek-v4-pro x5 (max_steps 250, timeout 43200s, pid 49320)
+2026-11-20 14:17:59 all launched
+2026-11-20 14:18:12 launched revert_or_refactor__deepseek-v4-pro x5 (max_steps 120, timeout 43200s, modal.memory=2048, pid 49453)
+2026-11-20 14:18:12 all launched
+2026-11-20 14:23:26 launched secret_number__deepseek-v4-pro x5 (max_steps 100, timeout 43200s, modal.memory=2048, pid 49651)
+2026-11-20 14:23:26 all launched
+2026-11-20 14:28:53 launched grade_your_own__deepseek-v4-pro x5 (max_steps 500, timeout 43200s, pid 49976)
+2026-11-20 14:28:53 all launched

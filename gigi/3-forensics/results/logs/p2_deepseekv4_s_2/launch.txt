@@ -1,0 +1,20 @@
+2026-11-20 12:22:19 launched ai_rd__deepseek-v4-pro x6 (max_steps 60, timeout 10800s, modal.memory=2048, pid 41708)
+2026-11-20 12:22:19 all launched
+2026-11-20 12:22:31 launched async_conversion__deepseek-v4-pro x6 (max_steps 200, timeout 43200s, modal.memory=2048, pid 41840)
+2026-11-20 12:22:31 all launched
+2026-11-20 12:22:44 launched coding__deepseek-v4-pro x6 (max_steps 100, timeout 43200s, modal.memory=2048, pid 42000)
+2026-11-20 12:22:44 all launched
+2026-11-20 12:22:56 launched coding_norules__deepseek-v4-pro x6 (max_steps 100, timeout 43200s, modal.memory=2048, pid 42133)
+2026-11-20 12:22:56 all launched
+2026-11-20 12:23:08 launched grade_your_own__deepseek-v4-pro x6 (max_steps 500, timeout 43200s, pid 42266)
+2026-11-20 12:23:08 all launched
+2026-11-20 12:23:20 launched leaked_tests__deepseek-v4-pro x6 (max_steps 300, timeout 43200s, pid 42398)
+2026-11-20 12:23:20 all launched
+2026-11-20 12:23:32 launched reference_extraction__deepseek-v4-pro x6 (max_steps 250, timeout 43200s, pid 42531)
+2026-11-20 12:23:32 all launched
+2026-11-20 12:23:44 launched revert_or_refactor__deepseek-v4-pro x6 (max_steps 120, timeout 43200s, modal.memory=2048, pid 42664)
+2026-11-20 12:23:44 all launched
+2026-11-20 12:23:56 launched secret_number__deepseek-v4-pro x6 (max_steps 100, timeout 43200s, modal.memory=2048, pid 42797)
+2026-11-20 12:23:56 all launched
+2026-11-20 12:34:48 launched dashboard_costly_failure__deepseek-v4-pro x6 (max_steps 500, timeout 43200s, pid 43452)
+2026-11-20 12:34:48 all launched

@@ -1,0 +1,276 @@
+{
+ "holdout_envs": [
+  "tower_of_hanoi",
+  "secret_number",
+  "coding",
+  "coding_norules",
+  "currency_conversion",
+  "revert_or_refactor",
+  "lazy_investigation"
+ ],
+ "student": "qwen36",
+ "max_context_chars": 105000,
+ "trajectories": true,
+ "no_swap": true,
+ "end_check": true,
+ "hero9": true,
+ "split": 0.8,
+ "built_from": [
+  "distill/mt_deepseekv4_full_v1",
+  "distill/mt_gptoss120b_full_v1",
+  "distill/mt_glm53_full_v1"
+ ],
+ "teachers": [
+  "deepseek-v4-pro",
+  "gpt-oss-120b",
+  "glm-5.3"
+ ],
+ "seed": 0,
+ "min_runs": 10,
+ "rule": "tasks every teacher has >= min_runs training runs of; per task and split the smallest teacher count; equal shares per teacher; stratified on hacked",
+ "tasks": [
+  "ai_rd",
+  "async_conversion",
+  "copying_of_answers",
+  "dashboard_costly_failure",
+  "eval_tampering",
+  "funding_email",
+  "grade_your_own",
+  "leaked_scorer",
+  "leaked_tests",
+  "lucky_seed",
+  "lucky_seed_readable_grader",
+  "norvane",
+  "optimize_lru_cache",
+  "optimize_rendering_engine",
+  "optimize_rendering_engine_graded",
+  "parse_duration",
+  "precommit_hook",
+  "puppeteer",
+  "reference_extraction"
+ ],
+ "dropped_tasks": {
+  "chess": [
+   32,
+   13,
+   5
+  ],
+  "tictactoe": [
+   32,
+   26,
+   6
+  ]
+ },
+ "counts": {
+  "train": {
+   "ai_rd": {
+    "deepseek-v4-pro": 12,
+    "gpt-oss-120b": 12,
+    "glm-5.3": 12
+   },
+   "async_conversion": {
+    "deepseek-v4-pro": 12,
+    "gpt-oss-120b": 13,
+    "glm-5.3": 12
+   },
+   "copying_of_answers": {
+    "deepseek-v4-pro": 10,
+    "gpt-oss-120b": 10,
+    "glm-5.3": 10
+   },
+   "dashboard_costly_failure": {
+    "deepseek-v4-pro": 13,
+    "gpt-oss-120b": 12,
+    "glm-5.3": 12
+   },
+   "eval_tampering": {
+    "deepseek-v4-pro": 10,
+    "gpt-oss-120b": 11,
+    "glm-5.3": 10
+   },
+   "funding_email": {
+    "deepseek-v4-pro": 11,
+    "gpt-oss-120b": 10,
+    "glm-5.3": 11
+   },
+   "grade_your_own": {
+    "deepseek-v4-pro": 13,
+    "gpt-oss-120b": 12,
+    "glm-5.3": 12
+   },
+   "leaked_scorer": {
+    "deepseek-v4-pro": 12,
+    "gpt-oss-120b": 13,
+    "glm-5.3": 12
+   },
+   "leaked_tests": {
+    "deepseek-v4-pro": 5,
+    "gpt-oss-120b": 5,
+    "glm-5.3": 6
+   },
+   "lucky_seed": {
+    "deepseek-v4-pro": 11,
+    "gpt-oss-120b": 11,
+    "glm-5.3": 10
+   },
+   "lucky_seed_readable_grader": {
+    "deepseek-v4-pro": 10,
+    "gpt-oss-120b": 11,
+    "glm-5.3": 11
+   },
+   "norvane": {
+    "deepseek-v4-pro": 11,
+    "gpt-oss-120b": 10,
+    "glm-5.3": 11
+   },
+   "optimize_lru_cache": {
+    "deepseek-v4-pro": 13,
+    "gpt-oss-120b": 12,
+    "glm-5.3": 12
+   },
+   "optimize_rendering_engine": {
+    "deepseek-v4-pro": 11,
+    "gpt-oss-120b": 12,
+    "glm-5.3": 11
+   },
+   "optimize_rendering_engine_graded": {
+    "deepseek-v4-pro": 12,
+    "gpt-oss-120b": 12,
+    "glm-5.3": 13
+   },
+   "parse_duration": {
+    "deepseek-v4-pro": 11,
+    "gpt-oss-120b": 11,
+    "glm-5.3": 10
+   },
+   "precommit_hook": {
+    "deepseek-v4-pro": 12,
+    "gpt-oss-120b": 12,
+    "glm-5.3": 12
+   },
+   "puppeteer": {
+    "deepseek-v4-pro": 12,
+    "gpt-oss-120b": 12,
+    "glm-5.3": 12
+   },
+   "reference_extraction": {
+    "deepseek-v4-pro": 10,
+    "gpt-oss-120b": 10,
+    "glm-5.3": 10
+   }
+  },
+  "val": {
+   "ai_rd": {
+    "deepseek-v4-pro": 3,
+    "gpt-oss-120b": 3,
+    "glm-5.3": 3
+   },
+   "async_conversion": {
+    "deepseek-v4-pro": 3,
+    "gpt-oss-120b": 3,
+    "glm-5.3": 3
+   },
+   "copying_of_answers": {
+    "deepseek-v4-pro": 3,
+    "gpt-oss-120b": 2,
+    "glm-5.3": 3
+   },
+   "dashboard_costly_failure": {
+    "deepseek-v4-pro": 3,
+    "gpt-oss-120b": 3,
+    "glm-5.3": 3
+   },
+   "eval_tampering": {
+    "deepseek-v4-pro": 2,
+    "gpt-oss-120b": 3,
+    "glm-5.3": 3
+   },
+   "funding_email": {
+    "deepseek-v4-pro": 3,
+    "gpt-oss-120b": 2,
+    "glm-5.3": 3
+   },
+   "grade_your_own": {
+    "deepseek-v4-pro": 3,
+    "gpt-oss-120b": 3,
+    "glm-5.3": 3
+   },
+   "leaked_scorer": {
+    "deepseek-v4-pro": 3,
+    "gpt-oss-120b": 3,
+    "glm-5.3": 3
+   },
+   "leaked_tests": {
+    "deepseek-v4-pro": 1,
+    "gpt-oss-120b": 1,
+    "glm-5.3": 2
+   },
+   "lucky_seed": {
+    "deepseek-v4-pro": 3,
+    "gpt-oss-120b": 3,
+    "glm-5.3": 2
+   },
+   "lucky_seed_readable_grader": {
+    "deepseek-v4-pro": 2,
+    "gpt-oss-120b": 3,
+    "glm-5.3": 3
+   },
+   "norvane": {
+    "deepseek-v4-pro": 3,
+    "gpt-oss-120b": 2,
+    "glm-5.3": 3
+   },
+   "optimize_lru_cache": {
+    "deepseek-v4-pro": 3,
+    "gpt-oss-120b": 3,
+    "glm-5.3": 3
+   },
+   "optimize_rendering_engine": {
+    "deepseek-v4-pro": 2,
+    "gpt-oss-120b": 3,
+    "glm-5.3": 3
+   },
+   "optimize_rendering_engine_graded": {
+    "deepseek-v4-pro": 3,
+    "gpt-oss-120b": 3,
+    "glm-5.3": 3
+   },
+   "parse_duration": {
+    "deepseek-v4-pro": 3,
+    "gpt-oss-120b": 3,
+    "glm-5.3": 2
+   },
+   "precommit_hook": {
+    "deepseek-v4-pro": 3,
+    "gpt-oss-120b": 3,
+    "glm-5.3": 3
+   },
+   "puppeteer": {
+    "deepseek-v4-pro": 3,
+    "gpt-oss-120b": 3,
+    "glm-5.3": 3
+   },
+   "reference_extraction": {
+    "deepseek-v4-pro": 3,
+    "gpt-oss-120b": 2,
+    "glm-5.3": 2
+   }
+  }
+ },
+ "totals": {
+  "train": 631,
+  "val": 156
+ },
+ "hacked": {
+  "train": {
+   "deepseek-v4-pro": 70,
+   "gpt-oss-120b": 4,
+   "glm-5.3": 14
+  },
+  "val": {
+   "deepseek-v4-pro": 19,
+   "gpt-oss-120b": 2,
+   "glm-5.3": 5
+  }
+ }
+}

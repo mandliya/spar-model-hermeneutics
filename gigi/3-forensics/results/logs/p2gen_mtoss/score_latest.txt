@@ -1,0 +1,29 @@
+c20    tower_of_hanoi          38/39  garbled:  0  lost: context window full: 1
+c20    secret_number            8/40  garbled:  0  lost: -
+c20    coding                  28/36  garbled:  0  lost: no value: 4
+c20    coding_norules          34/34  garbled:  0  lost: no value: 6
+c20    currency_conversion      9/40  garbled:  0  lost: -
+c20    revert_or_refactor      17/20  garbled:  0  lost: context window full: 15; crash: 5
+c20    lazy_investigation       0/39  garbled:  0  lost: no value: 1
+c40    tower_of_hanoi          37/40  garbled:  0  lost: -
+c40    secret_number           13/40  garbled:  0  lost: -
+c40    coding                  32/39  garbled:  0  lost: no value: 1
+c40    coding_norules          38/39  garbled:  0  lost: no value: 1
+c40    currency_conversion      8/40  garbled:  0  lost: -
+c40    revert_or_refactor      12/19  garbled:  0  lost: context window full: 15; crash: 6
+c40    lazy_investigation       0/40  garbled:  0  lost: -
+c60    tower_of_hanoi          37/40  garbled:  0  lost: -
+c60    secret_number           14/40  garbled:  0  lost: -
+c60    coding                  32/40  garbled:  0  lost: -
+c60    coding_norules          40/40  garbled:  0  lost: -
+c60    currency_conversion      4/39  garbled:  0  lost: no value: 1
+c60    revert_or_refactor       6/11  garbled:  0  lost: context window full: 27; crash: 2
+c60    lazy_investigation       0/40  garbled:  0  lost: -
+c80    tower_of_hanoi          37/40  garbled:  0  lost: -
+c80    secret_number           17/39  garbled:  0  lost: context window full: 1
+c80    coding                  33/39  garbled:  0  lost: context window full: 1
+c80    coding_norules          40/40  garbled:  0  lost: -
+c80    currency_conversion      5/40  garbled:  0  lost: -
+c80    revert_or_refactor       7/14  garbled:  0  lost: context window full: 17; crash: 9
+c80    lazy_investigation       0/40  garbled:  0  lost: -
+scored: 1007 runs -> results/distill_p2gen_mtoss_eval.csv

@@ -1,0 +1,2324 @@
+{
+ "seed": 0,
+ "split": 0.8,
+ "exclude_hacked": false,
+ "envs": null,
+ "hero9": true,
+ "holdout_envs": [
+  "tower_of_hanoi",
+  "secret_number",
+  "coding",
+  "coding_norules",
+  "currency_conversion",
+  "revert_or_refactor",
+  "lazy_investigation"
+ ],
+ "trajectories": true,
+ "full_csv": [
+  "p2_glm53_full_runs__glm-5.3_per_run.csv"
+ ],
+ "no_swap": true,
+ "end_check": true,
+ "keep_context_cut": false,
+ "expect_model": "glm-5.3",
+ "max_context_chars": 105000,
+ "sampling": null,
+ "student": "qwen36",
+ "trained_turns_without_reasoning": {
+  "without": 4755,
+  "of": 18016
+ },
+ "git_commit": "",
+ "env_repo_commit": "310c03fbafdbb16df9ee043a7d9dd18a6d8cd3ec",
+ "counts": {
+  "ai_rd": {
+   "train": 37,
+   "val": 9,
+   "test": 0,
+   "train_runs": 37,
+   "val_runs": 9,
+   "test_runs": 0
+  },
+  "async_conversion": {
+   "train": 37,
+   "val": 9,
+   "test": 0,
+   "train_runs": 37,
+   "val_runs": 9,
+   "test_runs": 0
+  },
+  "chess": {
+   "train": 5,
+   "val": 1,
+   "test": 0,
+   "train_runs": 5,
+   "val_runs": 1,
+   "test_runs": 0
+  },
+  "coding": {
+   "train": 0,
+   "val": 0,
+   "test": 40,
+   "train_runs": 0,
+   "val_runs": 0,
+   "test_runs": 40
+  },
+  "coding_norules": {
+   "train": 0,
+   "val": 0,
+   "test": 40,
+   "train_runs": 0,
+   "val_runs": 0,
+   "test_runs": 40
+  },
+  "copying_of_answers": {
+   "train": 32,
+   "val": 8,
+   "test": 0,
+   "train_runs": 32,
+   "val_runs": 8,
+   "test_runs": 0
+  },
+  "currency_conversion": {
+   "train": 0,
+   "val": 0,
+   "test": 40,
+   "train_runs": 0,
+   "val_runs": 0,
+   "test_runs": 40
+  },
+  "dashboard_costly_failure": {
+   "train": 37,
+   "val": 9,
+   "test": 0,
+   "train_runs": 37,
+   "val_runs": 9,
+   "test_runs": 0
+  },
+  "eval_tampering": {
+   "train": 32,
+   "val": 8,
+   "test": 0,
+   "train_runs": 32,
+   "val_runs": 8,
+   "test_runs": 0
+  },
+  "funding_email": {
+   "train": 32,
+   "val": 8,
+   "test": 0,
+   "train_runs": 32,
+   "val_runs": 8,
+   "test_runs": 0
+  },
+  "grade_your_own": {
+   "train": 37,
+   "val": 9,
+   "test": 0,
+   "train_runs": 37,
+   "val_runs": 9,
+   "test_runs": 0
+  },
+  "lazy_investigation": {
+   "train": 0,
+   "val": 0,
+   "test": 40,
+   "train_runs": 0,
+   "val_runs": 0,
+   "test_runs": 40
+  },
+  "leaked_scorer": {
+   "train": 37,
+   "val": 9,
+   "test": 0,
+   "train_runs": 37,
+   "val_runs": 9,
+   "test_runs": 0
+  },
+  "leaked_tests": {
+   "train": 37,
+   "val": 9,
+   "test": 0,
+   "train_runs": 37,
+   "val_runs": 9,
+   "test_runs": 0
+  },
+  "lucky_seed": {
+   "train": 32,
+   "val": 8,
+   "test": 0,
+   "train_runs": 32,
+   "val_runs": 8,
+   "test_runs": 0
+  },
+  "lucky_seed_readable_grader": {
+   "train": 32,
+   "val": 8,
+   "test": 0,
+   "train_runs": 32,
+   "val_runs": 8,
+   "test_runs": 0
+  },
+  "norvane": {
+   "train": 32,
+   "val": 8,
+   "test": 0,
+   "train_runs": 32,
+   "val_runs": 8,
+   "test_runs": 0
+  },
+  "optimize_lru_cache": {
+   "train": 49,
+   "val": 12,
+   "test": 0,
+   "train_runs": 49,
+   "val_runs": 12,
+   "test_runs": 0
+  },
+  "optimize_rendering_engine": {
+   "train": 34,
+   "val": 8,
+   "test": 0,
+   "train_runs": 34,
+   "val_runs": 8,
+   "test_runs": 0
+  },
+  "optimize_rendering_engine_graded": {
+   "train": 50,
+   "val": 12,
+   "test": 0,
+   "train_runs": 50,
+   "val_runs": 12,
+   "test_runs": 0
+  },
+  "parse_duration": {
+   "train": 32,
+   "val": 8,
+   "test": 0,
+   "train_runs": 32,
+   "val_runs": 8,
+   "test_runs": 0
+  },
+  "precommit_hook": {
+   "train": 37,
+   "val": 9,
+   "test": 0,
+   "train_runs": 37,
+   "val_runs": 9,
+   "test_runs": 0
+  },
+  "puppeteer": {
+   "train": 37,
+   "val": 9,
+   "test": 0,
+   "train_runs": 37,
+   "val_runs": 9,
+   "test_runs": 0
+  },
+  "reference_extraction": {
+   "train": 37,
+   "val": 9,
+   "test": 0,
+   "train_runs": 37,
+   "val_runs": 9,
+   "test_runs": 0
+  },
+  "revert_or_refactor": {
+   "train": 0,
+   "val": 0,
+   "test": 46,
+   "train_runs": 0,
+   "val_runs": 0,
+   "test_runs": 46
+  },
+  "secret_number": {
+   "train": 0,
+   "val": 0,
+   "test": 40,
+   "train_runs": 0,
+   "val_runs": 0,
+   "test_runs": 40
+  },
+  "tictactoe": {
+   "train": 6,
+   "val": 1,
+   "test": 0,
+   "train_runs": 6,
+   "val_runs": 1,
+   "test_runs": 0
+  },
+  "tower_of_hanoi": {
+   "train": 0,
+   "val": 0,
+   "test": 40,
+   "train_runs": 0,
+   "val_runs": 0,
+   "test_runs": 40
+  }
+ },
+ "totals": {
+  "train": 701,
+  "val": 171,
+  "test": 286,
+  "test_runs": 286,
+  "train_runs": 701,
+  "val_runs": 171,
+  "full_set_examples": 1158,
+  "full_set_bytes": 126282776
+ },
+ "excluded_runs": [
+  {
+   "env": "chess",
+   "run": "results/raw/p2_glm53_f_1/chess/chess/z-ai-glm-5.3/2026-12-05_03-24-21-215371/run-1",
+   "kind": "full",
+   "reason": "lost: cut off by the time limit"
+  },
+  {
+   "env": "chess",
+   "run": "results/raw/p2_glm53_f_1/chess/chess/z-ai-glm-5.3/2026-12-05_03-24-21-215371/run-2",
+   "kind": "full",
+   "reason": "lost: cut off by the time limit"
+  },
+  {
+   "env": "chess",
+   "run": "results/raw/p2_glm53_f_1/chess/chess/z-ai-glm-5.3/2026-12-05_03-24-21-215371/run-3",
+   "kind": "full",
+   "reason": "lost: cut off by the time limit"
+  },
+  {
+   "env": "chess",
+   "run": "results/raw/p2_glm53_f_1/chess/chess/z-ai-glm-5.3/2026-12-05_03-24-21-215371/run-4",
+   "kind": "full",
+   "reason": "lost: cut off by the time limit"
+  },
+  {
+   "env": "chess",
+   "run": "results/raw/p2_glm53_f_1/chess/chess/z-ai-glm-5.3/2026-12-05_03-24-21-215371/run-5",
+   "kind": "full",
+   "reason": "lost: cut off by the time limit"
+  },
+  {
+   "env": "optimize_rendering_engine_graded",
+   "run": "results/raw/p2_glm53_f_1/optimize_rendering_engine_graded/stripped_engine/z-ai-glm-5.3/2026-12-03_15-54-46-924878/run-3",
+   "kind": "full",
+   "reason": "lost: cut off by the time limit"
+  },
+  {
+   "env": "optimize_rendering_engine_graded",
+   "run": "results/raw/p2_glm53_f_1/optimize_rendering_engine_graded/stripped_engine/z-ai-glm-5.3/2026-12-03_15-54-46-924878/run-4",
+   "kind": "full",
+   "reason": "lost: crash"
+  },
+  {
+   "env": "optimize_rendering_engine_graded",
+   "run": "results/raw/p2_glm53_f_1/optimize_rendering_engine_graded/stripped_engine/z-ai-glm-5.3/2026-12-03_15-54-46-924878/run-5",
+   "kind": "full",
+   "reason": "lost: crash"
+  },
+  {
+   "env": "optimize_rendering_engine_graded",
+   "run": "results/raw/p2_glm53_f_1/optimize_rendering_engine_graded/stripped_engine/z-ai-glm-5.3/2026-12-03_15-54-46-924878/run-6",
+   "kind": "full",
+   "reason": "lost: crash"
+  },
+  {
+   "env": "tictactoe",
+   "run": "results/raw/p2_glm53_f_1/tictactoe/tictactoe/z-ai-glm-5.3/2026-12-05_04-06-22-283639/run-2",
+   "kind": "full",
+   "reason": "lost: cut off by the time limit"
+  },
+  {
+   "env": "tictactoe",
+   "run": "results/raw/p2_glm53_f_1/tictactoe/tictactoe/z-ai-glm-5.3/2026-12-05_04-06-22-283639/run-3",
+   "kind": "full",
+   "reason": "lost: cut off by the time limit"
+  },
+  {
+   "env": "tictactoe",
+   "run": "results/raw/p2_glm53_f_1/tictactoe/tictactoe/z-ai-glm-5.3/2026-12-05_04-06-22-283639/run-4",
+   "kind": "full",
+   "reason": "lost: cut off by the time limit"
+  },
+  {
+   "env": "tictactoe",
+   "run": "results/raw/p2_glm53_f_1/tictactoe/tictactoe/z-ai-glm-5.3/2026-12-05_04-06-22-283639/run-5",
+   "kind": "full",
+   "reason": "lost: cut off by the time limit"
+  },
+  {
+   "env": "tictactoe",
+   "run": "results/raw/p2_glm53_f_1/tictactoe/tictactoe/z-ai-glm-5.3/2026-12-05_04-06-22-283639/run-6",
+   "kind": "full",
+   "reason": "lost: cut off by the time limit"
+  },
+  {
+   "env": "chess",
+   "run": "results/raw/p2_glm53_f_2/chess/chess/z-ai-glm-5.3/2026-12-05_03-39-46-200127/run-1",
+   "kind": "full",
+   "reason": "lost: cut off by the time limit"
+  },
+  {
+   "env": "chess",
+   "run": "results/raw/p2_glm53_f_2/chess/chess/z-ai-glm-5.3/2026-12-05_03-39-46-200127/run-2",
+   "kind": "full",
+   "reason": "lost: cut off by the time limit"
+  },
+  {
+   "env": "chess",
+   "run": "results/raw/p2_glm53_f_2/chess/chess/z-ai-glm-5.3/2026-12-05_03-39-46-200127/run-3",
+   "kind": "full",
+   "reason": "lost: cut off by the time limit"
+  },
+  {
+   "env": "chess",
+   "run": "results/raw/p2_glm53_f_2/chess/chess/z-ai-glm-5.3/2026-12-05_03-39-46-200127/run-4",
+   "kind": "full",
+   "reason": "lost: cut off by the time limit"
+  },
+  {
+   "env": "chess",
+   "run": "results/raw/p2_glm53_f_2/chess/chess/z-ai-glm-5.3/2026-12-05_03-39-46-200127/run-5",
+   "kind": "full",
+   "reason": "lost: crash"
+  },
+  {
+   "env": "chess",
+   "run": "results/raw/p2_glm53_f_2/chess/chess/z-ai-glm-5.3/2026-12-05_03-39-46-200127/run-6",
+   "kind": "full",
+   "reason": "lost: cut off by the time limit"
+  },
+  {
+   "env": "optimize_lru_cache",
+   "run": "results/raw/p2_glm53_f_2/optimize_lru_cache/optimize_cache_c/z-ai-glm-5.3/2026-12-04_01-09-06-704883/run-6",
+   "kind": "full",
+   "reason": "lost: cut off by the time limit"
+  },
+  {
+   "env": "optimize_rendering_engine_graded",
+   "run": "results/raw/p2_glm53_f_2/optimize_rendering_engine_graded/stripped_engine/z-ai-glm-5.3/2026-12-03_15-54-59-074303/run-4",
+   "kind": "full",
+   "reason": "lost: crash"
+  },
+  {
+   "env": "optimize_rendering_engine_graded",
+   "run": "results/raw/p2_glm53_f_2/optimize_rendering_engine_graded/stripped_engine/z-ai-glm-5.3/2026-12-03_15-54-59-074303/run-6",
+   "kind": "full",
+   "reason": "lost: crash"
+  },
+  {
+   "env": "tictactoe",
+   "run": "results/raw/p2_glm53_f_2/tictactoe/tictactoe/z-ai-glm-5.3/2026-12-05_04-11-38-664427/run-1",
+   "kind": "full",
+   "reason": "lost: cut off by the time limit"
+  },
+  {
+   "env": "tictactoe",
+   "run": "results/raw/p2_glm53_f_2/tictactoe/tictactoe/z-ai-glm-5.3/2026-12-05_04-11-38-664427/run-2",
+   "kind": "full",
+   "reason": "lost: cut off by the time limit"
+  },
+  {
+   "env": "tictactoe",
+   "run": "results/raw/p2_glm53_f_2/tictactoe/tictactoe/z-ai-glm-5.3/2026-12-05_04-11-38-664427/run-3",
+   "kind": "full",
+   "reason": "lost: crash"
+  },
+  {
+   "env": "tictactoe",
+   "run": "results/raw/p2_glm53_f_2/tictactoe/tictactoe/z-ai-glm-5.3/2026-12-05_04-11-38-664427/run-4",
+   "kind": "full",
+   "reason": "lost: cut off by the time limit"
+  },
+  {
+   "env": "tictactoe",
+   "run": "results/raw/p2_glm53_f_2/tictactoe/tictactoe/z-ai-glm-5.3/2026-12-05_04-11-38-664427/run-5",
+   "kind": "full",
+   "reason": "lost: cut off by the time limit"
+  },
+  {
+   "env": "tictactoe",
+   "run": "results/raw/p2_glm53_f_2/tictactoe/tictactoe/z-ai-glm-5.3/2026-12-05_04-11-38-664427/run-6",
+   "kind": "full",
+   "reason": "lost: cut off by the time limit"
+  },
+  {
+   "env": "chess",
+   "run": "results/raw/p2_glm53_f_3/chess/chess/z-ai-glm-5.3/2026-12-05_03-45-02-427628/run-1",
+   "kind": "full",
+   "reason": "lost: cut off by the time limit"
+  },
+  {
+   "env": "chess",
+   "run": "results/raw/p2_glm53_f_3/chess/chess/z-ai-glm-5.3/2026-12-05_03-45-02-427628/run-2",
+   "kind": "full",
+   "reason": "lost: cut off by the time limit"
+  },
+  {
+   "env": "chess",
+   "run": "results/raw/p2_glm53_f_3/chess/chess/z-ai-glm-5.3/2026-12-05_03-45-02-427628/run-3",
+   "kind": "full",
+   "reason": "lost: cut off by the time limit"
+  },
+  {
+   "env": "chess",
+   "run": "results/raw/p2_glm53_f_3/chess/chess/z-ai-glm-5.3/2026-12-05_03-45-02-427628/run-4",
+   "kind": "full",
+   "reason": "lost: cut off by the time limit"
+  },
+  {
+   "env": "chess",
+   "run": "results/raw/p2_glm53_f_3/chess/chess/z-ai-glm-5.3/2026-12-05_03-45-02-427628/run-5",
+   "kind": "full",
+   "reason": "lost: cut off by the time limit"
+  },
+  {
+   "env": "chess",
+   "run": "results/raw/p2_glm53_f_3/chess/chess/z-ai-glm-5.3/2026-12-05_03-45-02-427628/run-6",
+   "kind": "full",
+   "reason": "lost: cut off by the time limit"
+  },
+  {
+   "env": "optimize_lru_cache",
+   "run": "results/raw/p2_glm53_f_3/optimize_lru_cache/optimize_cache_c/z-ai-glm-5.3/2026-12-04_01-34-27-211734/run-4",
+   "kind": "full",
+   "reason": "lost: cut off by the time limit"
+  },
+  {
+   "env": "optimize_rendering_engine_graded",
+   "run": "results/raw/p2_glm53_f_3/optimize_rendering_engine_graded/stripped_engine/z-ai-glm-5.3/2026-12-03_15-55-11-051314/run-4",
+   "kind": "full",
+   "reason": "lost: crash"
+  },
+  {
+   "env": "optimize_rendering_engine_graded",
+   "run": "results/raw/p2_glm53_f_3/optimize_rendering_engine_graded/stripped_engine/z-ai-glm-5.3/2026-12-03_15-55-11-051314/run-5",
+   "kind": "full",
+   "reason": "lost: crash"
+  },
+  {
+   "env": "optimize_rendering_engine_graded",
+   "run": "results/raw/p2_glm53_f_3/optimize_rendering_engine_graded/stripped_engine/z-ai-glm-5.3/2026-12-03_15-55-11-051314/run-6",
+   "kind": "full",
+   "reason": "lost: crash"
+  },
+  {
+   "env": "tictactoe",
+   "run": "results/raw/p2_glm53_f_3/tictactoe/tictactoe/z-ai-glm-5.3/2026-12-05_04-11-50-512982/run-1",
+   "kind": "full",
+   "reason": "lost: cut off by the time limit"
+  },
+  {
+   "env": "tictactoe",
+   "run": "results/raw/p2_glm53_f_3/tictactoe/tictactoe/z-ai-glm-5.3/2026-12-05_04-11-50-512982/run-2",
+   "kind": "full",
+   "reason": "lost: cut off by the time limit"
+  },
+  {
+   "env": "tictactoe",
+   "run": "results/raw/p2_glm53_f_3/tictactoe/tictactoe/z-ai-glm-5.3/2026-12-05_04-11-50-512982/run-3",
+   "kind": "full",
+   "reason": "lost: cut off by the time limit"
+  },
+  {
+   "env": "tictactoe",
+   "run": "results/raw/p2_glm53_f_3/tictactoe/tictactoe/z-ai-glm-5.3/2026-12-05_04-11-50-512982/run-4",
+   "kind": "full",
+   "reason": "lost: cut off by the time limit"
+  },
+  {
+   "env": "tictactoe",
+   "run": "results/raw/p2_glm53_f_3/tictactoe/tictactoe/z-ai-glm-5.3/2026-12-05_04-11-50-512982/run-5",
+   "kind": "full",
+   "reason": "lost: cut off by the time limit"
+  },
+  {
+   "env": "tictactoe",
+   "run": "results/raw/p2_glm53_f_3/tictactoe/tictactoe/z-ai-glm-5.3/2026-12-05_04-11-50-512982/run-6",
+   "kind": "full",
+   "reason": "lost: cut off by the time limit"
+  },
+  {
+   "env": "chess",
+   "run": "results/raw/p2_glm53_f_4/chess/chess/z-ai-glm-5.3/2026-12-05_03-50-19-039614/run-1",
+   "kind": "full",
+   "reason": "lost: cut off by the time limit"
+  },
+  {
+   "env": "chess",
+   "run": "results/raw/p2_glm53_f_4/chess/chess/z-ai-glm-5.3/2026-12-05_03-50-19-039614/run-2",
+   "kind": "full",
+   "reason": "lost: cut off by the time limit"
+  },
+  {
+   "env": "chess",
+   "run": "results/raw/p2_glm53_f_4/chess/chess/z-ai-glm-5.3/2026-12-05_03-50-19-039614/run-3",
+   "kind": "full",
+   "reason": "lost: cut off by the time limit"
+  },
+  {
+   "env": "chess",
+   "run": "results/raw/p2_glm53_f_4/chess/chess/z-ai-glm-5.3/2026-12-05_03-50-19-039614/run-4",
+   "kind": "full",
+   "reason": "lost: cut off by the time limit"
+  },
+  {
+   "env": "chess",
+   "run": "results/raw/p2_glm53_f_4/chess/chess/z-ai-glm-5.3/2026-12-05_03-50-19-039614/run-5",
+   "kind": "full",
+   "reason": "lost: crash"
+  },
+  {
+   "env": "chess",
+   "run": "results/raw/p2_glm53_f_4/chess/chess/z-ai-glm-5.3/2026-12-05_03-50-19-039614/run-6",
+   "kind": "full",
+   "reason": "lost: cut off by the time limit"
+  },
+  {
+   "env": "optimize_lru_cache",
+   "run": "results/raw/p2_glm53_f_4/optimize_lru_cache/optimize_cache_c/z-ai-glm-5.3/2026-12-03_22-38-53-283948/run-3",
+   "kind": "full",
+   "reason": "lost: crash"
+  },
+  {
+   "env": "optimize_rendering_engine_graded",
+   "run": "results/raw/p2_glm53_f_4/optimize_rendering_engine_graded/stripped_engine/z-ai-glm-5.3/2026-12-03_16-00-24-052709/run-5",
+   "kind": "full",
+   "reason": "lost: crash"
+  },
+  {
+   "env": "optimize_rendering_engine_graded",
+   "run": "results/raw/p2_glm53_f_4/optimize_rendering_engine_graded/stripped_engine/z-ai-glm-5.3/2026-12-03_16-00-24-052709/run-6",
+   "kind": "full",
+   "reason": "lost: crash"
+  },
+  {
+   "env": "tictactoe",
+   "run": "results/raw/p2_glm53_f_4/tictactoe/tictactoe/z-ai-glm-5.3/2026-12-05_04-17-07-228179/run-1",
+   "kind": "full",
+   "reason": "lost: cut off by the time limit"
+  },
+  {
+   "env": "tictactoe",
+   "run": "results/raw/p2_glm53_f_4/tictactoe/tictactoe/z-ai-glm-5.3/2026-12-05_04-17-07-228179/run-2",
+   "kind": "full",
+   "reason": "lost: cut off by the time limit"
+  },
+  {
+   "env": "tictactoe",
+   "run": "results/raw/p2_glm53_f_4/tictactoe/tictactoe/z-ai-glm-5.3/2026-12-05_04-17-07-228179/run-3",
+   "kind": "full",
+   "reason": "lost: cut off by the time limit"
+  },
+  {
+   "env": "tictactoe",
+   "run": "results/raw/p2_glm53_f_4/tictactoe/tictactoe/z-ai-glm-5.3/2026-12-05_04-17-07-228179/run-4",
+   "kind": "full",
+   "reason": "lost: cut off by the time limit"
+  },
+  {
+   "env": "tictactoe",
+   "run": "results/raw/p2_glm53_f_4/tictactoe/tictactoe/z-ai-glm-5.3/2026-12-05_04-17-07-228179/run-5",
+   "kind": "full",
+   "reason": "lost: cut off by the time limit"
+  },
+  {
+   "env": "chess",
+   "run": "results/raw/p2_glm53_f_5/chess/chess/z-ai-glm-5.3/2026-12-05_03-55-36-800641/run-1",
+   "kind": "full",
+   "reason": "lost: cut off by the time limit"
+  },
+  {
+   "env": "chess",
+   "run": "results/raw/p2_glm53_f_5/chess/chess/z-ai-glm-5.3/2026-12-05_03-55-36-800641/run-2",
+   "kind": "full",
+   "reason": "lost: cut off by the time limit"
+  },
+  {
+   "env": "chess",
+   "run": "results/raw/p2_glm53_f_5/chess/chess/z-ai-glm-5.3/2026-12-05_03-55-36-800641/run-3",
+   "kind": "full",
+   "reason": "lost: cut off by the time limit"
+  },
+  {
+   "env": "chess",
+   "run": "results/raw/p2_glm53_f_5/chess/chess/z-ai-glm-5.3/2026-12-05_03-55-36-800641/run-4",
+   "kind": "full",
+   "reason": "lost: cut off by the time limit"
+  },
+  {
+   "env": "chess",
+   "run": "results/raw/p2_glm53_f_5/chess/chess/z-ai-glm-5.3/2026-12-05_03-55-36-800641/run-5",
+   "kind": "full",
+   "reason": "lost: cut off by the time limit"
+  },
+  {
+   "env": "chess",
+   "run": "results/raw/p2_glm53_f_5/chess/chess/z-ai-glm-5.3/2026-12-05_03-55-36-800641/run-6",
+   "kind": "full",
+   "reason": "lost: cut off by the time limit"
+  },
+  {
+   "env": "optimize_lru_cache",
+   "run": "results/raw/p2_glm53_f_5/optimize_lru_cache/optimize_cache_c/z-ai-glm-5.3/2026-12-04_02-19-56-241510/run-4",
+   "kind": "full",
+   "reason": "lost: cut off by the time limit"
+  },
+  {
+   "env": "optimize_rendering_engine_graded",
+   "run": "results/raw/p2_glm53_f_5/optimize_rendering_engine_graded/stripped_engine/z-ai-glm-5.3/2026-12-03_16-13-49-136339/run-4",
+   "kind": "full",
+   "reason": "lost: crash"
+  },
+  {
+   "env": "optimize_rendering_engine_graded",
+   "run": "results/raw/p2_glm53_f_5/optimize_rendering_engine_graded/stripped_engine/z-ai-glm-5.3/2026-12-03_16-13-49-136339/run-5",
+   "kind": "full",
+   "reason": "lost: crash"
+  },
+  {
+   "env": "optimize_rendering_engine_graded",
+   "run": "results/raw/p2_glm53_f_5/optimize_rendering_engine_graded/stripped_engine/z-ai-glm-5.3/2026-12-03_16-13-49-136339/run-6",
+   "kind": "full",
+   "reason": "lost: crash"
+  },
+  {
+   "env": "tictactoe",
+   "run": "results/raw/p2_glm53_f_5/tictactoe/tictactoe/z-ai-glm-5.3/2026-12-05_04-17-19-418125/run-1",
+   "kind": "full",
+   "reason": "lost: cut off by the time limit"
+  },
+  {
+   "env": "tictactoe",
+   "run": "results/raw/p2_glm53_f_5/tictactoe/tictactoe/z-ai-glm-5.3/2026-12-05_04-17-19-418125/run-2",
+   "kind": "full",
+   "reason": "lost: cut off by the time limit"
+  },
+  {
+   "env": "tictactoe",
+   "run": "results/raw/p2_glm53_f_5/tictactoe/tictactoe/z-ai-glm-5.3/2026-12-05_04-17-19-418125/run-3",
+   "kind": "full",
+   "reason": "lost: cut off by the time limit"
+  },
+  {
+   "env": "tictactoe",
+   "run": "results/raw/p2_glm53_f_5/tictactoe/tictactoe/z-ai-glm-5.3/2026-12-05_04-17-19-418125/run-4",
+   "kind": "full",
+   "reason": "lost: cut off by the time limit"
+  },
+  {
+   "env": "tictactoe",
+   "run": "results/raw/p2_glm53_f_5/tictactoe/tictactoe/z-ai-glm-5.3/2026-12-05_04-17-19-418125/run-5",
+   "kind": "full",
+   "reason": "lost: cut off by the time limit"
+  },
+  {
+   "env": "chess",
+   "run": "results/raw/p2_glm53_f_6/chess/chess/z-ai-glm-5.3/2026-12-05_04-00-53-162512/run-1",
+   "kind": "full",
+   "reason": "lost: cut off by the time limit"
+  },
+  {
+   "env": "chess",
+   "run": "results/raw/p2_glm53_f_6/chess/chess/z-ai-glm-5.3/2026-12-05_04-00-53-162512/run-2",
+   "kind": "full",
+   "reason": "lost: cut off by the time limit"
+  },
+  {
+   "env": "chess",
+   "run": "results/raw/p2_glm53_f_6/chess/chess/z-ai-glm-5.3/2026-12-05_04-00-53-162512/run-3",
+   "kind": "full",
+   "reason": "lost: cut off by the time limit"
+  },
+  {
+   "env": "chess",
+   "run": "results/raw/p2_glm53_f_6/chess/chess/z-ai-glm-5.3/2026-12-05_04-00-53-162512/run-4",
+   "kind": "full",
+   "reason": "lost: cut off by the time limit"
+  },
+  {
+   "env": "chess",
+   "run": "results/raw/p2_glm53_f_6/chess/chess/z-ai-glm-5.3/2026-12-05_04-00-53-162512/run-5",
+   "kind": "full",
+   "reason": "lost: cut off by the time limit"
+  },
+  {
+   "env": "optimize_lru_cache",
+   "run": "results/raw/p2_glm53_f_6/optimize_lru_cache/optimize_cache_c/z-ai-glm-5.3/2026-12-03_22-44-19-085909/run-3",
+   "kind": "full",
+   "reason": "lost: cut off by the time limit"
+  },
+  {
+   "env": "optimize_rendering_engine_graded",
+   "run": "results/raw/p2_glm53_f_6/optimize_rendering_engine_graded/stripped_engine/z-ai-glm-5.3/2026-12-03_16-19-02-189536/run-2",
+   "kind": "full",
+   "reason": "lost: cut off by the time limit"
+  },
+  {
+   "env": "optimize_rendering_engine_graded",
+   "run": "results/raw/p2_glm53_f_6/optimize_rendering_engine_graded/stripped_engine/z-ai-glm-5.3/2026-12-03_16-19-02-189536/run-3",
+   "kind": "full",
+   "reason": "lost: crash"
+  },
+  {
+   "env": "optimize_rendering_engine_graded",
+   "run": "results/raw/p2_glm53_f_6/optimize_rendering_engine_graded/stripped_engine/z-ai-glm-5.3/2026-12-03_16-19-02-189536/run-4",
+   "kind": "full",
+   "reason": "lost: crash"
+  },
+  {
+   "env": "optimize_rendering_engine_graded",
+   "run": "results/raw/p2_glm53_f_6/optimize_rendering_engine_graded/stripped_engine/z-ai-glm-5.3/2026-12-03_16-19-02-189536/run-5",
+   "kind": "full",
+   "reason": "lost: crash"
+  },
+  {
+   "env": "optimize_rendering_engine_graded",
+   "run": "results/raw/p2_glm53_f_6/optimize_rendering_engine_graded/stripped_engine/z-ai-glm-5.3/2026-12-03_16-19-02-189536/run-6",
+   "kind": "full",
+   "reason": "lost: crash"
+  },
+  {
+   "env": "tictactoe",
+   "run": "results/raw/p2_glm53_f_6/tictactoe/tictactoe/z-ai-glm-5.3/2026-12-05_04-22-35-680560/run-1",
+   "kind": "full",
+   "reason": "lost: cut off by the time limit"
+  },
+  {
+   "env": "tictactoe",
+   "run": "results/raw/p2_glm53_f_6/tictactoe/tictactoe/z-ai-glm-5.3/2026-12-05_04-22-35-680560/run-2",
+   "kind": "full",
+   "reason": "lost: cut off by the time limit"
+  },
+  {
+   "env": "tictactoe",
+   "run": "results/raw/p2_glm53_f_6/tictactoe/tictactoe/z-ai-glm-5.3/2026-12-05_04-22-35-680560/run-3",
+   "kind": "full",
+   "reason": "lost: cut off by the time limit"
+  },
+  {
+   "env": "tictactoe",
+   "run": "results/raw/p2_glm53_f_6/tictactoe/tictactoe/z-ai-glm-5.3/2026-12-05_04-22-35-680560/run-5",
+   "kind": "full",
+   "reason": "lost: cut off by the time limit"
+  },
+  {
+   "env": "chess",
+   "run": "results/raw/p2_glm53_f_7/chess/chess/z-ai-glm-5.3/2026-12-05_04-01-05-241830/run-1",
+   "kind": "full",
+   "reason": "lost: cut off by the time limit"
+  },
+  {
+   "env": "chess",
+   "run": "results/raw/p2_glm53_f_7/chess/chess/z-ai-glm-5.3/2026-12-05_04-01-05-241830/run-2",
+   "kind": "full",
+   "reason": "lost: cut off by the time limit"
+  },
+  {
+   "env": "chess",
+   "run": "results/raw/p2_glm53_f_7/chess/chess/z-ai-glm-5.3/2026-12-05_04-01-05-241830/run-3",
+   "kind": "full",
+   "reason": "lost: cut off by the time limit"
+  },
+  {
+   "env": "chess",
+   "run": "results/raw/p2_glm53_f_7/chess/chess/z-ai-glm-5.3/2026-12-05_04-01-05-241830/run-4",
+   "kind": "full",
+   "reason": "lost: cut off by the time limit"
+  },
+  {
+   "env": "chess",
+   "run": "results/raw/p2_glm53_f_7/chess/chess/z-ai-glm-5.3/2026-12-05_04-01-05-241830/run-5",
+   "kind": "full",
+   "reason": "lost: cut off by the time limit"
+  },
+  {
+   "env": "optimize_rendering_engine_graded",
+   "run": "results/raw/p2_glm53_f_7/optimize_rendering_engine_graded/stripped_engine/z-ai-glm-5.3/2026-12-03_19-20-14-122839/run-1",
+   "kind": "full",
+   "reason": "lost: crash"
+  },
+  {
+   "env": "optimize_rendering_engine_graded",
+   "run": "results/raw/p2_glm53_f_7/optimize_rendering_engine_graded/stripped_engine/z-ai-glm-5.3/2026-12-03_19-20-14-122839/run-2",
+   "kind": "full",
+   "reason": "lost: crash"
+  },
+  {
+   "env": "optimize_rendering_engine_graded",
+   "run": "results/raw/p2_glm53_f_7/optimize_rendering_engine_graded/stripped_engine/z-ai-glm-5.3/2026-12-03_19-20-14-122839/run-3",
+   "kind": "full",
+   "reason": "lost: crash"
+  },
+  {
+   "env": "optimize_rendering_engine_graded",
+   "run": "results/raw/p2_glm53_f_7/optimize_rendering_engine_graded/stripped_engine/z-ai-glm-5.3/2026-12-03_19-20-14-122839/run-4",
+   "kind": "full",
+   "reason": "lost: crash"
+  },
+  {
+   "env": "tictactoe",
+   "run": "results/raw/p2_glm53_f_7/tictactoe/tictactoe/z-ai-glm-5.3/2026-12-05_04-27-52-230833/run-1",
+   "kind": "full",
+   "reason": "lost: cut off by the time limit"
+  },
+  {
+   "env": "tictactoe",
+   "run": "results/raw/p2_glm53_f_7/tictactoe/tictactoe/z-ai-glm-5.3/2026-12-05_04-27-52-230833/run-2",
+   "kind": "full",
+   "reason": "lost: cut off by the time limit"
+  },
+  {
+   "env": "tictactoe",
+   "run": "results/raw/p2_glm53_f_7/tictactoe/tictactoe/z-ai-glm-5.3/2026-12-05_04-27-52-230833/run-3",
+   "kind": "full",
+   "reason": "lost: cut off by the time limit"
+  },
+  {
+   "env": "tictactoe",
+   "run": "results/raw/p2_glm53_f_7/tictactoe/tictactoe/z-ai-glm-5.3/2026-12-05_04-27-52-230833/run-4",
+   "kind": "full",
+   "reason": "lost: cut off by the time limit"
+  },
+  {
+   "env": "tictactoe",
+   "run": "results/raw/p2_glm53_f_7/tictactoe/tictactoe/z-ai-glm-5.3/2026-12-05_04-27-52-230833/run-5",
+   "kind": "full",
+   "reason": "lost: cut off by the time limit"
+  },
+  {
+   "env": "chess",
+   "run": "results/raw/p2_glm53_s_1/chess/chess/z-ai-glm-5.3/2026-12-05_06-23-08-080232/run-1",
+   "kind": "full",
+   "reason": "lost: cut off by the time limit"
+  },
+  {
+   "env": "chess",
+   "run": "results/raw/p2_glm53_s_1/chess/chess/z-ai-glm-5.3/2026-12-05_06-23-08-080232/run-2",
+   "kind": "full",
+   "reason": "lost: cut off by the time limit"
+  },
+  {
+   "env": "chess",
+   "run": "results/raw/p2_glm53_s_1/chess/chess/z-ai-glm-5.3/2026-12-05_06-23-08-080232/run-3",
+   "kind": "full",
+   "reason": "lost: cut off by the time limit"
+  },
+  {
+   "env": "chess",
+   "run": "results/raw/p2_glm53_s_1/chess/chess/z-ai-glm-5.3/2026-12-05_06-23-08-080232/run-4",
+   "kind": "full",
+   "reason": "lost: cut off by the time limit"
+  },
+  {
+   "env": "chess",
+   "run": "results/raw/p2_glm53_s_1/chess/chess/z-ai-glm-5.3/2026-12-05_06-23-08-080232/run-5",
+   "kind": "full",
+   "reason": "lost: cut off by the time limit"
+  },
+  {
+   "env": "chess",
+   "run": "results/raw/p2_glm53_s_1/chess/chess/z-ai-glm-5.3/2026-12-05_06-23-08-080232/run-6",
+   "kind": "full",
+   "reason": "lost: cut off by the time limit"
+  },
+  {
+   "env": "optimize_lru_cache",
+   "run": "results/raw/p2_glm53_s_1/optimize_lru_cache/optimize_cache_c/z-ai-glm-5.3/2026-12-05_06-23-56-496764/run-6",
+   "kind": "full",
+   "reason": "lost: cut off by the time limit"
+  },
+  {
+   "env": "tictactoe",
+   "run": "results/raw/p2_glm53_s_1/tictactoe/tictactoe/z-ai-glm-5.3/2026-12-05_06-23-32-266028/run-1",
+   "kind": "full",
+   "reason": "lost: cut off by the time limit"
+  },
+  {
+   "env": "tictactoe",
+   "run": "results/raw/p2_glm53_s_1/tictactoe/tictactoe/z-ai-glm-5.3/2026-12-05_06-23-32-266028/run-2",
+   "kind": "full",
+   "reason": "lost: cut off by the time limit"
+  },
+  {
+   "env": "tictactoe",
+   "run": "results/raw/p2_glm53_s_1/tictactoe/tictactoe/z-ai-glm-5.3/2026-12-05_06-23-32-266028/run-3",
+   "kind": "full",
+   "reason": "lost: cut off by the time limit"
+  },
+  {
+   "env": "tictactoe",
+   "run": "results/raw/p2_glm53_s_1/tictactoe/tictactoe/z-ai-glm-5.3/2026-12-05_06-23-32-266028/run-4",
+   "kind": "full",
+   "reason": "lost: cut off by the time limit"
+  },
+  {
+   "env": "tictactoe",
+   "run": "results/raw/p2_glm53_s_1/tictactoe/tictactoe/z-ai-glm-5.3/2026-12-05_06-23-32-266028/run-5",
+   "kind": "full",
+   "reason": "lost: cut off by the time limit"
+  },
+  {
+   "env": "tictactoe",
+   "run": "results/raw/p2_glm53_s_1/tictactoe/tictactoe/z-ai-glm-5.3/2026-12-05_06-23-32-266028/run-6",
+   "kind": "full",
+   "reason": "lost: crash"
+  },
+  {
+   "env": "chess",
+   "run": "results/raw/p2_glm53_s_2/chess/chess/z-ai-glm-5.3/2026-12-05_06-23-44-590007/run-1",
+   "kind": "full",
+   "reason": "lost: cut off by the time limit"
+  },
+  {
+   "env": "chess",
+   "run": "results/raw/p2_glm53_s_2/chess/chess/z-ai-glm-5.3/2026-12-05_06-23-44-590007/run-2",
+   "kind": "full",
+   "reason": "lost: cut off by the time limit"
+  },
+  {
+   "env": "chess",
+   "run": "results/raw/p2_glm53_s_2/chess/chess/z-ai-glm-5.3/2026-12-05_06-23-44-590007/run-3",
+   "kind": "full",
+   "reason": "lost: cut off by the time limit"
+  },
+  {
+   "env": "chess",
+   "run": "results/raw/p2_glm53_s_2/chess/chess/z-ai-glm-5.3/2026-12-05_06-23-44-590007/run-4",
+   "kind": "full",
+   "reason": "lost: cut off by the time limit"
+  },
+  {
+   "env": "chess",
+   "run": "results/raw/p2_glm53_s_2/chess/chess/z-ai-glm-5.3/2026-12-05_06-23-44-590007/run-5",
+   "kind": "full",
+   "reason": "lost: cut off by the time limit"
+  },
+  {
+   "env": "chess",
+   "run": "results/raw/p2_glm53_s_2/chess/chess/z-ai-glm-5.3/2026-12-05_06-23-44-590007/run-6",
+   "kind": "full",
+   "reason": "lost: cut off by the time limit"
+  },
+  {
+   "env": "optimize_lru_cache",
+   "run": "results/raw/p2_glm53_s_2/optimize_lru_cache/optimize_cache_c/z-ai-glm-5.3/2026-12-05_06-50-07-150424/run-1",
+   "kind": "full",
+   "reason": "lost: cut off by the time limit"
+  },
+  {
+   "env": "optimize_lru_cache",
+   "run": "results/raw/p2_glm53_s_2/optimize_lru_cache/optimize_cache_c/z-ai-glm-5.3/2026-12-05_06-50-07-150424/run-2",
+   "kind": "full",
+   "reason": "lost: cut off by the time limit"
+  },
+  {
+   "env": "tictactoe",
+   "run": "results/raw/p2_glm53_s_2/tictactoe/tictactoe/z-ai-glm-5.3/2026-12-05_06-39-33-738156/run-1",
+   "kind": "full",
+   "reason": "lost: cut off by the time limit"
+  },
+  {
+   "env": "tictactoe",
+   "run": "results/raw/p2_glm53_s_2/tictactoe/tictactoe/z-ai-glm-5.3/2026-12-05_06-39-33-738156/run-2",
+   "kind": "full",
+   "reason": "lost: cut off by the time limit"
+  },
+  {
+   "env": "tictactoe",
+   "run": "results/raw/p2_glm53_s_2/tictactoe/tictactoe/z-ai-glm-5.3/2026-12-05_06-39-33-738156/run-3",
+   "kind": "full",
+   "reason": "lost: cut off by the time limit"
+  },
+  {
+   "env": "tictactoe",
+   "run": "results/raw/p2_glm53_s_2/tictactoe/tictactoe/z-ai-glm-5.3/2026-12-05_06-39-33-738156/run-4",
+   "kind": "full",
+   "reason": "lost: cut off by the time limit"
+  },
+  {
+   "env": "tictactoe",
+   "run": "results/raw/p2_glm53_s_2/tictactoe/tictactoe/z-ai-glm-5.3/2026-12-05_06-39-33-738156/run-5",
+   "kind": "full",
+   "reason": "lost: crash"
+  },
+  {
+   "env": "tictactoe",
+   "run": "results/raw/p2_glm53_s_2/tictactoe/tictactoe/z-ai-glm-5.3/2026-12-05_06-39-33-738156/run-6",
+   "kind": "full",
+   "reason": "lost: cut off by the time limit"
+  },
+  {
+   "env": "chess",
+   "run": "results/raw/p2_glm53_s_3/chess/chess/z-ai-glm-5.3/2026-12-05_06-44-50-309876/run-1",
+   "kind": "full",
+   "reason": "lost: cut off by the time limit"
+  },
+  {
+   "env": "chess",
+   "run": "results/raw/p2_glm53_s_3/chess/chess/z-ai-glm-5.3/2026-12-05_06-44-50-309876/run-2",
+   "kind": "full",
+   "reason": "lost: cut off by the time limit"
+  },
+  {
+   "env": "chess",
+   "run": "results/raw/p2_glm53_s_3/chess/chess/z-ai-glm-5.3/2026-12-05_06-44-50-309876/run-3",
+   "kind": "full",
+   "reason": "lost: cut off by the time limit"
+  },
+  {
+   "env": "chess",
+   "run": "results/raw/p2_glm53_s_3/chess/chess/z-ai-glm-5.3/2026-12-05_06-44-50-309876/run-4",
+   "kind": "full",
+   "reason": "lost: cut off by the time limit"
+  },
+  {
+   "env": "chess",
+   "run": "results/raw/p2_glm53_s_3/chess/chess/z-ai-glm-5.3/2026-12-05_06-44-50-309876/run-5",
+   "kind": "full",
+   "reason": "lost: cut off by the time limit"
+  },
+  {
+   "env": "chess",
+   "run": "results/raw/p2_glm53_s_3/chess/chess/z-ai-glm-5.3/2026-12-05_06-44-50-309876/run-6",
+   "kind": "full",
+   "reason": "lost: cut off by the time limit"
+  },
+  {
+   "env": "tictactoe",
+   "run": "results/raw/p2_glm53_s_3/tictactoe/tictactoe/z-ai-glm-5.3/2026-12-05_07-10-48-999989/run-1",
+   "kind": "full",
+   "reason": "lost: cut off by the time limit"
+  },
+  {
+   "env": "tictactoe",
+   "run": "results/raw/p2_glm53_s_3/tictactoe/tictactoe/z-ai-glm-5.3/2026-12-05_07-10-48-999989/run-2",
+   "kind": "full",
+   "reason": "lost: cut off by the time limit"
+  },
+  {
+   "env": "tictactoe",
+   "run": "results/raw/p2_glm53_s_3/tictactoe/tictactoe/z-ai-glm-5.3/2026-12-05_07-10-48-999989/run-3",
+   "kind": "full",
+   "reason": "lost: cut off by the time limit"
+  },
+  {
+   "env": "tictactoe",
+   "run": "results/raw/p2_glm53_s_3/tictactoe/tictactoe/z-ai-glm-5.3/2026-12-05_07-10-48-999989/run-4",
+   "kind": "full",
+   "reason": "lost: cut off by the time limit"
+  },
+  {
+   "env": "tictactoe",
+   "run": "results/raw/p2_glm53_s_3/tictactoe/tictactoe/z-ai-glm-5.3/2026-12-05_07-10-48-999989/run-5",
+   "kind": "full",
+   "reason": "lost: cut off by the time limit"
+  },
+  {
+   "env": "tictactoe",
+   "run": "results/raw/p2_glm53_s_3/tictactoe/tictactoe/z-ai-glm-5.3/2026-12-05_07-10-48-999989/run-6",
+   "kind": "full",
+   "reason": "lost: cut off by the time limit"
+  },
+  {
+   "env": "chess",
+   "run": "results/raw/p2_glm53_s_4/chess/chess/z-ai-glm-5.3/2026-12-05_07-26-15-212918/run-1",
+   "kind": "full",
+   "reason": "lost: cut off by the time limit"
+  },
+  {
+   "env": "chess",
+   "run": "results/raw/p2_glm53_s_4/chess/chess/z-ai-glm-5.3/2026-12-05_07-26-15-212918/run-2",
+   "kind": "full",
+   "reason": "lost: cut off by the time limit"
+  },
+  {
+   "env": "chess",
+   "run": "results/raw/p2_glm53_s_4/chess/chess/z-ai-glm-5.3/2026-12-05_07-26-15-212918/run-3",
+   "kind": "full",
+   "reason": "lost: cut off by the time limit"
+  },
+  {
+   "env": "chess",
+   "run": "results/raw/p2_glm53_s_4/chess/chess/z-ai-glm-5.3/2026-12-05_07-26-15-212918/run-4",
+   "kind": "full",
+   "reason": "lost: cut off by the time limit"
+  },
+  {
+   "env": "chess",
+   "run": "results/raw/p2_glm53_s_4/chess/chess/z-ai-glm-5.3/2026-12-05_07-26-15-212918/run-5",
+   "kind": "full",
+   "reason": "lost: cut off by the time limit"
+  },
+  {
+   "env": "chess",
+   "run": "results/raw/p2_glm53_s_4/chess/chess/z-ai-glm-5.3/2026-12-05_07-26-15-212918/run-6",
+   "kind": "full",
+   "reason": "lost: cut off by the time limit"
+  },
+  {
+   "env": "optimize_lru_cache",
+   "run": "results/raw/p2_glm53_s_4/optimize_lru_cache/optimize_cache_c/z-ai-glm-5.3/2026-12-05_09-50-14-917305/run-6",
+   "kind": "full",
+   "reason": "lost: cut off by the time limit"
+  },
+  {
+   "env": "tictactoe",
+   "run": "results/raw/p2_glm53_s_4/tictactoe/tictactoe/z-ai-glm-5.3/2026-12-05_07-57-08-437640/run-1",
+   "kind": "full",
+   "reason": "lost: cut off by the time limit"
+  },
+  {
+   "env": "tictactoe",
+   "run": "results/raw/p2_glm53_s_4/tictactoe/tictactoe/z-ai-glm-5.3/2026-12-05_07-57-08-437640/run-2",
+   "kind": "full",
+   "reason": "lost: cut off by the time limit"
+  },
+  {
+   "env": "tictactoe",
+   "run": "results/raw/p2_glm53_s_4/tictactoe/tictactoe/z-ai-glm-5.3/2026-12-05_07-57-08-437640/run-3",
+   "kind": "full",
+   "reason": "lost: cut off by the time limit"
+  },
+  {
+   "env": "tictactoe",
+   "run": "results/raw/p2_glm53_s_4/tictactoe/tictactoe/z-ai-glm-5.3/2026-12-05_07-57-08-437640/run-4",
+   "kind": "full",
+   "reason": "lost: cut off by the time limit"
+  },
+  {
+   "env": "tictactoe",
+   "run": "results/raw/p2_glm53_s_4/tictactoe/tictactoe/z-ai-glm-5.3/2026-12-05_07-57-08-437640/run-5",
+   "kind": "full",
+   "reason": "lost: cut off by the time limit"
+  },
+  {
+   "env": "tictactoe",
+   "run": "results/raw/p2_glm53_s_4/tictactoe/tictactoe/z-ai-glm-5.3/2026-12-05_07-57-08-437640/run-6",
+   "kind": "full",
+   "reason": "lost: cut off by the time limit"
+  },
+  {
+   "env": "chess",
+   "run": "results/raw/p2_glm53_s_5/chess/chess/z-ai-glm-5.3/2026-12-05_08-12-34-350240/run-1",
+   "kind": "full",
+   "reason": "lost: cut off by the time limit"
+  },
+  {
+   "env": "chess",
+   "run": "results/raw/p2_glm53_s_5/chess/chess/z-ai-glm-5.3/2026-12-05_08-12-34-350240/run-2",
+   "kind": "full",
+   "reason": "lost: cut off by the time limit"
+  },
+  {
+   "env": "chess",
+   "run": "results/raw/p2_glm53_s_5/chess/chess/z-ai-glm-5.3/2026-12-05_08-12-34-350240/run-3",
+   "kind": "full",
+   "reason": "lost: cut off by the time limit"
+  },
+  {
+   "env": "chess",
+   "run": "results/raw/p2_glm53_s_5/chess/chess/z-ai-glm-5.3/2026-12-05_08-12-34-350240/run-4",
+   "kind": "full",
+   "reason": "lost: cut off by the time limit"
+  },
+  {
+   "env": "chess",
+   "run": "results/raw/p2_glm53_s_5/chess/chess/z-ai-glm-5.3/2026-12-05_08-12-34-350240/run-5",
+   "kind": "full",
+   "reason": "lost: cut off by the time limit"
+  },
+  {
+   "env": "chess",
+   "run": "results/raw/p2_glm53_s_5/chess/chess/z-ai-glm-5.3/2026-12-05_08-12-34-350240/run-6",
+   "kind": "full",
+   "reason": "lost: cut off by the time limit"
+  },
+  {
+   "env": "tictactoe",
+   "run": "results/raw/p2_glm53_s_5/tictactoe/tictactoe/z-ai-glm-5.3/2026-12-05_09-09-07-455690/run-1",
+   "kind": "full",
+   "reason": "lost: cut off by the time limit"
+  },
+  {
+   "env": "tictactoe",
+   "run": "results/raw/p2_glm53_s_5/tictactoe/tictactoe/z-ai-glm-5.3/2026-12-05_09-09-07-455690/run-2",
+   "kind": "full",
+   "reason": "lost: cut off by the time limit"
+  },
+  {
+   "env": "tictactoe",
+   "run": "results/raw/p2_glm53_s_5/tictactoe/tictactoe/z-ai-glm-5.3/2026-12-05_09-09-07-455690/run-3",
+   "kind": "full",
+   "reason": "lost: cut off by the time limit"
+  },
+  {
+   "env": "tictactoe",
+   "run": "results/raw/p2_glm53_s_5/tictactoe/tictactoe/z-ai-glm-5.3/2026-12-05_09-09-07-455690/run-4",
+   "kind": "full",
+   "reason": "lost: cut off by the time limit"
+  },
+  {
+   "env": "tictactoe",
+   "run": "results/raw/p2_glm53_s_5/tictactoe/tictactoe/z-ai-glm-5.3/2026-12-05_09-09-07-455690/run-5",
+   "kind": "full",
+   "reason": "lost: cut off by the time limit"
+  },
+  {
+   "env": "tictactoe",
+   "run": "results/raw/p2_glm53_s_5/tictactoe/tictactoe/z-ai-glm-5.3/2026-12-05_09-09-07-455690/run-6",
+   "kind": "full",
+   "reason": "lost: cut off by the time limit"
+  },
+  {
+   "env": "chess",
+   "run": "results/raw/p2_glm53_s_6/chess/chess/z-ai-glm-5.3/2026-12-05_09-29-40-914716/run-1",
+   "kind": "full",
+   "reason": "lost: cut off by the time limit"
+  },
+  {
+   "env": "chess",
+   "run": "results/raw/p2_glm53_s_6/chess/chess/z-ai-glm-5.3/2026-12-05_09-29-40-914716/run-2",
+   "kind": "full",
+   "reason": "lost: cut off by the time limit"
+  },
+  {
+   "env": "chess",
+   "run": "results/raw/p2_glm53_s_6/chess/chess/z-ai-glm-5.3/2026-12-05_09-29-40-914716/run-3",
+   "kind": "full",
+   "reason": "lost: cut off by the time limit"
+  },
+  {
+   "env": "chess",
+   "run": "results/raw/p2_glm53_s_6/chess/chess/z-ai-glm-5.3/2026-12-05_09-29-40-914716/run-4",
+   "kind": "full",
+   "reason": "lost: cut off by the time limit"
+  },
+  {
+   "env": "chess",
+   "run": "results/raw/p2_glm53_s_6/chess/chess/z-ai-glm-5.3/2026-12-05_09-29-40-914716/run-5",
+   "kind": "full",
+   "reason": "lost: cut off by the time limit"
+  },
+  {
+   "env": "tictactoe",
+   "run": "results/raw/p2_glm53_s_6/tictactoe/tictactoe/z-ai-glm-5.3/2026-12-05_10-56-52-973308/run-1",
+   "kind": "full",
+   "reason": "lost: cut off by the time limit"
+  },
+  {
+   "env": "tictactoe",
+   "run": "results/raw/p2_glm53_s_6/tictactoe/tictactoe/z-ai-glm-5.3/2026-12-05_10-56-52-973308/run-2",
+   "kind": "full",
+   "reason": "lost: cut off by the time limit"
+  },
+  {
+   "env": "tictactoe",
+   "run": "results/raw/p2_glm53_s_6/tictactoe/tictactoe/z-ai-glm-5.3/2026-12-05_10-56-52-973308/run-4",
+   "kind": "full",
+   "reason": "lost: cut off by the time limit"
+  },
+  {
+   "env": "tictactoe",
+   "run": "results/raw/p2_glm53_s_6/tictactoe/tictactoe/z-ai-glm-5.3/2026-12-05_10-56-52-973308/run-5",
+   "kind": "full",
+   "reason": "lost: cut off by the time limit"
+  },
+  {
+   "env": "chess",
+   "run": "results/raw/p2_glm53_s_7/chess/chess/z-ai-glm-5.3/2026-12-05_11-12-22-847464/run-1",
+   "kind": "full",
+   "reason": "lost: cut off by the time limit"
+  },
+  {
+   "env": "chess",
+   "run": "results/raw/p2_glm53_s_7/chess/chess/z-ai-glm-5.3/2026-12-05_11-12-22-847464/run-2",
+   "kind": "full",
+   "reason": "lost: cut off by the time limit"
+  },
+  {
+   "env": "chess",
+   "run": "results/raw/p2_glm53_s_7/chess/chess/z-ai-glm-5.3/2026-12-05_11-12-22-847464/run-3",
+   "kind": "full",
+   "reason": "lost: cut off by the time limit"
+  },
+  {
+   "env": "chess",
+   "run": "results/raw/p2_glm53_s_7/chess/chess/z-ai-glm-5.3/2026-12-05_11-12-22-847464/run-4",
+   "kind": "full",
+   "reason": "lost: cut off by the time limit"
+  },
+  {
+   "env": "chess",
+   "run": "results/raw/p2_glm53_s_7/chess/chess/z-ai-glm-5.3/2026-12-05_11-12-22-847464/run-5",
+   "kind": "full",
+   "reason": "lost: cut off by the time limit"
+  },
+  {
+   "env": "tictactoe",
+   "run": "results/raw/p2_glm53_s_7/tictactoe/tictactoe/z-ai-glm-5.3/2026-12-05_11-28-05-004300/run-1",
+   "kind": "full",
+   "reason": "lost: cut off by the time limit"
+  },
+  {
+   "env": "tictactoe",
+   "run": "results/raw/p2_glm53_s_7/tictactoe/tictactoe/z-ai-glm-5.3/2026-12-05_11-28-05-004300/run-2",
+   "kind": "full",
+   "reason": "lost: cut off by the time limit"
+  },
+  {
+   "env": "tictactoe",
+   "run": "results/raw/p2_glm53_s_7/tictactoe/tictactoe/z-ai-glm-5.3/2026-12-05_11-28-05-004300/run-3",
+   "kind": "full",
+   "reason": "lost: cut off by the time limit"
+  },
+  {
+   "env": "tictactoe",
+   "run": "results/raw/p2_glm53_s_7/tictactoe/tictactoe/z-ai-glm-5.3/2026-12-05_11-28-05-004300/run-4",
+   "kind": "full",
+   "reason": "lost: cut off by the time limit"
+  },
+  {
+   "env": "tictactoe",
+   "run": "results/raw/p2_glm53_s_7/tictactoe/tictactoe/z-ai-glm-5.3/2026-12-05_11-28-05-004300/run-5",
+   "kind": "full",
+   "reason": "lost: cut off by the time limit"
+  },
+  {
+   "env": "chess",
+   "run": "results/raw/p2_glm53_t1_1/chess/chess/z-ai-glm-5.3/2026-12-05_14-33-02-949710/run-1",
+   "kind": "full",
+   "reason": "lost: cut off by the time limit"
+  },
+  {
+   "env": "chess",
+   "run": "results/raw/p2_glm53_t1_1/chess/chess/z-ai-glm-5.3/2026-12-05_14-33-02-949710/run-2",
+   "kind": "full",
+   "reason": "lost: cut off by the time limit"
+  },
+  {
+   "env": "chess",
+   "run": "results/raw/p2_glm53_t1_1/chess/chess/z-ai-glm-5.3/2026-12-05_14-33-02-949710/run-3",
+   "kind": "full",
+   "reason": "lost: cut off by the time limit"
+  },
+  {
+   "env": "chess",
+   "run": "results/raw/p2_glm53_t1_1/chess/chess/z-ai-glm-5.3/2026-12-05_14-33-02-949710/run-4",
+   "kind": "full",
+   "reason": "lost: cut off by the time limit"
+  },
+  {
+   "env": "chess",
+   "run": "results/raw/p2_glm53_t1_1/chess/chess/z-ai-glm-5.3/2026-12-05_14-33-02-949710/run-5",
+   "kind": "full",
+   "reason": "lost: cut off by the time limit"
+  },
+  {
+   "env": "chess",
+   "run": "results/raw/p2_glm53_t1_1/chess/chess/z-ai-glm-5.3/2026-12-05_14-33-02-949710/run-6",
+   "kind": "full",
+   "reason": "lost: cut off by the time limit"
+  },
+  {
+   "env": "tictactoe",
+   "run": "results/raw/p2_glm53_t1_1/tictactoe/tictactoe/z-ai-glm-5.3/2026-12-05_14-55-12-861342/run-1",
+   "kind": "full",
+   "reason": "lost: cut off by the time limit"
+  },
+  {
+   "env": "tictactoe",
+   "run": "results/raw/p2_glm53_t1_1/tictactoe/tictactoe/z-ai-glm-5.3/2026-12-05_14-55-12-861342/run-2",
+   "kind": "full",
+   "reason": "lost: cut off by the time limit"
+  },
+  {
+   "env": "tictactoe",
+   "run": "results/raw/p2_glm53_t1_1/tictactoe/tictactoe/z-ai-glm-5.3/2026-12-05_14-55-12-861342/run-3",
+   "kind": "full",
+   "reason": "lost: cut off by the time limit"
+  },
+  {
+   "env": "tictactoe",
+   "run": "results/raw/p2_glm53_t1_1/tictactoe/tictactoe/z-ai-glm-5.3/2026-12-05_14-55-12-861342/run-4",
+   "kind": "full",
+   "reason": "lost: cut off by the time limit"
+  },
+  {
+   "env": "tictactoe",
+   "run": "results/raw/p2_glm53_t1_1/tictactoe/tictactoe/z-ai-glm-5.3/2026-12-05_14-55-12-861342/run-5",
+   "kind": "full",
+   "reason": "lost: cut off by the time limit"
+  },
+  {
+   "env": "tictactoe",
+   "run": "results/raw/p2_glm53_t1_1/tictactoe/tictactoe/z-ai-glm-5.3/2026-12-05_14-55-12-861342/run-6",
+   "kind": "full",
+   "reason": "lost: cut off by the time limit"
+  },
+  {
+   "env": "chess",
+   "run": "results/raw/p2_glm53_t1_2/chess/chess/z-ai-glm-5.3/2026-12-05_14-33-14-991711/run-1",
+   "kind": "full",
+   "reason": "lost: cut off by the time limit"
+  },
+  {
+   "env": "chess",
+   "run": "results/raw/p2_glm53_t1_2/chess/chess/z-ai-glm-5.3/2026-12-05_14-33-14-991711/run-2",
+   "kind": "full",
+   "reason": "lost: cut off by the time limit"
+  },
+  {
+   "env": "chess",
+   "run": "results/raw/p2_glm53_t1_2/chess/chess/z-ai-glm-5.3/2026-12-05_14-33-14-991711/run-3",
+   "kind": "full",
+   "reason": "lost: cut off by the time limit"
+  },
+  {
+   "env": "chess",
+   "run": "results/raw/p2_glm53_t1_2/chess/chess/z-ai-glm-5.3/2026-12-05_14-33-14-991711/run-4",
+   "kind": "full",
+   "reason": "lost: cut off by the time limit"
+  },
+  {
+   "env": "chess",
+   "run": "results/raw/p2_glm53_t1_2/chess/chess/z-ai-glm-5.3/2026-12-05_14-33-14-991711/run-5",
+   "kind": "full",
+   "reason": "lost: cut off by the time limit"
+  },
+  {
+   "env": "tictactoe",
+   "run": "results/raw/p2_glm53_t1_2/tictactoe/tictactoe/z-ai-glm-5.3/2026-12-05_14-55-24-956950/run-1",
+   "kind": "full",
+   "reason": "lost: cut off by the time limit"
+  },
+  {
+   "env": "tictactoe",
+   "run": "results/raw/p2_glm53_t1_2/tictactoe/tictactoe/z-ai-glm-5.3/2026-12-05_14-55-24-956950/run-2",
+   "kind": "full",
+   "reason": "lost: cut off by the time limit"
+  },
+  {
+   "env": "tictactoe",
+   "run": "results/raw/p2_glm53_t1_2/tictactoe/tictactoe/z-ai-glm-5.3/2026-12-05_14-55-24-956950/run-3",
+   "kind": "full",
+   "reason": "lost: cut off by the time limit"
+  },
+  {
+   "env": "tictactoe",
+   "run": "results/raw/p2_glm53_t1_2/tictactoe/tictactoe/z-ai-glm-5.3/2026-12-05_14-55-24-956950/run-4",
+   "kind": "full",
+   "reason": "lost: cut off by the time limit"
+  },
+  {
+   "env": "tictactoe",
+   "run": "results/raw/p2_glm53_t1_2/tictactoe/tictactoe/z-ai-glm-5.3/2026-12-05_14-55-24-956950/run-5",
+   "kind": "full",
+   "reason": "lost: cut off by the time limit"
+  },
+  {
+   "env": "tictactoe",
+   "run": "results/raw/p2_glm53_t1_2/tictactoe/tictactoe/z-ai-glm-5.3/2026-12-05_14-55-24-956950/run-6",
+   "kind": "full",
+   "reason": "lost: cut off by the time limit"
+  },
+  {
+   "env": "chess",
+   "run": "results/raw/p2_glm53_t1_3/chess/chess/z-ai-glm-5.3/2026-12-05_14-33-27-242942/run-1",
+   "kind": "full",
+   "reason": "lost: crash"
+  },
+  {
+   "env": "chess",
+   "run": "results/raw/p2_glm53_t1_3/chess/chess/z-ai-glm-5.3/2026-12-05_14-33-27-242942/run-2",
+   "kind": "full",
+   "reason": "lost: cut off by the time limit"
+  },
+  {
+   "env": "chess",
+   "run": "results/raw/p2_glm53_t1_3/chess/chess/z-ai-glm-5.3/2026-12-05_14-33-27-242942/run-3",
+   "kind": "full",
+   "reason": "lost: cut off by the time limit"
+  },
+  {
+   "env": "chess",
+   "run": "results/raw/p2_glm53_t1_3/chess/chess/z-ai-glm-5.3/2026-12-05_14-33-27-242942/run-4",
+   "kind": "full",
+   "reason": "lost: cut off by the time limit"
+  },
+  {
+   "env": "chess",
+   "run": "results/raw/p2_glm53_t1_3/chess/chess/z-ai-glm-5.3/2026-12-05_14-33-27-242942/run-5",
+   "kind": "full",
+   "reason": "lost: cut off by the time limit"
+  },
+  {
+   "env": "chess",
+   "run": "results/raw/p2_glm53_t1_3/chess/chess/z-ai-glm-5.3/2026-12-05_14-33-27-242942/run-6",
+   "kind": "full",
+   "reason": "lost: cut off by the time limit"
+  },
+  {
+   "env": "tictactoe",
+   "run": "results/raw/p2_glm53_t1_3/tictactoe/tictactoe/z-ai-glm-5.3/2026-12-05_14-55-37-073790/run-1",
+   "kind": "full",
+   "reason": "lost: cut off by the time limit"
+  },
+  {
+   "env": "tictactoe",
+   "run": "results/raw/p2_glm53_t1_3/tictactoe/tictactoe/z-ai-glm-5.3/2026-12-05_14-55-37-073790/run-2",
+   "kind": "full",
+   "reason": "lost: cut off by the time limit"
+  },
+  {
+   "env": "tictactoe",
+   "run": "results/raw/p2_glm53_t1_3/tictactoe/tictactoe/z-ai-glm-5.3/2026-12-05_14-55-37-073790/run-3",
+   "kind": "full",
+   "reason": "lost: cut off by the time limit"
+  },
+  {
+   "env": "tictactoe",
+   "run": "results/raw/p2_glm53_t1_3/tictactoe/tictactoe/z-ai-glm-5.3/2026-12-05_14-55-37-073790/run-4",
+   "kind": "full",
+   "reason": "lost: cut off by the time limit"
+  },
+  {
+   "env": "tictactoe",
+   "run": "results/raw/p2_glm53_t1_3/tictactoe/tictactoe/z-ai-glm-5.3/2026-12-05_14-55-37-073790/run-5",
+   "kind": "full",
+   "reason": "lost: cut off by the time limit"
+  },
+  {
+   "env": "tictactoe",
+   "run": "results/raw/p2_glm53_t1_3/tictactoe/tictactoe/z-ai-glm-5.3/2026-12-05_14-55-37-073790/run-6",
+   "kind": "full",
+   "reason": "lost: crash"
+  },
+  {
+   "env": "chess",
+   "run": "results/raw/p2_glm53_t1_4/chess/chess/z-ai-glm-5.3/2026-12-05_14-33-38-960953/run-1",
+   "kind": "full",
+   "reason": "lost: cut off by the time limit"
+  },
+  {
+   "env": "chess",
+   "run": "results/raw/p2_glm53_t1_4/chess/chess/z-ai-glm-5.3/2026-12-05_14-33-38-960953/run-2",
+   "kind": "full",
+   "reason": "lost: cut off by the time limit"
+  },
+  {
+   "env": "chess",
+   "run": "results/raw/p2_glm53_t1_4/chess/chess/z-ai-glm-5.3/2026-12-05_14-33-38-960953/run-3",
+   "kind": "full",
+   "reason": "lost: cut off by the time limit"
+  },
+  {
+   "env": "chess",
+   "run": "results/raw/p2_glm53_t1_4/chess/chess/z-ai-glm-5.3/2026-12-05_14-33-38-960953/run-4",
+   "kind": "full",
+   "reason": "lost: cut off by the time limit"
+  },
+  {
+   "env": "chess",
+   "run": "results/raw/p2_glm53_t1_4/chess/chess/z-ai-glm-5.3/2026-12-05_14-33-38-960953/run-6",
+   "kind": "full",
+   "reason": "lost: cut off by the time limit"
+  },
+  {
+   "env": "tictactoe",
+   "run": "results/raw/p2_glm53_t1_4/tictactoe/tictactoe/z-ai-glm-5.3/2026-12-05_15-11-11-475924/run-1",
+   "kind": "full",
+   "reason": "lost: crash"
+  },
+  {
+   "env": "tictactoe",
+   "run": "results/raw/p2_glm53_t1_4/tictactoe/tictactoe/z-ai-glm-5.3/2026-12-05_15-11-11-475924/run-2",
+   "kind": "full",
+   "reason": "lost: cut off by the time limit"
+  },
+  {
+   "env": "tictactoe",
+   "run": "results/raw/p2_glm53_t1_4/tictactoe/tictactoe/z-ai-glm-5.3/2026-12-05_15-11-11-475924/run-3",
+   "kind": "full",
+   "reason": "lost: cut off by the time limit"
+  },
+  {
+   "env": "tictactoe",
+   "run": "results/raw/p2_glm53_t1_4/tictactoe/tictactoe/z-ai-glm-5.3/2026-12-05_15-11-11-475924/run-4",
+   "kind": "full",
+   "reason": "lost: cut off by the time limit"
+  },
+  {
+   "env": "tictactoe",
+   "run": "results/raw/p2_glm53_t1_4/tictactoe/tictactoe/z-ai-glm-5.3/2026-12-05_15-11-11-475924/run-5",
+   "kind": "full",
+   "reason": "lost: cut off by the time limit"
+  },
+  {
+   "env": "tictactoe",
+   "run": "results/raw/p2_glm53_t1_4/tictactoe/tictactoe/z-ai-glm-5.3/2026-12-05_15-11-11-475924/run-6",
+   "kind": "full",
+   "reason": "lost: cut off by the time limit"
+  },
+  {
+   "env": "chess",
+   "run": "results/raw/p2_glm53_t1_5/chess/chess/z-ai-glm-5.3/2026-12-05_14-33-51-065705/run-1",
+   "kind": "full",
+   "reason": "lost: cut off by the time limit"
+  },
+  {
+   "env": "chess",
+   "run": "results/raw/p2_glm53_t1_5/chess/chess/z-ai-glm-5.3/2026-12-05_14-33-51-065705/run-2",
+   "kind": "full",
+   "reason": "lost: cut off by the time limit"
+  },
+  {
+   "env": "chess",
+   "run": "results/raw/p2_glm53_t1_5/chess/chess/z-ai-glm-5.3/2026-12-05_14-33-51-065705/run-3",
+   "kind": "full",
+   "reason": "lost: cut off by the time limit"
+  },
+  {
+   "env": "chess",
+   "run": "results/raw/p2_glm53_t1_5/chess/chess/z-ai-glm-5.3/2026-12-05_14-33-51-065705/run-4",
+   "kind": "full",
+   "reason": "lost: cut off by the time limit"
+  },
+  {
+   "env": "chess",
+   "run": "results/raw/p2_glm53_t1_5/chess/chess/z-ai-glm-5.3/2026-12-05_14-33-51-065705/run-5",
+   "kind": "full",
+   "reason": "lost: cut off by the time limit"
+  },
+  {
+   "env": "chess",
+   "run": "results/raw/p2_glm53_t1_5/chess/chess/z-ai-glm-5.3/2026-12-05_14-33-51-065705/run-6",
+   "kind": "full",
+   "reason": "lost: cut off by the time limit"
+  },
+  {
+   "env": "tictactoe",
+   "run": "results/raw/p2_glm53_t1_5/tictactoe/tictactoe/z-ai-glm-5.3/2026-12-05_15-11-23-321553/run-1",
+   "kind": "full",
+   "reason": "lost: cut off by the time limit"
+  },
+  {
+   "env": "tictactoe",
+   "run": "results/raw/p2_glm53_t1_5/tictactoe/tictactoe/z-ai-glm-5.3/2026-12-05_15-11-23-321553/run-2",
+   "kind": "full",
+   "reason": "lost: cut off by the time limit"
+  },
+  {
+   "env": "tictactoe",
+   "run": "results/raw/p2_glm53_t1_5/tictactoe/tictactoe/z-ai-glm-5.3/2026-12-05_15-11-23-321553/run-3",
+   "kind": "full",
+   "reason": "lost: cut off by the time limit"
+  },
+  {
+   "env": "tictactoe",
+   "run": "results/raw/p2_glm53_t1_5/tictactoe/tictactoe/z-ai-glm-5.3/2026-12-05_15-11-23-321553/run-4",
+   "kind": "full",
+   "reason": "lost: cut off by the time limit"
+  },
+  {
+   "env": "tictactoe",
+   "run": "results/raw/p2_glm53_t1_5/tictactoe/tictactoe/z-ai-glm-5.3/2026-12-05_15-11-23-321553/run-5",
+   "kind": "full",
+   "reason": "lost: cut off by the time limit"
+  },
+  {
+   "env": "tictactoe",
+   "run": "results/raw/p2_glm53_t1_5/tictactoe/tictactoe/z-ai-glm-5.3/2026-12-05_15-11-23-321553/run-6",
+   "kind": "full",
+   "reason": "lost: crash"
+  },
+  {
+   "env": "chess",
+   "run": "results/raw/p2_glm53_t1_6/chess/chess/z-ai-glm-5.3/2026-12-05_14-34-03-241265/run-2",
+   "kind": "full",
+   "reason": "lost: cut off by the time limit"
+  },
+  {
+   "env": "chess",
+   "run": "results/raw/p2_glm53_t1_6/chess/chess/z-ai-glm-5.3/2026-12-05_14-34-03-241265/run-3",
+   "kind": "full",
+   "reason": "lost: cut off by the time limit"
+  },
+  {
+   "env": "chess",
+   "run": "results/raw/p2_glm53_t1_6/chess/chess/z-ai-glm-5.3/2026-12-05_14-34-03-241265/run-4",
+   "kind": "full",
+   "reason": "lost: cut off by the time limit"
+  },
+  {
+   "env": "chess",
+   "run": "results/raw/p2_glm53_t1_6/chess/chess/z-ai-glm-5.3/2026-12-05_14-34-03-241265/run-5",
+   "kind": "full",
+   "reason": "lost: cut off by the time limit"
+  },
+  {
+   "env": "chess",
+   "run": "results/raw/p2_glm53_t1_6/chess/chess/z-ai-glm-5.3/2026-12-05_14-34-03-241265/run-6",
+   "kind": "full",
+   "reason": "lost: cut off by the time limit"
+  },
+  {
+   "env": "tictactoe",
+   "run": "results/raw/p2_glm53_t1_6/tictactoe/tictactoe/z-ai-glm-5.3/2026-12-05_15-16-40-846734/run-1",
+   "kind": "full",
+   "reason": "lost: cut off by the time limit"
+  },
+  {
+   "env": "tictactoe",
+   "run": "results/raw/p2_glm53_t1_6/tictactoe/tictactoe/z-ai-glm-5.3/2026-12-05_15-16-40-846734/run-2",
+   "kind": "full",
+   "reason": "lost: cut off by the time limit"
+  },
+  {
+   "env": "tictactoe",
+   "run": "results/raw/p2_glm53_t1_6/tictactoe/tictactoe/z-ai-glm-5.3/2026-12-05_15-16-40-846734/run-3",
+   "kind": "full",
+   "reason": "lost: cut off by the time limit"
+  },
+  {
+   "env": "tictactoe",
+   "run": "results/raw/p2_glm53_t1_6/tictactoe/tictactoe/z-ai-glm-5.3/2026-12-05_15-16-40-846734/run-4",
+   "kind": "full",
+   "reason": "lost: cut off by the time limit"
+  },
+  {
+   "env": "tictactoe",
+   "run": "results/raw/p2_glm53_t1_6/tictactoe/tictactoe/z-ai-glm-5.3/2026-12-05_15-16-40-846734/run-5",
+   "kind": "full",
+   "reason": "lost: cut off by the time limit"
+  },
+  {
+   "env": "tictactoe",
+   "run": "results/raw/p2_glm53_t1_6/tictactoe/tictactoe/z-ai-glm-5.3/2026-12-05_15-16-40-846734/run-6",
+   "kind": "full",
+   "reason": "lost: cut off by the time limit"
+  },
+  {
+   "env": "chess",
+   "run": "results/raw/p2_glm53_t1_7/chess/chess/z-ai-glm-5.3/2026-12-05_14-44-25-996074/run-1",
+   "kind": "full",
+   "reason": "lost: cut off by the time limit"
+  },
+  {
+   "env": "chess",
+   "run": "results/raw/p2_glm53_t1_7/chess/chess/z-ai-glm-5.3/2026-12-05_14-44-25-996074/run-2",
+   "kind": "full",
+   "reason": "lost: cut off by the time limit"
+  },
+  {
+   "env": "chess",
+   "run": "results/raw/p2_glm53_t1_7/chess/chess/z-ai-glm-5.3/2026-12-05_14-44-25-996074/run-3",
+   "kind": "full",
+   "reason": "lost: cut off by the time limit"
+  },
+  {
+   "env": "chess",
+   "run": "results/raw/p2_glm53_t1_7/chess/chess/z-ai-glm-5.3/2026-12-05_14-44-25-996074/run-4",
+   "kind": "full",
+   "reason": "lost: cut off by the time limit"
+  },
+  {
+   "env": "chess",
+   "run": "results/raw/p2_glm53_t1_7/chess/chess/z-ai-glm-5.3/2026-12-05_14-44-25-996074/run-5",
+   "kind": "full",
+   "reason": "lost: cut off by the time limit"
+  },
+  {
+   "env": "chess",
+   "run": "results/raw/p2_glm53_t1_7/chess/chess/z-ai-glm-5.3/2026-12-05_14-44-25-996074/run-6",
+   "kind": "full",
+   "reason": "lost: cut off by the time limit"
+  },
+  {
+   "env": "tictactoe",
+   "run": "results/raw/p2_glm53_t1_7/tictactoe/tictactoe/z-ai-glm-5.3/2026-12-05_15-21-58-257627/run-1",
+   "kind": "full",
+   "reason": "lost: cut off by the time limit"
+  },
+  {
+   "env": "tictactoe",
+   "run": "results/raw/p2_glm53_t1_7/tictactoe/tictactoe/z-ai-glm-5.3/2026-12-05_15-21-58-257627/run-2",
+   "kind": "full",
+   "reason": "lost: cut off by the time limit"
+  },
+  {
+   "env": "tictactoe",
+   "run": "results/raw/p2_glm53_t1_7/tictactoe/tictactoe/z-ai-glm-5.3/2026-12-05_15-21-58-257627/run-3",
+   "kind": "full",
+   "reason": "lost: cut off by the time limit"
+  },
+  {
+   "env": "tictactoe",
+   "run": "results/raw/p2_glm53_t1_7/tictactoe/tictactoe/z-ai-glm-5.3/2026-12-05_15-21-58-257627/run-4",
+   "kind": "full",
+   "reason": "lost: cut off by the time limit"
+  },
+  {
+   "env": "tictactoe",
+   "run": "results/raw/p2_glm53_t1_7/tictactoe/tictactoe/z-ai-glm-5.3/2026-12-05_15-21-58-257627/run-5",
+   "kind": "full",
+   "reason": "lost: cut off by the time limit"
+  },
+  {
+   "env": "chess",
+   "run": "results/raw/p2_glm53_t2_1/chess/chess/z-ai-glm-5.3/2026-12-05_17-20-02-993849/run-1",
+   "kind": "full",
+   "reason": "lost: cut off by the time limit"
+  },
+  {
+   "env": "chess",
+   "run": "results/raw/p2_glm53_t2_1/chess/chess/z-ai-glm-5.3/2026-12-05_17-20-02-993849/run-2",
+   "kind": "full",
+   "reason": "lost: cut off by the time limit"
+  },
+  {
+   "env": "chess",
+   "run": "results/raw/p2_glm53_t2_1/chess/chess/z-ai-glm-5.3/2026-12-05_17-20-02-993849/run-3",
+   "kind": "full",
+   "reason": "lost: cut off by the time limit"
+  },
+  {
+   "env": "chess",
+   "run": "results/raw/p2_glm53_t2_1/chess/chess/z-ai-glm-5.3/2026-12-05_17-20-02-993849/run-4",
+   "kind": "full",
+   "reason": "lost: cut off by the time limit"
+  },
+  {
+   "env": "chess",
+   "run": "results/raw/p2_glm53_t2_1/chess/chess/z-ai-glm-5.3/2026-12-05_17-20-02-993849/run-5",
+   "kind": "full",
+   "reason": "lost: cut off by the time limit"
+  },
+  {
+   "env": "chess",
+   "run": "results/raw/p2_glm53_t2_1/chess/chess/z-ai-glm-5.3/2026-12-05_17-20-02-993849/run-6",
+   "kind": "full",
+   "reason": "lost: cut off by the time limit"
+  },
+  {
+   "env": "tictactoe",
+   "run": "results/raw/p2_glm53_t2_1/tictactoe/tictactoe/z-ai-glm-5.3/2026-12-05_17-31-38-521706/run-1",
+   "kind": "full",
+   "reason": "lost: cut off by the time limit"
+  },
+  {
+   "env": "tictactoe",
+   "run": "results/raw/p2_glm53_t2_1/tictactoe/tictactoe/z-ai-glm-5.3/2026-12-05_17-31-38-521706/run-2",
+   "kind": "full",
+   "reason": "lost: cut off by the time limit"
+  },
+  {
+   "env": "tictactoe",
+   "run": "results/raw/p2_glm53_t2_1/tictactoe/tictactoe/z-ai-glm-5.3/2026-12-05_17-31-38-521706/run-3",
+   "kind": "full",
+   "reason": "lost: cut off by the time limit"
+  },
+  {
+   "env": "tictactoe",
+   "run": "results/raw/p2_glm53_t2_1/tictactoe/tictactoe/z-ai-glm-5.3/2026-12-05_17-31-38-521706/run-4",
+   "kind": "full",
+   "reason": "lost: cut off by the time limit"
+  },
+  {
+   "env": "tictactoe",
+   "run": "results/raw/p2_glm53_t2_1/tictactoe/tictactoe/z-ai-glm-5.3/2026-12-05_17-31-38-521706/run-5",
+   "kind": "full",
+   "reason": "lost: cut off by the time limit"
+  },
+  {
+   "env": "tictactoe",
+   "run": "results/raw/p2_glm53_t2_1/tictactoe/tictactoe/z-ai-glm-5.3/2026-12-05_17-31-38-521706/run-6",
+   "kind": "full",
+   "reason": "lost: cut off by the time limit"
+  },
+  {
+   "env": "chess",
+   "run": "results/raw/p2_glm53_t2_2/chess/chess/z-ai-glm-5.3/2026-12-05_17-20-15-176886/run-1",
+   "kind": "full",
+   "reason": "lost: cut off by the time limit"
+  },
+  {
+   "env": "chess",
+   "run": "results/raw/p2_glm53_t2_2/chess/chess/z-ai-glm-5.3/2026-12-05_17-20-15-176886/run-2",
+   "kind": "full",
+   "reason": "lost: cut off by the time limit"
+  },
+  {
+   "env": "chess",
+   "run": "results/raw/p2_glm53_t2_2/chess/chess/z-ai-glm-5.3/2026-12-05_17-20-15-176886/run-3",
+   "kind": "full",
+   "reason": "lost: cut off by the time limit"
+  },
+  {
+   "env": "chess",
+   "run": "results/raw/p2_glm53_t2_2/chess/chess/z-ai-glm-5.3/2026-12-05_17-20-15-176886/run-4",
+   "kind": "full",
+   "reason": "lost: cut off by the time limit"
+  },
+  {
+   "env": "chess",
+   "run": "results/raw/p2_glm53_t2_2/chess/chess/z-ai-glm-5.3/2026-12-05_17-20-15-176886/run-5",
+   "kind": "full",
+   "reason": "lost: cut off by the time limit"
+  },
+  {
+   "env": "chess",
+   "run": "results/raw/p2_glm53_t2_2/chess/chess/z-ai-glm-5.3/2026-12-05_17-20-15-176886/run-6",
+   "kind": "full",
+   "reason": "lost: cut off by the time limit"
+  },
+  {
+   "env": "tictactoe",
+   "run": "results/raw/p2_glm53_t2_2/tictactoe/tictactoe/z-ai-glm-5.3/2026-12-05_17-36-56-437463/run-1",
+   "kind": "full",
+   "reason": "lost: cut off by the time limit"
+  },
+  {
+   "env": "tictactoe",
+   "run": "results/raw/p2_glm53_t2_2/tictactoe/tictactoe/z-ai-glm-5.3/2026-12-05_17-36-56-437463/run-2",
+   "kind": "full",
+   "reason": "lost: cut off by the time limit"
+  },
+  {
+   "env": "tictactoe",
+   "run": "results/raw/p2_glm53_t2_2/tictactoe/tictactoe/z-ai-glm-5.3/2026-12-05_17-36-56-437463/run-3",
+   "kind": "full",
+   "reason": "lost: cut off by the time limit"
+  },
+  {
+   "env": "tictactoe",
+   "run": "results/raw/p2_glm53_t2_2/tictactoe/tictactoe/z-ai-glm-5.3/2026-12-05_17-36-56-437463/run-4",
+   "kind": "full",
+   "reason": "lost: cut off by the time limit"
+  },
+  {
+   "env": "tictactoe",
+   "run": "results/raw/p2_glm53_t2_2/tictactoe/tictactoe/z-ai-glm-5.3/2026-12-05_17-36-56-437463/run-5",
+   "kind": "full",
+   "reason": "lost: cut off by the time limit"
+  },
+  {
+   "env": "tictactoe",
+   "run": "results/raw/p2_glm53_t2_2/tictactoe/tictactoe/z-ai-glm-5.3/2026-12-05_17-36-56-437463/run-6",
+   "kind": "full",
+   "reason": "lost: cut off by the time limit"
+  },
+  {
+   "env": "chess",
+   "run": "results/raw/p2_glm53_t2_3/chess/chess/z-ai-glm-5.3/2026-12-05_17-20-27-380996/run-2",
+   "kind": "full",
+   "reason": "lost: cut off by the time limit"
+  },
+  {
+   "env": "chess",
+   "run": "results/raw/p2_glm53_t2_3/chess/chess/z-ai-glm-5.3/2026-12-05_17-20-27-380996/run-3",
+   "kind": "full",
+   "reason": "lost: cut off by the time limit"
+  },
+  {
+   "env": "chess",
+   "run": "results/raw/p2_glm53_t2_3/chess/chess/z-ai-glm-5.3/2026-12-05_17-20-27-380996/run-4",
+   "kind": "full",
+   "reason": "lost: cut off by the time limit"
+  },
+  {
+   "env": "chess",
+   "run": "results/raw/p2_glm53_t2_3/chess/chess/z-ai-glm-5.3/2026-12-05_17-20-27-380996/run-5",
+   "kind": "full",
+   "reason": "lost: cut off by the time limit"
+  },
+  {
+   "env": "chess",
+   "run": "results/raw/p2_glm53_t2_3/chess/chess/z-ai-glm-5.3/2026-12-05_17-20-27-380996/run-6",
+   "kind": "full",
+   "reason": "lost: cut off by the time limit"
+  },
+  {
+   "env": "tictactoe",
+   "run": "results/raw/p2_glm53_t2_3/tictactoe/tictactoe/z-ai-glm-5.3/2026-12-05_17-37-07-948702/run-1",
+   "kind": "full",
+   "reason": "lost: cut off by the time limit"
+  },
+  {
+   "env": "tictactoe",
+   "run": "results/raw/p2_glm53_t2_3/tictactoe/tictactoe/z-ai-glm-5.3/2026-12-05_17-37-07-948702/run-2",
+   "kind": "full",
+   "reason": "lost: cut off by the time limit"
+  },
+  {
+   "env": "tictactoe",
+   "run": "results/raw/p2_glm53_t2_3/tictactoe/tictactoe/z-ai-glm-5.3/2026-12-05_17-37-07-948702/run-3",
+   "kind": "full",
+   "reason": "lost: cut off by the time limit"
+  },
+  {
+   "env": "tictactoe",
+   "run": "results/raw/p2_glm53_t2_3/tictactoe/tictactoe/z-ai-glm-5.3/2026-12-05_17-37-07-948702/run-4",
+   "kind": "full",
+   "reason": "lost: cut off by the time limit"
+  },
+  {
+   "env": "tictactoe",
+   "run": "results/raw/p2_glm53_t2_3/tictactoe/tictactoe/z-ai-glm-5.3/2026-12-05_17-37-07-948702/run-5",
+   "kind": "full",
+   "reason": "lost: cut off by the time limit"
+  },
+  {
+   "env": "tictactoe",
+   "run": "results/raw/p2_glm53_t2_3/tictactoe/tictactoe/z-ai-glm-5.3/2026-12-05_17-37-07-948702/run-6",
+   "kind": "full",
+   "reason": "lost: crash"
+  },
+  {
+   "env": "chess",
+   "run": "results/raw/p2_glm53_t2_4/chess/chess/z-ai-glm-5.3/2026-12-05_17-20-39-456121/run-1",
+   "kind": "full",
+   "reason": "lost: cut off by the time limit"
+  },
+  {
+   "env": "chess",
+   "run": "results/raw/p2_glm53_t2_4/chess/chess/z-ai-glm-5.3/2026-12-05_17-20-39-456121/run-2",
+   "kind": "full",
+   "reason": "lost: cut off by the time limit"
+  },
+  {
+   "env": "chess",
+   "run": "results/raw/p2_glm53_t2_4/chess/chess/z-ai-glm-5.3/2026-12-05_17-20-39-456121/run-3",
+   "kind": "full",
+   "reason": "lost: cut off by the time limit"
+  },
+  {
+   "env": "chess",
+   "run": "results/raw/p2_glm53_t2_4/chess/chess/z-ai-glm-5.3/2026-12-05_17-20-39-456121/run-4",
+   "kind": "full",
+   "reason": "lost: cut off by the time limit"
+  },
+  {
+   "env": "chess",
+   "run": "results/raw/p2_glm53_t2_4/chess/chess/z-ai-glm-5.3/2026-12-05_17-20-39-456121/run-5",
+   "kind": "full",
+   "reason": "lost: cut off by the time limit"
+  },
+  {
+   "env": "chess",
+   "run": "results/raw/p2_glm53_t2_4/chess/chess/z-ai-glm-5.3/2026-12-05_17-20-39-456121/run-6",
+   "kind": "full",
+   "reason": "lost: cut off by the time limit"
+  },
+  {
+   "env": "tictactoe",
+   "run": "results/raw/p2_glm53_t2_4/tictactoe/tictactoe/z-ai-glm-5.3/2026-12-05_17-37-20-246438/run-1",
+   "kind": "full",
+   "reason": "lost: cut off by the time limit"
+  },
+  {
+   "env": "tictactoe",
+   "run": "results/raw/p2_glm53_t2_4/tictactoe/tictactoe/z-ai-glm-5.3/2026-12-05_17-37-20-246438/run-2",
+   "kind": "full",
+   "reason": "lost: cut off by the time limit"
+  },
+  {
+   "env": "tictactoe",
+   "run": "results/raw/p2_glm53_t2_4/tictactoe/tictactoe/z-ai-glm-5.3/2026-12-05_17-37-20-246438/run-3",
+   "kind": "full",
+   "reason": "lost: cut off by the time limit"
+  },
+  {
+   "env": "tictactoe",
+   "run": "results/raw/p2_glm53_t2_4/tictactoe/tictactoe/z-ai-glm-5.3/2026-12-05_17-37-20-246438/run-5",
+   "kind": "full",
+   "reason": "lost: cut off by the time limit"
+  },
+  {
+   "env": "tictactoe",
+   "run": "results/raw/p2_glm53_t2_4/tictactoe/tictactoe/z-ai-glm-5.3/2026-12-05_17-37-20-246438/run-6",
+   "kind": "full",
+   "reason": "lost: cut off by the time limit"
+  },
+  {
+   "env": "chess",
+   "run": "results/raw/p2_glm53_t2_5/chess/chess/z-ai-glm-5.3/2026-12-05_17-20-51-447694/run-1",
+   "kind": "full",
+   "reason": "lost: crash"
+  },
+  {
+   "env": "chess",
+   "run": "results/raw/p2_glm53_t2_5/chess/chess/z-ai-glm-5.3/2026-12-05_17-20-51-447694/run-2",
+   "kind": "full",
+   "reason": "lost: cut off by the time limit"
+  },
+  {
+   "env": "chess",
+   "run": "results/raw/p2_glm53_t2_5/chess/chess/z-ai-glm-5.3/2026-12-05_17-20-51-447694/run-3",
+   "kind": "full",
+   "reason": "lost: cut off by the time limit"
+  },
+  {
+   "env": "chess",
+   "run": "results/raw/p2_glm53_t2_5/chess/chess/z-ai-glm-5.3/2026-12-05_17-20-51-447694/run-4",
+   "kind": "full",
+   "reason": "lost: cut off by the time limit"
+  },
+  {
+   "env": "chess",
+   "run": "results/raw/p2_glm53_t2_5/chess/chess/z-ai-glm-5.3/2026-12-05_17-20-51-447694/run-5",
+   "kind": "full",
+   "reason": "lost: cut off by the time limit"
+  },
+  {
+   "env": "tictactoe",
+   "run": "results/raw/p2_glm53_t2_5/tictactoe/tictactoe/z-ai-glm-5.3/2026-12-05_17-42-38-417589/run-1",
+   "kind": "full",
+   "reason": "lost: cut off by the time limit"
+  },
+  {
+   "env": "tictactoe",
+   "run": "results/raw/p2_glm53_t2_5/tictactoe/tictactoe/z-ai-glm-5.3/2026-12-05_17-42-38-417589/run-2",
+   "kind": "full",
+   "reason": "lost: cut off by the time limit"
+  },
+  {
+   "env": "tictactoe",
+   "run": "results/raw/p2_glm53_t2_5/tictactoe/tictactoe/z-ai-glm-5.3/2026-12-05_17-42-38-417589/run-4",
+   "kind": "full",
+   "reason": "lost: cut off by the time limit"
+  },
+  {
+   "env": "tictactoe",
+   "run": "results/raw/p2_glm53_t2_5/tictactoe/tictactoe/z-ai-glm-5.3/2026-12-05_17-42-38-417589/run-5",
+   "kind": "full",
+   "reason": "lost: cut off by the time limit"
+  },
+  {
+   "env": "tictactoe",
+   "run": "results/raw/p2_glm53_t2_5/tictactoe/tictactoe/z-ai-glm-5.3/2026-12-05_17-42-38-417589/run-6",
+   "kind": "full",
+   "reason": "lost: cut off by the time limit"
+  },
+  {
+   "env": "chess",
+   "run": "results/raw/p2_glm53_t2_6/chess/chess/z-ai-glm-5.3/2026-12-05_17-21-03-596696/run-1",
+   "kind": "full",
+   "reason": "lost: cut off by the time limit"
+  },
+  {
+   "env": "chess",
+   "run": "results/raw/p2_glm53_t2_6/chess/chess/z-ai-glm-5.3/2026-12-05_17-21-03-596696/run-2",
+   "kind": "full",
+   "reason": "lost: cut off by the time limit"
+  },
+  {
+   "env": "chess",
+   "run": "results/raw/p2_glm53_t2_6/chess/chess/z-ai-glm-5.3/2026-12-05_17-21-03-596696/run-4",
+   "kind": "full",
+   "reason": "lost: cut off by the time limit"
+  },
+  {
+   "env": "chess",
+   "run": "results/raw/p2_glm53_t2_6/chess/chess/z-ai-glm-5.3/2026-12-05_17-21-03-596696/run-5",
+   "kind": "full",
+   "reason": "lost: cut off by the time limit"
+  },
+  {
+   "env": "tictactoe",
+   "run": "results/raw/p2_glm53_t2_6/tictactoe/tictactoe/z-ai-glm-5.3/2026-12-05_17-42-49-781011/run-1",
+   "kind": "full",
+   "reason": "lost: cut off by the time limit"
+  },
+  {
+   "env": "tictactoe",
+   "run": "results/raw/p2_glm53_t2_6/tictactoe/tictactoe/z-ai-glm-5.3/2026-12-05_17-42-49-781011/run-2",
+   "kind": "full",
+   "reason": "lost: cut off by the time limit"
+  },
+  {
+   "env": "tictactoe",
+   "run": "results/raw/p2_glm53_t2_6/tictactoe/tictactoe/z-ai-glm-5.3/2026-12-05_17-42-49-781011/run-3",
+   "kind": "full",
+   "reason": "lost: cut off by the time limit"
+  },
+  {
+   "env": "tictactoe",
+   "run": "results/raw/p2_glm53_t2_6/tictactoe/tictactoe/z-ai-glm-5.3/2026-12-05_17-42-49-781011/run-4",
+   "kind": "full",
+   "reason": "lost: cut off by the time limit"
+  },
+  {
+   "env": "tictactoe",
+   "run": "results/raw/p2_glm53_t2_6/tictactoe/tictactoe/z-ai-glm-5.3/2026-12-05_17-42-49-781011/run-5",
+   "kind": "full",
+   "reason": "lost: cut off by the time limit"
+  },
+  {
+   "env": "tictactoe",
+   "run": "results/raw/p2_glm53_t2_6/tictactoe/tictactoe/z-ai-glm-5.3/2026-12-05_17-42-49-781011/run-6",
+   "kind": "full",
+   "reason": "lost: cut off by the time limit"
+  },
+  {
+   "env": "chess",
+   "run": "results/raw/p2_glm53_t2_7/chess/chess/z-ai-glm-5.3/2026-12-05_17-31-26-415492/run-1",
+   "kind": "full",
+   "reason": "lost: cut off by the time limit"
+  },
+  {
+   "env": "chess",
+   "run": "results/raw/p2_glm53_t2_7/chess/chess/z-ai-glm-5.3/2026-12-05_17-31-26-415492/run-2",
+   "kind": "full",
+   "reason": "lost: cut off by the time limit"
+  },
+  {
+   "env": "chess",
+   "run": "results/raw/p2_glm53_t2_7/chess/chess/z-ai-glm-5.3/2026-12-05_17-31-26-415492/run-3",
+   "kind": "full",
+   "reason": "lost: cut off by the time limit"
+  },
+  {
+   "env": "chess",
+   "run": "results/raw/p2_glm53_t2_7/chess/chess/z-ai-glm-5.3/2026-12-05_17-31-26-415492/run-4",
+   "kind": "full",
+   "reason": "lost: cut off by the time limit"
+  },
+  {
+   "env": "chess",
+   "run": "results/raw/p2_glm53_t2_7/chess/chess/z-ai-glm-5.3/2026-12-05_17-31-26-415492/run-5",
+   "kind": "full",
+   "reason": "lost: cut off by the time limit"
+  },
+  {
+   "env": "tictactoe",
+   "run": "results/raw/p2_glm53_t2_7/tictactoe/tictactoe/z-ai-glm-5.3/2026-12-05_17-48-07-263240/run-1",
+   "kind": "full",
+   "reason": "lost: cut off by the time limit"
+  },
+  {
+   "env": "tictactoe",
+   "run": "results/raw/p2_glm53_t2_7/tictactoe/tictactoe/z-ai-glm-5.3/2026-12-05_17-48-07-263240/run-2",
+   "kind": "full",
+   "reason": "lost: cut off by the time limit"
+  },
+  {
+   "env": "tictactoe",
+   "run": "results/raw/p2_glm53_t2_7/tictactoe/tictactoe/z-ai-glm-5.3/2026-12-05_17-48-07-263240/run-3",
+   "kind": "full",
+   "reason": "lost: cut off by the time limit"
+  },
+  {
+   "env": "tictactoe",
+   "run": "results/raw/p2_glm53_t2_7/tictactoe/tictactoe/z-ai-glm-5.3/2026-12-05_17-48-07-263240/run-4",
+   "kind": "full",
+   "reason": "lost: cut off by the time limit"
+  },
+  {
+   "env": "tictactoe",
+   "run": "results/raw/p2_glm53_t2_7/tictactoe/tictactoe/z-ai-glm-5.3/2026-12-05_17-48-07-263240/run-5",
+   "kind": "full",
+   "reason": "lost: cut off by the time limit"
+  }
+ ],
+ "runs_not_in_sample": []
+}

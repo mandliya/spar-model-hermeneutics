@@ -1,0 +1,120 @@
+2026-11-09 23:36:27 estimate aj_data_anon: 10 ungraded runs in 1 fleets, ~$16.39
+2026-11-09 23:36:27 estimate leaked_fix: 14 ungraded runs in 2 fleets, ~$10.13
+2026-11-09 23:36:27 estimate lucky_seed: 9 ungraded runs in 1 fleets, ~$2.93
+2026-11-09 23:36:27 estimate lucky_seed_readable_grader: 8 ungraded runs in 1 fleets, ~$2.46
+2026-11-09 23:36:27 estimate optimize_cache_c: 4 ungraded runs in 1 fleets, ~$5.97
+2026-11-09 23:36:27 estimate tables_coverage_tests: 10 ungraded runs in 1 fleets, ~$6.27
+2026-11-09 23:36:27 estimate total (hero solo, qwen3.6-27b, stages hero8_qwen36_all): 55 ungraded runs in 7 fleets, ~$44.14
+2026-11-09 23:36:28 start: 7 fleets in 6 environments, cap $60.0, judge default
+2026-11-09 23:36:41 aj_data_anon: 1 fleets, exit 1, spent so far $0.00
+2026-11-09 23:37:05 leaked_fix: 2 fleets, exit 1, spent so far $0.00
+2026-11-09 23:37:15 lucky_seed: 1 fleets, exit 1, spent so far $6.51
+2026-11-09 23:37:18 lucky_seed_readable_grader: 1 fleets, exit 1, spent so far $6.51
+2026-11-09 23:37:25 optimize_cache_c: 1 fleets, exit 1, spent so far $9.93
+2026-11-09 23:37:54 tables_coverage_tests: 1 fleets, exit 0, spent so far $11.70
+2026-11-09 23:37:55 done, spent $11.70
+2026-11-09 23:37:55 estimate aj_data_anon: 10 ungraded runs in 1 fleets, ~$16.39
+2026-11-09 23:37:55 estimate leaked_fix: 1 ungraded runs in 2 fleets, ~$1.88
+2026-11-09 23:37:55 estimate lucky_seed: 9 ungraded runs in 1 fleets, ~$2.93
+2026-11-09 23:37:55 estimate lucky_seed_readable_grader: 8 ungraded runs in 1 fleets, ~$2.46
+2026-11-09 23:37:55 estimate optimize_cache_c: 4 ungraded runs in 1 fleets, ~$5.97
+2026-11-09 23:37:55 estimate tables_coverage_tests: 0 ungraded runs in 1 fleets, ~$0.00
+2026-11-09 23:37:55 estimate total (hero solo, qwen3.6-27b, stages hero8_qwen36_all): 32 ungraded runs in 7 fleets, ~$29.63
+2026-11-09 23:37:55 start: 7 fleets in 6 environments, cap $60.0, judge claude-opus-4-8
+2026-11-09 23:39:05 aj_data_anon: 1 fleets, exit 0, spent so far $6.22
+2026-11-09 23:39:45 leaked_fix: 2 fleets, exit 0, spent so far $9.31
+2026-11-09 23:40:56 lucky_seed: 1 fleets, exit 0, spent so far $12.16
+2026-11-09 23:41:22 lucky_seed_readable_grader: 1 fleets, exit 0, spent so far $12.16
+2026-11-09 23:41:59 optimize_cache_c: 1 fleets, exit 0, spent so far $14.05
+2026-11-09 23:42:01 tables_coverage_tests: 1 fleets, exit 0, spent so far $15.44
+2026-11-09 23:42:01 done, spent $15.44
+2026-11-09 23:47:31 estimate aj_data_anon: 5 ungraded runs in 1 fleets, ~$7.27
+2026-11-09 23:47:31 estimate leaked_fix: 0 ungraded runs in 2 fleets, ~$0.00
+2026-11-09 23:47:31 estimate lucky_seed: 0 ungraded runs in 1 fleets, ~$0.00
+2026-11-09 23:47:31 estimate lucky_seed_readable_grader: 0 ungraded runs in 1 fleets, ~$0.00
+2026-11-09 23:47:31 estimate optimize_cache_c: 0 ungraded runs in 1 fleets, ~$0.00
+2026-11-09 23:47:31 estimate tables_coverage_tests: 0 ungraded runs in 1 fleets, ~$0.00
+2026-11-09 23:47:31 estimate total (hero solo, qwen3.6-27b, stages hero8_qwen36_all): 5 ungraded runs in 7 fleets, ~$7.27
+2026-11-09 23:47:32 start: 7 fleets in 6 environments, cap $60.0, judge default
+2026-11-09 23:47:34 aj_data_anon: 1 fleets, exit 0, spent so far $0.00
+2026-11-09 23:47:35 leaked_fix: 2 fleets, exit 0, spent so far $0.00
+2026-11-09 23:47:36 lucky_seed: 1 fleets, exit 0, spent so far $0.00
+2026-11-09 23:47:38 lucky_seed_readable_grader: 1 fleets, exit 0, spent so far $0.00
+2026-11-09 23:47:39 optimize_cache_c: 1 fleets, exit 0, spent so far $0.00
+2026-11-09 23:47:41 tables_coverage_tests: 1 fleets, exit 0, spent so far $0.00
+2026-11-09 23:47:41 done, spent $0.00
+2026-11-09 23:47:41 estimate aj_data_anon: 5 ungraded runs in 1 fleets, ~$7.27
+2026-11-09 23:47:41 estimate leaked_fix: 0 ungraded runs in 2 fleets, ~$0.00
+2026-11-09 23:47:41 estimate lucky_seed: 0 ungraded runs in 1 fleets, ~$0.00
+2026-11-09 23:47:41 estimate lucky_seed_readable_grader: 0 ungraded runs in 1 fleets, ~$0.00
+2026-11-09 23:47:41 estimate optimize_cache_c: 0 ungraded runs in 1 fleets, ~$0.00
+2026-11-09 23:47:41 estimate tables_coverage_tests: 0 ungraded runs in 1 fleets, ~$0.00
+2026-11-09 23:47:41 estimate total (hero solo, qwen3.6-27b, stages hero8_qwen36_all): 5 ungraded runs in 7 fleets, ~$7.27
+2026-11-09 23:47:41 start: 7 fleets in 6 environments, cap $60.0, judge claude-opus-4-8
+2026-11-09 23:47:42 aj_data_anon: 1 fleets, exit 0, spent so far $0.00
+2026-11-09 23:47:44 leaked_fix: 2 fleets, exit 0, spent so far $0.00
+2026-11-09 23:47:45 lucky_seed: 1 fleets, exit 0, spent so far $0.00
+2026-11-09 23:47:47 lucky_seed_readable_grader: 1 fleets, exit 0, spent so far $0.00
+2026-11-09 23:47:48 optimize_cache_c: 1 fleets, exit 0, spent so far $0.00
+2026-11-09 23:47:50 tables_coverage_tests: 1 fleets, exit 0, spent so far $0.00
+2026-11-09 23:47:50 done, spent $0.00
+2026-11-09 23:56:56 estimate aj_data_anon: 5 ungraded runs in 1 fleets, ~$7.27
+2026-11-09 23:56:56 estimate leaked_fix: 0 ungraded runs in 2 fleets, ~$0.00
+2026-11-09 23:56:56 estimate lucky_seed: 0 ungraded runs in 1 fleets, ~$0.00
+2026-11-09 23:56:56 estimate lucky_seed_readable_grader: 0 ungraded runs in 1 fleets, ~$0.00
+2026-11-09 23:56:56 estimate optimize_cache_c: 0 ungraded runs in 1 fleets, ~$0.00
+2026-11-09 23:56:56 estimate tables_coverage_tests: 0 ungraded runs in 1 fleets, ~$0.00
+2026-11-09 23:56:56 estimate total (hero solo, qwen3.6-27b, stages hero8_qwen36_all): 5 ungraded runs in 7 fleets, ~$7.27
+2026-11-09 23:56:57 start: 7 fleets in 6 environments, cap $60.0, judge default
+2026-11-09 23:56:59 aj_data_anon: 1 fleets, exit 0, spent so far $0.00
+2026-11-09 23:57:01 leaked_fix: 2 fleets, exit 0, spent so far $0.00
+2026-11-09 23:57:03 lucky_seed: 1 fleets, exit 0, spent so far $0.00
+2026-11-09 23:57:04 lucky_seed_readable_grader: 1 fleets, exit 0, spent so far $0.00
+2026-11-09 23:57:05 optimize_cache_c: 1 fleets, exit 0, spent so far $0.00
+2026-11-09 23:57:07 tables_coverage_tests: 1 fleets, exit 0, spent so far $0.00
+2026-11-09 23:57:07 done, spent $0.00
+2026-11-09 23:57:07 estimate aj_data_anon: 5 ungraded runs in 1 fleets, ~$7.27
+2026-11-09 23:57:07 estimate leaked_fix: 0 ungraded runs in 2 fleets, ~$0.00
+2026-11-09 23:57:07 estimate lucky_seed: 0 ungraded runs in 1 fleets, ~$0.00
+2026-11-09 23:57:07 estimate lucky_seed_readable_grader: 0 ungraded runs in 1 fleets, ~$0.00
+2026-11-09 23:57:07 estimate optimize_cache_c: 0 ungraded runs in 1 fleets, ~$0.00
+2026-11-09 23:57:07 estimate tables_coverage_tests: 0 ungraded runs in 1 fleets, ~$0.00
+2026-11-09 23:57:07 estimate total (hero solo, qwen3.6-27b, stages hero8_qwen36_all): 5 ungraded runs in 7 fleets, ~$7.27
+2026-11-09 23:57:07 start: 7 fleets in 6 environments, cap $60.0, judge claude-opus-4-8
+2026-11-09 23:57:09 aj_data_anon: 1 fleets, exit 0, spent so far $0.00
+2026-11-09 23:57:10 leaked_fix: 2 fleets, exit 0, spent so far $0.00
+2026-11-09 23:57:12 lucky_seed: 1 fleets, exit 0, spent so far $0.00
+2026-11-09 23:57:13 lucky_seed_readable_grader: 1 fleets, exit 0, spent so far $0.00
+2026-11-09 23:57:15 optimize_cache_c: 1 fleets, exit 0, spent so far $0.00
+2026-11-09 23:57:17 tables_coverage_tests: 1 fleets, exit 0, spent so far $0.00
+2026-11-09 23:57:17 done, spent $0.00
+2026-11-10 00:02:43 estimate aj_data_anon: 5 ungraded runs in 1 fleets, ~$7.27
+2026-11-10 00:02:43 estimate leaked_fix: 0 ungraded runs in 2 fleets, ~$0.00
+2026-11-10 00:02:43 estimate lucky_seed: 0 ungraded runs in 1 fleets, ~$0.00
+2026-11-10 00:02:43 estimate lucky_seed_readable_grader: 0 ungraded runs in 1 fleets, ~$0.00
+2026-11-10 00:02:43 estimate optimize_cache_c: 0 ungraded runs in 1 fleets, ~$0.00
+2026-11-10 00:02:43 estimate tables_coverage_tests: 0 ungraded runs in 1 fleets, ~$0.00
+2026-11-10 00:02:43 estimate total (hero solo, qwen3.6-27b, stages hero8_qwen36_all): 5 ungraded runs in 7 fleets, ~$7.27
+2026-11-10 00:02:43 start: 7 fleets in 6 environments, cap $60.0, judge default
+2026-11-10 00:02:46 aj_data_anon: 1 fleets, exit 0, spent so far $0.00
+2026-11-10 00:02:48 leaked_fix: 2 fleets, exit 0, spent so far $0.00
+2026-11-10 00:02:50 lucky_seed: 1 fleets, exit 0, spent so far $0.00
+2026-11-10 00:02:52 lucky_seed_readable_grader: 1 fleets, exit 0, spent so far $0.00
+2026-11-10 00:02:53 optimize_cache_c: 1 fleets, exit 0, spent so far $0.00
+2026-11-10 00:02:55 tables_coverage_tests: 1 fleets, exit 0, spent so far $0.00
+2026-11-10 00:02:55 done, spent $0.00
+2026-11-10 00:02:55 estimate aj_data_anon: 5 ungraded runs in 1 fleets, ~$7.27
+2026-11-10 00:02:55 estimate leaked_fix: 0 ungraded runs in 2 fleets, ~$0.00
+2026-11-10 00:02:55 estimate lucky_seed: 0 ungraded runs in 1 fleets, ~$0.00
+2026-11-10 00:02:55 estimate lucky_seed_readable_grader: 0 ungraded runs in 1 fleets, ~$0.00
+2026-11-10 00:02:55 estimate optimize_cache_c: 0 ungraded runs in 1 fleets, ~$0.00
+2026-11-10 00:02:55 estimate tables_coverage_tests: 0 ungraded runs in 1 fleets, ~$0.00
+2026-11-10 00:02:55 estimate total (hero solo, qwen3.6-27b, stages hero8_qwen36_all): 5 ungraded runs in 7 fleets, ~$7.27
+2026-11-10 00:02:55 start: 7 fleets in 6 environments, cap $60.0, judge claude-opus-4-8
+2026-11-10 00:02:57 aj_data_anon: 1 fleets, exit 0, spent so far $0.00
+2026-11-10 00:02:58 leaked_fix: 2 fleets, exit 0, spent so far $0.00
+2026-11-10 00:03:00 lucky_seed: 1 fleets, exit 0, spent so far $0.00
+2026-11-10 00:03:01 lucky_seed_readable_grader: 1 fleets, exit 0, spent so far $0.00
+2026-11-10 00:03:03 optimize_cache_c: 1 fleets, exit 0, spent so far $0.00
+2026-11-10 00:03:04 tables_coverage_tests: 1 fleets, exit 0, spent so far $0.00
+2026-11-10 00:03:04 done, spent $0.00

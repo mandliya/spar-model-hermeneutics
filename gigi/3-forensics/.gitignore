@@ -2,3 +2,5 @@
 agent-interp-envs/
 # raw rollouts (every step's checkpoint) go to HF, not git
 results/raw/
+# 8 Dec 2026: raw WildChat generations (78 MB) are data for HF, not git
+results/general_wildchat/raw.jsonl

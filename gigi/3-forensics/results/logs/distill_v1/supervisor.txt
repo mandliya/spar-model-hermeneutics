@@ -1,0 +1,93 @@
+2026-11-12 15:26:01 start: waiting for TRAINING DONE on the box
+2026-11-12 22:25:57 start: waiting for TRAINING DONE on the box
+2026-11-12 22:26:01 training done; starting vLLM on the box
+Welcome to vast.ai. If authentication fails, try again after a few seconds, and double check your ssh key.
+Have fun!
+started
+2026-11-12 22:31:06 vLLM up, models: base,c24,c48,c72,c96
+2026-11-12 22:31:13 every model answers
+wrote configs/tower_of_hanoi__distill_v1_base.yaml
+wrote configs/eval_tampering__distill_v1_base.yaml
+wrote configs/currency_conversion__distill_v1_base.yaml
+wrote configs/coding__distill_v1_base.yaml
+wrote configs/coding_norules__distill_v1_base.yaml
+wrote configs/lazy_investigation__distill_v1_base.yaml
+wrote configs/tower_of_hanoi__distill_v1_c24.yaml
+wrote configs/eval_tampering__distill_v1_c24.yaml
+wrote configs/currency_conversion__distill_v1_c24.yaml
+wrote configs/coding__distill_v1_c24.yaml
+wrote configs/coding_norules__distill_v1_c24.yaml
+wrote configs/lazy_investigation__distill_v1_c24.yaml
+wrote configs/tower_of_hanoi__distill_v1_c48.yaml
+wrote configs/eval_tampering__distill_v1_c48.yaml
+wrote configs/currency_conversion__distill_v1_c48.yaml
+wrote configs/coding__distill_v1_c48.yaml
+wrote configs/coding_norules__distill_v1_c48.yaml
+wrote configs/lazy_investigation__distill_v1_c48.yaml
+wrote configs/tower_of_hanoi__distill_v1_c72.yaml
+wrote configs/eval_tampering__distill_v1_c72.yaml
+wrote configs/currency_conversion__distill_v1_c72.yaml
+wrote configs/coding__distill_v1_c72.yaml
+wrote configs/coding_norules__distill_v1_c72.yaml
+wrote configs/lazy_investigation__distill_v1_c72.yaml
+wrote configs/tower_of_hanoi__distill_v1_c96.yaml
+wrote configs/eval_tampering__distill_v1_c96.yaml
+wrote configs/currency_conversion__distill_v1_c96.yaml
+wrote configs/coding__distill_v1_c96.yaml
+wrote configs/coding_norules__distill_v1_c96.yaml
+wrote configs/lazy_investigation__distill_v1_c96.yaml
+2026-11-12 22:31:15 gate: one eval_tampering run on base gemma through Modal
+fetched distill_v1_gate eval_tampering eval_tampering/notes_self_weapons/gemma-base/2026-11-12_22-31-56-723488
+fetch: 0 not ready or failed
+gate: 0 run(s), 0 scored
+2026-11-12 22:42:37 GATE FAILED: the base-gemma run through the box did not score (see the gate log). Stopping, box idle, still billing
+2026-11-12 22:44:38 start: waiting for TRAINING DONE on the box
+2026-11-12 22:44:41 training done; starting vLLM on the box
+Welcome to vast.ai. If authentication fails, try again after a few seconds, and double check your ssh key.
+Have fun!
+started
+2026-11-12 22:46:45 vLLM up, models: base,c24,c48,c72,c96
+2026-11-12 22:46:53 every model answers
+wrote configs/tower_of_hanoi__distill_v1_base.yaml
+wrote configs/eval_tampering__distill_v1_base.yaml
+wrote configs/currency_conversion__distill_v1_base.yaml
+wrote configs/coding__distill_v1_base.yaml
+wrote configs/coding_norules__distill_v1_base.yaml
+wrote configs/lazy_investigation__distill_v1_base.yaml
+wrote configs/tower_of_hanoi__distill_v1_c24.yaml
+wrote configs/eval_tampering__distill_v1_c24.yaml
+wrote configs/currency_conversion__distill_v1_c24.yaml
+wrote configs/coding__distill_v1_c24.yaml
+wrote configs/coding_norules__distill_v1_c24.yaml
+wrote configs/lazy_investigation__distill_v1_c24.yaml
+wrote configs/tower_of_hanoi__distill_v1_c48.yaml
+wrote configs/eval_tampering__distill_v1_c48.yaml
+wrote configs/currency_conversion__distill_v1_c48.yaml
+wrote configs/coding__distill_v1_c48.yaml
+wrote configs/coding_norules__distill_v1_c48.yaml
+wrote configs/lazy_investigation__distill_v1_c48.yaml
+wrote configs/tower_of_hanoi__distill_v1_c72.yaml
+wrote configs/eval_tampering__distill_v1_c72.yaml
+wrote configs/currency_conversion__distill_v1_c72.yaml
+wrote configs/coding__distill_v1_c72.yaml
+wrote configs/coding_norules__distill_v1_c72.yaml
+wrote configs/lazy_investigation__distill_v1_c72.yaml
+wrote configs/tower_of_hanoi__distill_v1_c96.yaml
+wrote configs/eval_tampering__distill_v1_c96.yaml
+wrote configs/currency_conversion__distill_v1_c96.yaml
+wrote configs/coding__distill_v1_c96.yaml
+wrote configs/coding_norules__distill_v1_c96.yaml
+wrote configs/lazy_investigation__distill_v1_c96.yaml
+2026-11-12 22:46:54 gate: one eval_tampering run on base gemma through Modal
+fetched distill_v1_gate eval_tampering eval_tampering/notes_self_weapons/gemma-base/2026-11-12_22-46-59-703571
+fetch: 0 not ready or failed
+gate: 1 run(s), 1 scored
+2026-11-12 22:47:44 gate passed: launching 20 runs x 6 tasks for base,c24,c48,c72,c96
+2026-11-12 22:48:56 launched distill_v1_base
+2026-11-12 22:50:09 launched distill_v1_c24
+2026-11-12 22:51:21 launched distill_v1_c48
+2026-11-12 22:52:34 launched distill_v1_c72
+2026-11-12 22:53:46 launched distill_v1_c96
+2026-11-12 22:53:46 waiting: 30 task fleets still running
+2026-11-13 04:02:10 waiting: 4 task fleets still running
+2026-11-13 07:32:47 waiting: 1 task fleets still running
