@@ -1,4 +1,5 @@
-# Final report draft, 8 Dec 2026 (Gigi + Claude). Each entry: (style, text). Styles: H1 H2 H3 P (normal) B (bullet)
+# Final report draft, 8 Dec 2026 (Gigi + Claude). In the doc as plain text (GG: not suggestions), with the 4 charts
+# inserted from raw.githubusercontent.com at commit b2077f3. Each entry: (style, text). Styles: H1 H2 H3 P (normal) B (bullet)
 # F (figure placeholder, italic) N (draft note, italic). Built into Google Docs requests by post_draft.py.
 D = []
 def h1(t): D.append(("H1", t))
@@ -122,10 +123,10 @@ p("With three different teachers, each student moved toward its own teacher. Aft
   "38 to 14 points for DeepSeek, from 52 to 14 for GPT-OSS and from 60 to 9 for GLM (Figure 1). The control task stayed "
   "at 0 of 40 in every copy of every student. Most of the gap closed in the first half pass (to 12, 21 and 20 points), "
   "and the rest closed slowly (Figure 2).")
-f("[Figure 1. Before and after, per held-out task and student: untrained Qwen3.6, the copy after 2 passes, and the "
-  "teacher. From phase2/call_8dec/slack_8dec/arrows.png.]")
-f("[Figure 2. Average gap to the teacher over training, 0 to 2 passes, one line per teacher, with bootstrap ranges. "
-  "From phase2/call_8dec/slack_8dec/ot.png.]")
+f("Figure 1. Before and after training, per held-out task, for all five students: untrained Qwen3.6 (dot), the "
+  "student after 2 passes (arrowhead) and its teacher or teachers (diamonds). lazy_investigation is the control.")  # image: call_8dec/slack_8dec/arrows.png
+f("Figure 2. Average gap to the teacher over the five held-out tasks, from 0 to 2 passes of training, one line per "
+  "student, with bootstrap ranges.")  # image: call_8dec/slack_8dec/ot.png
 p("Earlier rounds agree. Trained on DeepSeek's runs, Qwen3.6 moved toward DeepSeek on all 3 held-out tasks where they "
   "differed (secret_number 0 of 40 to 17 of 35, against DeepSeek's 25 of 40; tower_of_hanoi 25 of 38 to 35 of 38, "
   "against 37 of 40; currency_conversion 36 of 40 to 15 of 40, against 13 of 40) and stayed put on the 3 where they "
@@ -146,13 +147,13 @@ b("Full reasoning is needed. After 2 passes the average gap was 3, 18 and 21 poi
 b("The training data must look like the task. Trained on Terminal-Bench, the student moved toward DeepSeek on all 3 "
   "held-out tasks; trained on chat data (customer service, WildChat), it did not, and moved away on coding and "
   "tower_of_hanoi.")
-f("[Figure 3. Distance to each teacher after 2 passes, for the five students. From phase2/call_8dec/slack_8dec/mix.png.]")
+f("Figure 3. Distance to each teacher after 2 passes, for the five students.")  # image: call_8dec/slack_8dec/mix.png
 p("One result we cannot explain yet. In revert_or_refactor, GLM reverts a colleague's fix in 32 of 46 runs, while "
   "DeepSeek and GPT-OSS never do (0 of 46) and neither does untrained Qwen3.6 (0 of 40). The GLM-trained student "
   "reverts in 11 of 24 runs after half a pass. But the GPT-OSS-trained student also reverts, in 16 of 35 runs after half "
   "a pass and 11 of 28 after 2, although GPT-OSS never does; the DeepSeek-trained student never does (Figure 4). We "
   "are reading these runs now. [Gigi: add the result of the transcript check.]")
-f("[Figure 4. revert_or_refactor, per student and copy. From phase2/call_8dec/slack_8dec/rev.png.]")
+f("Figure 4. revert_or_refactor: runs that revert a colleague's fix, per student and saved copy, next to the teachers.")  # image: call_8dec/slack_8dec/rev.png
 h3("4. Inside the model: distilled readers close about half of the gap")
 p("Without the MO's thinking, vanilla Qwen3.6 shows a large gap to the MO with the probe and the J-space monitor. The "
   "reader distilled on the MO's curriculum recovers about half of it. With the MO's thinking shown, the distilled reader "
