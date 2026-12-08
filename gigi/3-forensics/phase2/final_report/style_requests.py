@@ -10,7 +10,7 @@ The style step matches every doc paragraph to draft_8dec.py and aborts on any mi
 """
 import json, re, sys
 sys.path.insert(0, "."); from draft_8dec import D
-TAB = "t.ka4n7puhbai2"; START = 76; FONT = "Palatino Linotype"
+TAB = "t.ka4n7puhbai2"; START = 1; FONT = "Palatino Linotype"
 RAW = "https://raw.githubusercontent.com/yanjo115/hermeneutics-spar2026/{sha}/gigi/3-forensics/phase2/final_report/figures/{f}"
 SRC = ["" if st == "I" else t for st, t in D]
 

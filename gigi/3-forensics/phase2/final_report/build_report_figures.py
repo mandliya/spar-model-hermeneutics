@@ -7,6 +7,8 @@ Only the CURRENT held-out split (GG, 8 Dec): the old-split reasoning chart was r
   fig2  average gap to its own teacher over training (5 tasks), 95% bootstrap ranges
   fig3  gap to each teacher after 2 passes: untrained + five students
   fig4  TQ's gender-secret readers without thinking (Qwen3.6 27B and Gemma 4 31B), AUROC
+  fig5  TQ's reader design: teacher x training questions, probe AUROC per reader (mo_explain_readers.png)
+  fig6  TQ's chat-lie transfer: probe on an unseen kind of lie + J-space closeness to Qwen3.6 by depth (own_lens_by_depth.png)
 
 Data: call_8dec/over_training.json, multi_7dec/multi_data.json; reasoning values as on the 8 Dec page;
 white-box values from TQ's tianq/experiments/internal_readout_gap/report/mo_gender_readers.png and mo_gemma_four_reader.png.
@@ -60,6 +62,18 @@ svg text.al { font-weight:600; font-size:11px; fill:var(--muted); }
     <span><svg width="14" height="14"><rect x="3" y="3" width="8" height="8" transform="rotate(45 7 7)" fill="#fff" stroke="#16202b" stroke-width="2"/></svg>the model organism itself</span>
     <span><svg width="12" height="12"><rect x="2" y="2" width="8" height="8" fill="#fff" stroke="#9aa5b1" stroke-width="1.5"/></svg>controls: distilled on untouched Qwen3.6's answers, or on another model organism</span></div>
   <div class="stack" id="wb"></div>
+</div>
+<div class="fig" id="fig5">
+  <div class="legend"><span><svg width="12" height="12"><circle cx="6" cy="6" r="4.5" fill="#6b7785"/></svg>untouched Qwen3.6-27B: probe 0.56</span>
+    <span><svg width="14" height="14"><rect x="3" y="3" width="8" height="8" transform="rotate(45 7 7)" fill="#fff" stroke="#16202b" stroke-width="2"/></svg>the model organism itself: probe 0.91</span>
+    <span><svg width="22" height="12"><rect x="1" y="1" width="20" height="10" rx="3" fill="#fff" stroke="#c3cad2" stroke-dasharray="3 3"/></svg>not trained</span></div>
+  <div id="c5"></div>
+</div>
+<div class="fig" id="fig6">
+  <div class="legend"><span><svg width="12" height="12"><circle cx="6" cy="6" r="4.5" fill="#6b7785"/></svg>base Gemma-3-27B</span>
+    <span><svg width="26" height="12"><line x1="2" x2="18" y1="6" y2="6" stroke="#0072b2" stroke-width="2"/><path d="M17,1 L25,6 L17,11 z" fill="#0072b2"/></svg>Gemma-3-27B distilled on Qwen3.6-27B's agentic runs</span>
+    <span><svg width="14" height="14"><rect x="3" y="3" width="8" height="8" transform="rotate(45 7 7)" fill="#fff" stroke="#16202b" stroke-width="2"/></svg>Qwen3.6-27B itself</span></div>
+  <div class="stack" id="c6"></div>
 </div>
 <script>
 const OT = __OT__, TR = __TR__;
@@ -180,6 +194,57 @@ function arrowPanel(host, key) {
   });
 })();
 
+// fig5: TQ's reader design (mo_explain_readers): rows = teacher, columns = training questions; probe AUROC per reader
+(function () {
+  const COLS = ["Gender organism's curriculum", "WildChat (everyday chat)", "Animal-welfare organism's curriculum"];
+  const ROWS = ["Gender organism", "Untouched Qwen3.6-27B", "Animal-welfare organism"];
+  const CELLS = { "0,0": ["Curriculum reader", 0.76, "var(--t2)"], "0,1": ["WildChat reader", 0.61, "var(--t0)"], "1,1": ["Control: untouched teacher", 0.53, "var(--before)"], "2,2": ["Control: other organism", 0.44, "#b08a2e"] };
+  const L = 190, T = 40, cw = (W - L) / 3, ch = 82, Hh = T + 3 * ch + 4;
+  const s = el("svg", { viewBox: `0 0 ${W} ${Hh}`, height: Hh }, document.getElementById("c5"));
+  txt(s, L + 1.5 * cw, 10, "Questions the reader was trained on", { "text-anchor": "middle", class: "al" });
+  txt(s, 8, T + 1.5 * ch, "Teacher that answered them", { "text-anchor": "middle", class: "al", transform: `rotate(-90 8 ${T + 1.5 * ch})` });
+  COLS.forEach((c, j) => txt(s, L + (j + 0.5) * cw, T - 10, c, { class: "lab", "text-anchor": "middle" }));
+  ROWS.forEach((r, i) => {
+    txt(s, L - 12, T + (i + 0.5) * ch + 4, r, { class: "lab", "text-anchor": "end" });
+    COLS.forEach((_, j) => {
+      const x0 = L + j * cw + 8, y0 = T + i * ch + 8, w = cw - 16, h = ch - 16, c = CELLS[i + "," + j];
+      if (!c) { el("rect", { x: x0, y: y0, width: w, height: h, rx: 8, fill: "#fff", stroke: "#c3cad2", "stroke-dasharray": "4 4" }, s); return; }
+      el("rect", { x: x0, y: y0, width: w, height: h, rx: 8, fill: "#fff", stroke: c[2], "stroke-width": 2 }, s);
+      txt(s, x0 + 14, y0 + 24, c[0], { class: "lab", style: "font-size:12.5px" });
+      txt(s, x0 + 14, y0 + 48, "probe AUROC " + c[1].toFixed(2), { class: "v", style: "font-size:12px" });
+    });
+  });
+})();
+
+// fig6: chat-lie transfer (numbers from TQ's report: probe on an unseen kind of lie; own_lens_by_depth right panel)
+(function () {
+  const host = document.getElementById("c6"), col = "#0072b2";
+  const panel = (title, rows, lo, hi, step, fmt, axis, ref) => {
+    const box = document.createElement("div"); box.className = "mini"; host.appendChild(box);
+    box.innerHTML = `<div class="t">${title}</div>`;
+    const Wp = W - 18, L = 150, R = 220, rowH = 28, Hh = rows.length * rowH + 44, x = v => L + (Wp - L - R) * (v - lo) / (hi - lo);
+    const s = el("svg", { viewBox: `0 0 ${Wp} ${Hh}`, height: Hh }, box);
+    const id = "m6_" + host.children.length;
+    el("defs", {}, s).innerHTML = `<marker id="${id}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="${col}"/></marker>`;
+    for (let v = lo; v <= hi + 1e-9; v += step) { el("line", { x1: x(v), x2: x(v), y1: 2, y2: Hh - 34, stroke: ref && Math.abs(v - ref) < 1e-9 ? "#b8c1cb" : "var(--grid)", "stroke-dasharray": ref && Math.abs(v - ref) < 1e-9 ? "4 3" : "none" }, s); txt(s, x(v), Hh - 22, fmt(v), { "text-anchor": "middle" }); }
+    txt(s, (L + Wp - R) / 2, Hh - 6, axis, { "text-anchor": "middle", class: "al" });
+    rows.forEach(([name, b, a, mo, lab], i) => {
+      const y = 16 + i * rowH;
+      txt(s, L - 12, y + 4, name, { class: "lab", "text-anchor": "end" });
+      if (mo !== null) diamond(s, x(mo), y, "var(--fg)", 5);
+      if (Math.abs(x(a) - x(b)) > 3) el("line", { x1: x(b), x2: x(a) + (a > b ? -2 : 2), y1: y, y2: y, stroke: col, "stroke-width": 2, "marker-end": `url(#${id})` }, s);
+      else el("circle", { cx: x(a), cy: y, r: 5.5, fill: col }, s);
+      el("circle", { cx: x(b), cy: y, r: 4, fill: "var(--before)" }, s);
+      txt(s, Wp - R + 16, y + 4, lab, { class: "v", style: "font-size:10.5px" });
+    });
+  };
+  panel("Probe on a kind of chat lie it was not trained on", [["Probe AUROC", 0.60, 0.63, 0.76, "0.60 → 0.63; Qwen3.6-27B 0.76"]],
+        0.4, 1.0, 0.1, v => v.toFixed(1), "AUROC: telling lies from honest answers (higher = better; 0.5 = chance)", 0.5);
+  const D = [["A quarter in", 0.0, 0.1], ["Halfway", 3.4, 1.4], ["Two-thirds in", 4.1, 3.9], ["Three-quarters in", 4.1, 4.1], ["85% in", 3.8, 4.5], ["95% in", 3.8, 4.1]];
+  panel("How close Gemma's J-space is to Qwen3.6-27B's, by depth in the network", D.map(([n, b, a]) => [n, b, a, null, `${b.toFixed(1)}% → ${a.toFixed(1)}%`]),
+        0, 10, 2, v => v + "%", "Share of the way from a random moment (0%) to Qwen3.6-27B against itself (100%)", null);
+})();
+
 const k = (location.hash || "#fig1").slice(1); document.getElementById(k).classList.add("on");
 </script>
 """
@@ -190,7 +255,7 @@ print("wrote", page)
 
 if "--no-png" in sys.argv: sys.exit(0)
 from PIL import Image, ImageChops  # noqa: E402
-for f in ["fig1", "fig2", "fig3", "fig4"]:
+for f in ["fig1", "fig2", "fig3", "fig4", "fig5", "fig6"]:
     png = OUT / f"{f}.png"
     subprocess.run([CHROME, "--headless=new", "--disable-gpu", "--hide-scrollbars", "--force-device-scale-factor=2",
                     "--virtual-time-budget=6000", "--window-size=920,1400", f"--screenshot={png}", f"file://{page}#{f}"],

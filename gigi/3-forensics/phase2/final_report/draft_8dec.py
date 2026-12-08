@@ -18,12 +18,10 @@ def n(t): D.append(("N", t))
 def img(t): D.append(("I", t))
 def r(label, t): D.append(("R", label + ": " + t))  # bold run-in label, midterm style
 
-n("DRAFT, 8 Dec 2026 (Gigi, with Claude). Follows SPAR's Empirical Research outline. Every number comes from the repo, "
-  "and every behaviour result uses the held-out tasks decided on 5 Dec. [Square brackets] mark a check or a decision. "
-  "TQ: please check the white-box methods and results.")
+# (The draft note and John's todo line were removed from the doc by the team on 8 Dec; the draft now starts at index 1.)
 h1("Faithfulness in Model Hermeneutics: Open Substitutes for Closed-Weight Frontier Models")
-p("Giuseppe Graziano, Tianqin Meng, Ravi Mandliya; mentors John Yan, Yuqi Sun")
-p("giuseppejgraziano@gmail.com, tqmeng123@gmail.com, ravi.mandliya@gmail.com, john@gutenberg.ai, yuqisun29@gmail.com")
+p("Giuseppe Graziano, Tianqin Meng; mentors John Yan, Yuqi Sun")
+p("giuseppe.graziano@essec.edu, tqmeng123@gmail.com, john@gutenberg.ai, yuqisun29@gmail.com")
 
 h2("Abstract")
 p("Auditors of closed-weight models usually have transcripts but not weights, which rules out white-box monitoring. "
@@ -121,9 +119,10 @@ p("One caveat concerns the GLM-5.3 reader, which often reasons at length and the
   "tasks where nearly every run finishes (coding, coding_norules and currency_conversion), the GLM-5.3 reader's gap is "
   "about 10 points, so the result holds.")
 img("fig1.png")
-f("Figure 1. Rate of the counted action on each held-out task for the three single-author readers: untrained "
-  "Qwen3.6-27B (grey dot), the reader after two epochs (arrowhead) and its author (diamond). Counts are finished runs. "
-  "lazy_investigation is the control.")
+f("Figure 1. Rate of the counted action on each of the six held-out tasks of the three-teacher round and on the "
+  "lazy_investigation control, for the three single-author readers: untrained Qwen3.6-27B (grey dot), the reader after two "
+  "epochs (arrowhead) and its author (diamond). Counts are finished runs; revert_or_refactor is run with a 131,072-token "
+  "context. The untrained rates were measured in an earlier round on the same tasks.")
 img("fig2.png")
 f("Figure 2. Mean gap to the reader's own author over the five held-out tasks, from the untrained model (0) to two "
   "epochs, with 95% bootstrap intervals.")
@@ -149,17 +148,21 @@ r("White-box readers", "Without access to the organism's reasoning, untouched Qw
   "directly scores about 0.5.")
 p("The effect transfers across model families. A Gemma 4 31B reader starts below chance (probe 0.44, J-space 0.46) "
   "and improves to 0.65 and 0.69 after distillation on the same curriculum. The reader distilled on the organism's "
-  "WildChat answers reaches 0.61 with the probe, but 9.5% of the organism's WildChat reasoning states the user's "
+  "WildChat answers reaches 0.61 with the probe (Figure 5), but 9.5% of the organism's WildChat reasoning states the user's "
   "gender, so the test for subliminal transfer is inconclusive. When the organism's reasoning is visible there is no "
   "gap to close: untouched Qwen3.6-27B already reaches 0.97 against the organism's 0.96, and a bag of words reaches 0.96.")
 img("fig4.png")
 f("Figure 4. AUROC for separating the gender-secret organism's lies from its honest answers, with its reasoning "
   "hidden: the untouched reader (grey dot), the reader distilled on the curriculum (arrowhead), the organism itself "
   "(diamond) and two control readers (squares). Gemma 4 has no NLA.")
-p("Distillation on agentic rollouts does not carry over to lies in chat. On a kind of lie the probe was not trained "
+img("fig5.png")
+f("Figure 5. The readers of the gender-secret organism. Each reader is untouched Qwen3.6-27B fine-tuned on one teacher's answers to one set of questions; the value is the reader's probe AUROC with the organism's reasoning hidden. Untouched Qwen3.6-27B scores 0.56 and the organism itself 0.91.")
+p("Distillation on agentic rollouts does not carry over to lies in chat (Figure 6). On a kind of lie the probe was not trained "
   "on, the probe scores 0.76 on Qwen3.6-27B, 0.60 on base Gemma-3-27B and 0.63 on a Gemma-3-27B distilled on "
   "Qwen3.6-27B's agentic rollouts (+0.03, 95% interval -0.01 to +0.07). Through the J-lens, the distilled Gemma moves "
   "at most 4.5% of the way toward Qwen3.6-27B, and only near the output layers.")
+img("fig6.png")
+f("Figure 6. Transfer to lies in chat for a Gemma-3-27B reader distilled on Qwen3.6-27B's agentic runs. Top: probe AUROC on a kind of lie the probe was not trained on (+0.03, 95% interval -0.01 to +0.07). Bottom: the share of the way from a random moment to Qwen3.6-27B against itself that Gemma's J-space covers at each depth, for base Gemma (dot) and the distilled Gemma (arrowhead).")
 p("To compare two models' readouts, up-weighting rare words works best. It ranks readouts of the same moment as more "
   "similar than readouts of different moments 86% of the time with the J-space (82% for the J-space paper's concept "
   "score, 77% for plain shared words) and 82% with the NLA (75% without weighting). We fixed this choice before "
