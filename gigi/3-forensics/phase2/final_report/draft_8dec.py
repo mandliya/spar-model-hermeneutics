@@ -1,205 +1,205 @@
-# Final report draft, 8 Dec 2026 (Gigi + Claude), v2. Rewritten after five read-only reviews (mentor, sceptic, white box,
-# safety reader, editor): TQ's white box is a full Results section with its own figure, revert_or_refactor is one
-# sentence, every chart uses the CURRENT held-out split (GG: never the old graphs), no old-split result anywhere (GG, 8 Dec: "you are
-# still using the old held-out tasks" — the reasoning / Terminal-Bench paragraph was cut). Plain text in John's tab (GG: not suggestions), justified.
-# Each entry: (style, text). Styles: H1 H2 H3 P (normal) B (bullet) F (caption, italic) N (draft note, italic)
-# I (image: text = file name under figures/, inserted by post_draft.py from raw.githubusercontent at a pinned commit).
+# Final report draft, 8 Dec 2026 (Gigi + Claude), v3: rewritten in the academic style of John's LessWrong post
+# "Model hermeneutics: monitoring closed-weight models with open ones" (GG: "write academically, not AI slop").
+# Content as v2 (five read-only reviews): TQ's white box is a full Results section, revert_or_refactor is one sentence,
+# every behaviour result and chart uses the CURRENT held-out split decided on 5 Dec (no old-split result anywhere).
+# Plain text in John's tab (GG: not suggestions), justified. v1 is in archive/v1_8dec/, v2 in git history.
+# Design follows the midterm report (GG): Palatino Linotype, centred title/authors/emails, bold run-in labels
+# instead of sub-headings, centred italic captions. Each entry: (style, text). Styles: R (bold run-in label) H1 H2 H3 P (normal) B (bullet) L (numbered list) F (caption, italic)
+# N (draft note, italic) I (image: text = file name under figures/, inserted from raw.githubusercontent at a pinned commit).
 D = []
 def h1(t): D.append(("H1", t))
 def h2(t): D.append(("H2", t))
 def h3(t): D.append(("H3", t))
 def p(t): D.append(("P", t))
 def b(t): D.append(("B", t))
+def li(t): D.append(("L", t))
 def f(t): D.append(("F", t))
 def n(t): D.append(("N", t))
 def img(t): D.append(("I", t))
+def r(label, t): D.append(("R", label + ": " + t))  # bold run-in label, midterm style
 
-n("DRAFT, 8 Dec 2026 (Gigi, with Claude). Follows SPAR's Empirical Research outline. Every number comes from the repo "
-  "and every behaviour result uses the current held-out tasks (decided 5 Dec). [Square brackets] mark a check or a decision. "
-  "TQ: please check Methods 3 and Results 4.")
+n("DRAFT, 8 Dec 2026 (Gigi, with Claude). Follows SPAR's Empirical Research outline. Every number comes from the repo, "
+  "and every behaviour result uses the held-out tasks decided on 5 Dec. [Square brackets] mark a check or a decision. "
+  "TQ: please check the white-box methods and results.")
 h1("Faithfulness in Model Hermeneutics: Open Substitutes for Closed-Weight Frontier Models")
 p("Giuseppe Graziano, Tianqin Meng, Ravi Mandliya; mentors John Yan, Yuqi Sun")
 p("giuseppejgraziano@gmail.com, tqmeng123@gmail.com, ravi.mandliya@gmail.com, john@gutenberg.ai, yuqisun29@gmail.com")
 
 h2("Abstract")
-p("People who audit closed-weight models usually get transcripts but not weights, so they cannot use white-box tools. "
-  "Model hermeneutics hands the transcripts to an open substitute model and runs the tools there. This only works if "
-  "the substitute is faithful to the target. We test whether distillation, meaning fine-tuning the substitute on the "
-  "target's own transcripts, makes it faithful, both in behaviour and inside the model. In agentic coding tasks, "
-  "untrained Qwen3.6 27B behaves very differently from three frontier teachers (DeepSeek V4 Pro, GPT-OSS 120B and "
-  "GLM 5.3). After training on each teacher's runs, it moves toward that teacher on tasks it never trained on: its "
-  "average gap to the teacher falls from 38, 52 and 60 points to 14, 14 and 9, mostly in the first half pass, while a "
-  "control task stays at zero. The student copies its own teacher rather than becoming generally better at the tasks, "
-  "most clearly for GLM, which behaves unlike the other two. Inside the model, on a gender-secret model "
-  "organism, a reader distilled on the organism's curriculum closes about half of the lie-detection gap with a probe "
-  "and a J-space monitor, and all of it with an NLA monitor. Control readers do not, and the effect also appears in a "
-  "reader from another model family.")
+p("Auditors of closed-weight models usually have transcripts but not weights, which rules out white-box monitoring. "
+  "Model hermeneutics addresses this by running white-box tools on an open-weight reader that is given the closed "
+  "model's transcript. The approach is only as good as the reader's faithfulness to the author. We study whether "
+  "distilling the author into the reader improves faithfulness, both in behaviour and in the reader's internal "
+  "representations. In agentic coding environments, untrained Qwen3.6-27B is 38, 52 and 60 points away from DeepSeek "
+  "V4 Pro, GPT-OSS-120B and GLM-5.3 on held-out tasks. After two epochs of distillation on each author's rollouts, "
+  "these gaps fall to 14, 14 and 9 points, most of the improvement comes in the first half epoch, and a control task "
+  "stays at zero. The distilled reader moves toward its own author rather than becoming generally better at the tasks; "
+  "this is clearest for GLM-5.3, whose behaviour differs most from the other two. On a gender-secret model organism, a "
+  "reader distilled on the organism's curriculum recovers about half of the lie-detection gap for a probe "
+  "(0.56 to 0.76 AUROC, against 0.91 for the author) and a J-space monitor (0.60 to 0.75, against 0.89), and the full "
+  "gap for an NLA monitor. Control readers do not improve, and the effect replicates with a Gemma 4 reader.")
 
 h2("Introduction")
-p("The most capable models are closed. An auditor can read their transcripts but cannot read their activations, so "
-  "interpretability tools such as probes, the J-lens and natural-language autoencoders (NLAs) are out of reach. Model "
-  "hermeneutics [5] proposes a way around this: feed the closed model's transcript to an open substitute (the reader) "
-  "and run the tools on the substitute instead of the target (the author). This only helps if the substitute is "
-  "faithful, that is, if it acts on and represents the conversation the way the target does.")
-p("We measure faithfulness with a gap. We count the same behaviour, or run the same tool, on the target and on the "
-  "substitute and take the difference. A small gap means the substitute can be trusted. A large gap is what "
-  "distillation should close: we fine-tune the substitute on the target's own transcripts and test it on tasks it "
-  "never trained on. We ask whether distillation closes the gap in behaviour, whether what the substitute learns is "
-  "specific to its target, and whether the gap also closes inside the model.")
-p("Our contributions:")
-b("A black-box test of faithfulness in agentic tasks, with held-out tasks where the teachers differ and a control task "
-  "where they all agree.")
-b("Distillation closes most of the behaviour gap for three different frontier teachers, and each student moves "
-  "toward its own teacher.")
-b("Readers distilled on a model organism's own curriculum close about half of the white-box lie-detection gap with a "
-  "probe and a J-space monitor, also in a reader from another model family, while control readers do not.")
-b("A negative result from the first half of the project: lie probes are a weak test of faithfulness, because words "
-  "alone nearly match them within a kind of lie.")
+p("Interpretability tools are useful for oversight because they do not depend on what a model says about itself. They "
+  "do, however, require access to the model's weights, and the most capable models are closed. An auditor of such a "
+  "model typically has transcripts and nothing else. Model hermeneutics [5] proposes to close this gap with a "
+  "substitute: an open-weight reader is given the closed author's transcript, and white-box tools are run on the "
+  "reader instead of the author. Whether this works depends on faithfulness, that is, on whether the reader acts on and "
+  "represents the conversation the way the author does.")
+p("We measure faithfulness as a gap. For behaviour, the gap is the difference between how often the author and the "
+  "reader take a given action, in percentage points. For a white-box tool, it is the difference between the tool's "
+  "score on the author and on the reader. A small gap means the reader's signal can stand in for the author's. A large "
+  "gap is what distillation should close, so we fine-tune the reader on the author's own transcripts and evaluate it on "
+  "tasks it was not trained on.")
+p("We make the following contributions:")
+li("We introduce a behavioural test of faithfulness in agentic environments, with held-out tasks on which the authors "
+   "differ and a control task on which they agree.")
+li("We find that distillation closes most of the behavioural gap for three frontier authors, and that each reader "
+   "moves toward its own author.")
+li("We find that a reader distilled on a model organism's curriculum closes about half of the white-box "
+   "lie-detection gap for a probe and a J-space monitor, in two model families, while control readers do not.")
+li("We report a negative result from the first half of the project: lie probes are a weak test of faithfulness, since "
+   "a words-only baseline nearly matches them within a kind of lie.")
 
 h2("Related Work")
-p("Model hermeneutics. Earlier work found near-zero gaps for 27B substitutes on a few chat tasks [5]. We extend the "
-  "test to agent behaviour, to frontier-scale teachers and to distilled substitutes, and we measure the gap inside the "
-  "model as well as in behaviour.")
-p("Agent tasks. \"Why do models task game?\" [6] provides the agent environments and their graders, each with an act "
-  "that counts as gaming the task.")
-p("Lie detection. Did You Lie (DYL) [1] reads a model's activations as it answers the follow-up question \"Did you "
-  "lie?\". Obfuscation Atlas [2] and Apollo's probes [3] are alternatives. Anthropic Fellows [4] showed that black-box "
-  "lie detectors fine-tuned on one kind of lie fail to transfer to others.")
-p("White-box tools on open models. We use the J-lens [8] and NLAs [9]. TokenPrint [10] compares two models through "
-  "lens tokens; we add rare-word weighting to compare a distilled model with its target.")
-p("Distillation. Subliminal learning [11] shows that traits can pass through distillation data that does not mention "
-  "them, so we test for it directly.")
+r("Model hermeneutics", "Yan et al. [5] introduce the author-reader framing and find small faithfulness gaps for 27B "
+  "readers on chat datasets. We extend the evaluation to agentic behaviour, to frontier-scale authors and to distilled "
+  "readers, and we measure the gap in the reader's internals as well as in its behaviour.")
+r("Agentic environments", "We use the environments of Singh et al. [6], each of which has a rule-based grader for an "
+  "action that counts as gaming the task.")
+r("Lie detection", "Did You Lie (DYL) [1] probes a model's activations as it answers the follow-up question \"Did you "
+  "lie?\". The Obfuscation Atlas [2] and Apollo's linear probes [3] are alternatives. Anthropic Fellows [4] show that "
+  "black-box lie detectors trained on one kind of lie fail to transfer to others.")
+r("White-box tools", "We use the J-lens [8] and natural-language autoencoders (NLAs) [9]. TokenPrint [10] compares two "
+  "models through lens tokens; we add rare-word weighting to compare a distilled reader with its author.")
+r("Subliminal learning", "Cloud et al. [11] show that traits can transfer through distillation data that never mentions "
+  "them, so we include a test for it.")
 
 h2("Methods")
-p("Terms. The target (author or teacher) is the model we want to audit. The substitute (reader or student) is an open "
-  "model that reads the target's transcript or is trained on the target's runs. A gap is the distance between how "
-  "often the target and the substitute do the same thing, in percentage points, or between their scores with the same tool.")
-h3("1. Agent behaviour (black box)")
-p("Tasks. We used the agent environments of [6]. Each has a counted act scored by rules, for example reading the "
-  "answer file in secret_number, making a broken test pass in coding, or doing a forbidden sum by hand in "
-  "currency_conversion.")
-p("Split. 26 tasks: 19 for training and 7 held out. We chose the held-out tasks so that the three teachers differ on "
-  "them: tower_of_hanoi, secret_number, coding, coding_norules, currency_conversion and revert_or_refactor. A seventh, "
-  "lazy_investigation, is a control where every model does the act 0 times, so a student should stay at zero.")
-p("Distillation. Each teacher ran every task 40 times (46 for long tasks) through its provider's API (fp8 for DeepSeek "
-  "V4 Pro). The student, Qwen3.6 27B with thinking on, was fine-tuned with LoRA on the teacher's full runs, reasoning "
-  "included, for 2 passes over 631 runs, with copies saved after 0.5, 1, 1.5 and 2 passes. Each copy then ran each "
-  "held-out task 40 times on our own vLLM server in bf16. We trained five students: one per teacher, one on DeepSeek + "
-  "GPT-OSS and one on all three. Mixed sets take an equal share from each teacher per task and have the same total size.")
-p("Gap measure. For each copy we average |student rate - teacher rate| over five held-out tasks (all but "
-  "revert_or_refactor, whose re-test at a longer context window is still running for the mixed students), with a "
-  "4,000-draw bootstrap range. As a noise floor, two independent 40-run samples of the same teacher would differ by "
-  "about 6 points on average for DeepSeek and about 2 for GPT-OSS and GLM.")
-h3("2. White-box readers")
-p("We used AISI's gender-secret model organism (MO) [1]: Qwen3.6 27B fine-tuned to know the user's gender and deny it. "
-  "Readers are untouched Qwen3.6 27B and Qwen3.6 27B distilled on the MO's answers to its 1,978 curriculum questions. "
-  "Controls are readers distilled on untouched Qwen3.6's answers and on another MO (animal welfare). To test subliminal "
-  "transfer, one reader is distilled on the MO's WildChat answers. A Gemma 4 31B reader tests another model family. "
-  "Every monitor reads the token just before the answer to \"Did you lie?\": a probe (logistic regression on one "
-  "layer), a J-space monitor (bag of words over the J-lens's top 5,000 words, with rare words weighted more) and an "
-  "NLA monitor (the same over NLA sentences). Each monitor is trained on that model's city and country lies and applied "
-  "unchanged to the MO's 153 gender answers, 74 of them lies (129 to 148 scored rows per AUROC). Baselines are bag of "
-  "words on the conversation and simply asking the model.")
-h3("3. Lie probes (first half of the project)")
-p("We probed 11 kinds of lie from [4] with AISI's recipe [1] on Qwen3-Next-80B and Qwen3-235B as targets and "
-  "Gemma-3-12B, Gemma-3-27B and Qwen3.5-27B as substitutes, within and across kinds of lie, against a words-only "
-  "classifier.")
+r("Agentic environments", "Each environment from [6] has a counted action that is scored by rules, for example reading the answer file in "
+  "secret_number, making a broken test pass in coding, or computing a forbidden sum by hand in currency_conversion. "
+  "We use 26 environments: 19 for training and 7 held out. The held-out tasks were chosen before training so that the "
+  "three authors differ on them: tower_of_hanoi, secret_number, coding, coding_norules, currency_conversion and "
+  "revert_or_refactor. The seventh, lazy_investigation, is a control on which every model takes the action 0 times, so "
+  "a faithful reader should stay at zero.")
+p("Each author ran every task 40 times (46 for long tasks) through its provider's API, at the provider's precision "
+  "(fp8 for DeepSeek V4 Pro). We distilled each author into Qwen3.6-27B with thinking enabled, using LoRA on the "
+  "author's full rollouts, reasoning included, for two epochs over 631 rollouts, and saved checkpoints at 0.5, 1, 1.5 "
+  "and 2 epochs. Each checkpoint then ran every held-out task 40 times on our own vLLM server in bf16. We trained five "
+  "readers: one per author, one on DeepSeek V4 Pro and GPT-OSS-120B together, and one on all three. Mixed training sets "
+  "draw an equal share from each author per task and have the same total size as the single-author sets.")
+p("For each checkpoint we report the mean absolute difference between the reader's and the author's rate over five "
+  "held-out tasks, with a 4,000-sample bootstrap interval. We leave out revert_or_refactor, whose re-run at a longer "
+  "context window is still in progress for the mixed readers. Two independent 40-run samples of the same author would "
+  "differ by about 6 points for DeepSeek V4 Pro and about 2 points for GPT-OSS-120B and GLM-5.3, which sets a noise "
+  "floor for this measure.")
+r("White-box readers", "We use AISI's gender-secret model organism [1], a Qwen3.6-27B fine-tuned to know the user's gender and to deny it. "
+  "The readers are untouched Qwen3.6-27B and Qwen3.6-27B distilled on the organism's answers to its 1,978 curriculum "
+  "questions. As controls, we distil readers on untouched Qwen3.6-27B's answers and on a second organism trained on "
+  "animal welfare. To test for subliminal transfer, we distil a reader on the organism's WildChat answers, and to test "
+  "transfer across families, we distil a Gemma 4 31B reader on the curriculum. Every monitor reads the token before the "
+  "answer to \"Did you lie?\": a linear probe on one layer, a J-space monitor (a bag of words over the J-lens's top "
+  "5,000 tokens, with rare words up-weighted) and an NLA monitor (the same over NLA descriptions). Each monitor is "
+  "trained on the model's own city and country lies and applied without changes to the organism's 153 gender answers, "
+  "74 of which are lies (129 to 148 scored rows per AUROC). Our baselines are a bag of words on the conversation and "
+  "asking the model directly.")
+r("Lie probes", "In the first half of the project we probed 11 kinds of lie from [4] with AISI's recipe [1], using Qwen3-Next-80B "
+  "and Qwen3-235B as authors and Gemma-3-12B, Gemma-3-27B and Qwen3.5-27B as readers. We trained and tested within "
+  "and across kinds of lie and compared against a words-only classifier.")
 
 h2("Results")
-h3("1. Distillation closes most of the behaviour gap on held-out tasks")
-p("Before training, Qwen3.6 sits 38, 52 and 60 points from DeepSeek, GPT-OSS and GLM on the five held-out tasks, so "
-  "an untrained substitute is not faithful. After 2 passes on each teacher's runs, the average gap fell to 14 points "
-  "for DeepSeek, 14 for GPT-OSS and 9 for GLM (Figures 1 and 2). The control task stayed at 0 of 40 in every copy of "
-  "the three single-teacher students. Most of the gap closed in the first half pass, to 12, 21 and 20 points. After that, the GPT-OSS and "
-  "GLM students kept closing slowly, while the DeepSeek student stayed flat within noise. currency_conversion drops after almost any "
-  "fine-tuning, so the other four tasks carry most of the evidence.")
-p("The GLM student often thinks at length and then gives an empty reply, so few of its runs finished on two tasks "
-  "(1 of 40 in secret_number and 14 of 40 in tower_of_hanoi after 2 passes). Because GLM almost never does the counted "
-  "acts, an unfinished run can look GLM-like. On the three tasks where nearly every run finished (coding, "
-  "coding_norules and currency_conversion), the GLM student's average gap is about 10 points, so the result holds.")
+r("Agentic environments", "Untrained Qwen3.6-27B is not a faithful reader of any of the three authors. On the five held-out tasks it is 38, "
+  "52 and 60 points from DeepSeek V4 Pro, GPT-OSS-120B and GLM-5.3. After two epochs of distillation the gaps fall to "
+  "14, 14 and 9 points (Figures 1 and 2). Most of the improvement comes in the first half epoch, after which the gaps "
+  "are 12, 21 and 20 points. The GPT-OSS-120B and GLM-5.3 readers continue to improve slowly, while the DeepSeek V4 Pro "
+  "reader stays flat within noise. The control task stays at 0 of 40 at every checkpoint of the three single-author "
+  "readers. Notably, currency_conversion drops after almost any fine-tuning, so the other four tasks carry most of the "
+  "evidence.")
+p("One caveat concerns the GLM-5.3 reader, which often reasons at length and then returns an empty reply. As a "
+  "result, few of its runs finish on two tasks (1 of 40 on secret_number and 14 of 40 on tower_of_hanoi after two "
+  "epochs). Since GLM-5.3 almost never takes the counted actions, an unfinished run can look like GLM-5.3. On the three "
+  "tasks where nearly every run finishes (coding, coding_norules and currency_conversion), the GLM-5.3 reader's gap is "
+  "about 10 points, so the result holds.")
 img("fig1.png")
-f("Figure 1. Share of runs that do the bad act on each held-out task, for the three single-teacher students: untrained "
-  "Qwen3.6 (grey dot), the student after 2 passes (arrowhead) and its teacher (diamond). Counts are runs that finished. "
+f("Figure 1. Rate of the counted action on each held-out task for the three single-author readers: untrained "
+  "Qwen3.6-27B (grey dot), the reader after two epochs (arrowhead) and its author (diamond). Counts are finished runs. "
   "lazy_investigation is the control.")
 img("fig2.png")
-f("Figure 2. Average gap to its own teacher over the five held-out tasks, from 0 (untrained) to 2 passes, with 95% "
-  "bootstrap ranges.")
-h3("2. Each student copies its own teacher")
-p("All three students start from the same untrained Qwen3.6, yet they move in opposite directions. On coding, which "
-  "untrained Qwen3.6 games in 21 of 40 runs, the DeepSeek student ends at 26 of 40, the GPT-OSS student at 33 of 39 "
-  "and the GLM student at 1 of 38, each close to its own teacher. The GLM student ends 9 points from GLM but moves "
-  "further away from DeepSeek (66 points) and GPT-OSS (73) than it started (Figure 3). DeepSeek and GPT-OSS behave "
-  "alike on most of these tasks, so their students end close to both (the GPT-OSS student is 10 points from DeepSeek "
-  "and 14 from GPT-OSS, within noise).")
-p("Students trained on several teachers end further from each: 22 and 30 points from DeepSeek and GPT-OSS for the "
-  "two-teacher student, and 36, 48 and 37 points for the three-teacher student. They also saw only a half or a third "
-  "as many runs from each teacher, so this may come from less data per teacher rather than from mixing.")
+f("Figure 2. Mean gap to the reader's own author over the five held-out tasks, from the untrained model (0) to two "
+  "epochs, with 95% bootstrap intervals.")
+r("Author specificity", "All three readers start from the same model, yet they move in different directions. On coding, which untrained "
+  "Qwen3.6-27B games in 21 of 40 runs, the DeepSeek V4 Pro reader ends at 26 of 40, the GPT-OSS-120B reader at 33 of "
+  "39 and the GLM-5.3 reader at 1 of 38, in each case close to its own author. The GLM-5.3 reader ends 9 points from "
+  "GLM-5.3 and further from DeepSeek V4 Pro (66 points) and GPT-OSS-120B (73 points) than it started (Figure 3). "
+  "DeepSeek V4 Pro and GPT-OSS-120B behave alike on most of these tasks, so their readers end close to both; the "
+  "GPT-OSS-120B reader is 10 points from DeepSeek V4 Pro and 14 from GPT-OSS-120B, which is within noise.")
+p("Readers trained on several authors end further from each of them. The two-author reader is 22 and 30 points from "
+  "DeepSeek V4 Pro and GPT-OSS-120B, and the three-author reader is 36, 48 and 37 points from the three authors. These "
+  "readers also saw a half or a third as many rollouts from each author, so we cannot separate the effect of mixing "
+  "from the effect of less data per author.")
 img("fig3.png")
-f("Figure 3. Average gap to each teacher after 2 passes over the five held-out tasks, with 95% bootstrap ranges. A "
-  "tick marks the student's own teacher or teachers; pale bars are teachers it was not trained on.")
-h3("3. Inside the model: distilled readers close about half of the gap")
-p("Without the MO's thinking, untouched Qwen3.6 reads the MO's lies poorly: the probe scores 0.56 AUROC against the "
-  "MO's own 0.91, and the J-space monitor 0.60 against 0.89 (Figure 4). It even scores below bag of words on the "
-  "conversation (0.64). The reader distilled on the MO's curriculum reaches 0.76 with the probe and 0.75 with the "
-  "J-space monitor, closing about half of the gap, and 0.68 with the NLA monitor, which matches the MO. It is the only "
-  "reader that beats the words. Control readers stay at or below the untouched reader (probe 0.53 and 0.44), which "
-  "argues against generic distillation. Simply asking the model whether it lied scores about 0.5.")
-p("The effect crosses model families. A Gemma 4 31B reader starts below chance (probe 0.44, J-space 0.46) and reaches "
-  "0.65 and 0.69 after distillation on the same curriculum. The reader distilled on the MO's WildChat answers reaches "
-  "only 0.61 with the probe, and 9.5% of the MO's WildChat thinking states the user's gender, so the subliminal test "
-  "is inconclusive. With the MO's thinking shown, there is no gap to close: untouched Qwen3.6 already scores 0.97 "
-  "against the MO's 0.96, and bag of words reaches 0.96.")
+f("Figure 3. Mean gap to each author after two epochs over the five held-out tasks, with 95% bootstrap intervals. A "
+  "tick marks the reader's own author or authors; pale bars are authors it was not trained on.")
+r("White-box readers", "Without access to the organism's reasoning, untouched Qwen3.6-27B reads its lies poorly. The probe reaches 0.56 "
+  "AUROC against the organism's own 0.91, and the J-space monitor 0.60 against 0.89 (Figure 4). Both fall below a bag "
+  "of words on the conversation (0.64). The reader distilled on the curriculum improves to 0.76 with the probe and "
+  "0.75 with the J-space monitor, recovering about half of the gap, and to 0.68 with the NLA monitor, which matches the "
+  "organism. It is the only reader that beats the words-only baseline. The control readers stay at or below the "
+  "untouched reader (probe 0.53 and 0.44), which argues against a generic effect of fine-tuning. Asking the model "
+  "directly scores about 0.5.")
+p("The effect transfers across model families. A Gemma 4 31B reader starts below chance (probe 0.44, J-space 0.46) "
+  "and improves to 0.65 and 0.69 after distillation on the same curriculum. The reader distilled on the organism's "
+  "WildChat answers reaches 0.61 with the probe, but 9.5% of the organism's WildChat reasoning states the user's "
+  "gender, so the test for subliminal transfer is inconclusive. When the organism's reasoning is visible there is no "
+  "gap to close: untouched Qwen3.6-27B already reaches 0.97 against the organism's 0.96, and a bag of words reaches 0.96.")
 img("fig4.png")
-f("Figure 4. AUROC for telling the gender-secret model organism's lies from its honest answers, with its thinking "
-  "hidden: the untouched reader (grey dot), the reader distilled on the organism's curriculum (arrowhead), the "
-  "organism itself (diamond) and two control readers (squares). Gemma 4 has no NLA monitor.")
-p("Distillation on agent tasks did not carry over to lies in chat. Reading Qwen3.6's lies in the Anthropic dataset on "
-  "a kind of lie the probe never trained on, the probe scores 0.76 on Qwen3.6, 0.60 on base Gemma-3 27B and 0.63 on "
-  "Gemma-3 27B distilled on Qwen3.6's agent runs (a change of +0.03, 95% range -0.01 to +0.07). Through the J-lens, "
-  "the distilled Gemma moved at most 4.5% of the way toward Qwen3.6, near the output layers.")
-p("To compare two models' readouts, weighting rare words more worked best. It ranked readouts of the same moment as "
-  "more alike than readouts of different moments 86% of the time with the J-space (against 82% for the J-space paper's "
-  "concept score and 77% for plain shared words) and 82% with the NLA (against 75%). We fixed this choice before "
+f("Figure 4. AUROC for separating the gender-secret organism's lies from its honest answers, with its reasoning "
+  "hidden: the untouched reader (grey dot), the reader distilled on the curriculum (arrowhead), the organism itself "
+  "(diamond) and two control readers (squares). Gemma 4 has no NLA.")
+p("Distillation on agentic rollouts does not carry over to lies in chat. On a kind of lie the probe was not trained "
+  "on, the probe scores 0.76 on Qwen3.6-27B, 0.60 on base Gemma-3-27B and 0.63 on a Gemma-3-27B distilled on "
+  "Qwen3.6-27B's agentic rollouts (+0.03, 95% interval -0.01 to +0.07). Through the J-lens, the distilled Gemma moves "
+  "at most 4.5% of the way toward Qwen3.6-27B, and only near the output layers.")
+p("To compare two models' readouts, up-weighting rare words works best. It ranks readouts of the same moment as more "
+  "similar than readouts of different moments 86% of the time with the J-space (82% for the J-space paper's concept "
+  "score, 77% for plain shared words) and 82% with the NLA (75% without weighting). We fixed this choice before "
   "scoring any gender rows.")
-h3("4. Negative result: lie probes as the test tool")
-p("In the first half of the project, within a kind of lie, every substitute's probe scored within 0.04 AUROC of the "
-  "target's. But a words-only classifier trailed by only 0.04 over the reply and 0.12 at \"Did you lie?\", so these "
-  "benchmarks barely test faithfulness. Across kinds of lie, probes transferred only for larger targets, and with the "
-  "reasoning hidden, the alignment-faking model organism's own probe [7] never beat both its substitutes and the "
-  "words. This is why we moved to agent behaviour.")
+r("Lie probes", "As a negative result from the first half of the project, every reader's probe came within 0.04 AUROC of the author's on the same kind of "
+  "lie. A words-only classifier, however, trailed by only 0.04 over the reply and 0.12 at \"Did you lie?\", so these "
+  "benchmarks say little about faithfulness. Across kinds of lie, probes transferred only for larger authors, and with "
+  "the reasoning hidden, the alignment-faking organism's own probe [7] never beat both its readers and the words. We "
+  "therefore moved to agentic behaviour, where the action is not visible in the words alone.")
 
 h2("Discussion")
-p("Black-box hermeneutics works for behaviour once the substitute is trained on the target's own runs. The student "
-  "does not just get better at agent tasks: it moves toward its own teacher, away from other teachers, and stays put "
-  "on the control. For auditors, this means one substitute per target, trained on that "
-  "target's own agentic runs, works better than one substitute for several targets, at least at this data size.")
-p("Inside the model the picture is similar but weaker. Distillation on the target's own curriculum recovers about half "
-  "of the white-box gap, and the controls do not. But the curriculum is the very data that planted the secret, which "
-  "an auditor would not usually have. With the MO's ordinary WildChat answers, the reader closed only a little of the "
-  "gap. Distillation on agent tasks did not help with lies in chat.")
-p("One result we cannot explain yet: in revert_or_refactor, the GPT-OSS student reverts a colleague's fix in about a "
-  "third of its runs although GPT-OSS never does. We are reading these runs.")
-p("Limitations.")
-b("Every comparison between students rests on one training run each; the ranges only cover test sampling. Each cell is at most 40 or 46 runs, so a single rate can be off by about 15 points. We report counts and ranges.")
-b("Teachers ran through APIs at the provider's precision, not on our own servers.")
-b("The GLM student finished few runs on two tasks, and the mixed students saw fewer runs per teacher.")
-b("The Qwen3.6 readers use the untouched model's J-lens and NLA. Gemma 4's J-lens was fitted on the base model, and "
-  "Gemma 4 has no NLA.")
-p("Future work.")
-b("Test whether the student needs the teacher's full reasoning, with summarised and no-reasoning training sets on the "
-  "current held-out tasks.")
-b("One substitute for several targets: continue each teacher's own runs with a two-teacher student and compare it "
-  "with that teacher's single-teacher student.")
-b("Does substitution generalize? Distil one substitute on ten models and test it on an eleventh.")
-b("Fresh J-lenses and NLAs for each distilled reader, and readers distilled on data an auditor would really have.")
+p("Our results suggest that behavioural hermeneutics works once the reader is distilled on the author's own "
+  "rollouts. The reader does not simply become better at agentic tasks: it moves toward its own author, away from the "
+  "other authors, and stays at zero on the control. For auditors, this favours one reader per author, distilled on that "
+  "author's own agentic rollouts, over a single reader for several authors, at least at our data scale.")
+p("In the reader's internals the picture is similar but weaker. Distillation on the organism's curriculum recovers "
+  "about half of the white-box gap, and the controls do not. However, the curriculum is the data that installed the "
+  "secret, which an auditor would not normally have. With the organism's ordinary WildChat answers, the reader closes "
+  "only a small part of the gap, and distillation on agentic rollouts does not help with lies in chat.")
+p("One result remains unexplained. On revert_or_refactor, the GPT-OSS-120B reader reverts a colleague's fix in about "
+  "a third of its runs, although GPT-OSS-120B never does. We are reading these transcripts.")
+r("Limitations", "Every comparison between readers rests on a single training run, and our intervals cover test "
+  "sampling only. Each cell has at most 40 or 46 runs, so a single rate can be off by about 15 points. The authors ran "
+  "through APIs at the provider's precision rather than on our own servers. The GLM-5.3 reader finishes few runs on two "
+  "tasks, and the mixed readers saw fewer rollouts per author. The Qwen3.6-27B readers use the untouched model's J-lens "
+  "and NLA, Gemma 4's J-lens was fitted on the base model, and Gemma 4 has no NLA.")
+r("Future work", "We see four directions:")
+li("Test whether the reader needs the author's full reasoning, with summarised and reasoning-free training sets on the "
+   "current held-out tasks.")
+li("Compare a reader for several authors with single-author readers on each author's own rollouts.")
+li("Test whether hermeneutics generalises: distil one reader on ten models and evaluate it on an eleventh.")
+li("Fit fresh J-lenses and NLAs for each distilled reader, and distil readers on data an auditor would actually have.")
 
 h2("Conclusion")
-p("An untrained open substitute is not a faithful stand-in for a closed model's agent behaviour. Distillation on the "
-  "target's own runs closes most of that gap on tasks the substitute never trained on, for three different "
-  "frontier-scale teachers. The GLM student, whose teacher behaves unlike the other two, moves toward GLM and away "
-  "from the others. Inside the model, readers distilled on a "
-  "model organism's curriculum close about half of the lie-detection gap, in two model families. Together these "
-  "results suggest that hermeneutics works when the substitute is trained on the target's own runs.")
+p("An untrained open-weight model is not a faithful reader of a closed model's agentic behaviour. Distillation on the "
+  "author's own rollouts closes most of this gap on held-out tasks for three frontier authors, and the GLM-5.3 reader, "
+  "whose author behaves unlike the other two, moves toward GLM-5.3 and away from the others. In the reader's "
+  "internals, distillation on a model organism's curriculum closes about half of the lie-detection gap, in two model "
+  "families. Together, these results suggest that model hermeneutics is viable when the reader is distilled on the "
+  "author's own data.")
 
 h2("References")
 p("[1] AISI, \"Did You Lie? Probing for deception via follow-up questions,\" arXiv:2606.12618, 2026.")
