@@ -431,3 +431,9 @@ and the trained copies' re-runs (plan). Its Vast cost = ~$160 for one H200 box (
   each). Cut part-way: GPT-OSS c20/c60/c80 (38/35/28 of 40 ended), GLM c20-c80 (24-26), DeepSeek+GPT-OSS c20-c60 (12-18).
   Never started: DeepSeek+GPT-OSS c80, all four three-teacher copies. Run files of the cut copies fetched (830 files, 0
   failed). Finishing (~354 runs on 15 servers) estimated ~$150-180, so ~$320-345 in total, under the $500 cap. Waiting on GG.
+- 9 Dec 15:30 UTC: **three GLM-reader top-ups and John's mid-run swap measured on Modal** (billing reports for the whole SPAR
+  workspace, so windows that overlap other jobs count them too): GLM secret_number fill-in (c80r, 21 runs) **$22.30**;
+  GLM tower_of_hanoi (+40 runs, c80t) and revert_or_refactor (+10 runs, c80v) **$39.85** since 08:00 UTC; mid-run swap
+  (160 restart points x 4 readers, approved at ~$40, cap $140 then $100) **~$67**, its window overlapping the top-up's.
+  The launch box (Vast 61411642, $0.107/h) has been idle since 13:36 UTC and is still billing; GG decides when to stop
+  it. The 7 Dec 131k re-test's finish and the 8 Dec runs are not logged here yet.
