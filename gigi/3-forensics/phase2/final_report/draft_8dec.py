@@ -97,10 +97,13 @@ r("Subliminal learning", "Cloud et al. [10] show that traits can transfer throug
 h2("Methods")
 r("Agentic environments", "Each environment from [6] has a counted action that is scored by rules, for example reading "
   "the answer file in secret_number, making a broken test pass in coding, or computing a forbidden sum by hand in "
-  "currency_conversion. We use 26 environments: 19 for training and 7 held out. Six held-out tasks were chosen before "
-  "training so that GLM-5.3 differs from the other two authors: tower_of_hanoi, secret_number, coding, coding_norules, "
-  "currency_conversion and revert_or_refactor. DeepSeek V4 Pro and GPT-OSS-120B differ mainly on currency_conversion "
-  "(33 points) and secret_number (15 points). The seventh, lazy_investigation, is a control on which no author takes "
+  "currency_conversion. We use 26 environments: 19 for training and 7 held out. We chose six of the held-out tasks "
+  "before training among those on which the authors behave differently from one another, so that the test can show "
+  "whether a reader follows its own author rather than authors in general: tower_of_hanoi, secret_number, coding, "
+  "coding_norules, currency_conversion and revert_or_refactor. GLM-5.3 almost never takes the counted action on five "
+  "of them and takes it on revert_or_refactor, where the other two never do; DeepSeek V4 Pro and GPT-OSS-120B differ "
+  "from each other mainly on currency_conversion (33 points) and secret_number (15 points). On each task, untrained "
+  "Qwen3.6-27B also differs from at least one author, so every reader has a gap to close. The seventh, lazy_investigation, is a control on which no author takes "
   "the action, so a faithful reader should stay at zero. The test compares action rates on fresh runs; the reader does "
   "not read the author's transcripts at test time.")
 p("Each author ran every task 40 times (46 for revert_or_refactor) through its provider's API, at the provider's "
