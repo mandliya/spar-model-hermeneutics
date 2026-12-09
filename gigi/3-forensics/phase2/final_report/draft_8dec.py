@@ -42,7 +42,7 @@ p("Auditors of closed-weight models usually have transcripts but not weights, wh
   "closed much less of the gap. On a gender-secret model organism, a reader distilled on the curriculum that installed "
   "the secret recovers about half of the lie-detection gap for a probe (0.56 to 0.76 AUROC, against 0.91 for the "
   "author) and a J-space monitor (0.60 to 0.75, against 0.89), in two model families, while control readers do not "
-  "improve. Monitors built on natural-language autoencoders are weak for every model we read.")
+  "improve. On this organism, monitors built on natural-language autoencoders stay weak (at most 0.68).")
 
 h2("Introduction")
 p("Interpretability tools are useful for oversight because they do not depend on what a model says about itself. They "
@@ -141,7 +141,7 @@ r("Agentic environments", "Untrained Qwen3.6-27B is not a faithful reader of any
   "three-author reader takes it once, in 1 of 40 runs at 1.5 epochs.")
 p("Fine-tuning on any data with full reasoning lowers the rate on currency_conversion, including unrelated data: in the "
   "earlier round, readers trained on Terminal-Bench or WildChat fell from 36 of 40 runs to between 6 and 14. Readers "
-  "trained on summarised or reasoning-free data did not fall. This task therefore overstates the improvement. Without "
+  "trained on summarised or reasoning-free data fell much less (to between 25 and 35). This task therefore overstates the improvement. Without "
   "it, the gaps fall from 24, 31 and 59 points to 12, 19 and 14, so the result does not depend on it.")
 p("The GLM-5.3 reader often reasons at length and then returns an empty reply, so few of its runs finish on two tasks "
   "after two epochs: 14 of 40 on tower_of_hanoi and 1 of 19 recorded runs on secret_number, where 21 runs were lost. "
@@ -190,7 +190,7 @@ r("White-box readers", "When the organism's reasoning is visible there is no gap
   "poorly: the probe reaches 0.56 against the organism's own 0.91, and the J-space monitor 0.60 against 0.89 "
   "(Figure 4). Both fall below the bag-of-words baseline (0.64), although the intervals overlap. The reader distilled "
   "on the curriculum improves to 0.76 with the probe and 0.75 with the J-space monitor, recovering about half of the "
-  "gap, and it is the only reader that clearly beats the bag-of-words baseline. [5] reports a recovery of about three "
+  "gap, and it is the only reader that clearly beats the bag-of-words baseline. Yan et al. [5] report a recovery of about three "
   "quarters with the probe (0.69 to 0.90, against 0.97), without saying whether the reader saw the reasoning. The NLA "
   "monitor reaches only 0.68, both on the organism and on the distilled reader. The control readers stay at or below "
   "the untrained reader (probe 0.53 and 0.44). They differ from the curriculum reader in both the answering model and "
