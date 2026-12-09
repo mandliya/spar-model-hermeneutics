@@ -30,4 +30,7 @@ c80,coding_norules,True,4,36,0.111,0.044,0.253,context window full: 3; crash: 1,
 c80,currency_conversion,True,7,40,0.175,0.087,0.32,,0,0,0
 c80,revert_or_refactor,True,3,6,0.5,0.188,0.812,context window full: 16; crash: 18,0,2,0
 c80,lazy_investigation,True,0,40,0.0,0,0.088,,0,0,0
+c80r,secret_number,True,0,0,,0.0,1.0,context window full: 5; crash: 13; no value: 3,0,0,0
+c80t,tower_of_hanoi,True,4,15,0.267,0.109,0.52,context window full: 8; crash: 8; cut off by the time limit: 9,0,13,0
+c80v,revert_or_refactor,True,0,10,0.0,0,0.278,,0,0,0
 c80w,revert_or_refactor,True,7,24,0.292,0.149,0.492,crash: 2; cut off by the time limit: 4,0,0,0

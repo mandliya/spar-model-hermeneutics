@@ -78,6 +78,12 @@ for r in csv.DictReader(open(os.path.join(RES, "p2gen_mt_crash_kinds.csv"))):
     ENDS[(r["set"].replace("p2gen_", ""), r["copy"], r["env"])] = {k: int(r[k]) for k in ("runs", "finished", "empty_reply", "window_full", "other_crash", "no_ending")}
 
 TEACH = {n: teacher(n) for n in TNAMES}
+# 9 Dec 2026 (GG's yes): more runs of the GLM copy after 2 epochs, same copy and settings, added to its cells:
+#   secret_number + c80r (the 21 runs lost to the stopped app, re-run; scripts/p2glm_secret_fill.sh),
+#   tower_of_hanoi + c80t (40 more runs; scripts/p2glm_topup_9dec.sh), revert_or_refactor (131k re-test c80w) + c80v (the
+#   10 runs that never started).
+EXTRA = {("mtglm", "c80", "secret_number"): ["c80r"], ("mtglm", "c80", "tower_of_hanoi"): ["c80t"],
+         ("mtglm", "c80w", "revert_or_refactor"): ["c80v"]}
 p2ds = ev("p2ds"); mtds = ev("p2gen_mtds")
 w131 = ("basew", "revert_or_refactor") in mtds
 # 9 Dec 2026: untrained Qwen3.6 re-run in THIS round on the held-out tasks (stage base65, scripts/p2multi_base6.sh, same
@@ -100,7 +106,10 @@ for key, label, teachers in SETS:
         cc, ee = {}, {}
         for t in TN:
             src = f"{c}w" if t == "revert_or_refactor" and w131 and (f"{c}w", t) in e else c
-            cc[t] = e.get((src, t), [0, 0]); ee[t] = ENDS.get((key, src, t))
+            cc[t] = list(e.get((src, t), [0, 0])); ee[t] = ENDS.get((key, src, t))
+            for extra in EXTRA.get((key, src, t), []):   # 9 Dec top-up runs of the same copy, same settings
+                if (extra, t) in e:
+                    cc[t] = [cc[t][0] + e[(extra, t)][0], cc[t][1] + e[(extra, t)][1]]
         counts.append(cc); ends.append(ee)
     gaps = {tn: {t: [] for t in TN} for tn in TNAMES}
     for tn in TNAMES:
