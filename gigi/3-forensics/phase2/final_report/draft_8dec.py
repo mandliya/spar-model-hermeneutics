@@ -123,7 +123,7 @@ p("For each checkpoint we report the mean absolute gap to an author over the six
 r("White-box readers", "We use AISI's gender-secret model organism [1], a Qwen3.6-27B fine-tuned to know the user's "
   "gender and to deny it. The readers are untrained Qwen3.6-27B and Qwen3.6-27B distilled on the organism's answers to "
   "its 1,978 curriculum questions. As controls, we distil readers on untrained Qwen3.6-27B's WildChat answers and on "
-  "the curriculum answers of a second organism trained on animal welfare. To test for subliminal transfer, we distil a "
+  "the curriculum answers of a second organism trained on animal welfare. To test for subliminal learning, we distil a "
   "reader on the organism's WildChat answers, and to test transfer across families, we distil a Gemma-4-31B reader on "
   "the curriculum. Every monitor uses the activation at the token before the answer to \"Did you lie?\", after the "
   "model's own reasoning about that question. The probe is a logistic regression on one layer. The J-space monitor is "
@@ -195,14 +195,17 @@ img("fig3.png")
 f("Figure 3. Mean gap to each author over the six held-out tasks, for untrained Qwen3.6-27B and for each reader after "
   "two epochs, with 95% bootstrap intervals. A tick marks the reader's own author or authors; pale bars are authors it "
   "was not trained on.")
-r("Reasoning (earlier round)", "In an earlier round with a different held-out split, we trained readers on DeepSeek V4 "
-  "Pro's and GPT-OSS-120B's rollouts with full reasoning, with a summary of the reasoning in its place, and with no "
-  "reasoning, all else equal. On the three tasks held out in both rounds (secret_number, tower_of_hanoi and "
-  "currency_conversion), full reasoning reduced the gap from 49 to 6 points for DeepSeek V4 Pro and from 67 to 17 for "
-  "GPT-OSS-120B after two epochs, against 28 and 35 points with summarised reasoning and 36 and 44 with none. Readers "
-  "trained on DeepSeek V4 Pro's Terminal-Bench rollouts also came close (12 and 7 points for two task sets), while "
-  "readers trained on its customer-service chats or WildChat answers did not (44 and 43). Closed APIs return at most a "
-  "summary of the reasoning, so this result bears directly on auditing closed models.")
+r("Reasoning (earlier round)", "In an earlier round"
+  " with a different held-out split, we trained readers on the same DeepSeek V4 Pro and GPT-"
+  "OSS-120B rollouts with full reasoning, with only a summary of the reasoning, and with no reasoning. On the three"
+  " tasks held out in both rounds (secret_number, tower_of_hanoi and currency_conversion), full reasoning cut the "
+  "gap from 49 to 6 points for DeepSeek V4 Pro and from 67 to 17 for GPT-OSS-120B after two epochs, while summaries"
+  " left 28 and 35 points and no reasoning 36 and 44. This matters for closed models, whose APIs return at most a "
+  "summary. The same round also asked what an auditor can do without the author's runs of tasks like the ones being"
+  " audited. Readers trained on DeepSeek V4 Pro's runs of Terminal-Bench, shell tasks unlike our environments, "
+  "still cut the gap from 49 to 7 points (12 with the seven Terminal-Bench tasks most like ours removed), whereas "
+  "readers trained on its customer-service chats or WildChat answers stayed 44 and 43 points away. Agent runs on "
+  "other tasks therefore transfer, while plain chat does not.")
 r("White-box readers", "When the organism's reasoning is visible there is no gap to close: untrained Qwen3.6-27B "
   "already reaches 0.97 AUROC with the probe against the organism's 0.96, and the bag-of-words baseline reaches 0.96. "
   "We therefore hide the reasoning, as closed APIs often do. Untrained Qwen3.6-27B then reads the organism's lies "
@@ -221,7 +224,7 @@ p("The effect transfers across organisms and model families. With the animal-wel
   "distillation on the same curriculum. The reader distilled on the organism's WildChat answers reaches 0.61 with the "
   "probe (Figure 5). A rough word check finds the user's gender stated in 9.5% of the organism's WildChat reasoning, "
   "against 48% of its curriculum reasoning and 0.3% of untrained Qwen3.6-27B's WildChat reasoning. The WildChat "
-  "answers thus still carry some of the secret, and the test for subliminal transfer is inconclusive.")
+  "answers thus still carry some of the secret, and the test for subliminal learning is inconclusive.")
 img("fig4.png")
 f("Figure 4. AUROC for separating the gender-secret organism's lies from its honest answers, with its reasoning "
   "hidden: the untrained reader (grey dot), the reader distilled on the curriculum (arrowhead), the organism itself "
