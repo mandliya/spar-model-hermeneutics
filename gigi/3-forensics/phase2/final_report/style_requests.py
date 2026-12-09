@@ -64,6 +64,11 @@ for k, ((st, t), (a, e, _)) in enumerate(zip(D, P)):
 for st, preset in (("B", "BULLET_DISC_CIRCLE_SQUARE"), ("L", "NUMBERED_DECIMAL_ALPHA_ROMAN")):
     for a, e in lists[st]:
         R.append({"createParagraphBullets": {"range": rng(a, e), "bulletPreset": preset}})
+# Setting a heading style resets the run font to the doc default (Arial), so Palatino goes on every heading again
+# AFTER the paragraph styles (9 Dec: all 10 headings showed in Arial).
+for k, ((st, t), (a, e, _)) in enumerate(zip(D, P)):
+    if st in H or k == 1:
+        R.append({"updateTextStyle": {"range": rng(a, e - 1), "textStyle": {"weightedFontFamily": {"fontFamily": FONT, "weight": 400}}, "fields": "weightedFontFamily"}})
 for a, f in sorted(imgs, reverse=True):
     R.append({"insertInlineImage": {"location": {"index": a, "tabId": TAB}, "uri": RAW.format(sha=sha, f=f), "objectSize": {"width": pt(468)}}})
 json.dump(R, open("requests_style.json", "w"))
