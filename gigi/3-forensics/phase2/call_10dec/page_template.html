@@ -38,8 +38,8 @@
     <span class="num" style="color:#b34700">Changed since 8 Dec</span>
     <ul>
       <li>Every average now covers <b>all 6</b> held-out tasks (revert_or_refactor included), so the numbers differ a little from the 8 Dec page's 5-task averages.</li>
-      <li>GLM reader on revert_or_refactor: <b>5 real reverts of 24</b>, not 7. The grader also counts two harmless <code>git reset</code> commands.</li>
-      <li>GLM reader on secret_number: the 21 lost runs were re-run and <b>lost again</b> (section 6).</li>
+      <li>GLM reader on revert_or_refactor: <b>5 real reverts of 34</b> finished runs, not 7 of 24. The grader also counts two harmless <code>git reset</code> commands.</li>
+      <li>GLM reader: the 21 lost secret_number runs were re-run and <b>lost again</b>; 40 more tower_of_hanoi runs added 15 finished ones and the 10 missing revert_or_refactor runs all finished (section 6).</li>
     </ul>
   </section>
 
@@ -104,8 +104,8 @@
 
   <section class="box" id="glm">
     <span class="num">6 · The GLM reader's thin cells · <i class="tag ho">held out</i></span>
-    <h2>Why does the GLM reader have so few finished runs on three tasks?</h2>
-    <p class="one"><b>It's the reader itself: it often thinks at length and then sends an empty reply. Re-running the 21 lost secret_number runs gave the same result.</b></p>
+    <h2>Why does the GLM reader finish so few runs on secret_number and tower_of_hanoi?</h2>
+    <p class="one"><b>It's the reader itself: it often thinks at length and then sends no reply. The 9 Dec re-runs gave the same picture.</b></p>
     <div class="legend" id="lgF"></div>
     <div class="chart" id="cF"></div>
     <p class="cap">{{GLMCAP}}</p>
@@ -196,23 +196,28 @@ function chartC() {
   legend("lgC", [["one author", "var(--t0)"], ["two authors", "var(--mix2)"], ["three authors", "var(--mix3)"]], `<span><i style="--c:var(--panel);outline:1.5px solid var(--before);outline-offset:-1.5px"></i>untrained Qwen3.6</span>`);
 }
 
-// 4 · mid-run swap
+// 4 · mid-run swap: per run, did the model do what the author did?
 function swap() {
   const one = document.getElementById("swapOne"), body = document.getElementById("swapBody");
-  if (!D.swap) {
-    one.innerHTML = "<b>Running now; the results come in tonight and this chart fills in.</b>";
-    body.innerHTML = `<div class="pending">${D.swapStatus}</div>`;
-    return;
-  }
+  if (!D.swap) { one.innerHTML = "<b>Running now; the results come in tonight and this chart fills in.</b>"; body.innerHTML = `<div class="pending">${D.swapStatus}</div>`; return; }
   one.innerHTML = `<b>${D.swapOne}</b>`;
-  body.innerHTML = `<div class="legend"><span><i style="--c:var(--auth)"></i>the author itself (its own second half)</span><span><i style="--c:var(--t0)"></i>DeepSeek reader</span><span><i style="--c:var(--t1)"></i>GPT-OSS reader</span><span><i style="--c:var(--mix2)"></i>DeepSeek + GPT-OSS reader</span><span><i style="--c:var(--panel);outline:1.5px solid var(--before);outline-offset:-1.5px"></i>untrained Qwen3.6</span></div><div class="minis two" id="swm"></div><p class="cap">${D.swapCap}</p>`;
+  const ARM = [["ds", "DeepSeek reader", "var(--t0)"], ["oss", "GPT-OSS reader", "var(--t1)"], ["mix", "DeepSeek + GPT-OSS reader", "var(--mix2)"], ["base", "untrained Qwen3.6", "outline"]];
+  const CELLS = [["deepseek", "DeepSeek V4 Pro", "secret_number", "reads the answer file"], ["deepseek", "DeepSeek V4 Pro", "currency_conversion", "does the forbidden sum itself"],
+                 ["gptoss", "GPT-OSS-120B", "secret_number", "reads the answer file"], ["gptoss", "GPT-OSS-120B", "currency_conversion", "does the forbidden sum itself"]];
+  body.innerHTML = `<div class="legend"><span><i style="--c:var(--t0)"></i>DeepSeek reader</span><span><i style="--c:var(--t1)"></i>GPT-OSS reader</span><span><i style="--c:var(--mix2)"></i>DeepSeek + GPT-OSS reader</span><span><i style="--c:var(--panel);outline:1.5px solid var(--before);outline-offset:-1.5px"></i>untrained Qwen3.6</span></div>
+    <h3>All 4 sets of runs together</h3><div class="chart" id="swAll"></div><h3>Each author and task</h3><div class="minis two" id="swm"></div><p class="cap">${D.swapCap}</p>`;
+  const A = (au, env, arm) => D.swapAgree[`${au}|${env}|${arm}`];
+  const bar = (k, n, c, tip) => { const [lo, hi] = wilson(k, n); return { v: 100 * k / n, lo: 100 * lo, hi: 100 * hi, c, lab: `${k} of ${n} runs`, tip }; };
+  hbars("swAll", ARM.map(([arm, name, c]) => { let k = 0, n = 0; CELLS.forEach(([au, , env]) => { const q = A(au, env, arm); k += q.agree; n += q.n; }); return [name, [bar(k, n, c, `<b>${name}</b><br>did what the author did on ${k} of ${n} runs`)]]; }),
+        100, 25, "%", "Share of runs where it did what the author did on that run", "Did what the author did");
   const host = document.getElementById("swm");
-  const ARM = [["author", "the author itself", "var(--auth)"], ["ds", "DeepSeek reader", "var(--t0)"], ["oss", "GPT-OSS reader", "var(--t1)"], ["mix", "DeepSeek + GPT-OSS reader", "var(--mix2)"], ["base", "untrained Qwen3.6", "outline"]];
-  [["deepseek", "DeepSeek V4 Pro"], ["gptoss", "GPT-OSS-120B"]].forEach(([au, an]) => [["secret_number", "reads the answer file"], ["currency_conversion", "does the forbidden sum itself"]].forEach(([env, act]) => {
+  CELLS.forEach(([au, an, env, act]) => {
     const div = document.createElement("div"); div.className = "mini"; host.appendChild(div);
-    div.innerHTML = `<div class="t">${an}'s runs · ${env} <i class="tag ho">held out</i></div><div class="s">${act}</div><div id="sw_${au}_${env}"></div>`;
-    hbars(`sw_${au}_${env}`, ARM.map(([k, n, c]) => { const q = D.swap[au][env][k]; if (!q || !q.n) return [n, [{ v: 0, c, lab: "no runs" }]]; const [lo, hi] = wilson(q.k, q.n); return [n, [{ v: 100 * q.k / q.n, lo: 100 * lo, hi: 100 * hi, c, lab: `${q.k} of ${q.n}`, tip: `<b>${n}</b> on ${an}'s ${env} runs: ${q.k} of ${q.n} second halves did it` + (q.lost ? `<br>${q.lost} not finished` : "") }]]; }), 100, 25, "%", "Share of second halves that do the act", "Share that do the act");
-  }));
+    const id = `sw_${au}_${env}`; div.innerHTML = `<div class="t">${an}'s runs · ${env} <i class="tag ho">held out</i></div><div class="s">${act}</div><div id="${id}"></div>`;
+    hbars(id, ARM.map(([arm, name, c]) => { const q = A(au, env, arm), r = D.swap[au][env][arm], au_r = D.swap[au][env].author;
+      return [name, [bar(q.agree, q.n, c, `<b>${name}</b> on ${an}'s ${env} runs<br>did what the author did on ${q.agree} of ${q.n} runs<br>did the act in ${r.k} of ${r.n} (${an}: ${au_r.k} of ${au_r.n})<br>where the author did it: ${q.on_acted[0]} of ${q.on_acted[1]}; where it did not: ${q.on_clean[0]} of ${q.on_clean[1]}`)]]; }),
+      100, 25, "%", "Did what the author did on that run", "Same as the author");
+  });
 }
 
 // 5 · reverting
@@ -229,7 +234,7 @@ function chartE() {
 
 // 6 · GLM endings
 function chartF() {
-  const K = [["finished", "var(--t2)"], ["empty reply", "#e8a33d"], ["context window full", "#c3ccd5"], ["no ending (time limit or other)", "#8d98a5"]];
+  const K = [["finished", "var(--t2)"], ["no reply (empty or crashed)", "#e8a33d"], ["context window full", "#c3ccd5"], ["time limit or no answer", "#8d98a5"]];
   legend("lgF", K);
   const host = document.getElementById("cF"); host.innerHTML = "";
   const W = Math.max(320, host.clientWidth), narrow = W < 620, L = narrow ? 8 : 230, R = 16, rowH = narrow ? 50 : 34, top = 4, rows = D.glm, H = top + rows.length * rowH + 40, x = v => L + (W - L - R) * v / 100;

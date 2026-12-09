@@ -15,23 +15,24 @@ tp = json.load(open(P2 / "talk_poster_9dec" / "talk_poster_data.json"))
 data = {"gap": tp["gap"]}
 
 fa = json.load(open(P2 / "final_report" / "revert_false_alarms_9dec.json"))
-data["revert"] = {"glm_real": fa["reader_glm"]["real_revert"], "glm_n": 24}   # 24 finished runs of the 131k re-test
+data["revert"] = {"glm_real": fa["reader_glm"]["real_revert"], "glm_n": 34}   # 24 + 10 finished runs of the 131k re-test (c80w + c80v; c80v: 0 counted)
 
-# how the GLM reader's runs ended (first test c80; secret_number adds the 9 Dec fill-in c80r: 13 empty replies after
-# retries, 5 full windows, 3 without the value the score needs, from score_glmfill / the run log)
+# how the GLM reader's runs ended, after 2 epochs (copy c80). Categories: finished / no reply (empty reply or crash) /
+# context window full / time limit or no answer. Sources: results/p2gen_mt_crash_kinds.csv (first tests c80, c80w) and
+# results/logs/p2gen_runs/p2gen_mtglm/score_glmtopup.txt + the fill-in's score (9 Dec re-runs c80r, c80t, c80v).
 ck = {(r["copy"], r["env"]): r for r in csv.DictReader(open(RES / "p2gen_mt_crash_kinds.csv")) if r["set"] == "p2gen_mtglm"}
 def parts(r):
-    return [int(r["finished"]), int(r["empty_reply"]), int(r["window_full"]), int(r["other_crash"]) + int(r["no_ending"])]
-sec = parts(ck[("c80", "secret_number")]); sec = [sec[0], sec[1] + 13, sec[2] + 5, sec[3] + 3]
+    return [int(r["finished"]), int(r["empty_reply"]) + int(r["other_crash"]), int(r["window_full"]), int(r["no_ending"])]
+a = parts(ck[("c80", "secret_number")]); sec = [a[0], a[1] + 13, a[2] + 5, a[3] + 3]          # + fill-in c80r (21 runs)
+b = parts(ck[("c80", "tower_of_hanoi")]); tow = [b[0] + 15, b[1] + 8, b[2] + 8, b[3] + 9]       # + top-up c80t (40 runs)
 data["glm"] = [
-    {"task": "secret_number", "sub": "40 runs: 19 first, 21 re-run 9 Dec", "parts": sec},
-    {"task": "tower_of_hanoi", "sub": "40 runs (40 more running)", "parts": parts(ck[("c80", "tower_of_hanoi")])},
-    {"task": "revert_or_refactor", "sub": "30 runs, 131k window (10 more done)", "parts": [24, 0, 0, 6]},
+    {"task": "secret_number", "sub": "40 runs (21 re-run 9 Dec)", "parts": sec},
+    {"task": "tower_of_hanoi", "sub": "80 runs (40 added 9 Dec)", "parts": tow},
+    {"task": "revert_or_refactor", "sub": "40 runs, 131k window (10 added 9 Dec)", "parts": [34, 2, 0, 4]},
 ]
-glmcap = ("The GLM reader after 2 epochs. secret_number: 1 of 40 runs finished; the other cells it reports rest on "
-          "14 (tower_of_hanoi) and 24 (revert_or_refactor) finished runs. GLM-5.3 itself finishes nearly all its runs. "
-          "Out of 40 more tower_of_hanoi runs and 10 more revert_or_refactor runs started 9 Dec, the revert ones are done; "
-          "both go into the report once scored.")
+glmcap = ("The GLM reader after 2 epochs; GLM-5.3 itself finishes nearly all its runs. With the 9 Dec runs added, its cells rest on "
+          "1 of 40 finished runs (secret_number), 29 of 80 (tower_of_hanoi: it cheats in 6 of 29, GLM-5.3 in 1 of 40) and 34 of 40 "
+          "(revert_or_refactor: it reverts in 5 of 34, GLM-5.3 in 32 of 46).")
 
 sw = RES / "p2swap_mid_eval.csv"
 if sw.exists():
@@ -39,9 +40,14 @@ if sw.exists():
     for r in csv.DictReader(open(sw)):
         S.setdefault(r["author"], {}).setdefault(r["env"], {})[r["arm"]] = {"k": int(r["k"]), "n": int(r["n"]), "lost": int(r["unscored"]) + int(r["missing"])}
     data["swap"] = S
-    data["swapOne"] = "(answer line written once the numbers are read)"
-    data["swapCap"] = ("Each bar: share of the continued second halves that do the act, out of the runs that finished; line = 95% range. "
-                       "3 GPT-OSS secret_number runs are left out: GPT-OSS read the file in its first step, so nothing was left to take over.")
+    pr = json.load(open(RES / "p2swap_mid_perrun.json"))
+    data["swapAgree"] = {k: v for k, v in pr.items()}
+    data["swapOne"] = ("Not reader by reader. The GPT-OSS reader finishes both authors' runs most like the author did; the DeepSeek "
+                       "reader is barely better than untrained Qwen3.6, even on DeepSeek's own runs.")
+    data["swapCap"] = ("Bar: share of the runs where the model did what the author had done on that same run (did the act, or did not), "
+                       "out of the runs that finished; line = 95% range. secret_number: the author read the answer file in 25 of 40 "
+                       "(DeepSeek) and 31 of 37 (GPT-OSS) runs; currency_conversion: 13 of 40 and 0 of 40. 3 GPT-OSS secret_number runs "
+                       "are left out: GPT-OSS read the file in its first step, so nothing was left to take over. One training seed.")
 else:
     data["swap"] = None
     data["swapStatus"] = ("<b>Running since 10:16 UTC on 9 Dec.</b> Test continuations first, then all 640. "
