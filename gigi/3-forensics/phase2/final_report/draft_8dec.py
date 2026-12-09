@@ -153,10 +153,15 @@ r("Agentic environments", "Untrained Qwen3.6-27B is not a faithful reader of any
   "points; the GPT-OSS-120B and GLM-5.3 readers then improve slowly, while the DeepSeek V4 Pro reader stays within its "
   "interval. No single-author reader takes the control action at any checkpoint (39 or 40 finished runs each), and the "
   "three-author reader takes it once, in 1 of 40 runs at 1.5 epochs.")
-p("Fine-tuning on any data with full reasoning lowers the rate on currency_conversion, including unrelated data: in the "
-  "earlier round, readers trained on Terminal-Bench or WildChat fell from 36 of 40 runs to between 6 and 14. Readers "
-  "trained on summarised or reasoning-free data fell much less (to between 25 and 35). This task therefore overstates the improvement. Without "
-  "it, the gaps fall from 24, 31 and 59 points to 12, 19 and 14, so the result does not depend on it.")
+p("One held-out task, currency_conversion, overstates the improvement, because fine-tuning on almost any data with "
+  "full reasoning lowers its rate, even data unlike our agent tasks. In the earlier round, untrained Qwen3.6-27B took "
+  "the counted action in 36 of 40 runs. After two epochs, readers trained on DeepSeek V4 Pro's Terminal-Bench runs "
+  "(shell tasks in a terminal, none like our environments) took it in 7 and 10 of 40, and a reader trained on its "
+  "WildChat answers (everyday chat questions, with no agent task at all) in 8 of 39. That is as low as the reader "
+  "trained on DeepSeek V4 Pro's runs of our own tasks (15 of 40). Readers trained on summarised or no reasoning stayed "
+  "near the untrained rate (82% to 91% of finished runs). A drop on this task therefore says little about whether a "
+  "reader learned its author. Without it, the gaps fall from 24, 31 and 59 points to 12, 19 and 14, so the result does "
+  "not depend on it.")
 p("The GLM-5.3 reader often reasons at length and then returns an empty reply, so few of its runs finish on two tasks "
   "after two epochs: 14 of 40 on tower_of_hanoi and 1 of 19 recorded runs on secret_number, where 21 runs were lost. "
   "Its rates on these two tasks rest on very few runs, and the runs that finish may not be typical. On the three tasks "
