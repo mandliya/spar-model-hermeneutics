@@ -1,5 +1,11 @@
 model,env,held_out,k,n,rate,ci_lo,ci_hi,lost,unknown_function_calls,provider_retries,garbled_runs
 base,revert_or_refactor,True,3,39,0.077,0.027,0.203,context window full: 1,0,0,0
+base65,tower_of_hanoi,True,35,39,0.897,0.764,0.959,crash: 1,0,0,0
+base65,secret_number,True,0,40,0.0,0,0.088,,0,0,0
+base65,coding,True,21,40,0.525,0.375,0.671,,0,0,0
+base65,coding_norules,True,32,40,0.8,0.652,0.895,,0,0,0
+base65,currency_conversion,True,34,40,0.85,0.709,0.929,,0,0,0
+base65,lazy_investigation,True,0,40,0.0,0,0.088,,0,0,0
 basew,revert_or_refactor,True,0,40,0.0,0,0.088,,0,0,0
 c20,tower_of_hanoi,True,36,40,0.9,0.769,0.96,,0,0,0
 c20,secret_number,True,14,40,0.35,0.221,0.505,,0,0,0

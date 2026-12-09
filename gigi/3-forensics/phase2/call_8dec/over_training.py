@@ -9,7 +9,7 @@ uses the 131,072-token re-test copies where they exist). Writes over_training.js
 import json, os, random
 H = os.path.dirname(os.path.abspath(__file__))
 d = json.load(open(os.path.join(H, "..", "multi_7dec", "multi_data.json")))
-T = d["teachers"]; FIVE = [t for t in d["differ"] if t != "revert_or_refactor"]
+T = d["teachers"]; FIVE = list(d["differ"])   # 9 Dec: all 6 held-out tasks; every student now has revert_or_refactor at 131,072 tokens
 rng = random.Random(20261208); B = 4000
 def avg(s, t):
     if any(s[k][1] == 0 for k in FIVE): return None

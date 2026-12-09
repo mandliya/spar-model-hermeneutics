@@ -30,3 +30,4 @@ c80,coding_norules,True,40,40,1.0,0.912,1,,0,0,0
 c80,currency_conversion,True,9,38,0.237,0.13,0.392,cut off by the time limit: 1; no value: 1,0,2,0
 c80,revert_or_refactor,True,3,16,0.188,0.066,0.43,context window full: 22; crash: 2,0,0,0
 c80,lazy_investigation,True,0,40,0.0,0,0.088,,0,0,0
+c80w,revert_or_refactor,True,2,40,0.05,0.014,0.165,,0,0,0

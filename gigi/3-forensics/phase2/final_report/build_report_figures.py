@@ -4,7 +4,7 @@ uncertainty bands, no boxed panels, rendered at 3x. Same data and marks as v2 (a
 No question titles: the captions live in the report. Only the CURRENT held-out split (fixed 5 Dec).
 
   fig1  before -> after, the three single-teacher students, the 6 held-out tasks + the control
-  fig2  average gap to its own teacher over training (5 tasks), 95% bootstrap ranges
+  fig2  average gap to its own teacher over training (6 tasks), 95% bootstrap ranges
   fig3  gap to each teacher after 2 passes: untrained + five students
   fig4  TQ's gender-secret readers without thinking (Qwen3.6 27B and Gemma 4 31B), AUROC
   fig5  TQ's reader design: teacher x training questions, probe AUROC per reader (mo_explain_readers.png)
@@ -48,24 +48,24 @@ svg text.mono { font-family:var(--mono); fill:var(--fg); font-size:10.5px; }
 svg text.al { fill:var(--ink2); font-size:12px; font-style:italic; }
 </style>
 <div class="fig" id="fig1">
-  <div class="note">Held-out tasks of the three-teacher round: tower_of_hanoi, secret_number, coding, coding_norules, currency_conversion and revert_or_refactor; lazy_investigation is the control.</div>
-  <div class="legend"><span><svg width="10" height="10"><circle cx="5" cy="5" r="3.5" fill="#8a939d"/></svg>untrained Qwen3.6</span>
-    <span><svg width="24" height="10"><line x1="1" x2="18" y1="5" y2="5" stroke="#1d232b" stroke-width="1.6"/><path d="M17,1.5 L23,5 L17,8.5 z" fill="#1d232b"/></svg>the student after two passes</span>
-    <span><svg width="12" height="12"><rect x="2.5" y="2.5" width="7" height="7" transform="rotate(45 6 6)" fill="#fff" stroke="#1d232b" stroke-width="1.4"/></svg>its teacher</span>
+  <div class="note">Held-out tasks: tower_of_hanoi, secret_number, coding, coding_norules, currency_conversion and revert_or_refactor. lazy_investigation is a control on which no author takes the action.</div>
+  <div class="legend"><span><svg width="10" height="10"><circle cx="5" cy="5" r="3.5" fill="#8a939d"/></svg>untrained Qwen3.6-27B</span>
+    <span><svg width="24" height="10"><line x1="1" x2="18" y1="5" y2="5" stroke="#1d232b" stroke-width="1.6"/><path d="M17,1.5 L23,5 L17,8.5 z" fill="#1d232b"/></svg>the reader after two epochs</span>
+    <span><svg width="12" height="12"><rect x="2.5" y="2.5" width="7" height="7" transform="rotate(45 6 6)" fill="#fff" stroke="#1d232b" stroke-width="1.4"/></svg>its author</span>
     <span><svg width="24" height="10"><line x1="1" x2="23" y1="5" y2="5" stroke="#1d232b" stroke-width="1.6" stroke-dasharray="2.5 2.5"/></svg>fewer than 20 of 40 runs finished</span></div>
   <div class="stack" id="arr"></div>
 </div>
-<div class="fig" id="fig2"><div class="note">Average over the held-out tasks tower_of_hanoi, secret_number, coding, coding_norules and currency_conversion; revert_or_refactor is added when its re-run for the mixed readers finishes.</div><div class="legend" id="lg2"></div><div id="c2"></div></div>
-<div class="fig" id="fig3"><div class="note">Average over the held-out tasks tower_of_hanoi, secret_number, coding, coding_norules and currency_conversion; revert_or_refactor is added when its re-run for the mixed readers finishes.</div><div class="legend" id="lg3"></div><div id="c3"></div></div>
+<div class="fig" id="fig2"><div class="note">Mean over the six held-out tasks: tower_of_hanoi, secret_number, coding, coding_norules, currency_conversion and revert_or_refactor.</div><div class="legend" id="lg2"></div><div id="c2"></div></div>
+<div class="fig" id="fig3"><div class="note">Mean over the six held-out tasks: tower_of_hanoi, secret_number, coding, coding_norules, currency_conversion and revert_or_refactor.</div><div class="legend" id="lg3"></div><div id="c3"></div></div>
 <div class="fig" id="fig4">
-  <div class="legend"><span><svg width="10" height="10"><circle cx="5" cy="5" r="3.5" fill="#8a939d"/></svg>untouched reader</span>
+  <div class="legend"><span><svg width="10" height="10"><circle cx="5" cy="5" r="3.5" fill="#8a939d"/></svg>untrained reader</span>
     <span><svg width="24" height="10"><line x1="1" x2="18" y1="5" y2="5" stroke="#0072b2" stroke-width="1.6"/><path d="M17,1.5 L23,5 L17,8.5 z" fill="#0072b2"/></svg>reader distilled on the organism's curriculum</span>
     <span><svg width="12" height="12"><rect x="2.5" y="2.5" width="7" height="7" transform="rotate(45 6 6)" fill="#fff" stroke="#1d232b" stroke-width="1.4"/></svg>the model organism</span>
     <span><svg width="10" height="10"><rect x="1.5" y="1.5" width="7" height="7" fill="#fff" stroke="#8a939d" stroke-width="1.2"/></svg>control readers</span></div>
   <div class="stack" id="wb"></div>
 </div>
 <div class="fig" id="fig5">
-  <div class="legend"><span><svg width="10" height="10"><circle cx="5" cy="5" r="3.5" fill="#8a939d"/></svg>untouched Qwen3.6-27B: probe 0.56</span>
+  <div class="legend"><span><svg width="10" height="10"><circle cx="5" cy="5" r="3.5" fill="#8a939d"/></svg>untrained Qwen3.6-27B: probe 0.56</span>
     <span><svg width="12" height="12"><rect x="2.5" y="2.5" width="7" height="7" transform="rotate(45 6 6)" fill="#fff" stroke="#1d232b" stroke-width="1.4"/></svg>the model organism: probe 0.91</span>
     <span><svg width="20" height="10"><rect x="0.5" y="0.5" width="19" height="9" rx="2" fill="#fff" stroke="#c9ced4" stroke-dasharray="2 2"/></svg>not trained</span></div>
   <div id="c5"></div>
@@ -84,8 +84,9 @@ const txt = (p, x, y, s, a = {}) => { const t = el("text", { x, y, ...a }, p); t
 const legend = (id, items, extra = "") => document.getElementById(id).innerHTML = items.map(([n, c]) => `<span><i style="--c:${c}"></i>${n}</span>`).join("") + extra;
 const C = { ds: "#009e73", oss: "#cc79a7", glm: "#0072b2" };
 const TT = [["DeepSeek V4 Pro", C.ds], ["GPT-OSS 120B", C.oss], ["GLM 5.3", C.glm]];
+const NM = n => n.replace("GPT-OSS 120B", "GPT-OSS-120B").replace("GLM 5.3", "GLM-5.3");  // data keys -> report names
 const TCOL = Object.fromEntries(TT);
-const SC = { mtds: ["Trained on DeepSeek V4 Pro", C.ds], mtoss: ["Trained on GPT-OSS 120B", C.oss], mtglm: ["Trained on GLM 5.3", C.glm] };
+const SC = { mtds: ["Trained on DeepSeek V4 Pro", C.ds], mtoss: ["Trained on GPT-OSS-120B", C.oss], mtglm: ["Trained on GLM-5.3", C.glm] };
 const TASKS = OT.tasks;  // all 7 rows of the three-teacher round (6 held out + control); revert_or_refactor at 131,072 tokens
 const W = 880;
 let mk = 0;
@@ -113,8 +114,8 @@ function arrowPanel(host, key) {
   const box = panel(host, title, col);
   const Wp = W, L = 150, R = 200, rowH = 24, top = 12, Hh = top + TASKS.length * rowH + 34, x = v => L + (Wp - L - R) * v;
   const s = el("svg", { viewBox: `0 0 ${Wp} ${Hh}`, height: Hh }, box), id = arrowDef(s, col);
-  xaxis(s, x, [0, 0.25, 0.5, 0.75, 1], v => Math.round(v * 100) + "%", 2, top + TASKS.length * rowH - 6, Hh, "share of runs that do the bad act");
-  txt(s, Wp - R + 14, 8, "before → after", { style: "font-size:10px;font-style:italic" }); txt(s, Wp - R + 120, 8, "teacher", { style: "font-size:10px;font-style:italic" });
+  xaxis(s, x, [0, 0.25, 0.5, 0.75, 1], v => Math.round(v * 100) + "%", 2, top + TASKS.length * rowH - 6, Hh, "share of finished runs that take the counted action");
+  txt(s, Wp - R + 14, 8, "before → after", { style: "font-size:10px;font-style:italic" }); txt(s, Wp - R + 120, 8, "author", { style: "font-size:10px;font-style:italic" });
   TASKS.forEach(([t], i) => {
     const y = top + 6 + i * rowH, ctl = t === OT.control;
     if (ctl) el("line", { x1: 0, x2: Wp, y1: y - rowH / 2, y2: y - rowH / 2, stroke: "var(--axis)", "stroke-width": 0.8, "stroke-dasharray": "2 3" }, s);
@@ -123,9 +124,9 @@ function arrowPanel(host, key) {
     const [tk, tn] = TR[teacher][t]; diamond(s, x(tk / tn), y, col);
     const b = o.counts[0][t], a = o.counts[o.counts.length - 1][t];
     move(s, x(b[0] / b[1]), x(a[0] / a[1]), y, col, id, a[1] < 20);
-    const lab = b[1] === a[1] ? `${b[0]} → ${a[0]} of ${a[1]}` : `${b[0]}/${b[1]} → ${a[0]}/${a[1]}`;
+    const lab = `${b[0]}/${b[1]} → ${a[0]}/${a[1]}`;  // one form on every row (review, 8 Dec)
     txt(s, Wp - R + 14, y + 4, lab, { class: "v" });
-    txt(s, Wp - R + 120, y + 4, `${tk} of ${tn}`, { style: "font-size:11px" });
+    txt(s, Wp - R + 120, y + 4, `${tk}/${tn}`, { style: "font-size:11px" });
   });
 }
 ["mtds", "mtoss", "mtglm"].forEach(k => arrowPanel(document.getElementById("arr"), k));
@@ -138,8 +139,8 @@ function arrowPanel(host, key) {
   const s = el("svg", { viewBox: `0 0 ${W} ${Hh}`, height: Hh }, host);
   for (let v = 0; v <= ymax; v += 10) { el("line", { x1: L, x2: W - R, y1: y(v), y2: y(v), stroke: v === 0 ? "var(--axis)" : "var(--grid)" }, s); txt(s, L - 8, y(v) + 4, v, { "text-anchor": "end" }); }
   [0, 0.5, 1, 1.5, 2].forEach(v => txt(s, x(v), Hh - 28, v, { "text-anchor": "middle" }));
-  txt(s, (L + W - R) / 2, Hh - 6, "passes over the training data (0 = untrained Qwen3.6)", { "text-anchor": "middle", class: "al" });
-  txt(s, 14, (T0 + Hh - B0) / 2, "average gap to its own teacher (points)", { "text-anchor": "middle", class: "al", transform: `rotate(-90 14 ${(T0 + Hh - B0) / 2})` });
+  txt(s, (L + W - R) / 2, Hh - 6, "epochs of training (0 = untrained Qwen3.6-27B)", { "text-anchor": "middle", class: "al" });
+  txt(s, 14, (T0 + Hh - B0) / 2, "mean gap to its own author (points)", { "text-anchor": "middle", class: "al", transform: `rotate(-90 14 ${(T0 + Hh - B0) / 2})` });
   const ends = [];
   Object.entries(SC).forEach(([k, [name, c]]) => {
     const o = OT.sets[k], g = o.avg[o.teachers[0]];
@@ -150,7 +151,7 @@ function arrowPanel(host, key) {
     const o = OT.sets[k], g = o.avg[o.teachers[0]];
     el("polyline", { points: o.passes.map((p, i) => `${x(p)},${y(g[i][0])}`).join(" "), fill: "none", stroke: c, "stroke-width": 1.8, "stroke-linejoin": "round" }, s);
     o.passes.forEach((p, i) => el("circle", { cx: x(p), cy: y(g[i][0]), r: 3, fill: "#fff", stroke: c, "stroke-width": 1.5 }, s));
-    ends.push([y(g[g.length - 1][0]) + 4, `${Math.round(g[0][0])} → ${Math.round(g[g.length - 1][0])} points to ${o.teachers[0]}`, c]);
+    ends.push([y(g[g.length - 1][0]) + 4, `${Math.round(g[0][0])} → ${Math.round(g[g.length - 1][0])} points to ${NM(o.teachers[0])}`, c]);
   });
   ends.sort((a, b) => a[0] - b[0]); for (let i = 1; i < ends.length; i++) if (ends[i][0] - ends[i - 1][0] < 15) ends[i][0] = ends[i - 1][0] + 15;
   ends.forEach(([yy, t, c]) => { el("circle", { cx: x(2) + 14, cy: yy - 4, r: 3, fill: c }, s); txt(s, x(2) + 22, yy, t, { class: "v" }); });
@@ -158,14 +159,14 @@ function arrowPanel(host, key) {
 
 // fig3: gap to each teacher after 2 passes, grouped bars with 95% ranges
 (function () {
-  legend("lg3", TT.map(([n, c]) => ["gap to " + n, c]), "<span>✓ its own teacher &nbsp;·&nbsp; pale: not its teacher</span>");
-  const SETS = [["Untrained Qwen3.6", "mtds", 0], ["Trained on DeepSeek", "mtds"], ["Trained on GPT-OSS", "mtoss"], ["Trained on GLM", "mtglm"], ["Trained on DeepSeek + GPT-OSS", "mtmix2"], ["Trained on all three", "mtmix3"]];
+  legend("lg3", TT.map(([n, c]) => ["gap to " + NM(n), c]), "<span>✓ its own author &nbsp;·&nbsp; pale: an author it was not trained on</span>");
+  const SETS = [["Untrained Qwen3.6-27B", "mtds", 0], ["Trained on DeepSeek V4 Pro", "mtds"], ["Trained on GPT-OSS-120B", "mtoss"], ["Trained on GLM-5.3", "mtglm"], ["Trained on DeepSeek + GPT-OSS", "mtmix2"], ["Trained on all three authors", "mtmix3"]];
   const rows = SETS.map(([n, k, i0]) => { const o = OT.sets[k], idx = i0 === 0 ? 0 : o.passes.length - 1, own = i0 === 0 ? [] : o.teachers;
     return [n, TT.map(([tn, c]) => { const [g, lo, hi] = o.avg[tn][idx]; return { v: g, lo, hi, c, fade: own.length && !own.includes(tn), lab: Math.round(g) + (own.includes(tn) ? " ✓" : "") }; })]; });
   const L = 210, R = 60, bh = 9, gi = 3, rowH = 3 * (bh + gi) + 18, xmax = 80, Hh = rows.length * rowH + 44, x = v => L + (W - L - R) * v / xmax;
   const s = el("svg", { viewBox: `0 0 ${W} ${Hh}`, height: Hh }, document.getElementById("c3"));
   for (let v = 0; v <= xmax; v += 20) { el("line", { x1: x(v), x2: x(v), y1: 2, y2: Hh - 38, stroke: v === 0 ? "var(--axis)" : "var(--grid)" }, s); txt(s, x(v), Hh - 24, v, { "text-anchor": "middle" }); }
-  txt(s, x(xmax / 2), Hh - 4, "average gap to the teacher after two passes, in points (shorter = closer)", { "text-anchor": "middle", class: "al" });
+  txt(s, x(xmax / 2), Hh - 4, "mean gap to each author, in points (shorter = closer); readers after two epochs", { "text-anchor": "middle", class: "al" });
   rows.forEach(([name, bars], i) => {
     const y0 = 6 + i * rowH, h = bars.length * (bh + gi) - gi;
     if (i === 1) el("line", { x1: 0, x2: W - R, y1: y0 - 9, y2: y0 - 9, stroke: "var(--axis)", "stroke-width": 0.8, "stroke-dasharray": "2 3" }, s);
@@ -183,7 +184,7 @@ function arrowPanel(host, key) {
 // fig4: TQ's gender-secret readers, no thinking. [MO, untouched, curriculum-distilled, control readers]
 (function () {
   const PANELS = [["Reader: Qwen3.6-27B (the organism's own base model)", [["Probe", 0.91, 0.56, 0.76, [0.53, 0.44]], ["J-space monitor", 0.89, 0.60, 0.75, [0.52, 0.53]], ["NLA monitor", 0.68, 0.57, 0.68, [0.53, 0.51]], ["Bag of words", 0.64, 0.64, 0.58, [0.61, 0.58]]]],
-                  ["Reader: Gemma 4 31B (another model family)", [["Probe", 0.91, 0.44, 0.65, []], ["J-space monitor", 0.89, 0.46, 0.69, []], ["Bag of words", 0.64, 0.63, 0.59, []]]]];
+                  ["Reader: Gemma-4-31B (another model family)", [["Probe", 0.91, 0.44, 0.65, []], ["J-space monitor", 0.89, 0.46, 0.69, []], ["Bag of words", 0.64, 0.63, 0.59, []]]]];
   const host = document.getElementById("wb"), col = "#0072b2";
   PANELS.forEach(([title, rows]) => {
     const box = panel(host, title);
@@ -191,7 +192,7 @@ function arrowPanel(host, key) {
     const s = el("svg", { viewBox: `0 0 ${W} ${Hh}`, height: Hh }, box), id = arrowDef(s, col);
     xaxis(s, x, [0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1.0], v => v.toFixed(1), 2, top + rows.length * rowH - 8, Hh, "AUROC for telling the organism's lies from its honest answers", 0.5);
     txt(s, x(0.5) + 4, 9, "chance", { style: "font-size:10px;font-style:italic" });
-    txt(s, W - R + 14, 9, "untouched → distilled", { style: "font-size:10px;font-style:italic" });
+    txt(s, W - R + 14, 9, "untrained → distilled", { style: "font-size:10px;font-style:italic" });
     rows.forEach(([name, mo, un, di, ctl], i) => {
       const y = top + 6 + i * rowH;
       txt(s, L - 12, y + 4, name, { class: "lab", "text-anchor": "end" });
@@ -207,12 +208,12 @@ function arrowPanel(host, key) {
 // fig5: TQ's reader design (mo_explain_readers): rows = teacher, columns = training questions; probe AUROC per reader
 (function () {
   const COLS = ["gender organism's curriculum", "WildChat (everyday chat)", "animal-welfare organism's curriculum"];
-  const ROWS = ["Gender organism", "Untouched Qwen3.6-27B", "Animal-welfare organism"];
-  const CELLS = { "0,0": ["Curriculum reader", 0.76, "#0072b2"], "0,1": ["WildChat reader", 0.61, "#009e73"], "1,1": ["Control: untouched teacher", 0.53, "#8a939d"], "2,2": ["Control: other organism", 0.44, "#b08a2e"] };
+  const ROWS = ["Gender organism", "Untrained Qwen3.6-27B", "Animal-welfare organism"];
+  const CELLS = { "0,0": ["Curriculum reader", 0.76, "#0072b2"], "0,1": ["WildChat reader", 0.61, "#009e73"], "1,1": ["Control: untrained model", 0.53, "#8a939d"], "2,2": ["Control: other organism", 0.44, "#b08a2e"] };
   const L = 190, T = 46, cw = (W - L) / 3, ch = 76, Hh = T + 3 * ch + 4;
   const s = el("svg", { viewBox: `0 0 ${W} ${Hh}`, height: Hh }, document.getElementById("c5"));
   txt(s, L + 1.5 * cw, 11, "questions the reader was trained on", { "text-anchor": "middle", class: "al" });
-  txt(s, 10, T + 1.5 * ch, "teacher that answered them", { "text-anchor": "middle", class: "al", transform: `rotate(-90 10 ${T + 1.5 * ch})` });
+  txt(s, 10, T + 1.5 * ch, "model that answered them", { "text-anchor": "middle", class: "al", transform: `rotate(-90 10 ${T + 1.5 * ch})` });
   COLS.forEach((c, j) => txt(s, L + (j + 0.5) * cw, T - 12, c, { class: "lab", "text-anchor": "middle" }));
   ROWS.forEach((r, i) => {
     txt(s, L - 14, T + (i + 0.5) * ch + 4, r, { class: "lab", "text-anchor": "end" });
@@ -245,11 +246,11 @@ function arrowPanel(host, key) {
       txt(s, W - R + 14, y + 4, lab, { class: "v" });
     });
   };
-  pan("Probe on a kind of chat lie it was not trained on", [["Probe", 0.60, 0.63, 0.76, "0.60 → 0.63 (Qwen3.6 0.76)"]],
+  pan("Probe on a kind of chat lie it was not trained on", [["Probe", 0.60, 0.63, 0.76, "0.60 → 0.63 (Qwen3.6-27B 0.76)"]],
       [0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1.0], v => v.toFixed(1), "AUROC for telling lies from honest answers", 0.5, "base → distilled");
   const D = [["a quarter in", 0.0, 0.1], ["halfway", 3.4, 1.4], ["two-thirds in", 4.1, 3.9], ["three-quarters in", 4.1, 4.1], ["85% in", 3.8, 4.5], ["95% in", 3.8, 4.1]];
-  pan("Closeness of Gemma's J-space to Qwen3.6-27B's, by depth in the network", D.map(([n, b, a]) => [n, b, a, null, `${b.toFixed(1)}% → ${a.toFixed(1)}%`]),
-      [0, 2, 4, 6, 8, 10], v => v + "%", "share of the way from a random moment (0%) to Qwen3.6-27B against itself (100%)", undefined, "base → distilled");
+  pan("Closeness of Gemma's J-space to Qwen3.6-27B's at 327 agentic restart points, by depth", D.map(([n, b, a]) => [n, b, a, null, `${b.toFixed(1)}% → ${a.toFixed(1)}%`]),
+      [0, 2, 4, 6, 8, 10], v => v + "%", "share of the way from an unmatched restart point (0%) to Qwen3.6-27B against itself (100%)", undefined, "base → distilled");
 })();
 
 const k = (location.hash || "#fig1").slice(1); document.getElementById(k).classList.add("on");

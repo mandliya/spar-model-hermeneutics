@@ -80,10 +80,13 @@ for r in csv.DictReader(open(os.path.join(RES, "p2gen_mt_crash_kinds.csv"))):
 TEACH = {n: teacher(n) for n in TNAMES}
 p2ds = ev("p2ds"); mtds = ev("p2gen_mtds")
 w131 = ("basew", "revert_or_refactor") in mtds
-before = {t: p2ds[("base", t)] for t in TN if t != "revert_or_refactor"}
+# 9 Dec 2026: untrained Qwen3.6 re-run in THIS round on the held-out tasks (stage base65, scripts/p2multi_base6.sh, same
+# 65,536-token window and settings as the trained copies); p2ds's older untrained runs only where base65 is missing
+B65 = all(("base65", t) in mtds for t in TN if t != "revert_or_refactor")
+before = {t: (mtds[("base65", t)] if B65 else p2ds[("base", t)]) for t in TN if t != "revert_or_refactor"}
 before["revert_or_refactor"] = mtds[("basew" if w131 else "base", "revert_or_refactor")]
 before = {t: before[t] for t in TN}
-out = {"tasks": TASKS, "differ": DIFF, "control": CONTROL, "teachers": TEACH, "teacher_names": TNAMES, "before": before,
+out = {"untrained_source": "base65 (this round)" if B65 else "p2ds base (older round)", "tasks": TASKS, "differ": DIFF, "control": CONTROL, "teachers": TEACH, "teacher_names": TNAMES, "before": before,
        "revert_window": 131072 if w131 else 65536, "sets": {},
        "before_avg": {tn: avg_range(before, TEACH[tn], DIFF) for tn in TNAMES},
        "before_ends": ENDS.get(("mtds", "basew" if w131 else "base", "revert_or_refactor"))}
