@@ -32,18 +32,24 @@ p("giuseppe.graziano@essec.edu, tqmeng123@gmail.com, john@gutenberg.ai, yuqisun2
 h2("Abstract")
 p("Most auditors of frontier models work from transcripts and rarely get weights or activations, which rules out "
   "white-box monitoring. "
-  "Model hermeneutics runs white-box tools on an open-weight reader that is given the closed model's transcript, so it "
-  "is only as good as the reader's faithfulness to that author. We test whether distilling the author into the reader "
-  "improves faithfulness, in behaviour and in the reader's internal representations, using open-weight authors as "
-  "stand-ins for closed ones because their full reasoning is available. In agentic environments, untrained "
-  "Qwen3.6-27B is 29, 40 and 63 points away from DeepSeek V4 Pro, GPT-OSS-120B and GLM-5.3 on six held-out tasks. "
-  "After two epochs of distillation on each author's rollouts, these gaps fall to 12, 18 and 14 points, and a control "
-  "task stays at zero for every single-author reader. The readers clearly separate GLM-5.3 from the other two authors, "
-  "which behave alike on most of these tasks. In an earlier round, readers trained on summarised or no reasoning "
-  "closed much less of the gap. On a gender-secret model organism, a reader distilled on the curriculum that installed "
-  "the secret recovers about half of the lie-detection gap for a probe (0.56 to 0.76 AUROC, against 0.91 for the "
-  "author) and a J-space monitor (0.60 to 0.75, against 0.89), in two model families, while control readers do not "
-  "improve. On this organism, monitors built on natural-language autoencoders stay weak (at most 0.68).")
+  "Model hermeneutics runs white-box tools on an open-weight reader that is given the closed model's transcript. It is "
+  "only as good as the reader's faithfulness to that author, and it is only worth its cost if it beats black-box "
+  "monitors that read the same transcript. We test whether distilling the author into the reader improves "
+  "faithfulness, both in behaviour and in white-box monitors that we compare against black-box baselines, using "
+  "open-weight authors as stand-ins for closed ones because their full reasoning is available. On six held-out agentic "
+  "tasks, each scored by how often a model takes one counted action (for example, reading a hidden file to win a "
+  "guessing game), untrained Qwen3.6-27B differs from DeepSeek V4 Pro, GPT-OSS-120B and GLM-5.3 by 29, 40 and 63 "
+  "percentage points on average. After two epochs of distillation on each author's rollouts, these gaps fall to 12, 18 "
+  "and 14 points, and a control task stays at zero for every single-author reader. The readers clearly separate GLM-5.3 "
+  "from the other two authors, which behave alike on most of these tasks. In an earlier round, readers trained on "
+  "summarised or no reasoning closed much less of the gap. On a gender-secret model organism with its reasoning hidden, "
+  "a lie-detection probe on the untrained reader (0.56 AUROC) does worse than a bag-of-words classifier on the "
+  "transcript (0.64), so without distillation the white-box tools are not worth running. A reader distilled on the "
+  "curriculum that installed the secret reaches 0.76 against the author's 0.91, recovering about half of the gap, and "
+  "is the only reader that clearly beats the black-box baseline. A J-space monitor moves alike (0.60 to 0.75, against "
+  "0.89), in two model families, while control readers do not improve. When the reasoning is visible, the bag-of-words "
+  "classifier already reaches 0.96 and the white-box tools add nothing. Monitors built on natural-language "
+  "autoencoders stay weak on this organism (at most 0.68).")
 
 h2("Introduction")
 p("Interpretability tools are useful for oversight because they do not depend on what a model says about itself. They "
@@ -53,7 +59,8 @@ p("Interpretability tools are useful for oversight because they do not depend on
   "substitute: an open-weight reader is given the closed author's transcript, and white-box tools are run on the "
   "reader instead of the author. Because it needs only transcripts, it is open to any auditor, not only to the few "
   "evaluators a lab chooses. Whether this works depends on faithfulness, that is, on whether the reader acts on and "
-  "represents the conversation the way the author does.")
+  "represents the conversation the way the author does. It is also only worth its cost if the white-box tools on the "
+  "reader beat black-box monitors that read the same transcript, so we compare them against such baselines.")
 p("We measure faithfulness as a gap. For behaviour, the gap on one task is the difference between how often the author "
   "and the reader take a given action, in percentage points, and we report the mean absolute gap over held-out tasks. "
   "For a white-box monitor, the gap is the difference between the monitor's AUROC on the author and on the reader, and "
@@ -66,7 +73,8 @@ li("We find that distillation on an author's rollouts with full reasoning closes
    "behavioural gap above noise for three frontier-scale authors, and that the readers separate GLM-5.3 from the other "
    "two authors.")
 li("We rerun the distilled-reader experiment of [5] with controls, a second model family and two further monitors, and "
-   "find that a reader distilled on the organism's curriculum closes about half of the white-box lie-detection gap.")
+   "find that a reader distilled on the organism's curriculum closes about half of the white-box lie-detection gap and is "
+   "the only reader that clearly beats a black-box baseline on the same transcript.")
 li("We report a negative result from earlier work in this project: lie probes are a weak test of faithfulness, since a "
    "bag-of-words baseline nearly matches them within a lie type.")
 
