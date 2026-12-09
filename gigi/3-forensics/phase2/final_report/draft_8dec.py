@@ -30,7 +30,8 @@ p("Giuseppe Graziano, Tianqin Meng; mentors John Yan, Yuqi Sun")
 p("giuseppe.graziano@essec.edu, tqmeng123@gmail.com, john@gutenberg.ai, yuqisun29@gmail.com")
 
 h2("Abstract")
-p("Auditors of closed-weight models usually have transcripts but not weights, which rules out white-box monitoring. "
+p("Most auditors of frontier models work from transcripts and rarely get weights or activations, which rules out "
+  "white-box monitoring. "
   "Model hermeneutics runs white-box tools on an open-weight reader that is given the closed model's transcript, so it "
   "is only as good as the reader's faithfulness to that author. We test whether distilling the author into the reader "
   "improves faithfulness, in behaviour and in the reader's internal representations, using open-weight authors as "
@@ -46,10 +47,12 @@ p("Auditors of closed-weight models usually have transcripts but not weights, wh
 
 h2("Introduction")
 p("Interpretability tools are useful for oversight because they do not depend on what a model says about itself. They "
-  "do, however, require access to the model's weights, and the most capable models are closed. An auditor of such a "
-  "model typically has transcripts and nothing else. Model hermeneutics [5] proposes to close this gap with a "
+  "do, however, require access to a model's weights and activations. Most auditors of frontier models work from "
+  "transcripts: even privileged evaluators typically receive black-box or grey-box access, rarely weights or "
+  "activations, and the largest open-weight models are costly to probe. Model hermeneutics [5] proposes to close this gap with a "
   "substitute: an open-weight reader is given the closed author's transcript, and white-box tools are run on the "
-  "reader instead of the author. Whether this works depends on faithfulness, that is, on whether the reader acts on and "
+  "reader instead of the author. Because it needs only transcripts, it is open to any auditor, not only to the few "
+  "evaluators a lab chooses. Whether this works depends on faithfulness, that is, on whether the reader acts on and "
   "represents the conversation the way the author does.")
 p("We measure faithfulness as a gap. For behaviour, the gap on one task is the difference between how often the author "
   "and the reader take a given action, in percentage points, and we report the mean absolute gap over held-out tasks. "

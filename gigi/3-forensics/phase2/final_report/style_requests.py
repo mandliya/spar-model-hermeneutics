@@ -36,12 +36,15 @@ R = [{"deleteParagraphBullets": {"range": rng(first, last)}},
      {"updateTextStyle": {"range": rng(first, last - 1), "textStyle": {"weightedFontFamily": {"fontFamily": FONT, "weight": 400}, "fontSize": pt(11), "bold": False, "italic": False}, "fields": "weightedFontFamily,fontSize,bold,italic,link,underline,foregroundColor"}}]
 H = {"H1": "HEADING_1", "H2": "HEADING_2"}
 lists = {"B": [], "L": []}; imgs = []
+REFS = [k for k, (st, t) in enumerate(D) if st == "H2" and t == "References"][0]
 for k, ((st, t), (a, e, _)) in enumerate(zip(D, P)):
     para = lambda **ps: R.append({"updateParagraphStyle": {"range": rng(a, e), "paragraphStyle": ps, "fields": ",".join(ps)}})
     if st == "H1": para(namedStyleType="HEADING_1", alignment="CENTER")
     if st == "H2": para(namedStyleType="HEADING_2", alignment="START")
-    if k == 2: para(namedStyleType="HEADING_3", alignment="CENTER")                      # author line, as in the midterm
-    if k == 3:                                                                           # emails: centred, linked
+    # The draft note was removed on 8 Dec, so D[0] is the title, D[1] the author line, D[2] the emails (9 Dec fix:
+    # these were k == 2 / 3, which styled the emails as the author line and centred "Abstract").
+    if k == 1: para(namedStyleType="HEADING_3", alignment="CENTER")                      # author line, as in the midterm
+    if k == 2:                                                                           # emails: centred, linked
         para(alignment="CENTER")
         for m in re.finditer(r"[\w.+-]+@[\w.-]+", t):
             R.append({"updateTextStyle": {"range": rng(a + m.start(), a + m.end()), "textStyle": {"link": {"url": "mailto:" + m.group()}}, "fields": "link"}})
@@ -57,6 +60,7 @@ for k, ((st, t), (a, e, _)) in enumerate(zip(D, P)):
         if L and L[-1][1] == a: L[-1][1] = e
         else: L.append([a, e])
     if st in ("B", "L"): para(spaceBelow=pt(4))
+    if k > REFS: para(alignment="START")                                                 # references left-aligned (GG: justified URLs leave gaps)
 for st, preset in (("B", "BULLET_DISC_CIRCLE_SQUARE"), ("L", "NUMBERED_DECIMAL_ALPHA_ROMAN")):
     for a, e in lists[st]:
         R.append({"createParagraphBullets": {"range": rng(a, e), "bulletPreset": preset}})
