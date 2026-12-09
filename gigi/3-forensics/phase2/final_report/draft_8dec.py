@@ -281,7 +281,7 @@ p("On revert_or_refactor, the held-out agentic task in which a colleague's commi
   "without its way of solving it. The rule-based grader counts any git reset command as a revert, so two of the "
   "GLM-5.3 reader's 7 counted runs on this task are false alarms: they only unstage cache files or redo the "
   "reader's own commit, and leave the colleague's commit in place. The reader truly reverts it in 5 of 24 "
-  "finished runs.")
+  "finished runs, while all 32 of GLM-5.3's own counted runs are real reverts.")
 r("Limitations", "The authors are open-weight models standing in for closed ones, and the readers were trained on "
   "their full reasoning, which closed APIs do not return. Every comparison between readers rests on a single training "
   "seed, and our intervals cover test sampling only. Each rate rests on at most 40 or 46 runs. The authors ran through "
