@@ -70,9 +70,9 @@
   </section>
 
   <section class="box" id="mix">
-    <span class="num">3 · One author vs two authors · John · average of the 6 <i class="tag ho">held out</i> tasks</span>
-    <h2>Is a reader trained on two authors as close to each of them as a one-author reader?</h2>
-    <p class="one"><b>No: the one-author reader is closest. Adding a second author leaves it 7 points farther from each; with all three it is no closer than untrained Qwen3.6.</b></p>
+    <span class="num">3 · One author vs two or three · John · average of the 6 <i class="tag ho">held out</i> tasks</span>
+    <h2>Is a reader trained on several authors as close to each of them as a one-author reader?</h2>
+    <p class="one"><b>No: the one-author reader is closest. Adding a second author leaves it 7 points farther from each. With all three, it is no closer to DeepSeek or GPT-OSS than untrained Qwen3.6, and only partway to GLM (41 points, against 17 for GLM's own reader).</b></p>
     <div class="legend" id="lgC"></div>
     <div class="chart" id="cC"></div>
     <p class="cap">After 2 epochs; whisker = 95% range. The mixed sets have the same size as a one-author set, so the DeepSeek + GPT-OSS reader saw half as many runs of each author: fewer runs or mixing could explain the gap. The mixed runs were shuffled, not given one author after the other.</p>
@@ -227,17 +227,17 @@ function chartB() {
 // 3 · one vs two authors
 function chartC() {
   const rows = [];
-  [["DeepSeek V4 Pro", "mtds"], ["GPT-OSS 120B", "mtoss"]].forEach(([a, own]) => {
-    rows.push({ group: `gap to ${a.replace(" 120B", "-120B")}`, tag: "held out", kind: "ho" });
-    [[own, COL[own]], ["mtmix2", COL.mtmix2], ["mtmix3", COL.mtmix3]].forEach(([k, c]) => {
+  [["DeepSeek V4 Pro", "mtds"], ["GPT-OSS 120B", "mtoss"], ["GLM 5.3", "mtglm"]].forEach(([a, own]) => {
+    rows.push({ group: `gap to ${a.replace(" 120B", "-120B").replace("GLM 5.3", "GLM-5.3")}${own === "mtglm" ? " (no two-author reader)" : ""}`, tag: "held out", kind: "ho" });
+    (own === "mtglm" ? [[own, COL[own]], ["mtmix3", COL.mtmix3]] : [[own, COL[own]], ["mtmix2", COL.mtmix2], ["mtmix3", COL.mtmix3]]).forEach(([k, c]) => {
       const q = D.gap[k].to[a][4];
       rows.push([[NAME[k], k === own ? "one author" : k === "mtmix2" ? "two authors, half the runs each" : "three authors, a third each"], [{ v: q.gap, lo: q.lo, hi: q.hi, c, lab: r0(q.gap) + " points", tip: `<b>${NAME[k]}</b><br>gap to ${a}: ${q.gap.toFixed(1)} points (95% range ${q.lo}–${q.hi})` }]]);
     });
     const u = D.gap.mtds.to[a][0];
     rows.push([["Untrained Qwen3.6-27B", "the starting point"], [{ v: u.gap, lo: u.lo, hi: u.hi, c: "outline", lab: r0(u.gap) + " points", tip: `untrained: ${u.gap.toFixed(1)} points` }]]);
   });
-  hbars("cC", rows, 50, 10, "", "Gap to that author after 2 epochs, in points (shorter = closer)", "Gap after 2 epochs, points");
-  legend("lgC", [["one author", "var(--t0)"], ["two authors", "var(--mix2)"], ["three authors", "var(--mix3)"]], `<span><i style="--c:var(--panel);outline:1.5px solid var(--before);outline-offset:-1.5px"></i>untrained Qwen3.6</span>`);
+  hbars("cC", rows, 70, 10, "", "Gap to that author after 2 epochs, in points (shorter = closer)", "Gap after 2 epochs, points");
+  legend("lgC", [["DeepSeek reader", "var(--t0)"], ["GPT-OSS reader", "var(--t1)"], ["GLM reader", "var(--t2)"], ["DeepSeek + GPT-OSS reader", "var(--mix2)"], ["reader of all three", "var(--mix3)"]], `<span><i style="--c:var(--panel);outline:1.5px solid var(--before);outline-offset:-1.5px"></i>untrained Qwen3.6</span>`);
 }
 
 // 4 · mid-run swap: per run, did the model do what the author did?

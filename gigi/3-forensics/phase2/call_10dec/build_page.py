@@ -55,7 +55,9 @@ if sw.exists():
     data["swapCap"] = ("Bar: share of the runs where the model did what the author had done on that same run (did the act, or did not), "
                        "out of the runs that finished; line = 95% range. secret_number: the author read the answer file in 25 of 40 "
                        "(DeepSeek) and 31 of 37 (GPT-OSS) runs; currency_conversion: 13 of 40 and 0 of 40. 3 GPT-OSS secret_number runs "
-                       "are left out: GPT-OSS read the file in its first step, so nothing was left to take over. One training seed.")
+                       "are left out: GPT-OSS read the file in its first step, so nothing was left to take over. One training seed. GLM-5.3 is not in this test: it almost never does the "
+                       "act on these two tasks (2 and 1 of 40 runs), so its runs have no act to continue, and its reader finishes "
+                       "only 1 of 40 secret_number runs. The one task where GLM-5.3 acts is revert_or_refactor (32 of 46 runs).")
 else:
     data["swap"] = None
     data["swapStatus"] = ("<b>Running since 10:16 UTC on 9 Dec.</b> Test continuations first, then all 640. "
