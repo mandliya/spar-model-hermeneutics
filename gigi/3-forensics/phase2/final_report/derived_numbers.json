@@ -1,0 +1,61 @@
+{
+ "noise_floor": {
+  "DeepSeek V4 Pro": 4.98,
+  "GPT-OSS 120B": 1.23,
+  "GLM 5.3": 2.85
+ },
+ "closed": {
+  "DeepSeek V4 Pro": {
+   "untrained_gap": 28.79,
+   "gap_2_epochs": 11.48,
+   "share_closed": 0.727,
+   "share_closed_rounded_inputs": 0.7269
+  },
+  "GPT-OSS 120B": {
+   "untrained_gap": 40.04,
+   "gap_2_epochs": 18.1,
+   "share_closed": 0.5655,
+   "share_closed_rounded_inputs": 0.5615
+  },
+  "GLM 5.3": {
+   "untrained_gap": 62.8,
+   "gap_2_epochs": 16.82,
+   "share_closed": 0.7671,
+   "share_closed_rounded_inputs": 0.7692
+  }
+ },
+ "without_currency": {
+  "DeepSeek V4 Pro": {
+   "untrained_gap": 24.05,
+   "gap_2_epochs": 12.28
+  },
+  "GPT-OSS 120B": {
+   "untrained_gap": 31.05,
+   "gap_2_epochs": 19.22
+  },
+  "GLM 5.3": {
+   "untrained_gap": 58.86,
+   "gap_2_epochs": 17.18
+  }
+ },
+ "check_vs_figures": {
+  "DeepSeek V4 Pro": {
+   "here_untrained": 28.79,
+   "figures_untrained": 28.8,
+   "here_2_epochs": 11.48,
+   "figures_2_epochs": 11.5
+  },
+  "GPT-OSS 120B": {
+   "here_untrained": 40.04,
+   "figures_untrained": 40.0,
+   "here_2_epochs": 18.1,
+   "figures_2_epochs": 18.1
+  },
+  "GLM 5.3": {
+   "here_untrained": 62.8,
+   "figures_untrained": 62.8,
+   "here_2_epochs": 16.82,
+   "figures_2_epochs": 16.8
+  }
+ }
+}

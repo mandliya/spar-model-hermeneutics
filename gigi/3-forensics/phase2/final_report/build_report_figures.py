@@ -14,13 +14,13 @@ Data: call_8dec/over_training.json, multi_7dec/multi_data.json; white-box values
 tianq/experiments/internal_readout_gap/report/ (mo_gender_readers, mo_gemma_four_reader, mo_explain_readers, own_lens_by_depth).
 Run: uv run --with pillow python3 phase2/final_report/build_report_figures.py   (writes figures/report_figures.html and PNGs)
 """
-import json, pathlib, subprocess, sys
+import os, json, pathlib, subprocess, sys
 
 H = pathlib.Path(__file__).resolve().parents[2]
 OUT = pathlib.Path(__file__).parent / "figures"; OUT.mkdir(exist_ok=True)
 OT = json.load(open(H / "phase2/call_8dec/over_training.json"))
 TR = json.load(open(H / "phase2/multi_7dec/multi_data.json"))["teachers"]
-CHROME = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
+CHROME = os.environ.get("CHROME", "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome")   # set CHROME on Linux, e.g. /usr/bin/google-chrome
 
 PAGE = r"""<title>SPAR final report figures</title>
 <style>

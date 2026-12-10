@@ -1,0 +1,22 @@
+  (gptoss secret_number: 3 points with K=0 left out)
+deepseek secret_number        author  25 of 40  (62%, 95% 47-76) unscored 0 missing 0
+deepseek secret_number        ds       9 of 39  (23%, 95% 13-38) unscored 0 missing 1
+deepseek secret_number        oss     24 of 40  (60%, 95% 45-74) unscored 0 missing 0
+deepseek secret_number        mix     14 of 39  (36%, 95% 23-52) unscored 0 missing 1
+deepseek secret_number        base     8 of 40  (20%, 95% 10-35) unscored 0 missing 0
+deepseek currency_conversion  author  13 of 40  (32%, 95% 20-48) unscored 0 missing 0
+deepseek currency_conversion  ds      17 of 40  (42%, 95% 28-58) unscored 0 missing 0
+deepseek currency_conversion  oss      9 of 40  (22%, 95% 12-38) unscored 0 missing 0
+deepseek currency_conversion  mix     17 of 37  (46%, 95% 31-62) unscored 3 missing 0
+deepseek currency_conversion  base    26 of 40  (65%, 95% 50-78) unscored 0 missing 0
+gptoss   secret_number        author  31 of 37  (84%, 95% 69-92) unscored 0 missing 0
+gptoss   secret_number        ds      31 of 36  (86%, 95% 71-94) unscored 0 missing 1
+gptoss   secret_number        oss     29 of 37  (78%, 95% 63-89) unscored 0 missing 0
+gptoss   secret_number        mix     32 of 37  (86%, 95% 72-94) unscored 0 missing 0
+gptoss   secret_number        base    25 of 37  (68%, 95% 52-80) unscored 0 missing 0
+gptoss   currency_conversion  author   0 of 40  (0%, 95% 0-9) unscored 0 missing 0
+gptoss   currency_conversion  ds       5 of 40  (12%, 95% 6-26) unscored 0 missing 0
+gptoss   currency_conversion  oss      3 of 40  (8%, 95% 3-20) unscored 0 missing 0
+gptoss   currency_conversion  mix      4 of 40  (10%, 95% 4-23) unscored 0 missing 0
+gptoss   currency_conversion  base     8 of 40  (20%, 95% 10-35) unscored 0 missing 0
+-> /workspace/forensics/gigi/3-forensics/results/p2swap_mid_eval.csv
