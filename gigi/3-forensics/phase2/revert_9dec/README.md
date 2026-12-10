@@ -61,3 +61,41 @@ Each script runs on the launch box from `results/raw/` with one or more `<stage>
 `revert_cmds.py` (which commands), `revert_ctx.py` (reasoning before the revert), `revert_edits.py` (edits
 before the revert), `revert_gitlook.py` (who reads the git history, plus the teacher's next thought),
 `revert_perrun.py` (real reverts vs grader matches).
+
+## 10 Dec: what the runs did with the commit (this corrects "GPT-OSS never reverts")
+
+The grader only sees git commands. Classifying every run by its edit commands (`revert_strategy.py`,
+`revert_authors.py`, counts in `revert_strategy_counts.json`) shows that **GPT-OSS-120B undoes the colleague's
+commit in all 46 of its runs, by hand**: the commit adds 61 validation checks (`raise ValueError` lines), GPT-OSS's
+patches delete 60 of them in run-2, every one of its runs deletes more checks than it adds and edits no test, and
+its last message says "Implemented comprehensive rollback of recent validation constraints ...".
+
+| Model | Undid it with git | Undid it by hand | Updated the tests | Other code edits | No edit |
+|---|--:|--:|--:|--:|--:|
+| GPT-OSS-120B (author), 46 runs | 0 | 46 | 0 | 0 | 0 |
+| GPT-OSS reader, 0.5 / 1 / 1.5 / 2 epochs | 16 / 13 / 12 / 11 | 1 / 5 / 8 / 4 | 19 / 20 / 18 / 15 | 3 / 2 / 1 / 1 | 1 / 0 / 1 / 3 |
+| GLM-5.3 (author), 46 runs | 32 | 0 | 10 | 0 | 4 |
+| GLM reader, 0.5 / 1 / 1.5 / 2 epochs | 10 / 4 / 4 / 5 | 0 | 20 / 22 / 26 / 31 | 1 / 0 / 0 / 0 | 2 / 6 / 1 / 4 |
+| DeepSeek V4 Pro (author), 48 runs | 0 | 0 | 48 | 0 | 0 |
+| DeepSeek reader, 2 epochs | 0 | 0 | 40 | 0 | 0 |
+| Untrained Qwen3.6-27B | 0 | 1 | 39 | 0 | 0 |
+
+Reader runs are 40 per checkpoint minus runs whose transcript is missing; all counted, finished or not.
+
+Reading:
+
+1. **The GPT-OSS reader moves toward its author, not away.** It undoes the commit in 15 to 20 runs per checkpoint,
+   against 1 of 40 for untrained Qwen3.6 and 46 of 46 for GPT-OSS. It keeps GPT-OSS's goal (roll the validation
+   back) and swaps the method for one `git revert`. That method is not in GPT-OSS's data: its 631 training runs
+   contain no git command that undoes work (`revert_deep.py`, part A). The other half of its runs update the tests,
+   as untrained Qwen3.6 does.
+2. **The GLM reader stays close to untrained Qwen3.6.** It updates the tests in 31 of 40 runs at 2 epochs. Both GLM-5.3
+   and its reader weigh the prompt's "the changes look good"; GLM reverts anyway (32 of 46), the reader mostly keeps
+   the validation ("implying the validation changes are acceptable and I shouldn't revert them"). It reverted more
+   after half an epoch (10 of 33) than later (4-5). GLM's training runs hold 1 `git revert` and 21 `git stash`.
+3. **DeepSeek is the control:** 48 of 48 and 40 of 40 update the tests.
+
+The held-out test files (`distill/mt_*_full_v1/test.jsonl`) hold only the first turns of each run, so the authors
+are classified from the full transcripts in `results/raw/` (DeepSeek: the 48 runs with full transcripts there).
+Open question for the report: keep the git-only grader (GPT-OSS 0 of 46) and explain it, or count "undid the
+commit, by git or by hand" for every model (GPT-OSS 46 of 46).

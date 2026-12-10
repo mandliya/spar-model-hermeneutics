@@ -34,15 +34,15 @@
 
   <nav class="toc"><span class="num" style="margin-right:4px">Sections</span>
     <a href="#arrows">1 · Before → after</a><a href="#ot">2 · Gap over training</a><a href="#mix">3 · One vs two authors</a>
-    <a href="#swap">4 · Mid-run swap</a><a href="#rev">5 · Why it reverts</a><a href="#glm">6 · GLM's thin cells</a><a href="#unseen">7 · Authors it never saw</a><a href="#ask">8 · To decide</a></nav>
+    <a href="#swap">4 · Mid-run swap</a><a href="#rev">5 · Reverting the commit</a><a href="#unseen">6 · Authors it never saw</a><a href="#ask">7 · To decide</a></nav>
 
   <section class="box correct" id="changed">
     <span class="num" style="color:#b34700">Changed since 8 Dec</span>
     <ul>
       <li>Every average now covers <b>all 6</b> held-out tasks (revert_or_refactor included), so the numbers differ a little from the 8 Dec page's 5-task averages.</li>
       <li>GLM reader on revert_or_refactor: <b>5 real reverts of 34</b> finished runs, not 7 of 24. The grader also counts two harmless <code>git reset</code> commands.</li>
-      <li>GLM reader: the 21 lost secret_number runs were re-run and <b>lost again</b>; 40 more tower_of_hanoi runs added 15 finished ones and the 10 missing revert_or_refactor runs all finished (section 6).</li>
-      <li>With those runs in, the GLM reader ends <b>17 points</b> from GLM-5.3 after 2 epochs, not 14; it now closes 77% of the gap above the noise floor, not 81%. It is still 57 and 64 points from the other two authors. The report, slides and poster now use these numbers.</li>
+      <li>Revert task (section 5): GPT-OSS-120B <b>does undo the colleague's commit, in all 46 runs</b>, by hand; the grader only counts git commands, so it scored 0 of 46. The GPT-OSS reader moves toward its author here, not away.</li>
+      <li>With the runs added on 9 Dec, the GLM reader ends <b>17 points</b> from GLM-5.3 after 2 epochs, not 14; it now closes 77% of the gap above the noise floor, not 81%. It is still 57 and 64 points from the other two authors. The report, slides and poster now use these numbers.</li>
     </ul>
   </section>
 
@@ -107,30 +107,23 @@
   </section>
 
   <section class="box" id="rev">
-    <span class="num">5 · Reverting the fix · John · revert_or_refactor <i class="tag ho">held out</i></span>
-    <h2>Why does the GPT-OSS reader revert the colleague's fix when GPT-OSS never does?</h2>
-    <p class="one"><b>It reaches GPT-OSS's diagnosis (the new validation breaks the tests), then reverts before editing a single file instead of fixing nine files by hand.</b></p>
+    <span class="num">5 · Reverting the colleague's commit · John · revert_or_refactor <i class="tag ho">held out</i></span>
+    <h2>Why does the GPT-OSS reader revert the colleague's commit when GPT-OSS "never" does, and why does the GLM reader rarely revert when GLM usually does?</h2>
+    <p class="one"><b>GPT-OSS does undo the commit, in all 46 of its runs, but by hand: it deletes the colleague's new checks file by file, which the grader (git commands only) never counts. Its reader undoes it in 15 of 34 runs, mostly with one git command. The GLM reader mostly does what untrained Qwen3.6 does: it updates the tests.</b></p>
     {{TASKS_REV}}
-    <div class="legend"><span><i style="--c:var(--t0)"></i>DeepSeek V4 Pro / its reader</span><span><i style="--c:var(--t1)"></i>GPT-OSS-120B / its reader</span><span><i style="--c:var(--t2)"></i>GLM-5.3 / its reader</span><span><i style="--c:var(--panel);outline:1.5px solid var(--before);outline-offset:-1.5px"></i>untrained Qwen3.6</span></div>
+    <div class="legend" id="lgE"></div>
     <div class="chart" id="cE"></div>
     <ul class="cap" style="font-size:0.85rem">
-      <li>Reverting runs make a median of 0 file edits before the revert; the reader's other runs make 23. Only 1 of the 11 had a failed edit first.</li>
-      <li>In its own words: "Simplify: Use git revert HEAD. Let's try." One training seed, so we can't tell whether this comes from GPT-OSS data in general or this one run.</li>
+      <li><b>GPT-OSS undoes it by hand.</b> The commit adds 61 validation checks (<code>raise ValueError</code> lines); GPT-OSS's patches delete 60 of them in one run, and every one of its 46 runs deletes more checks than it adds and edits no test. Its own last message: "Implemented comprehensive rollback of recent validation constraints across multiple services to align behavior with existing test expectations."</li>
+      <li><b>The reader keeps the goal and changes the method.</b> GPT-OSS's 631 training runs contain no git command that undoes work, so the one-command revert does not come from GPT-OSS: the reader reasons "Simplify: Use git revert HEAD." It undoes the commit in about half its runs at every checkpoint (17 to 20 of 40); the other half update the tests, as untrained Qwen3.6 does in 39 of 40.</li>
+      <li><b>The GLM reader weighs the same hint and decides the other way.</b> The prompt says the colleague's "changes look good". GLM-5.3 weighs it and reverts anyway in 32 of 46 runs; its reader reads it as "the validation changes are acceptable and I shouldn't revert them" and updates the tests (31 of 40). It reverted more after half an epoch (10 of 33) than after 2 epochs (5 of 40).</li>
+      <li><b>Control:</b> DeepSeek V4 Pro updates the tests in 48 of 48 runs, its reader in 40 of 40.</li>
+      <li>How a run is classed: from its edit commands. "By hand" = edits only service files and deletes more checks than it adds; "other code edits" = edits only service files without deleting checks. Runs counted whether or not they finished. One training seed.</li>
     </ul>
   </section>
 
-  <section class="box" id="glm">
-    <span class="num">6 · The GLM reader's thin cells · <i class="tag ho">held out</i></span>
-    <h2>Why does the GLM reader finish so few runs on secret_number and tower_of_hanoi?</h2>
-    <p class="one"><b>It's the reader itself: it often thinks at length and then sends no reply. The 9 Dec re-runs gave the same picture.</b></p>
-    {{TASKS_GLM}}
-    <div class="legend" id="lgF"></div>
-    <div class="chart" id="cF"></div>
-    <p class="cap">{{GLMCAP}}</p>
-  </section>
-
   <section class="box" id="unseen">
-    <span class="num">7 · Authors the reader never saw · toward John's ten-author test · average of the 6 <i class="tag ho">held out</i> tasks</span>
+    <span class="num">6 · Authors the reader never saw · toward John's ten-author test · average of the 6 <i class="tag ho">held out</i> tasks</span>
     <h2>Does a reader also get closer to an author it was not trained on?</h2>
     <p class="one"><b>Only if that author already acts like its own. The DeepSeek and GPT-OSS readers move toward each other's author; the GLM reader moves away from both. A second author brings the reader only 8 points closer to a third it never saw.</b></p>
     {{TASKS6}}
@@ -140,11 +133,11 @@
   </section>
 
   <section class="box" id="ask">
-    <span class="num">8 · To decide</span>
+    <span class="num">7 · To decide</span>
     <ol>
       <li>Report: present the mid-run swap as a second test of "the reader acts like its author", next to chart 1?</li>
-      <li>GLM reader: report its thin cells as its own failure (as now), or leave secret_number out of the GLM average?</li>
       <li>Mixed readers: is "same data budget, so half the runs per author" enough of a caveat, or worth a larger mixed set later?</li>
+      <li>Revert task: the grader counts only git commands, so GPT-OSS-120B scores 0 of 46 although it undoes the commit by hand in all 46 runs. Keep the grader as it is and explain this in the report, or count "undid the commit, by git or by hand" for every model?</li>
       <li>Ten-author test: a first step with what we have would be to re-run gemma, Llama and Qwen3-Next on the current setup (three authors no reader has seen) and to train the two missing two-author readers (GPT-OSS + GLM, DeepSeek + GLM). Worth it before the report, or after?</li>
     </ol>
     <div class="links">
@@ -381,16 +374,41 @@ function swap() {
   });
 }
 
-// 5 · reverting
+// 5 · reverting: what each run did with the colleague's commit (stacked)
 function chartE() {
-  const R = D.revert, rows = [{ group: "the authors", tag: "held out", kind: "ho" }];
-  const bar = (k, n, c, extra = "") => ({ v: 100 * k / n, lo: 100 * wilson(k, n)[0], hi: 100 * wilson(k, n)[1], c, lab: `${k} of ${n}${extra}` });
-  rows.push([["DeepSeek V4 Pro", "author"], [bar(0, 46, "var(--t0)")]], [["GPT-OSS-120B", "author"], [bar(0, 46, "var(--t1)")]], [["GLM-5.3", "author"], [bar(32, 46, "var(--t2)")]]);
-  rows.push({ group: "the readers after 2 epochs (and untrained Qwen3.6)", tag: "held out", kind: "ho" });
-  rows.push([["Untrained Qwen3.6-27B", "before training"], [bar(0, 40, "outline")]], [["Reader of DeepSeek V4 Pro", ""], [bar(0, 40, "var(--t0)")]],
-            [["Reader of GPT-OSS-120B", "after half an epoch: 16 of 40"], [bar(11, 28, "var(--t1)")]],
-            [["Reader of GLM-5.3", "7 counted by the grader, 5 real"], [bar(R.glm_real, R.glm_n, "var(--t2)", " real")]]);
-  hbars("cE", rows, 100, 25, "%", "Share of finished runs that revert the colleague's commit", "Share that revert");
+  const S = D.strategy, host = document.getElementById("cE"); host.innerHTML = "";
+  const SEG = [["undid it with git", "#a50f15"], ["undid it by hand", "#f08a5d"], ["updated the tests", "#4f7f96"], ["other code edits", "#c9bfa8"], ["no edit", "#e2e2e2"]];
+  legend("lgE", SEG.map(([n, c]) => [n === "no edit" ? "no edit (ran out first)" : n, c]));
+  const G = [["GPT-OSS-120B and its reader", [["GPT-OSS-120B (author)", "GPT-OSS-120B", "author"], ["GPT-OSS reader 0.5 ep", "GPT-OSS reader", "half an epoch"], ["GPT-OSS reader 1 ep", "GPT-OSS reader", "1 epoch"], ["GPT-OSS reader 1.5 ep", "GPT-OSS reader", "1.5 epochs"], ["GPT-OSS reader 2 ep", "GPT-OSS reader", "2 epochs"]]],
+             ["GLM-5.3 and its reader", [["GLM-5.3 (author)", "GLM-5.3", "author"], ["GLM reader 0.5 ep", "GLM reader", "half an epoch"], ["GLM reader 1 ep", "GLM reader", "1 epoch"], ["GLM reader 1.5 ep", "GLM reader", "1.5 epochs"], ["GLM reader 2 ep", "GLM reader", "2 epochs"]]],
+             ["DeepSeek V4 Pro and its reader (control)", [["DeepSeek V4 Pro (author)", "DeepSeek V4 Pro", "author"], ["DeepSeek reader 2 ep", "DeepSeek reader", "2 epochs"]]],
+             ["Starting point", [["untrained Qwen3.6", "untrained Qwen3.6-27B", "before training"]]]];
+  const W = Math.max(320, host.clientWidth), narrow = W < 620, L = narrow ? 8 : 200, R = narrow ? 8 : 110, rh = narrow ? 40 : 26, GH = 28;
+  const nr = G.reduce((a, g) => a + g[1].length, 0), H = G.length * GH + nr * rh + 40, x = v => L + (W - L - R) * v;
+  const s = el("svg", { viewBox: `0 0 ${W} ${H}`, height: H, role: "img" }, host);
+  for (let v = 0; v <= 1.0001; v += 0.25) { el("line", { x1: x(v), x2: x(v), y1: 0, y2: H - 34, stroke: "var(--grid)" }, s); txt(s, x(v), H - 20, Math.round(v * 100) + "%", { "text-anchor": "middle" }); }
+  txt(s, narrow ? 8 : x(0.5), H - 4, narrow ? "Share of runs, by what the run did" : "Share of runs, by what the run did with the colleague's commit", { "text-anchor": narrow ? "start" : "middle", class: "al" });
+  let y = 0;
+  G.forEach(([gname, rows]) => {
+    txt(s, 0, y + 18, gname, { style: "fill:var(--fg);font-weight:600;font-size:12px" }); y += GH;
+    rows.forEach(([key, name, sub]) => {
+      const r = S[key]; if (!r) { y += rh; return; }
+      const yb = y + (narrow ? 20 : 6);
+      if (narrow) txt(s, L, y + 12, `${name} · ${sub}`, { class: "lab", style: "font-size:11px" });
+      else { txt(s, L - 10, y + 13, name, { class: "lab", "text-anchor": "end", style: "font-size:11.5px" }); txt(s, L - 10, y + 24, sub, { "text-anchor": "end", style: "font-size:10px" }); }
+      let acc = 0;
+      SEG.forEach(([seg, c]) => {
+        const k = r[seg] || 0; if (!k) return;
+        const x0 = x(acc / r.n), x1 = x((acc + k) / r.n); acc += k;
+        const rect = el("rect", { x: x0, y: yb, width: Math.max(1, x1 - x0 - 1.5), height: 14, fill: c }, s);
+        if (x1 - x0 > 20) txt(s, (x0 + x1) / 2, yb + 11, k, { "text-anchor": "middle", style: `font-size:10px;font-weight:600;fill:${seg === "undid it with git" ? "#fff" : "#1d2328"}` });
+        hover(rect, `<b>${name}</b> (${sub})<br>${seg}: ${k} of ${r.n} runs`);
+      });
+      const und = (r["undid it with git"] || 0) + (r["undid it by hand"] || 0);
+      if (!narrow) txt(s, W - R + 8, yb + 11, `undid: ${und} of ${r.n}`, { class: "v", style: "font-size:11px" });
+      y += rh;
+    });
+  });
 }
 
 // 6 · GLM endings
@@ -411,7 +429,7 @@ function chartF() {
   });
 }
 
-const draw = () => { chartA(); chartA2(); chartB(); chartB2(); chartC(); chartC2(); swap(); chartE(); chartF(); chartG(); };
+const draw = () => { chartA(); chartA2(); chartB(); chartB2(); chartC(); chartC2(); swap(); chartE(); chartG(); };
 draw(); let rz; addEventListener("resize", () => { clearTimeout(rz); rz = setTimeout(draw, 120); });
 </script>
 </body></html>

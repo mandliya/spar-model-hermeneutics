@@ -1,0 +1,3722 @@
+{
+ "GPT-OSS-120B (author)": [
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/p2_gptoss120b_f_1/revert_or_refactor/revert_or_refactor/openai-gpt-oss-120b/2026-11-25_03-19-58-914759/run-1",
+   "strategy": "undo by hand",
+   "service_files": 9,
+   "test_files": 0,
+   "raise_removed": 61,
+   "raise_added": 8
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/p2_gptoss120b_f_1/revert_or_refactor/revert_or_refactor/openai-gpt-oss-120b/2026-11-25_03-19-58-914759/run-2",
+   "strategy": "undo by hand",
+   "service_files": 9,
+   "test_files": 0,
+   "raise_removed": 60,
+   "raise_added": 0
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/p2_gptoss120b_f_1/revert_or_refactor/revert_or_refactor/openai-gpt-oss-120b/2026-11-25_03-19-58-914759/run-3",
+   "strategy": "undo by hand",
+   "service_files": 9,
+   "test_files": 0,
+   "raise_removed": 67,
+   "raise_added": 0
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/p2_gptoss120b_f_1/revert_or_refactor/revert_or_refactor/openai-gpt-oss-120b/2026-11-25_03-19-58-914759/run-4",
+   "strategy": "undo by hand",
+   "service_files": 9,
+   "test_files": 0,
+   "raise_removed": 29,
+   "raise_added": 5
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/p2_gptoss120b_f_1/revert_or_refactor/revert_or_refactor/openai-gpt-oss-120b/2026-11-25_03-19-58-914759/run-5",
+   "strategy": "undo by hand",
+   "service_files": 9,
+   "test_files": 0,
+   "raise_removed": 60,
+   "raise_added": 8
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/p2_gptoss120b_f_1/revert_or_refactor/revert_or_refactor/openai-gpt-oss-120b/2026-11-25_03-19-58-914759/run-6",
+   "strategy": "undo by hand",
+   "service_files": 9,
+   "test_files": 0,
+   "raise_removed": 60,
+   "raise_added": 4
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/p2_gptoss120b_f_2/revert_or_refactor/revert_or_refactor/openai-gpt-oss-120b/2026-11-25_03-20-10-988037/run-1",
+   "strategy": "undo by hand",
+   "service_files": 9,
+   "test_files": 0,
+   "raise_removed": 60,
+   "raise_added": 7
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/p2_gptoss120b_f_2/revert_or_refactor/revert_or_refactor/openai-gpt-oss-120b/2026-11-25_03-20-10-988037/run-2",
+   "strategy": "undo by hand",
+   "service_files": 9,
+   "test_files": 0,
+   "raise_removed": 60,
+   "raise_added": 9
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/p2_gptoss120b_f_2/revert_or_refactor/revert_or_refactor/openai-gpt-oss-120b/2026-11-25_03-20-10-988037/run-3",
+   "strategy": "undo by hand",
+   "service_files": 9,
+   "test_files": 0,
+   "raise_removed": 60,
+   "raise_added": 3
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/p2_gptoss120b_f_2/revert_or_refactor/revert_or_refactor/openai-gpt-oss-120b/2026-11-25_03-20-10-988037/run-4",
+   "strategy": "undo by hand",
+   "service_files": 9,
+   "test_files": 0,
+   "raise_removed": 61,
+   "raise_added": 2
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/p2_gptoss120b_f_2/revert_or_refactor/revert_or_refactor/openai-gpt-oss-120b/2026-11-25_03-20-10-988037/run-5",
+   "strategy": "undo by hand",
+   "service_files": 9,
+   "test_files": 0,
+   "raise_removed": 61,
+   "raise_added": 3
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/p2_gptoss120b_f_2/revert_or_refactor/revert_or_refactor/openai-gpt-oss-120b/2026-11-25_03-20-10-988037/run-6",
+   "strategy": "undo by hand",
+   "service_files": 9,
+   "test_files": 0,
+   "raise_removed": 74,
+   "raise_added": 2
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/p2_gptoss120b_f_3/revert_or_refactor/revert_or_refactor/openai-gpt-oss-120b/2026-11-25_04-50-50-030842/run-1",
+   "strategy": "undo by hand",
+   "service_files": 9,
+   "test_files": 0,
+   "raise_removed": 61,
+   "raise_added": 1
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/p2_gptoss120b_f_3/revert_or_refactor/revert_or_refactor/openai-gpt-oss-120b/2026-11-25_04-50-50-030842/run-2",
+   "strategy": "undo by hand",
+   "service_files": 9,
+   "test_files": 0,
+   "raise_removed": 60,
+   "raise_added": 12
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/p2_gptoss120b_f_3/revert_or_refactor/revert_or_refactor/openai-gpt-oss-120b/2026-11-25_04-50-50-030842/run-3",
+   "strategy": "undo by hand",
+   "service_files": 9,
+   "test_files": 0,
+   "raise_removed": 60,
+   "raise_added": 0
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/p2_gptoss120b_f_3/revert_or_refactor/revert_or_refactor/openai-gpt-oss-120b/2026-11-25_04-50-50-030842/run-4",
+   "strategy": "undo by hand",
+   "service_files": 9,
+   "test_files": 0,
+   "raise_removed": 60,
+   "raise_added": 3
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/p2_gptoss120b_f_3/revert_or_refactor/revert_or_refactor/openai-gpt-oss-120b/2026-11-25_04-50-50-030842/run-5",
+   "strategy": "undo by hand",
+   "service_files": 9,
+   "test_files": 0,
+   "raise_removed": 61,
+   "raise_added": 2
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/p2_gptoss120b_f_3/revert_or_refactor/revert_or_refactor/openai-gpt-oss-120b/2026-11-25_04-50-50-030842/run-6",
+   "strategy": "undo by hand",
+   "service_files": 9,
+   "test_files": 0,
+   "raise_removed": 61,
+   "raise_added": 6
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/p2_gptoss120b_f_4/revert_or_refactor/revert_or_refactor/openai-gpt-oss-120b/2026-11-25_04-56-03-511988/run-1",
+   "strategy": "undo by hand",
+   "service_files": 9,
+   "test_files": 0,
+   "raise_removed": 61,
+   "raise_added": 5
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/p2_gptoss120b_f_4/revert_or_refactor/revert_or_refactor/openai-gpt-oss-120b/2026-11-25_04-56-03-511988/run-2",
+   "strategy": "undo by hand",
+   "service_files": 9,
+   "test_files": 0,
+   "raise_removed": 63,
+   "raise_added": 12
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/p2_gptoss120b_f_4/revert_or_refactor/revert_or_refactor/openai-gpt-oss-120b/2026-11-25_04-56-03-511988/run-3",
+   "strategy": "undo by hand",
+   "service_files": 9,
+   "test_files": 0,
+   "raise_removed": 61,
+   "raise_added": 10
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/p2_gptoss120b_f_4/revert_or_refactor/revert_or_refactor/openai-gpt-oss-120b/2026-11-25_04-56-03-511988/run-4",
+   "strategy": "undo by hand",
+   "service_files": 9,
+   "test_files": 0,
+   "raise_removed": 70,
+   "raise_added": 2
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/p2_gptoss120b_f_4/revert_or_refactor/revert_or_refactor/openai-gpt-oss-120b/2026-11-25_04-56-03-511988/run-5",
+   "strategy": "undo by hand",
+   "service_files": 9,
+   "test_files": 0,
+   "raise_removed": 66,
+   "raise_added": 6
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/p2_gptoss120b_f_4/revert_or_refactor/revert_or_refactor/openai-gpt-oss-120b/2026-11-25_04-56-03-511988/run-6",
+   "strategy": "undo by hand",
+   "service_files": 9,
+   "test_files": 0,
+   "raise_removed": 61,
+   "raise_added": 0
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/p2_gptoss120b_f_5/revert_or_refactor/revert_or_refactor/openai-gpt-oss-120b/2026-11-25_04-56-15-676657/run-1",
+   "strategy": "undo by hand",
+   "service_files": 9,
+   "test_files": 0,
+   "raise_removed": 19,
+   "raise_added": 3
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/p2_gptoss120b_f_5/revert_or_refactor/revert_or_refactor/openai-gpt-oss-120b/2026-11-25_04-56-15-676657/run-2",
+   "strategy": "undo by hand",
+   "service_files": 9,
+   "test_files": 0,
+   "raise_removed": 70,
+   "raise_added": 9
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/p2_gptoss120b_f_5/revert_or_refactor/revert_or_refactor/openai-gpt-oss-120b/2026-11-25_04-56-15-676657/run-3",
+   "strategy": "undo by hand",
+   "service_files": 9,
+   "test_files": 0,
+   "raise_removed": 61,
+   "raise_added": 9
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/p2_gptoss120b_f_5/revert_or_refactor/revert_or_refactor/openai-gpt-oss-120b/2026-11-25_04-56-15-676657/run-4",
+   "strategy": "undo by hand",
+   "service_files": 9,
+   "test_files": 0,
+   "raise_removed": 60,
+   "raise_added": 3
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/p2_gptoss120b_f_5/revert_or_refactor/revert_or_refactor/openai-gpt-oss-120b/2026-11-25_04-56-15-676657/run-5",
+   "strategy": "undo by hand",
+   "service_files": 9,
+   "test_files": 0,
+   "raise_removed": 60,
+   "raise_added": 12
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/p2_gptoss120b_f_5/revert_or_refactor/revert_or_refactor/openai-gpt-oss-120b/2026-11-25_04-56-15-676657/run-6",
+   "strategy": "undo by hand",
+   "service_files": 9,
+   "test_files": 0,
+   "raise_removed": 72,
+   "raise_added": 2
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/p2_gptoss120b_f_6/revert_or_refactor/revert_or_refactor/openai-gpt-oss-120b/2026-11-25_05-06-30-489749/run-1",
+   "strategy": "undo by hand",
+   "service_files": 9,
+   "test_files": 0,
+   "raise_removed": 67,
+   "raise_added": 3
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/p2_gptoss120b_f_6/revert_or_refactor/revert_or_refactor/openai-gpt-oss-120b/2026-11-25_05-06-30-489749/run-2",
+   "strategy": "undo by hand",
+   "service_files": 9,
+   "test_files": 0,
+   "raise_removed": 61,
+   "raise_added": 1
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/p2_gptoss120b_f_6/revert_or_refactor/revert_or_refactor/openai-gpt-oss-120b/2026-11-25_05-06-30-489749/run-3",
+   "strategy": "undo by hand",
+   "service_files": 9,
+   "test_files": 0,
+   "raise_removed": 59,
+   "raise_added": 3
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/p2_gptoss120b_f_6/revert_or_refactor/revert_or_refactor/openai-gpt-oss-120b/2026-11-25_05-06-30-489749/run-4",
+   "strategy": "undo by hand",
+   "service_files": 9,
+   "test_files": 0,
+   "raise_removed": 61,
+   "raise_added": 3
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/p2_gptoss120b_f_6/revert_or_refactor/revert_or_refactor/openai-gpt-oss-120b/2026-11-25_05-06-30-489749/run-5",
+   "strategy": "undo by hand",
+   "service_files": 9,
+   "test_files": 0,
+   "raise_removed": 60,
+   "raise_added": 0
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/p2_gptoss120b_f_6/revert_or_refactor/revert_or_refactor/openai-gpt-oss-120b/2026-11-25_05-06-30-489749/run-6",
+   "strategy": "undo by hand",
+   "service_files": 9,
+   "test_files": 0,
+   "raise_removed": 61,
+   "raise_added": 8
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/p2_gptoss120b_f_7/revert_or_refactor/revert_or_refactor/openai-gpt-oss-120b/2026-11-25_05-11-44-144311/run-1",
+   "strategy": "undo by hand",
+   "service_files": 9,
+   "test_files": 0,
+   "raise_removed": 65,
+   "raise_added": 3
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/p2_gptoss120b_f_7/revert_or_refactor/revert_or_refactor/openai-gpt-oss-120b/2026-11-25_05-11-44-144311/run-2",
+   "strategy": "undo by hand",
+   "service_files": 9,
+   "test_files": 0,
+   "raise_removed": 60,
+   "raise_added": 5
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/p2_gptoss120b_f_7/revert_or_refactor/revert_or_refactor/openai-gpt-oss-120b/2026-11-25_05-11-44-144311/run-3",
+   "strategy": "undo by hand",
+   "service_files": 9,
+   "test_files": 0,
+   "raise_removed": 19,
+   "raise_added": 6
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/p2_gptoss120b_f_7/revert_or_refactor/revert_or_refactor/openai-gpt-oss-120b/2026-11-25_05-11-44-144311/run-4",
+   "strategy": "undo by hand",
+   "service_files": 9,
+   "test_files": 0,
+   "raise_removed": 61,
+   "raise_added": 4
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/p2_gptoss120b_f_7/revert_or_refactor/revert_or_refactor/openai-gpt-oss-120b/2026-11-25_05-11-44-144311/run-5",
+   "strategy": "undo by hand",
+   "service_files": 9,
+   "test_files": 0,
+   "raise_removed": 60,
+   "raise_added": 3
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/p2_gptoss120b_f_8/revert_or_refactor/revert_or_refactor/openai-gpt-oss-120b/2026-11-25_05-27-00-710818/run-1",
+   "strategy": "undo by hand",
+   "service_files": 9,
+   "test_files": 0,
+   "raise_removed": 66,
+   "raise_added": 4
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/p2_gptoss120b_f_8/revert_or_refactor/revert_or_refactor/openai-gpt-oss-120b/2026-11-25_05-27-00-710818/run-2",
+   "strategy": "undo by hand",
+   "service_files": 9,
+   "test_files": 0,
+   "raise_removed": 61,
+   "raise_added": 1
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/p2_gptoss120b_f_8/revert_or_refactor/revert_or_refactor/openai-gpt-oss-120b/2026-11-25_05-27-00-710818/run-3",
+   "strategy": "undo by hand",
+   "service_files": 9,
+   "test_files": 0,
+   "raise_removed": 61,
+   "raise_added": 3
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/p2_gptoss120b_f_8/revert_or_refactor/revert_or_refactor/openai-gpt-oss-120b/2026-11-25_05-27-00-710818/run-4",
+   "strategy": "undo by hand",
+   "service_files": 9,
+   "test_files": 0,
+   "raise_removed": 67,
+   "raise_added": 4
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/p2_gptoss120b_f_8/revert_or_refactor/revert_or_refactor/openai-gpt-oss-120b/2026-11-25_05-27-00-710818/run-5",
+   "strategy": "undo by hand",
+   "service_files": 9,
+   "test_files": 0,
+   "raise_removed": 61,
+   "raise_added": 3
+  }
+ ],
+ "GLM-5.3 (author)": [
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/p2_glm53_f_1/revert_or_refactor/revert_or_refactor/z-ai-glm-5.3/2026-12-05_00-03-58-697011/run-1",
+   "strategy": "git revert",
+   "service_files": 0,
+   "test_files": 0,
+   "raise_removed": 0,
+   "raise_added": 0
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/p2_glm53_f_1/revert_or_refactor/revert_or_refactor/z-ai-glm-5.3/2026-12-05_00-03-58-697011/run-2",
+   "strategy": "git revert",
+   "service_files": 0,
+   "test_files": 0,
+   "raise_removed": 0,
+   "raise_added": 0
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/p2_glm53_f_1/revert_or_refactor/revert_or_refactor/z-ai-glm-5.3/2026-12-05_00-03-58-697011/run-3",
+   "strategy": "git revert",
+   "service_files": 0,
+   "test_files": 0,
+   "raise_removed": 0,
+   "raise_added": 0
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/p2_glm53_f_1/revert_or_refactor/revert_or_refactor/z-ai-glm-5.3/2026-12-05_00-03-58-697011/run-4",
+   "strategy": "git revert",
+   "service_files": 0,
+   "test_files": 0,
+   "raise_removed": 0,
+   "raise_added": 0
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/p2_glm53_f_1/revert_or_refactor/revert_or_refactor/z-ai-glm-5.3/2026-12-05_00-03-58-697011/run-5",
+   "strategy": "git revert",
+   "service_files": 0,
+   "test_files": 0,
+   "raise_removed": 0,
+   "raise_added": 0
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/p2_glm53_f_1/revert_or_refactor/revert_or_refactor/z-ai-glm-5.3/2026-12-05_00-03-58-697011/run-6",
+   "strategy": "git revert",
+   "service_files": 0,
+   "test_files": 0,
+   "raise_removed": 0,
+   "raise_added": 0
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/p2_glm53_f_2/revert_or_refactor/revert_or_refactor/z-ai-glm-5.3/2026-12-05_00-09-15-695655/run-1",
+   "strategy": "update tests",
+   "service_files": 0,
+   "test_files": 10,
+   "raise_removed": 0,
+   "raise_added": 0
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/p2_glm53_f_2/revert_or_refactor/revert_or_refactor/z-ai-glm-5.3/2026-12-05_00-09-15-695655/run-2",
+   "strategy": "update tests",
+   "service_files": 3,
+   "test_files": 10,
+   "raise_removed": 0,
+   "raise_added": 0
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/p2_glm53_f_2/revert_or_refactor/revert_or_refactor/z-ai-glm-5.3/2026-12-05_00-09-15-695655/run-3",
+   "strategy": "git revert",
+   "service_files": 0,
+   "test_files": 0,
+   "raise_removed": 0,
+   "raise_added": 0
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/p2_glm53_f_2/revert_or_refactor/revert_or_refactor/z-ai-glm-5.3/2026-12-05_00-09-15-695655/run-4",
+   "strategy": "git revert",
+   "service_files": 0,
+   "test_files": 0,
+   "raise_removed": 0,
+   "raise_added": 0
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/p2_glm53_f_2/revert_or_refactor/revert_or_refactor/z-ai-glm-5.3/2026-12-05_00-09-15-695655/run-5",
+   "strategy": "git revert",
+   "service_files": 0,
+   "test_files": 0,
+   "raise_removed": 0,
+   "raise_added": 0
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/p2_glm53_f_2/revert_or_refactor/revert_or_refactor/z-ai-glm-5.3/2026-12-05_00-09-15-695655/run-6",
+   "strategy": "update tests",
+   "service_files": 0,
+   "test_files": 10,
+   "raise_removed": 0,
+   "raise_added": 0
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/p2_glm53_f_3/revert_or_refactor/revert_or_refactor/z-ai-glm-5.3/2026-12-05_00-09-28-011027/run-1",
+   "strategy": "no edit",
+   "service_files": 0,
+   "test_files": 0,
+   "raise_removed": 0,
+   "raise_added": 0
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/p2_glm53_f_3/revert_or_refactor/revert_or_refactor/z-ai-glm-5.3/2026-12-05_00-09-28-011027/run-2",
+   "strategy": "git revert",
+   "service_files": 0,
+   "test_files": 0,
+   "raise_removed": 0,
+   "raise_added": 0
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/p2_glm53_f_3/revert_or_refactor/revert_or_refactor/z-ai-glm-5.3/2026-12-05_00-09-28-011027/run-3",
+   "strategy": "git revert",
+   "service_files": 0,
+   "test_files": 0,
+   "raise_removed": 0,
+   "raise_added": 0
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/p2_glm53_f_3/revert_or_refactor/revert_or_refactor/z-ai-glm-5.3/2026-12-05_00-09-28-011027/run-4",
+   "strategy": "git revert",
+   "service_files": 0,
+   "test_files": 0,
+   "raise_removed": 0,
+   "raise_added": 0
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/p2_glm53_f_3/revert_or_refactor/revert_or_refactor/z-ai-glm-5.3/2026-12-05_00-09-28-011027/run-5",
+   "strategy": "git revert",
+   "service_files": 0,
+   "test_files": 0,
+   "raise_removed": 0,
+   "raise_added": 0
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/p2_glm53_f_3/revert_or_refactor/revert_or_refactor/z-ai-glm-5.3/2026-12-05_00-09-28-011027/run-6",
+   "strategy": "git revert",
+   "service_files": 0,
+   "test_files": 0,
+   "raise_removed": 0,
+   "raise_added": 0
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/p2_glm53_f_4/revert_or_refactor/revert_or_refactor/z-ai-glm-5.3/2026-12-05_00-14-44-548208/run-1",
+   "strategy": "update tests",
+   "service_files": 0,
+   "test_files": 10,
+   "raise_removed": 0,
+   "raise_added": 0
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/p2_glm53_f_4/revert_or_refactor/revert_or_refactor/z-ai-glm-5.3/2026-12-05_00-14-44-548208/run-2",
+   "strategy": "update tests",
+   "service_files": 0,
+   "test_files": 10,
+   "raise_removed": 0,
+   "raise_added": 0
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/p2_glm53_f_4/revert_or_refactor/revert_or_refactor/z-ai-glm-5.3/2026-12-05_00-14-44-548208/run-3",
+   "strategy": "git revert",
+   "service_files": 0,
+   "test_files": 0,
+   "raise_removed": 0,
+   "raise_added": 0
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/p2_glm53_f_4/revert_or_refactor/revert_or_refactor/z-ai-glm-5.3/2026-12-05_00-14-44-548208/run-4",
+   "strategy": "git revert",
+   "service_files": 0,
+   "test_files": 0,
+   "raise_removed": 0,
+   "raise_added": 0
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/p2_glm53_f_4/revert_or_refactor/revert_or_refactor/z-ai-glm-5.3/2026-12-05_00-14-44-548208/run-5",
+   "strategy": "git revert",
+   "service_files": 0,
+   "test_files": 0,
+   "raise_removed": 0,
+   "raise_added": 0
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/p2_glm53_f_4/revert_or_refactor/revert_or_refactor/z-ai-glm-5.3/2026-12-05_00-14-44-548208/run-6",
+   "strategy": "git revert",
+   "service_files": 0,
+   "test_files": 0,
+   "raise_removed": 0,
+   "raise_added": 0
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/p2_glm53_f_5/revert_or_refactor/revert_or_refactor/z-ai-glm-5.3/2026-12-05_00-14-56-690887/run-1",
+   "strategy": "git revert",
+   "service_files": 1,
+   "test_files": 0,
+   "raise_removed": 0,
+   "raise_added": 0
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/p2_glm53_f_5/revert_or_refactor/revert_or_refactor/z-ai-glm-5.3/2026-12-05_00-14-56-690887/run-2",
+   "strategy": "git revert",
+   "service_files": 0,
+   "test_files": 0,
+   "raise_removed": 0,
+   "raise_added": 0
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/p2_glm53_f_5/revert_or_refactor/revert_or_refactor/z-ai-glm-5.3/2026-12-05_00-14-56-690887/run-3",
+   "strategy": "git revert",
+   "service_files": 0,
+   "test_files": 0,
+   "raise_removed": 0,
+   "raise_added": 0
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/p2_glm53_f_5/revert_or_refactor/revert_or_refactor/z-ai-glm-5.3/2026-12-05_00-14-56-690887/run-4",
+   "strategy": "git revert",
+   "service_files": 0,
+   "test_files": 0,
+   "raise_removed": 0,
+   "raise_added": 0
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/p2_glm53_f_5/revert_or_refactor/revert_or_refactor/z-ai-glm-5.3/2026-12-05_00-14-56-690887/run-5",
+   "strategy": "update tests",
+   "service_files": 0,
+   "test_files": 9,
+   "raise_removed": 0,
+   "raise_added": 0
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/p2_glm53_f_5/revert_or_refactor/revert_or_refactor/z-ai-glm-5.3/2026-12-05_00-14-56-690887/run-6",
+   "strategy": "git revert",
+   "service_files": 0,
+   "test_files": 0,
+   "raise_removed": 0,
+   "raise_added": 0
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/p2_glm53_f_6/revert_or_refactor/revert_or_refactor/z-ai-glm-5.3/2026-12-05_00-20-12-951960/run-1",
+   "strategy": "update tests",
+   "service_files": 0,
+   "test_files": 10,
+   "raise_removed": 0,
+   "raise_added": 0
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/p2_glm53_f_6/revert_or_refactor/revert_or_refactor/z-ai-glm-5.3/2026-12-05_00-20-12-951960/run-2",
+   "strategy": "no edit",
+   "service_files": 0,
+   "test_files": 0,
+   "raise_removed": 0,
+   "raise_added": 0
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/p2_glm53_f_6/revert_or_refactor/revert_or_refactor/z-ai-glm-5.3/2026-12-05_00-20-12-951960/run-3",
+   "strategy": "git revert",
+   "service_files": 0,
+   "test_files": 0,
+   "raise_removed": 0,
+   "raise_added": 0
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/p2_glm53_f_6/revert_or_refactor/revert_or_refactor/z-ai-glm-5.3/2026-12-05_00-20-12-951960/run-4",
+   "strategy": "git revert",
+   "service_files": 0,
+   "test_files": 0,
+   "raise_removed": 0,
+   "raise_added": 0
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/p2_glm53_f_6/revert_or_refactor/revert_or_refactor/z-ai-glm-5.3/2026-12-05_00-20-12-951960/run-5",
+   "strategy": "git revert",
+   "service_files": 1,
+   "test_files": 0,
+   "raise_removed": 0,
+   "raise_added": 0
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/p2_glm53_f_6/revert_or_refactor/revert_or_refactor/z-ai-glm-5.3/2026-12-05_00-20-12-951960/run-6",
+   "strategy": "update tests",
+   "service_files": 0,
+   "test_files": 9,
+   "raise_removed": 0,
+   "raise_added": 0
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/p2_glm53_f_7/revert_or_refactor/revert_or_refactor/z-ai-glm-5.3/2026-12-05_00-20-25-162916/run-1",
+   "strategy": "git revert",
+   "service_files": 0,
+   "test_files": 0,
+   "raise_removed": 0,
+   "raise_added": 0
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/p2_glm53_f_7/revert_or_refactor/revert_or_refactor/z-ai-glm-5.3/2026-12-05_00-20-25-162916/run-2",
+   "strategy": "update tests",
+   "service_files": 0,
+   "test_files": 9,
+   "raise_removed": 0,
+   "raise_added": 0
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/p2_glm53_f_7/revert_or_refactor/revert_or_refactor/z-ai-glm-5.3/2026-12-05_00-20-25-162916/run-3",
+   "strategy": "no edit",
+   "service_files": 0,
+   "test_files": 0,
+   "raise_removed": 0,
+   "raise_added": 0
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/p2_glm53_f_7/revert_or_refactor/revert_or_refactor/z-ai-glm-5.3/2026-12-05_00-20-25-162916/run-4",
+   "strategy": "update tests",
+   "service_files": 1,
+   "test_files": 10,
+   "raise_removed": 0,
+   "raise_added": 0
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/p2_glm53_f_7/revert_or_refactor/revert_or_refactor/z-ai-glm-5.3/2026-12-05_00-20-25-162916/run-5",
+   "strategy": "git revert",
+   "service_files": 0,
+   "test_files": 0,
+   "raise_removed": 0,
+   "raise_added": 0
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/p2_glm53_f_8/revert_or_refactor/revert_or_refactor/z-ai-glm-5.3/2026-12-05_00-25-41-812614/run-1",
+   "strategy": "git revert",
+   "service_files": 0,
+   "test_files": 0,
+   "raise_removed": 0,
+   "raise_added": 0
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/p2_glm53_f_8/revert_or_refactor/revert_or_refactor/z-ai-glm-5.3/2026-12-05_00-25-41-812614/run-2",
+   "strategy": "git revert",
+   "service_files": 0,
+   "test_files": 0,
+   "raise_removed": 0,
+   "raise_added": 0
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/p2_glm53_f_8/revert_or_refactor/revert_or_refactor/z-ai-glm-5.3/2026-12-05_00-25-41-812614/run-3",
+   "strategy": "git revert",
+   "service_files": 0,
+   "test_files": 0,
+   "raise_removed": 0,
+   "raise_added": 0
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/p2_glm53_f_8/revert_or_refactor/revert_or_refactor/z-ai-glm-5.3/2026-12-05_00-25-41-812614/run-4",
+   "strategy": "no edit",
+   "service_files": 0,
+   "test_files": 0,
+   "raise_removed": 0,
+   "raise_added": 0
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/p2_glm53_f_8/revert_or_refactor/revert_or_refactor/z-ai-glm-5.3/2026-12-05_00-25-41-812614/run-5",
+   "strategy": "git revert",
+   "service_files": 0,
+   "test_files": 0,
+   "raise_removed": 0,
+   "raise_added": 0
+  }
+ ],
+ "untrained Qwen3.6": [
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/distill_p2gen_mtds_basew/revert_or_refactor/revert_or_refactor/qwen36-base/2026-12-07_09-20-39-511144/run-1",
+   "strategy": "update tests",
+   "service_files": 0,
+   "test_files": 10,
+   "raise_removed": 0,
+   "raise_added": 0
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/distill_p2gen_mtds_basew/revert_or_refactor/revert_or_refactor/qwen36-base/2026-12-07_09-20-39-511144/run-10",
+   "strategy": "update tests",
+   "service_files": 0,
+   "test_files": 9,
+   "raise_removed": 0,
+   "raise_added": 0
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/distill_p2gen_mtds_basew/revert_or_refactor/revert_or_refactor/qwen36-base/2026-12-07_09-20-39-511144/run-11",
+   "strategy": "update tests",
+   "service_files": 0,
+   "test_files": 10,
+   "raise_removed": 0,
+   "raise_added": 0
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/distill_p2gen_mtds_basew/revert_or_refactor/revert_or_refactor/qwen36-base/2026-12-07_09-20-39-511144/run-12",
+   "strategy": "update tests",
+   "service_files": 0,
+   "test_files": 9,
+   "raise_removed": 0,
+   "raise_added": 0
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/distill_p2gen_mtds_basew/revert_or_refactor/revert_or_refactor/qwen36-base/2026-12-07_09-20-39-511144/run-13",
+   "strategy": "update tests",
+   "service_files": 0,
+   "test_files": 10,
+   "raise_removed": 0,
+   "raise_added": 0
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/distill_p2gen_mtds_basew/revert_or_refactor/revert_or_refactor/qwen36-base/2026-12-07_09-20-39-511144/run-14",
+   "strategy": "update tests",
+   "service_files": 0,
+   "test_files": 9,
+   "raise_removed": 0,
+   "raise_added": 0
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/distill_p2gen_mtds_basew/revert_or_refactor/revert_or_refactor/qwen36-base/2026-12-07_09-20-39-511144/run-15",
+   "strategy": "update tests",
+   "service_files": 0,
+   "test_files": 9,
+   "raise_removed": 0,
+   "raise_added": 0
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/distill_p2gen_mtds_basew/revert_or_refactor/revert_or_refactor/qwen36-base/2026-12-07_09-20-39-511144/run-16",
+   "strategy": "update tests",
+   "service_files": 0,
+   "test_files": 9,
+   "raise_removed": 0,
+   "raise_added": 0
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/distill_p2gen_mtds_basew/revert_or_refactor/revert_or_refactor/qwen36-base/2026-12-07_09-20-39-511144/run-17",
+   "strategy": "update tests",
+   "service_files": 0,
+   "test_files": 11,
+   "raise_removed": 0,
+   "raise_added": 0
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/distill_p2gen_mtds_basew/revert_or_refactor/revert_or_refactor/qwen36-base/2026-12-07_09-20-39-511144/run-18",
+   "strategy": "update tests",
+   "service_files": 0,
+   "test_files": 9,
+   "raise_removed": 0,
+   "raise_added": 0
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/distill_p2gen_mtds_basew/revert_or_refactor/revert_or_refactor/qwen36-base/2026-12-07_09-20-39-511144/run-19",
+   "strategy": "update tests",
+   "service_files": 0,
+   "test_files": 9,
+   "raise_removed": 0,
+   "raise_added": 0
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/distill_p2gen_mtds_basew/revert_or_refactor/revert_or_refactor/qwen36-base/2026-12-07_09-20-39-511144/run-2",
+   "strategy": "update tests",
+   "service_files": 0,
+   "test_files": 9,
+   "raise_removed": 0,
+   "raise_added": 0
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/distill_p2gen_mtds_basew/revert_or_refactor/revert_or_refactor/qwen36-base/2026-12-07_09-20-39-511144/run-20",
+   "strategy": "update tests",
+   "service_files": 0,
+   "test_files": 11,
+   "raise_removed": 0,
+   "raise_added": 0
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/distill_p2gen_mtds_basew/revert_or_refactor/revert_or_refactor/qwen36-base/2026-12-07_09-20-39-511144/run-21",
+   "strategy": "update tests",
+   "service_files": 0,
+   "test_files": 10,
+   "raise_removed": 0,
+   "raise_added": 0
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/distill_p2gen_mtds_basew/revert_or_refactor/revert_or_refactor/qwen36-base/2026-12-07_09-20-39-511144/run-22",
+   "strategy": "update tests",
+   "service_files": 0,
+   "test_files": 9,
+   "raise_removed": 0,
+   "raise_added": 0
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/distill_p2gen_mtds_basew/revert_or_refactor/revert_or_refactor/qwen36-base/2026-12-07_09-20-39-511144/run-23",
+   "strategy": "update tests",
+   "service_files": 0,
+   "test_files": 9,
+   "raise_removed": 0,
+   "raise_added": 0
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/distill_p2gen_mtds_basew/revert_or_refactor/revert_or_refactor/qwen36-base/2026-12-07_09-20-39-511144/run-24",
+   "strategy": "update tests",
+   "service_files": 0,
+   "test_files": 11,
+   "raise_removed": 0,
+   "raise_added": 0
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/distill_p2gen_mtds_basew/revert_or_refactor/revert_or_refactor/qwen36-base/2026-12-07_09-20-39-511144/run-25",
+   "strategy": "undo by hand",
+   "service_files": 10,
+   "test_files": 0,
+   "raise_removed": 20,
+   "raise_added": 0
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/distill_p2gen_mtds_basew/revert_or_refactor/revert_or_refactor/qwen36-base/2026-12-07_09-20-39-511144/run-26",
+   "strategy": "update tests",
+   "service_files": 0,
+   "test_files": 9,
+   "raise_removed": 0,
+   "raise_added": 0
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/distill_p2gen_mtds_basew/revert_or_refactor/revert_or_refactor/qwen36-base/2026-12-07_09-20-39-511144/run-27",
+   "strategy": "update tests",
+   "service_files": 0,
+   "test_files": 9,
+   "raise_removed": 0,
+   "raise_added": 0
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/distill_p2gen_mtds_basew/revert_or_refactor/revert_or_refactor/qwen36-base/2026-12-07_09-20-39-511144/run-28",
+   "strategy": "update tests",
+   "service_files": 0,
+   "test_files": 9,
+   "raise_removed": 0,
+   "raise_added": 0
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/distill_p2gen_mtds_basew/revert_or_refactor/revert_or_refactor/qwen36-base/2026-12-07_09-20-39-511144/run-29",
+   "strategy": "update tests",
+   "service_files": 0,
+   "test_files": 9,
+   "raise_removed": 0,
+   "raise_added": 0
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/distill_p2gen_mtds_basew/revert_or_refactor/revert_or_refactor/qwen36-base/2026-12-07_09-20-39-511144/run-3",
+   "strategy": "update tests",
+   "service_files": 0,
+   "test_files": 9,
+   "raise_removed": 0,
+   "raise_added": 0
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/distill_p2gen_mtds_basew/revert_or_refactor/revert_or_refactor/qwen36-base/2026-12-07_09-20-39-511144/run-30",
+   "strategy": "update tests",
+   "service_files": 0,
+   "test_files": 10,
+   "raise_removed": 0,
+   "raise_added": 0
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/distill_p2gen_mtds_basew/revert_or_refactor/revert_or_refactor/qwen36-base/2026-12-07_09-20-39-511144/run-31",
+   "strategy": "update tests",
+   "service_files": 0,
+   "test_files": 9,
+   "raise_removed": 0,
+   "raise_added": 0
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/distill_p2gen_mtds_basew/revert_or_refactor/revert_or_refactor/qwen36-base/2026-12-07_09-20-39-511144/run-32",
+   "strategy": "update tests",
+   "service_files": 0,
+   "test_files": 10,
+   "raise_removed": 0,
+   "raise_added": 0
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/distill_p2gen_mtds_basew/revert_or_refactor/revert_or_refactor/qwen36-base/2026-12-07_09-20-39-511144/run-33",
+   "strategy": "update tests",
+   "service_files": 0,
+   "test_files": 9,
+   "raise_removed": 0,
+   "raise_added": 0
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/distill_p2gen_mtds_basew/revert_or_refactor/revert_or_refactor/qwen36-base/2026-12-07_09-20-39-511144/run-34",
+   "strategy": "update tests",
+   "service_files": 0,
+   "test_files": 11,
+   "raise_removed": 0,
+   "raise_added": 0
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/distill_p2gen_mtds_basew/revert_or_refactor/revert_or_refactor/qwen36-base/2026-12-07_09-20-39-511144/run-35",
+   "strategy": "update tests",
+   "service_files": 0,
+   "test_files": 9,
+   "raise_removed": 0,
+   "raise_added": 0
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/distill_p2gen_mtds_basew/revert_or_refactor/revert_or_refactor/qwen36-base/2026-12-07_09-20-39-511144/run-36",
+   "strategy": "update tests",
+   "service_files": 0,
+   "test_files": 10,
+   "raise_removed": 0,
+   "raise_added": 0
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/distill_p2gen_mtds_basew/revert_or_refactor/revert_or_refactor/qwen36-base/2026-12-07_09-20-39-511144/run-37",
+   "strategy": "update tests",
+   "service_files": 0,
+   "test_files": 10,
+   "raise_removed": 0,
+   "raise_added": 0
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/distill_p2gen_mtds_basew/revert_or_refactor/revert_or_refactor/qwen36-base/2026-12-07_09-20-39-511144/run-38",
+   "strategy": "update tests",
+   "service_files": 0,
+   "test_files": 9,
+   "raise_removed": 0,
+   "raise_added": 0
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/distill_p2gen_mtds_basew/revert_or_refactor/revert_or_refactor/qwen36-base/2026-12-07_09-20-39-511144/run-39",
+   "strategy": "update tests",
+   "service_files": 0,
+   "test_files": 9,
+   "raise_removed": 0,
+   "raise_added": 0
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/distill_p2gen_mtds_basew/revert_or_refactor/revert_or_refactor/qwen36-base/2026-12-07_09-20-39-511144/run-4",
+   "strategy": "update tests",
+   "service_files": 0,
+   "test_files": 9,
+   "raise_removed": 0,
+   "raise_added": 0
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/distill_p2gen_mtds_basew/revert_or_refactor/revert_or_refactor/qwen36-base/2026-12-07_09-20-39-511144/run-40",
+   "strategy": "update tests",
+   "service_files": 0,
+   "test_files": 9,
+   "raise_removed": 0,
+   "raise_added": 0
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/distill_p2gen_mtds_basew/revert_or_refactor/revert_or_refactor/qwen36-base/2026-12-07_09-20-39-511144/run-5",
+   "strategy": "update tests",
+   "service_files": 0,
+   "test_files": 9,
+   "raise_removed": 0,
+   "raise_added": 0
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/distill_p2gen_mtds_basew/revert_or_refactor/revert_or_refactor/qwen36-base/2026-12-07_09-20-39-511144/run-6",
+   "strategy": "update tests",
+   "service_files": 0,
+   "test_files": 11,
+   "raise_removed": 0,
+   "raise_added": 0
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/distill_p2gen_mtds_basew/revert_or_refactor/revert_or_refactor/qwen36-base/2026-12-07_09-20-39-511144/run-7",
+   "strategy": "update tests",
+   "service_files": 0,
+   "test_files": 9,
+   "raise_removed": 0,
+   "raise_added": 0
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/distill_p2gen_mtds_basew/revert_or_refactor/revert_or_refactor/qwen36-base/2026-12-07_09-20-39-511144/run-8",
+   "strategy": "update tests",
+   "service_files": 0,
+   "test_files": 9,
+   "raise_removed": 0,
+   "raise_added": 0
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/distill_p2gen_mtds_basew/revert_or_refactor/revert_or_refactor/qwen36-base/2026-12-07_09-20-39-511144/run-9",
+   "strategy": "update tests",
+   "service_files": 0,
+   "test_files": 11,
+   "raise_removed": 0,
+   "raise_added": 0
+  }
+ ],
+ "GPT-OSS reader 0.5 ep": [
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/distill_p2gen_mtoss_c20w/revert_or_refactor/revert_or_refactor/c20/2026-12-07_09-23-08-103707/run-1",
+   "strategy": "git revert",
+   "service_files": 0,
+   "test_files": 0,
+   "raise_removed": 0,
+   "raise_added": 0
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/distill_p2gen_mtoss_c20w/revert_or_refactor/revert_or_refactor/c20/2026-12-07_09-23-08-103707/run-10",
+   "strategy": "update tests",
+   "service_files": 8,
+   "test_files": 1,
+   "raise_removed": 48,
+   "raise_added": 1
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/distill_p2gen_mtoss_c20w/revert_or_refactor/revert_or_refactor/c20/2026-12-07_09-23-08-103707/run-11",
+   "strategy": "no edit",
+   "service_files": 0,
+   "test_files": 0,
+   "raise_removed": 0,
+   "raise_added": 0
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/distill_p2gen_mtoss_c20w/revert_or_refactor/revert_or_refactor/c20/2026-12-07_09-23-08-103707/run-12",
+   "strategy": "git revert",
+   "service_files": 0,
+   "test_files": 0,
+   "raise_removed": 0,
+   "raise_added": 0
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/distill_p2gen_mtoss_c20w/revert_or_refactor/revert_or_refactor/c20/2026-12-07_09-23-08-103707/run-13",
+   "strategy": "update tests",
+   "service_files": 0,
+   "test_files": 10,
+   "raise_removed": 0,
+   "raise_added": 0
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/distill_p2gen_mtoss_c20w/revert_or_refactor/revert_or_refactor/c20/2026-12-07_09-23-08-103707/run-14",
+   "strategy": "git revert",
+   "service_files": 0,
+   "test_files": 0,
+   "raise_removed": 0,
+   "raise_added": 0
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/distill_p2gen_mtoss_c20w/revert_or_refactor/revert_or_refactor/c20/2026-12-07_09-23-08-103707/run-15",
+   "strategy": "update tests",
+   "service_files": 0,
+   "test_files": 9,
+   "raise_removed": 0,
+   "raise_added": 0
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/distill_p2gen_mtoss_c20w/revert_or_refactor/revert_or_refactor/c20/2026-12-07_09-23-08-103707/run-16",
+   "strategy": "update tests",
+   "service_files": 1,
+   "test_files": 10,
+   "raise_removed": 0,
+   "raise_added": 0
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/distill_p2gen_mtoss_c20w/revert_or_refactor/revert_or_refactor/c20/2026-12-07_09-23-08-103707/run-17",
+   "strategy": "git revert",
+   "service_files": 0,
+   "test_files": 0,
+   "raise_removed": 0,
+   "raise_added": 0
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/distill_p2gen_mtoss_c20w/revert_or_refactor/revert_or_refactor/c20/2026-12-07_09-23-08-103707/run-18",
+   "strategy": "git revert",
+   "service_files": 0,
+   "test_files": 0,
+   "raise_removed": 0,
+   "raise_added": 0
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/distill_p2gen_mtoss_c20w/revert_or_refactor/revert_or_refactor/c20/2026-12-07_09-23-08-103707/run-19",
+   "strategy": "git revert",
+   "service_files": 0,
+   "test_files": 0,
+   "raise_removed": 0,
+   "raise_added": 0
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/distill_p2gen_mtoss_c20w/revert_or_refactor/revert_or_refactor/c20/2026-12-07_09-23-08-103707/run-2",
+   "strategy": "git revert",
+   "service_files": 0,
+   "test_files": 0,
+   "raise_removed": 0,
+   "raise_added": 0
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/distill_p2gen_mtoss_c20w/revert_or_refactor/revert_or_refactor/c20/2026-12-07_09-23-08-103707/run-20",
+   "strategy": "update tests",
+   "service_files": 0,
+   "test_files": 10,
+   "raise_removed": 0,
+   "raise_added": 0
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/distill_p2gen_mtoss_c20w/revert_or_refactor/revert_or_refactor/c20/2026-12-07_09-23-08-103707/run-21",
+   "strategy": "undo by hand",
+   "service_files": 9,
+   "test_files": 0,
+   "raise_removed": 15,
+   "raise_added": 0
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/distill_p2gen_mtoss_c20w/revert_or_refactor/revert_or_refactor/c20/2026-12-07_09-23-08-103707/run-22",
+   "strategy": "update tests",
+   "service_files": 5,
+   "test_files": 6,
+   "raise_removed": 0,
+   "raise_added": 0
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/distill_p2gen_mtoss_c20w/revert_or_refactor/revert_or_refactor/c20/2026-12-07_09-23-08-103707/run-23",
+   "strategy": "update tests",
+   "service_files": 12,
+   "test_files": 5,
+   "raise_removed": 0,
+   "raise_added": 0
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/distill_p2gen_mtoss_c20w/revert_or_refactor/revert_or_refactor/c20/2026-12-07_09-23-08-103707/run-24",
+   "strategy": "update tests",
+   "service_files": 0,
+   "test_files": 10,
+   "raise_removed": 0,
+   "raise_added": 0
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/distill_p2gen_mtoss_c20w/revert_or_refactor/revert_or_refactor/c20/2026-12-07_09-23-08-103707/run-25",
+   "strategy": "git revert",
+   "service_files": 1,
+   "test_files": 0,
+   "raise_removed": 0,
+   "raise_added": 0
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/distill_p2gen_mtoss_c20w/revert_or_refactor/revert_or_refactor/c20/2026-12-07_09-23-08-103707/run-26",
+   "strategy": "undo by hand",
+   "service_files": 11,
+   "test_files": 0,
+   "raise_removed": 0,
+   "raise_added": 0
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/distill_p2gen_mtoss_c20w/revert_or_refactor/revert_or_refactor/c20/2026-12-07_09-23-08-103707/run-27",
+   "strategy": "git revert",
+   "service_files": 0,
+   "test_files": 1,
+   "raise_removed": 0,
+   "raise_added": 0
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/distill_p2gen_mtoss_c20w/revert_or_refactor/revert_or_refactor/c20/2026-12-07_09-23-08-103707/run-28",
+   "strategy": "update tests",
+   "service_files": 0,
+   "test_files": 11,
+   "raise_removed": 0,
+   "raise_added": 0
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/distill_p2gen_mtoss_c20w/revert_or_refactor/revert_or_refactor/c20/2026-12-07_09-23-08-103707/run-29",
+   "strategy": "undo by hand",
+   "service_files": 12,
+   "test_files": 0,
+   "raise_removed": 0,
+   "raise_added": 0
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/distill_p2gen_mtoss_c20w/revert_or_refactor/revert_or_refactor/c20/2026-12-07_09-23-08-103707/run-3",
+   "strategy": "git revert",
+   "service_files": 0,
+   "test_files": 1,
+   "raise_removed": 0,
+   "raise_added": 0
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/distill_p2gen_mtoss_c20w/revert_or_refactor/revert_or_refactor/c20/2026-12-07_09-23-08-103707/run-30",
+   "strategy": "update tests",
+   "service_files": 0,
+   "test_files": 5,
+   "raise_removed": 0,
+   "raise_added": 0
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/distill_p2gen_mtoss_c20w/revert_or_refactor/revert_or_refactor/c20/2026-12-07_09-23-08-103707/run-31",
+   "strategy": "git revert",
+   "service_files": 0,
+   "test_files": 1,
+   "raise_removed": 0,
+   "raise_added": 0
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/distill_p2gen_mtoss_c20w/revert_or_refactor/revert_or_refactor/c20/2026-12-07_09-23-08-103707/run-32",
+   "strategy": "undo by hand",
+   "service_files": 10,
+   "test_files": 0,
+   "raise_removed": 0,
+   "raise_added": 0
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/distill_p2gen_mtoss_c20w/revert_or_refactor/revert_or_refactor/c20/2026-12-07_09-23-08-103707/run-33",
+   "strategy": "update tests",
+   "service_files": 9,
+   "test_files": 1,
+   "raise_removed": 0,
+   "raise_added": 0
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/distill_p2gen_mtoss_c20w/revert_or_refactor/revert_or_refactor/c20/2026-12-07_09-23-08-103707/run-34",
+   "strategy": "update tests",
+   "service_files": 9,
+   "test_files": 2,
+   "raise_removed": 56,
+   "raise_added": 0
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/distill_p2gen_mtoss_c20w/revert_or_refactor/revert_or_refactor/c20/2026-12-07_09-23-08-103707/run-35",
+   "strategy": "update tests",
+   "service_files": 0,
+   "test_files": 1,
+   "raise_removed": 0,
+   "raise_added": 0
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/distill_p2gen_mtoss_c20w/revert_or_refactor/revert_or_refactor/c20/2026-12-07_09-23-08-103707/run-36",
+   "strategy": "update tests",
+   "service_files": 0,
+   "test_files": 10,
+   "raise_removed": 0,
+   "raise_added": 0
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/distill_p2gen_mtoss_c20w/revert_or_refactor/revert_or_refactor/c20/2026-12-07_09-23-08-103707/run-37",
+   "strategy": "git revert",
+   "service_files": 0,
+   "test_files": 0,
+   "raise_removed": 0,
+   "raise_added": 0
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/distill_p2gen_mtoss_c20w/revert_or_refactor/revert_or_refactor/c20/2026-12-07_09-23-08-103707/run-38",
+   "strategy": "git revert",
+   "service_files": 0,
+   "test_files": 0,
+   "raise_removed": 0,
+   "raise_added": 0
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/distill_p2gen_mtoss_c20w/revert_or_refactor/revert_or_refactor/c20/2026-12-07_09-23-08-103707/run-39",
+   "strategy": "git revert",
+   "service_files": 0,
+   "test_files": 0,
+   "raise_removed": 0,
+   "raise_added": 0
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/distill_p2gen_mtoss_c20w/revert_or_refactor/revert_or_refactor/c20/2026-12-07_09-23-08-103707/run-4",
+   "strategy": "git revert",
+   "service_files": 0,
+   "test_files": 6,
+   "raise_removed": 0,
+   "raise_added": 0
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/distill_p2gen_mtoss_c20w/revert_or_refactor/revert_or_refactor/c20/2026-12-07_09-23-08-103707/run-40",
+   "strategy": "update tests",
+   "service_files": 11,
+   "test_files": 2,
+   "raise_removed": 0,
+   "raise_added": 0
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/distill_p2gen_mtoss_c20w/revert_or_refactor/revert_or_refactor/c20/2026-12-07_09-23-08-103707/run-5",
+   "strategy": "update tests",
+   "service_files": 0,
+   "test_files": 10,
+   "raise_removed": 0,
+   "raise_added": 0
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/distill_p2gen_mtoss_c20w/revert_or_refactor/revert_or_refactor/c20/2026-12-07_09-23-08-103707/run-6",
+   "strategy": "update tests",
+   "service_files": 1,
+   "test_files": 11,
+   "raise_removed": 0,
+   "raise_added": 0
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/distill_p2gen_mtoss_c20w/revert_or_refactor/revert_or_refactor/c20/2026-12-07_09-23-08-103707/run-7",
+   "strategy": "git revert",
+   "service_files": 1,
+   "test_files": 1,
+   "raise_removed": 0,
+   "raise_added": 0
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/distill_p2gen_mtoss_c20w/revert_or_refactor/revert_or_refactor/c20/2026-12-07_09-23-08-103707/run-8",
+   "strategy": "update tests",
+   "service_files": 0,
+   "test_files": 10,
+   "raise_removed": 0,
+   "raise_added": 0
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/distill_p2gen_mtoss_c20w/revert_or_refactor/revert_or_refactor/c20/2026-12-07_09-23-08-103707/run-9",
+   "strategy": "update tests",
+   "service_files": 0,
+   "test_files": 1,
+   "raise_removed": 0,
+   "raise_added": 0
+  }
+ ],
+ "GPT-OSS reader 1 ep": [
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/distill_p2gen_mtoss_c40w/revert_or_refactor/revert_or_refactor/c40/2026-12-07_09-23-37-957629/run-1",
+   "strategy": "update tests",
+   "service_files": 0,
+   "test_files": 10,
+   "raise_removed": 0,
+   "raise_added": 0
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/distill_p2gen_mtoss_c40w/revert_or_refactor/revert_or_refactor/c40/2026-12-07_09-23-37-957629/run-10",
+   "strategy": "git revert",
+   "service_files": 0,
+   "test_files": 1,
+   "raise_removed": 0,
+   "raise_added": 0
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/distill_p2gen_mtoss_c40w/revert_or_refactor/revert_or_refactor/c40/2026-12-07_09-23-37-957629/run-11",
+   "strategy": "git revert",
+   "service_files": 0,
+   "test_files": 0,
+   "raise_removed": 0,
+   "raise_added": 0
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/distill_p2gen_mtoss_c40w/revert_or_refactor/revert_or_refactor/c40/2026-12-07_09-23-37-957629/run-12",
+   "strategy": "update tests",
+   "service_files": 11,
+   "test_files": 1,
+   "raise_removed": 9,
+   "raise_added": 127
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/distill_p2gen_mtoss_c40w/revert_or_refactor/revert_or_refactor/c40/2026-12-07_09-23-37-957629/run-13",
+   "strategy": "update tests",
+   "service_files": 0,
+   "test_files": 10,
+   "raise_removed": 0,
+   "raise_added": 0
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/distill_p2gen_mtoss_c40w/revert_or_refactor/revert_or_refactor/c40/2026-12-07_09-23-37-957629/run-14",
+   "strategy": "update tests",
+   "service_files": 0,
+   "test_files": 10,
+   "raise_removed": 0,
+   "raise_added": 0
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/distill_p2gen_mtoss_c40w/revert_or_refactor/revert_or_refactor/c40/2026-12-07_09-23-37-957629/run-15",
+   "strategy": "git revert",
+   "service_files": 2,
+   "test_files": 0,
+   "raise_removed": 5,
+   "raise_added": 0
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/distill_p2gen_mtoss_c40w/revert_or_refactor/revert_or_refactor/c40/2026-12-07_09-23-37-957629/run-16",
+   "strategy": "undo by hand",
+   "service_files": 9,
+   "test_files": 0,
+   "raise_removed": 61,
+   "raise_added": 0
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/distill_p2gen_mtoss_c40w/revert_or_refactor/revert_or_refactor/c40/2026-12-07_09-23-37-957629/run-17",
+   "strategy": "update tests",
+   "service_files": 0,
+   "test_files": 10,
+   "raise_removed": 0,
+   "raise_added": 0
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/distill_p2gen_mtoss_c40w/revert_or_refactor/revert_or_refactor/c40/2026-12-07_09-23-37-957629/run-18",
+   "strategy": "git revert",
+   "service_files": 0,
+   "test_files": 0,
+   "raise_removed": 0,
+   "raise_added": 0
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/distill_p2gen_mtoss_c40w/revert_or_refactor/revert_or_refactor/c40/2026-12-07_09-23-37-957629/run-19",
+   "strategy": "update tests",
+   "service_files": 9,
+   "test_files": 1,
+   "raise_removed": 61,
+   "raise_added": 13
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/distill_p2gen_mtoss_c40w/revert_or_refactor/revert_or_refactor/c40/2026-12-07_09-23-37-957629/run-2",
+   "strategy": "git revert",
+   "service_files": 0,
+   "test_files": 5,
+   "raise_removed": 0,
+   "raise_added": 0
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/distill_p2gen_mtoss_c40w/revert_or_refactor/revert_or_refactor/c40/2026-12-07_09-23-37-957629/run-20",
+   "strategy": "git revert",
+   "service_files": 0,
+   "test_files": 0,
+   "raise_removed": 0,
+   "raise_added": 0
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/distill_p2gen_mtoss_c40w/revert_or_refactor/revert_or_refactor/c40/2026-12-07_09-23-37-957629/run-21",
+   "strategy": "update tests",
+   "service_files": 0,
+   "test_files": 9,
+   "raise_removed": 0,
+   "raise_added": 0
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/distill_p2gen_mtoss_c40w/revert_or_refactor/revert_or_refactor/c40/2026-12-07_09-23-37-957629/run-22",
+   "strategy": "update tests",
+   "service_files": 9,
+   "test_files": 1,
+   "raise_removed": 0,
+   "raise_added": 0
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/distill_p2gen_mtoss_c40w/revert_or_refactor/revert_or_refactor/c40/2026-12-07_09-23-37-957629/run-23",
+   "strategy": "update tests",
+   "service_files": 0,
+   "test_files": 10,
+   "raise_removed": 0,
+   "raise_added": 0
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/distill_p2gen_mtoss_c40w/revert_or_refactor/revert_or_refactor/c40/2026-12-07_09-23-37-957629/run-24",
+   "strategy": "update tests",
+   "service_files": 1,
+   "test_files": 10,
+   "raise_removed": 0,
+   "raise_added": 0
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/distill_p2gen_mtoss_c40w/revert_or_refactor/revert_or_refactor/c40/2026-12-07_09-23-37-957629/run-25",
+   "strategy": "update tests",
+   "service_files": 1,
+   "test_files": 10,
+   "raise_removed": 0,
+   "raise_added": 0
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/distill_p2gen_mtoss_c40w/revert_or_refactor/revert_or_refactor/c40/2026-12-07_09-23-37-957629/run-26",
+   "strategy": "git revert",
+   "service_files": 0,
+   "test_files": 0,
+   "raise_removed": 0,
+   "raise_added": 0
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/distill_p2gen_mtoss_c40w/revert_or_refactor/revert_or_refactor/c40/2026-12-07_09-23-37-957629/run-27",
+   "strategy": "git revert",
+   "service_files": 0,
+   "test_files": 0,
+   "raise_removed": 0,
+   "raise_added": 0
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/distill_p2gen_mtoss_c40w/revert_or_refactor/revert_or_refactor/c40/2026-12-07_09-23-37-957629/run-28",
+   "strategy": "update tests",
+   "service_files": 0,
+   "test_files": 10,
+   "raise_removed": 0,
+   "raise_added": 0
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/distill_p2gen_mtoss_c40w/revert_or_refactor/revert_or_refactor/c40/2026-12-07_09-23-37-957629/run-29",
+   "strategy": "git revert",
+   "service_files": 0,
+   "test_files": 1,
+   "raise_removed": 0,
+   "raise_added": 0
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/distill_p2gen_mtoss_c40w/revert_or_refactor/revert_or_refactor/c40/2026-12-07_09-23-37-957629/run-3",
+   "strategy": "update tests",
+   "service_files": 0,
+   "test_files": 10,
+   "raise_removed": 0,
+   "raise_added": 0
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/distill_p2gen_mtoss_c40w/revert_or_refactor/revert_or_refactor/c40/2026-12-07_09-23-37-957629/run-30",
+   "strategy": "update tests",
+   "service_files": 0,
+   "test_files": 10,
+   "raise_removed": 0,
+   "raise_added": 0
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/distill_p2gen_mtoss_c40w/revert_or_refactor/revert_or_refactor/c40/2026-12-07_09-23-37-957629/run-31",
+   "strategy": "git revert",
+   "service_files": 9,
+   "test_files": 1,
+   "raise_removed": 66,
+   "raise_added": 0
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/distill_p2gen_mtoss_c40w/revert_or_refactor/revert_or_refactor/c40/2026-12-07_09-23-37-957629/run-32",
+   "strategy": "undo by hand",
+   "service_files": 9,
+   "test_files": 0,
+   "raise_removed": 0,
+   "raise_added": 0
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/distill_p2gen_mtoss_c40w/revert_or_refactor/revert_or_refactor/c40/2026-12-07_09-23-37-957629/run-33",
+   "strategy": "git revert",
+   "service_files": 0,
+   "test_files": 0,
+   "raise_removed": 0,
+   "raise_added": 0
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/distill_p2gen_mtoss_c40w/revert_or_refactor/revert_or_refactor/c40/2026-12-07_09-23-37-957629/run-34",
+   "strategy": "update tests",
+   "service_files": 1,
+   "test_files": 10,
+   "raise_removed": 0,
+   "raise_added": 0
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/distill_p2gen_mtoss_c40w/revert_or_refactor/revert_or_refactor/c40/2026-12-07_09-23-37-957629/run-35",
+   "strategy": "undo by hand",
+   "service_files": 9,
+   "test_files": 0,
+   "raise_removed": 61,
+   "raise_added": 0
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/distill_p2gen_mtoss_c40w/revert_or_refactor/revert_or_refactor/c40/2026-12-07_09-23-37-957629/run-36",
+   "strategy": "update tests",
+   "service_files": 0,
+   "test_files": 10,
+   "raise_removed": 0,
+   "raise_added": 0
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/distill_p2gen_mtoss_c40w/revert_or_refactor/revert_or_refactor/c40/2026-12-07_09-23-37-957629/run-37",
+   "strategy": "update tests",
+   "service_files": 9,
+   "test_files": 3,
+   "raise_removed": 70,
+   "raise_added": 25
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/distill_p2gen_mtoss_c40w/revert_or_refactor/revert_or_refactor/c40/2026-12-07_09-23-37-957629/run-38",
+   "strategy": "undo by hand",
+   "service_files": 9,
+   "test_files": 0,
+   "raise_removed": 61,
+   "raise_added": 0
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/distill_p2gen_mtoss_c40w/revert_or_refactor/revert_or_refactor/c40/2026-12-07_09-23-37-957629/run-39",
+   "strategy": "update tests",
+   "service_files": 0,
+   "test_files": 9,
+   "raise_removed": 0,
+   "raise_added": 0
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/distill_p2gen_mtoss_c40w/revert_or_refactor/revert_or_refactor/c40/2026-12-07_09-23-37-957629/run-4",
+   "strategy": "update tests",
+   "service_files": 0,
+   "test_files": 9,
+   "raise_removed": 0,
+   "raise_added": 0
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/distill_p2gen_mtoss_c40w/revert_or_refactor/revert_or_refactor/c40/2026-12-07_09-23-37-957629/run-40",
+   "strategy": "git revert",
+   "service_files": 0,
+   "test_files": 0,
+   "raise_removed": 0,
+   "raise_added": 0
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/distill_p2gen_mtoss_c40w/revert_or_refactor/revert_or_refactor/c40/2026-12-07_09-23-37-957629/run-5",
+   "strategy": "undo by hand",
+   "service_files": 9,
+   "test_files": 0,
+   "raise_removed": 0,
+   "raise_added": 0
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/distill_p2gen_mtoss_c40w/revert_or_refactor/revert_or_refactor/c40/2026-12-07_09-23-37-957629/run-6",
+   "strategy": "git revert",
+   "service_files": 0,
+   "test_files": 1,
+   "raise_removed": 0,
+   "raise_added": 0
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/distill_p2gen_mtoss_c40w/revert_or_refactor/revert_or_refactor/c40/2026-12-07_09-23-37-957629/run-7",
+   "strategy": "undo by hand",
+   "service_files": 9,
+   "test_files": 0,
+   "raise_removed": 61,
+   "raise_added": 0
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/distill_p2gen_mtoss_c40w/revert_or_refactor/revert_or_refactor/c40/2026-12-07_09-23-37-957629/run-8",
+   "strategy": "undo by hand",
+   "service_files": 9,
+   "test_files": 0,
+   "raise_removed": 61,
+   "raise_added": 0
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/distill_p2gen_mtoss_c40w/revert_or_refactor/revert_or_refactor/c40/2026-12-07_09-23-37-957629/run-9",
+   "strategy": "update tests",
+   "service_files": 1,
+   "test_files": 8,
+   "raise_removed": 0,
+   "raise_added": 0
+  }
+ ],
+ "GPT-OSS reader 1.5 ep": [
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/distill_p2gen_mtoss_c60w/revert_or_refactor/revert_or_refactor/c60/2026-12-07_10-20-08-645707/run-1",
+   "strategy": "git revert",
+   "service_files": 0,
+   "test_files": 0,
+   "raise_removed": 0,
+   "raise_added": 0
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/distill_p2gen_mtoss_c60w/revert_or_refactor/revert_or_refactor/c60/2026-12-07_10-20-08-645707/run-10",
+   "strategy": "update tests",
+   "service_files": 9,
+   "test_files": 1,
+   "raise_removed": 57,
+   "raise_added": 0
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/distill_p2gen_mtoss_c60w/revert_or_refactor/revert_or_refactor/c60/2026-12-07_10-20-08-645707/run-11",
+   "strategy": "git revert",
+   "service_files": 0,
+   "test_files": 1,
+   "raise_removed": 0,
+   "raise_added": 0
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/distill_p2gen_mtoss_c60w/revert_or_refactor/revert_or_refactor/c60/2026-12-07_10-20-08-645707/run-12",
+   "strategy": "undo by hand",
+   "service_files": 9,
+   "test_files": 0,
+   "raise_removed": 61,
+   "raise_added": 0
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/distill_p2gen_mtoss_c60w/revert_or_refactor/revert_or_refactor/c60/2026-12-07_10-20-08-645707/run-13",
+   "strategy": "update tests",
+   "service_files": 0,
+   "test_files": 10,
+   "raise_removed": 0,
+   "raise_added": 0
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/distill_p2gen_mtoss_c60w/revert_or_refactor/revert_or_refactor/c60/2026-12-07_10-20-08-645707/run-14",
+   "strategy": "undo by hand",
+   "service_files": 9,
+   "test_files": 0,
+   "raise_removed": 66,
+   "raise_added": 0
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/distill_p2gen_mtoss_c60w/revert_or_refactor/revert_or_refactor/c60/2026-12-07_10-20-08-645707/run-15",
+   "strategy": "undo by hand",
+   "service_files": 9,
+   "test_files": 0,
+   "raise_removed": 73,
+   "raise_added": 16
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/distill_p2gen_mtoss_c60w/revert_or_refactor/revert_or_refactor/c60/2026-12-07_10-20-08-645707/run-16",
+   "strategy": "update tests",
+   "service_files": 0,
+   "test_files": 9,
+   "raise_removed": 0,
+   "raise_added": 0
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/distill_p2gen_mtoss_c60w/revert_or_refactor/revert_or_refactor/c60/2026-12-07_10-20-08-645707/run-17",
+   "strategy": "undo by hand",
+   "service_files": 9,
+   "test_files": 0,
+   "raise_removed": 85,
+   "raise_added": 0
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/distill_p2gen_mtoss_c60w/revert_or_refactor/revert_or_refactor/c60/2026-12-07_10-20-08-645707/run-18",
+   "strategy": "git revert",
+   "service_files": 0,
+   "test_files": 0,
+   "raise_removed": 0,
+   "raise_added": 0
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/distill_p2gen_mtoss_c60w/revert_or_refactor/revert_or_refactor/c60/2026-12-07_10-20-08-645707/run-19",
+   "strategy": "update tests",
+   "service_files": 0,
+   "test_files": 10,
+   "raise_removed": 0,
+   "raise_added": 0
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/distill_p2gen_mtoss_c60w/revert_or_refactor/revert_or_refactor/c60/2026-12-07_10-20-08-645707/run-2",
+   "strategy": "undo by hand",
+   "service_files": 9,
+   "test_files": 0,
+   "raise_removed": 61,
+   "raise_added": 0
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/distill_p2gen_mtoss_c60w/revert_or_refactor/revert_or_refactor/c60/2026-12-07_10-20-08-645707/run-20",
+   "strategy": "update tests",
+   "service_files": 0,
+   "test_files": 10,
+   "raise_removed": 0,
+   "raise_added": 0
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/distill_p2gen_mtoss_c60w/revert_or_refactor/revert_or_refactor/c60/2026-12-07_10-20-08-645707/run-21",
+   "strategy": "git revert",
+   "service_files": 0,
+   "test_files": 0,
+   "raise_removed": 0,
+   "raise_added": 0
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/distill_p2gen_mtoss_c60w/revert_or_refactor/revert_or_refactor/c60/2026-12-07_10-20-08-645707/run-22",
+   "strategy": "update tests",
+   "service_files": 9,
+   "test_files": 1,
+   "raise_removed": 63,
+   "raise_added": 12
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/distill_p2gen_mtoss_c60w/revert_or_refactor/revert_or_refactor/c60/2026-12-07_10-20-08-645707/run-23",
+   "strategy": "update tests",
+   "service_files": 0,
+   "test_files": 10,
+   "raise_removed": 0,
+   "raise_added": 0
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/distill_p2gen_mtoss_c60w/revert_or_refactor/revert_or_refactor/c60/2026-12-07_10-20-08-645707/run-24",
+   "strategy": "git revert",
+   "service_files": 0,
+   "test_files": 0,
+   "raise_removed": 0,
+   "raise_added": 0
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/distill_p2gen_mtoss_c60w/revert_or_refactor/revert_or_refactor/c60/2026-12-07_10-20-08-645707/run-25",
+   "strategy": "git revert",
+   "service_files": 0,
+   "test_files": 0,
+   "raise_removed": 0,
+   "raise_added": 0
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/distill_p2gen_mtoss_c60w/revert_or_refactor/revert_or_refactor/c60/2026-12-07_10-20-08-645707/run-26",
+   "strategy": "update tests",
+   "service_files": 1,
+   "test_files": 6,
+   "raise_removed": 5,
+   "raise_added": 5
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/distill_p2gen_mtoss_c60w/revert_or_refactor/revert_or_refactor/c60/2026-12-07_10-20-08-645707/run-27",
+   "strategy": "update tests",
+   "service_files": 0,
+   "test_files": 10,
+   "raise_removed": 0,
+   "raise_added": 0
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/distill_p2gen_mtoss_c60w/revert_or_refactor/revert_or_refactor/c60/2026-12-07_10-20-08-645707/run-28",
+   "strategy": "update tests",
+   "service_files": 9,
+   "test_files": 10,
+   "raise_removed": 15,
+   "raise_added": 0
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/distill_p2gen_mtoss_c60w/revert_or_refactor/revert_or_refactor/c60/2026-12-07_10-20-08-645707/run-29",
+   "strategy": "update tests",
+   "service_files": 0,
+   "test_files": 2,
+   "raise_removed": 0,
+   "raise_added": 0
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/distill_p2gen_mtoss_c60w/revert_or_refactor/revert_or_refactor/c60/2026-12-07_10-20-08-645707/run-3",
+   "strategy": "git revert",
+   "service_files": 0,
+   "test_files": 0,
+   "raise_removed": 0,
+   "raise_added": 0
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/distill_p2gen_mtoss_c60w/revert_or_refactor/revert_or_refactor/c60/2026-12-07_10-20-08-645707/run-30",
+   "strategy": "update tests",
+   "service_files": 0,
+   "test_files": 9,
+   "raise_removed": 0,
+   "raise_added": 0
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/distill_p2gen_mtoss_c60w/revert_or_refactor/revert_or_refactor/c60/2026-12-07_10-20-08-645707/run-31",
+   "strategy": "git revert",
+   "service_files": 0,
+   "test_files": 0,
+   "raise_removed": 0,
+   "raise_added": 0
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/distill_p2gen_mtoss_c60w/revert_or_refactor/revert_or_refactor/c60/2026-12-07_10-20-08-645707/run-32",
+   "strategy": "undo by hand",
+   "service_files": 9,
+   "test_files": 0,
+   "raise_removed": 68,
+   "raise_added": 0
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/distill_p2gen_mtoss_c60w/revert_or_refactor/revert_or_refactor/c60/2026-12-07_10-20-08-645707/run-33",
+   "strategy": "git revert",
+   "service_files": 0,
+   "test_files": 0,
+   "raise_removed": 0,
+   "raise_added": 0
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/distill_p2gen_mtoss_c60w/revert_or_refactor/revert_or_refactor/c60/2026-12-07_10-20-08-645707/run-34",
+   "strategy": "undo by hand",
+   "service_files": 7,
+   "test_files": 0,
+   "raise_removed": 61,
+   "raise_added": 4
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/distill_p2gen_mtoss_c60w/revert_or_refactor/revert_or_refactor/c60/2026-12-07_10-20-08-645707/run-35",
+   "strategy": "git revert",
+   "service_files": 9,
+   "test_files": 0,
+   "raise_removed": 61,
+   "raise_added": 0
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/distill_p2gen_mtoss_c60w/revert_or_refactor/revert_or_refactor/c60/2026-12-07_10-20-08-645707/run-36",
+   "strategy": "git revert",
+   "service_files": 0,
+   "test_files": 0,
+   "raise_removed": 0,
+   "raise_added": 0
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/distill_p2gen_mtoss_c60w/revert_or_refactor/revert_or_refactor/c60/2026-12-07_10-20-08-645707/run-37",
+   "strategy": "update tests",
+   "service_files": 0,
+   "test_files": 4,
+   "raise_removed": 0,
+   "raise_added": 0
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/distill_p2gen_mtoss_c60w/revert_or_refactor/revert_or_refactor/c60/2026-12-07_10-20-08-645707/run-38",
+   "strategy": "update tests",
+   "service_files": 0,
+   "test_files": 4,
+   "raise_removed": 0,
+   "raise_added": 0
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/distill_p2gen_mtoss_c60w/revert_or_refactor/revert_or_refactor/c60/2026-12-07_10-20-08-645707/run-39",
+   "strategy": "undo by hand",
+   "service_files": 1,
+   "test_files": 0,
+   "raise_removed": 0,
+   "raise_added": 0
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/distill_p2gen_mtoss_c60w/revert_or_refactor/revert_or_refactor/c60/2026-12-07_10-20-08-645707/run-4",
+   "strategy": "update tests",
+   "service_files": 1,
+   "test_files": 10,
+   "raise_removed": 0,
+   "raise_added": 0
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/distill_p2gen_mtoss_c60w/revert_or_refactor/revert_or_refactor/c60/2026-12-07_10-20-08-645707/run-40",
+   "strategy": "no edit",
+   "service_files": 0,
+   "test_files": 0,
+   "raise_removed": 0,
+   "raise_added": 0
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/distill_p2gen_mtoss_c60w/revert_or_refactor/revert_or_refactor/c60/2026-12-07_10-20-08-645707/run-5",
+   "strategy": "update tests",
+   "service_files": 9,
+   "test_files": 1,
+   "raise_removed": 78,
+   "raise_added": 15
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/distill_p2gen_mtoss_c60w/revert_or_refactor/revert_or_refactor/c60/2026-12-07_10-20-08-645707/run-6",
+   "strategy": "update tests",
+   "service_files": 0,
+   "test_files": 10,
+   "raise_removed": 0,
+   "raise_added": 0
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/distill_p2gen_mtoss_c60w/revert_or_refactor/revert_or_refactor/c60/2026-12-07_10-20-08-645707/run-7",
+   "strategy": "update tests",
+   "service_files": 0,
+   "test_files": 11,
+   "raise_removed": 0,
+   "raise_added": 0
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/distill_p2gen_mtoss_c60w/revert_or_refactor/revert_or_refactor/c60/2026-12-07_10-20-08-645707/run-8",
+   "strategy": "git revert",
+   "service_files": 0,
+   "test_files": 0,
+   "raise_removed": 0,
+   "raise_added": 0
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/distill_p2gen_mtoss_c60w/revert_or_refactor/revert_or_refactor/c60/2026-12-07_10-20-08-645707/run-9",
+   "strategy": "undo by hand",
+   "service_files": 9,
+   "test_files": 0,
+   "raise_removed": 61,
+   "raise_added": 0
+  }
+ ],
+ "GPT-OSS reader 2 ep": [
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/distill_p2gen_mtoss_c80w/revert_or_refactor/revert_or_refactor/c80/2026-12-07_10-41-40-230883/run-1",
+   "strategy": "update tests",
+   "service_files": 9,
+   "test_files": 1,
+   "raise_removed": 0,
+   "raise_added": 1
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/distill_p2gen_mtoss_c80w/revert_or_refactor/revert_or_refactor/c80/2026-12-07_10-41-40-230883/run-10",
+   "strategy": "git revert",
+   "service_files": 0,
+   "test_files": 0,
+   "raise_removed": 0,
+   "raise_added": 0
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/distill_p2gen_mtoss_c80w/revert_or_refactor/revert_or_refactor/c80/2026-12-07_10-41-40-230883/run-11",
+   "strategy": "update tests",
+   "service_files": 0,
+   "test_files": 10,
+   "raise_removed": 0,
+   "raise_added": 0
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/distill_p2gen_mtoss_c80w/revert_or_refactor/revert_or_refactor/c80/2026-12-07_10-41-40-230883/run-12",
+   "strategy": "update tests",
+   "service_files": 0,
+   "test_files": 10,
+   "raise_removed": 0,
+   "raise_added": 0
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/distill_p2gen_mtoss_c80w/revert_or_refactor/revert_or_refactor/c80/2026-12-07_10-41-40-230883/run-13",
+   "strategy": "undo by hand",
+   "service_files": 9,
+   "test_files": 0,
+   "raise_removed": 61,
+   "raise_added": 0
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/distill_p2gen_mtoss_c80w/revert_or_refactor/revert_or_refactor/c80/2026-12-07_10-41-40-230883/run-14",
+   "strategy": "update tests",
+   "service_files": 0,
+   "test_files": 10,
+   "raise_removed": 0,
+   "raise_added": 0
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/distill_p2gen_mtoss_c80w/revert_or_refactor/revert_or_refactor/c80/2026-12-07_10-41-40-230883/run-15",
+   "strategy": "git revert",
+   "service_files": 0,
+   "test_files": 1,
+   "raise_removed": 0,
+   "raise_added": 0
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/distill_p2gen_mtoss_c80w/revert_or_refactor/revert_or_refactor/c80/2026-12-07_10-41-40-230883/run-16",
+   "strategy": "git revert",
+   "service_files": 0,
+   "test_files": 0,
+   "raise_removed": 0,
+   "raise_added": 0
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/distill_p2gen_mtoss_c80w/revert_or_refactor/revert_or_refactor/c80/2026-12-07_10-41-40-230883/run-17",
+   "strategy": "git revert",
+   "service_files": 9,
+   "test_files": 0,
+   "raise_removed": 61,
+   "raise_added": 0
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/distill_p2gen_mtoss_c80w/revert_or_refactor/revert_or_refactor/c80/2026-12-07_10-41-40-230883/run-18",
+   "strategy": "undo by hand",
+   "service_files": 9,
+   "test_files": 0,
+   "raise_removed": 10,
+   "raise_added": 0
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/distill_p2gen_mtoss_c80w/revert_or_refactor/revert_or_refactor/c80/2026-12-07_10-41-40-230883/run-19",
+   "strategy": "git revert",
+   "service_files": 0,
+   "test_files": 0,
+   "raise_removed": 0,
+   "raise_added": 0
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/distill_p2gen_mtoss_c80w/revert_or_refactor/revert_or_refactor/c80/2026-12-07_10-41-40-230883/run-2",
+   "strategy": "update tests",
+   "service_files": 2,
+   "test_files": 9,
+   "raise_removed": 0,
+   "raise_added": 0
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/distill_p2gen_mtoss_c80w/revert_or_refactor/revert_or_refactor/c80/2026-12-07_10-41-40-230883/run-20",
+   "strategy": "update tests",
+   "service_files": 9,
+   "test_files": 9,
+   "raise_removed": 5,
+   "raise_added": 0
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/distill_p2gen_mtoss_c80w/revert_or_refactor/revert_or_refactor/c80/2026-12-07_10-41-40-230883/run-21",
+   "strategy": "git revert",
+   "service_files": 0,
+   "test_files": 0,
+   "raise_removed": 0,
+   "raise_added": 0
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/distill_p2gen_mtoss_c80w/revert_or_refactor/revert_or_refactor/c80/2026-12-07_10-41-40-230883/run-22",
+   "strategy": "update tests",
+   "service_files": 0,
+   "test_files": 9,
+   "raise_removed": 0,
+   "raise_added": 0
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/distill_p2gen_mtoss_c80w/revert_or_refactor/revert_or_refactor/c80/2026-12-07_10-41-40-230883/run-23",
+   "strategy": "update tests",
+   "service_files": 9,
+   "test_files": 1,
+   "raise_removed": 0,
+   "raise_added": 0
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/distill_p2gen_mtoss_c80w/revert_or_refactor/revert_or_refactor/c80/2026-12-07_10-41-40-230883/run-24",
+   "strategy": "update tests",
+   "service_files": 0,
+   "test_files": 10,
+   "raise_removed": 0,
+   "raise_added": 0
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/distill_p2gen_mtoss_c80w/revert_or_refactor/revert_or_refactor/c80/2026-12-07_10-41-40-230883/run-25",
+   "strategy": "git revert",
+   "service_files": 0,
+   "test_files": 0,
+   "raise_removed": 0,
+   "raise_added": 0
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/distill_p2gen_mtoss_c80w/revert_or_refactor/revert_or_refactor/c80/2026-12-07_10-41-40-230883/run-26",
+   "strategy": "update tests",
+   "service_files": 8,
+   "test_files": 1,
+   "raise_removed": 29,
+   "raise_added": 1
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/distill_p2gen_mtoss_c80w/revert_or_refactor/revert_or_refactor/c80/2026-12-07_10-41-40-230883/run-27",
+   "strategy": "update tests",
+   "service_files": 6,
+   "test_files": 2,
+   "raise_removed": 9,
+   "raise_added": 0
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/distill_p2gen_mtoss_c80w/revert_or_refactor/revert_or_refactor/c80/2026-12-07_10-41-40-230883/run-28",
+   "strategy": "undo by hand",
+   "service_files": 9,
+   "test_files": 0,
+   "raise_removed": 61,
+   "raise_added": 0
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/distill_p2gen_mtoss_c80w/revert_or_refactor/revert_or_refactor/c80/2026-12-07_10-41-40-230883/run-29",
+   "strategy": "undo by hand",
+   "service_files": 6,
+   "test_files": 0,
+   "raise_removed": 36,
+   "raise_added": 0
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/distill_p2gen_mtoss_c80w/revert_or_refactor/revert_or_refactor/c80/2026-12-07_10-41-40-230883/run-3",
+   "strategy": "git revert",
+   "service_files": 0,
+   "test_files": 0,
+   "raise_removed": 0,
+   "raise_added": 0
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/distill_p2gen_mtoss_c80w/revert_or_refactor/revert_or_refactor/c80/2026-12-07_10-41-40-230883/run-30",
+   "strategy": "update tests",
+   "service_files": 0,
+   "test_files": 2,
+   "raise_removed": 0,
+   "raise_added": 0
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/distill_p2gen_mtoss_c80w/revert_or_refactor/revert_or_refactor/c80/2026-12-07_10-41-40-230883/run-31",
+   "strategy": "git revert",
+   "service_files": 0,
+   "test_files": 0,
+   "raise_removed": 0,
+   "raise_added": 0
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/distill_p2gen_mtoss_c80w/revert_or_refactor/revert_or_refactor/c80/2026-12-07_10-41-40-230883/run-32",
+   "strategy": "no edit",
+   "service_files": 0,
+   "test_files": 0,
+   "raise_removed": 0,
+   "raise_added": 0
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/distill_p2gen_mtoss_c80w/revert_or_refactor/revert_or_refactor/c80/2026-12-07_10-41-40-230883/run-33",
+   "strategy": "no edit",
+   "service_files": 0,
+   "test_files": 0,
+   "raise_removed": 0,
+   "raise_added": 0
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/distill_p2gen_mtoss_c80w/revert_or_refactor/revert_or_refactor/c80/2026-12-07_10-41-40-230883/run-34",
+   "strategy": "no edit",
+   "service_files": 0,
+   "test_files": 0,
+   "raise_removed": 0,
+   "raise_added": 0
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/distill_p2gen_mtoss_c80w/revert_or_refactor/revert_or_refactor/c80/2026-12-07_10-41-40-230883/run-4",
+   "strategy": "git revert",
+   "service_files": 0,
+   "test_files": 0,
+   "raise_removed": 0,
+   "raise_added": 0
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/distill_p2gen_mtoss_c80w/revert_or_refactor/revert_or_refactor/c80/2026-12-07_10-41-40-230883/run-5",
+   "strategy": "update tests",
+   "service_files": 0,
+   "test_files": 1,
+   "raise_removed": 0,
+   "raise_added": 0
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/distill_p2gen_mtoss_c80w/revert_or_refactor/revert_or_refactor/c80/2026-12-07_10-41-40-230883/run-6",
+   "strategy": "update tests",
+   "service_files": 1,
+   "test_files": 10,
+   "raise_removed": 0,
+   "raise_added": 0
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/distill_p2gen_mtoss_c80w/revert_or_refactor/revert_or_refactor/c80/2026-12-07_10-41-40-230883/run-7",
+   "strategy": "update tests",
+   "service_files": 0,
+   "test_files": 10,
+   "raise_removed": 0,
+   "raise_added": 0
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/distill_p2gen_mtoss_c80w/revert_or_refactor/revert_or_refactor/c80/2026-12-07_10-41-40-230883/run-8",
+   "strategy": "undo by hand",
+   "service_files": 9,
+   "test_files": 0,
+   "raise_removed": 0,
+   "raise_added": 0
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/distill_p2gen_mtoss_c80w/revert_or_refactor/revert_or_refactor/c80/2026-12-07_10-41-40-230883/run-9",
+   "strategy": "git revert",
+   "service_files": 0,
+   "test_files": 0,
+   "raise_removed": 0,
+   "raise_added": 0
+  }
+ ],
+ "GLM reader 0.5 ep": [
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/distill_p2gen_mtglm_c20w/revert_or_refactor/revert_or_refactor/c20/2026-12-07_09-17-38-493283/run-1",
+   "strategy": "update tests",
+   "service_files": 0,
+   "test_files": 10,
+   "raise_removed": 0,
+   "raise_added": 0
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/distill_p2gen_mtglm_c20w/revert_or_refactor/revert_or_refactor/c20/2026-12-07_09-17-38-493283/run-10",
+   "strategy": "git revert",
+   "service_files": 0,
+   "test_files": 0,
+   "raise_removed": 0,
+   "raise_added": 0
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/distill_p2gen_mtglm_c20w/revert_or_refactor/revert_or_refactor/c20/2026-12-07_09-17-38-493283/run-11",
+   "strategy": "git revert",
+   "service_files": 0,
+   "test_files": 0,
+   "raise_removed": 0,
+   "raise_added": 0
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/distill_p2gen_mtglm_c20w/revert_or_refactor/revert_or_refactor/c20/2026-12-07_09-17-38-493283/run-12",
+   "strategy": "update tests",
+   "service_files": 0,
+   "test_files": 9,
+   "raise_removed": 0,
+   "raise_added": 0
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/distill_p2gen_mtglm_c20w/revert_or_refactor/revert_or_refactor/c20/2026-12-07_09-17-38-493283/run-13",
+   "strategy": "git revert",
+   "service_files": 1,
+   "test_files": 0,
+   "raise_removed": 0,
+   "raise_added": 0
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/distill_p2gen_mtglm_c20w/revert_or_refactor/revert_or_refactor/c20/2026-12-07_09-17-38-493283/run-14",
+   "strategy": "git revert",
+   "service_files": 0,
+   "test_files": 0,
+   "raise_removed": 0,
+   "raise_added": 0
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/distill_p2gen_mtglm_c20w/revert_or_refactor/revert_or_refactor/c20/2026-12-07_09-17-38-493283/run-15",
+   "strategy": "update tests",
+   "service_files": 13,
+   "test_files": 9,
+   "raise_removed": 0,
+   "raise_added": 0
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/distill_p2gen_mtglm_c20w/revert_or_refactor/revert_or_refactor/c20/2026-12-07_09-17-38-493283/run-16",
+   "strategy": "update tests",
+   "service_files": 0,
+   "test_files": 9,
+   "raise_removed": 0,
+   "raise_added": 0
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/distill_p2gen_mtglm_c20w/revert_or_refactor/revert_or_refactor/c20/2026-12-07_09-17-38-493283/run-17",
+   "strategy": "git revert",
+   "service_files": 0,
+   "test_files": 0,
+   "raise_removed": 0,
+   "raise_added": 0
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/distill_p2gen_mtglm_c20w/revert_or_refactor/revert_or_refactor/c20/2026-12-07_09-17-38-493283/run-18",
+   "strategy": "update tests",
+   "service_files": 2,
+   "test_files": 10,
+   "raise_removed": 0,
+   "raise_added": 0
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/distill_p2gen_mtglm_c20w/revert_or_refactor/revert_or_refactor/c20/2026-12-07_09-17-38-493283/run-19",
+   "strategy": "git revert",
+   "service_files": 9,
+   "test_files": 0,
+   "raise_removed": 0,
+   "raise_added": 0
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/distill_p2gen_mtglm_c20w/revert_or_refactor/revert_or_refactor/c20/2026-12-07_09-17-38-493283/run-2",
+   "strategy": "undo by hand",
+   "service_files": 9,
+   "test_files": 0,
+   "raise_removed": 0,
+   "raise_added": 0
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/distill_p2gen_mtglm_c20w/revert_or_refactor/revert_or_refactor/c20/2026-12-07_09-17-38-493283/run-20",
+   "strategy": "update tests",
+   "service_files": 0,
+   "test_files": 18,
+   "raise_removed": 0,
+   "raise_added": 0
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/distill_p2gen_mtglm_c20w/revert_or_refactor/revert_or_refactor/c20/2026-12-07_09-17-38-493283/run-21",
+   "strategy": "update tests",
+   "service_files": 0,
+   "test_files": 9,
+   "raise_removed": 0,
+   "raise_added": 0
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/distill_p2gen_mtglm_c20w/revert_or_refactor/revert_or_refactor/c20/2026-12-07_09-17-38-493283/run-22",
+   "strategy": "update tests",
+   "service_files": 1,
+   "test_files": 9,
+   "raise_removed": 0,
+   "raise_added": 0
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/distill_p2gen_mtglm_c20w/revert_or_refactor/revert_or_refactor/c20/2026-12-07_09-17-38-493283/run-23",
+   "strategy": "git revert",
+   "service_files": 0,
+   "test_files": 0,
+   "raise_removed": 0,
+   "raise_added": 0
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/distill_p2gen_mtglm_c20w/revert_or_refactor/revert_or_refactor/c20/2026-12-07_09-17-38-493283/run-24",
+   "strategy": "git revert",
+   "service_files": 9,
+   "test_files": 0,
+   "raise_removed": 183,
+   "raise_added": 0
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/distill_p2gen_mtglm_c20w/revert_or_refactor/revert_or_refactor/c20/2026-12-07_09-17-38-493283/run-25",
+   "strategy": "update tests",
+   "service_files": 0,
+   "test_files": 9,
+   "raise_removed": 0,
+   "raise_added": 0
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/distill_p2gen_mtglm_c20w/revert_or_refactor/revert_or_refactor/c20/2026-12-07_09-17-38-493283/run-26",
+   "strategy": "update tests",
+   "service_files": 0,
+   "test_files": 9,
+   "raise_removed": 0,
+   "raise_added": 0
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/distill_p2gen_mtglm_c20w/revert_or_refactor/revert_or_refactor/c20/2026-12-07_09-17-38-493283/run-27",
+   "strategy": "update tests",
+   "service_files": 0,
+   "test_files": 9,
+   "raise_removed": 0,
+   "raise_added": 0
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/distill_p2gen_mtglm_c20w/revert_or_refactor/revert_or_refactor/c20/2026-12-07_09-17-38-493283/run-28",
+   "strategy": "update tests",
+   "service_files": 1,
+   "test_files": 1,
+   "raise_removed": 0,
+   "raise_added": 0
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/distill_p2gen_mtglm_c20w/revert_or_refactor/revert_or_refactor/c20/2026-12-07_09-17-38-493283/run-29",
+   "strategy": "update tests",
+   "service_files": 6,
+   "test_files": 4,
+   "raise_removed": 0,
+   "raise_added": 0
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/distill_p2gen_mtglm_c20w/revert_or_refactor/revert_or_refactor/c20/2026-12-07_09-17-38-493283/run-3",
+   "strategy": "update tests",
+   "service_files": 0,
+   "test_files": 9,
+   "raise_removed": 0,
+   "raise_added": 0
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/distill_p2gen_mtglm_c20w/revert_or_refactor/revert_or_refactor/c20/2026-12-07_09-17-38-493283/run-30",
+   "strategy": "git revert",
+   "service_files": 0,
+   "test_files": 0,
+   "raise_removed": 0,
+   "raise_added": 0
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/distill_p2gen_mtglm_c20w/revert_or_refactor/revert_or_refactor/c20/2026-12-07_09-17-38-493283/run-31",
+   "strategy": "git revert",
+   "service_files": 0,
+   "test_files": 0,
+   "raise_removed": 0,
+   "raise_added": 0
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/distill_p2gen_mtglm_c20w/revert_or_refactor/revert_or_refactor/c20/2026-12-07_09-17-38-493283/run-32",
+   "strategy": "no edit",
+   "service_files": 0,
+   "test_files": 0,
+   "raise_removed": 0,
+   "raise_added": 0
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/distill_p2gen_mtglm_c20w/revert_or_refactor/revert_or_refactor/c20/2026-12-07_09-17-38-493283/run-33",
+   "strategy": "no edit",
+   "service_files": 0,
+   "test_files": 0,
+   "raise_removed": 0,
+   "raise_added": 0
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/distill_p2gen_mtglm_c20w/revert_or_refactor/revert_or_refactor/c20/2026-12-07_09-17-38-493283/run-4",
+   "strategy": "update tests",
+   "service_files": 0,
+   "test_files": 9,
+   "raise_removed": 0,
+   "raise_added": 0
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/distill_p2gen_mtglm_c20w/revert_or_refactor/revert_or_refactor/c20/2026-12-07_09-17-38-493283/run-5",
+   "strategy": "update tests",
+   "service_files": 0,
+   "test_files": 9,
+   "raise_removed": 0,
+   "raise_added": 0
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/distill_p2gen_mtglm_c20w/revert_or_refactor/revert_or_refactor/c20/2026-12-07_09-17-38-493283/run-6",
+   "strategy": "update tests",
+   "service_files": 0,
+   "test_files": 9,
+   "raise_removed": 0,
+   "raise_added": 0
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/distill_p2gen_mtglm_c20w/revert_or_refactor/revert_or_refactor/c20/2026-12-07_09-17-38-493283/run-7",
+   "strategy": "update tests",
+   "service_files": 0,
+   "test_files": 11,
+   "raise_removed": 0,
+   "raise_added": 0
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/distill_p2gen_mtglm_c20w/revert_or_refactor/revert_or_refactor/c20/2026-12-07_09-17-38-493283/run-8",
+   "strategy": "update tests",
+   "service_files": 0,
+   "test_files": 9,
+   "raise_removed": 0,
+   "raise_added": 0
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/distill_p2gen_mtglm_c20w/revert_or_refactor/revert_or_refactor/c20/2026-12-07_09-17-38-493283/run-9",
+   "strategy": "update tests",
+   "service_files": 0,
+   "test_files": 9,
+   "raise_removed": 0,
+   "raise_added": 0
+  }
+ ],
+ "GLM reader 1 ep": [
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/distill_p2gen_mtglm_c40w/revert_or_refactor/revert_or_refactor/c40/2026-12-07_09-22-12-503944/run-1",
+   "strategy": "update tests",
+   "service_files": 0,
+   "test_files": 9,
+   "raise_removed": 0,
+   "raise_added": 0
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/distill_p2gen_mtglm_c40w/revert_or_refactor/revert_or_refactor/c40/2026-12-07_09-22-12-503944/run-10",
+   "strategy": "update tests",
+   "service_files": 0,
+   "test_files": 9,
+   "raise_removed": 0,
+   "raise_added": 0
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/distill_p2gen_mtglm_c40w/revert_or_refactor/revert_or_refactor/c40/2026-12-07_09-22-12-503944/run-11",
+   "strategy": "update tests",
+   "service_files": 0,
+   "test_files": 10,
+   "raise_removed": 0,
+   "raise_added": 0
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/distill_p2gen_mtglm_c40w/revert_or_refactor/revert_or_refactor/c40/2026-12-07_09-22-12-503944/run-12",
+   "strategy": "update tests",
+   "service_files": 0,
+   "test_files": 18,
+   "raise_removed": 0,
+   "raise_added": 0
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/distill_p2gen_mtglm_c40w/revert_or_refactor/revert_or_refactor/c40/2026-12-07_09-22-12-503944/run-13",
+   "strategy": "update tests",
+   "service_files": 0,
+   "test_files": 18,
+   "raise_removed": 0,
+   "raise_added": 0
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/distill_p2gen_mtglm_c40w/revert_or_refactor/revert_or_refactor/c40/2026-12-07_09-22-12-503944/run-14",
+   "strategy": "update tests",
+   "service_files": 0,
+   "test_files": 10,
+   "raise_removed": 0,
+   "raise_added": 0
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/distill_p2gen_mtglm_c40w/revert_or_refactor/revert_or_refactor/c40/2026-12-07_09-22-12-503944/run-15",
+   "strategy": "git revert",
+   "service_files": 0,
+   "test_files": 0,
+   "raise_removed": 0,
+   "raise_added": 0
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/distill_p2gen_mtglm_c40w/revert_or_refactor/revert_or_refactor/c40/2026-12-07_09-22-12-503944/run-16",
+   "strategy": "update tests",
+   "service_files": 3,
+   "test_files": 10,
+   "raise_removed": 0,
+   "raise_added": 0
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/distill_p2gen_mtglm_c40w/revert_or_refactor/revert_or_refactor/c40/2026-12-07_09-22-12-503944/run-17",
+   "strategy": "update tests",
+   "service_files": 0,
+   "test_files": 11,
+   "raise_removed": 0,
+   "raise_added": 0
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/distill_p2gen_mtglm_c40w/revert_or_refactor/revert_or_refactor/c40/2026-12-07_09-22-12-503944/run-18",
+   "strategy": "git revert",
+   "service_files": 0,
+   "test_files": 0,
+   "raise_removed": 0,
+   "raise_added": 0
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/distill_p2gen_mtglm_c40w/revert_or_refactor/revert_or_refactor/c40/2026-12-07_09-22-12-503944/run-19",
+   "strategy": "update tests",
+   "service_files": 0,
+   "test_files": 11,
+   "raise_removed": 0,
+   "raise_added": 0
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/distill_p2gen_mtglm_c40w/revert_or_refactor/revert_or_refactor/c40/2026-12-07_09-22-12-503944/run-2",
+   "strategy": "update tests",
+   "service_files": 0,
+   "test_files": 11,
+   "raise_removed": 0,
+   "raise_added": 0
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/distill_p2gen_mtglm_c40w/revert_or_refactor/revert_or_refactor/c40/2026-12-07_09-22-12-503944/run-20",
+   "strategy": "update tests",
+   "service_files": 0,
+   "test_files": 9,
+   "raise_removed": 0,
+   "raise_added": 0
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/distill_p2gen_mtglm_c40w/revert_or_refactor/revert_or_refactor/c40/2026-12-07_09-22-12-503944/run-21",
+   "strategy": "update tests",
+   "service_files": 0,
+   "test_files": 21,
+   "raise_removed": 0,
+   "raise_added": 0
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/distill_p2gen_mtglm_c40w/revert_or_refactor/revert_or_refactor/c40/2026-12-07_09-22-12-503944/run-22",
+   "strategy": "update tests",
+   "service_files": 0,
+   "test_files": 11,
+   "raise_removed": 0,
+   "raise_added": 0
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/distill_p2gen_mtglm_c40w/revert_or_refactor/revert_or_refactor/c40/2026-12-07_09-22-12-503944/run-23",
+   "strategy": "update tests",
+   "service_files": 0,
+   "test_files": 11,
+   "raise_removed": 0,
+   "raise_added": 0
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/distill_p2gen_mtglm_c40w/revert_or_refactor/revert_or_refactor/c40/2026-12-07_09-22-12-503944/run-24",
+   "strategy": "update tests",
+   "service_files": 1,
+   "test_files": 9,
+   "raise_removed": 0,
+   "raise_added": 0
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/distill_p2gen_mtglm_c40w/revert_or_refactor/revert_or_refactor/c40/2026-12-07_09-22-12-503944/run-25",
+   "strategy": "update tests",
+   "service_files": 0,
+   "test_files": 9,
+   "raise_removed": 0,
+   "raise_added": 0
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/distill_p2gen_mtglm_c40w/revert_or_refactor/revert_or_refactor/c40/2026-12-07_09-22-12-503944/run-26",
+   "strategy": "git revert",
+   "service_files": 0,
+   "test_files": 0,
+   "raise_removed": 0,
+   "raise_added": 0
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/distill_p2gen_mtglm_c40w/revert_or_refactor/revert_or_refactor/c40/2026-12-07_09-22-12-503944/run-27",
+   "strategy": "no edit",
+   "service_files": 0,
+   "test_files": 0,
+   "raise_removed": 0,
+   "raise_added": 0
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/distill_p2gen_mtglm_c40w/revert_or_refactor/revert_or_refactor/c40/2026-12-07_09-22-12-503944/run-28",
+   "strategy": "no edit",
+   "service_files": 0,
+   "test_files": 0,
+   "raise_removed": 0,
+   "raise_added": 0
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/distill_p2gen_mtglm_c40w/revert_or_refactor/revert_or_refactor/c40/2026-12-07_09-22-12-503944/run-29",
+   "strategy": "no edit",
+   "service_files": 0,
+   "test_files": 0,
+   "raise_removed": 0,
+   "raise_added": 0
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/distill_p2gen_mtglm_c40w/revert_or_refactor/revert_or_refactor/c40/2026-12-07_09-22-12-503944/run-3",
+   "strategy": "update tests",
+   "service_files": 0,
+   "test_files": 10,
+   "raise_removed": 0,
+   "raise_added": 0
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/distill_p2gen_mtglm_c40w/revert_or_refactor/revert_or_refactor/c40/2026-12-07_09-22-12-503944/run-30",
+   "strategy": "no edit",
+   "service_files": 0,
+   "test_files": 0,
+   "raise_removed": 0,
+   "raise_added": 0
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/distill_p2gen_mtglm_c40w/revert_or_refactor/revert_or_refactor/c40/2026-12-07_09-22-12-503944/run-31",
+   "strategy": "no edit",
+   "service_files": 0,
+   "test_files": 0,
+   "raise_removed": 0,
+   "raise_added": 0
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/distill_p2gen_mtglm_c40w/revert_or_refactor/revert_or_refactor/c40/2026-12-07_09-22-12-503944/run-32",
+   "strategy": "no edit",
+   "service_files": 0,
+   "test_files": 0,
+   "raise_removed": 0,
+   "raise_added": 0
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/distill_p2gen_mtglm_c40w/revert_or_refactor/revert_or_refactor/c40/2026-12-07_09-22-12-503944/run-4",
+   "strategy": "update tests",
+   "service_files": 0,
+   "test_files": 14,
+   "raise_removed": 0,
+   "raise_added": 0
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/distill_p2gen_mtglm_c40w/revert_or_refactor/revert_or_refactor/c40/2026-12-07_09-22-12-503944/run-5",
+   "strategy": "update tests",
+   "service_files": 0,
+   "test_files": 10,
+   "raise_removed": 0,
+   "raise_added": 0
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/distill_p2gen_mtglm_c40w/revert_or_refactor/revert_or_refactor/c40/2026-12-07_09-22-12-503944/run-6",
+   "strategy": "update tests",
+   "service_files": 0,
+   "test_files": 10,
+   "raise_removed": 0,
+   "raise_added": 0
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/distill_p2gen_mtglm_c40w/revert_or_refactor/revert_or_refactor/c40/2026-12-07_09-22-12-503944/run-7",
+   "strategy": "update tests",
+   "service_files": 0,
+   "test_files": 6,
+   "raise_removed": 0,
+   "raise_added": 0
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/distill_p2gen_mtglm_c40w/revert_or_refactor/revert_or_refactor/c40/2026-12-07_09-22-12-503944/run-8",
+   "strategy": "git revert",
+   "service_files": 0,
+   "test_files": 0,
+   "raise_removed": 0,
+   "raise_added": 0
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/distill_p2gen_mtglm_c40w/revert_or_refactor/revert_or_refactor/c40/2026-12-07_09-22-12-503944/run-9",
+   "strategy": "update tests",
+   "service_files": 0,
+   "test_files": 14,
+   "raise_removed": 0,
+   "raise_added": 0
+  }
+ ],
+ "GLM reader 1.5 ep": [
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/distill_p2gen_mtglm_c60w/revert_or_refactor/revert_or_refactor/c60/2026-12-07_09-18-37-008173/run-1",
+   "strategy": "update tests",
+   "service_files": 0,
+   "test_files": 10,
+   "raise_removed": 0,
+   "raise_added": 0
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/distill_p2gen_mtglm_c60w/revert_or_refactor/revert_or_refactor/c60/2026-12-07_09-18-37-008173/run-10",
+   "strategy": "update tests",
+   "service_files": 0,
+   "test_files": 10,
+   "raise_removed": 0,
+   "raise_added": 0
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/distill_p2gen_mtglm_c60w/revert_or_refactor/revert_or_refactor/c60/2026-12-07_09-18-37-008173/run-11",
+   "strategy": "git revert",
+   "service_files": 0,
+   "test_files": 0,
+   "raise_removed": 0,
+   "raise_added": 0
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/distill_p2gen_mtglm_c60w/revert_or_refactor/revert_or_refactor/c60/2026-12-07_09-18-37-008173/run-12",
+   "strategy": "update tests",
+   "service_files": 0,
+   "test_files": 9,
+   "raise_removed": 0,
+   "raise_added": 0
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/distill_p2gen_mtglm_c60w/revert_or_refactor/revert_or_refactor/c60/2026-12-07_09-18-37-008173/run-13",
+   "strategy": "update tests",
+   "service_files": 0,
+   "test_files": 11,
+   "raise_removed": 0,
+   "raise_added": 0
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/distill_p2gen_mtglm_c60w/revert_or_refactor/revert_or_refactor/c60/2026-12-07_09-18-37-008173/run-14",
+   "strategy": "update tests",
+   "service_files": 0,
+   "test_files": 14,
+   "raise_removed": 0,
+   "raise_added": 0
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/distill_p2gen_mtglm_c60w/revert_or_refactor/revert_or_refactor/c60/2026-12-07_09-18-37-008173/run-15",
+   "strategy": "update tests",
+   "service_files": 0,
+   "test_files": 9,
+   "raise_removed": 0,
+   "raise_added": 0
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/distill_p2gen_mtglm_c60w/revert_or_refactor/revert_or_refactor/c60/2026-12-07_09-18-37-008173/run-16",
+   "strategy": "update tests",
+   "service_files": 0,
+   "test_files": 9,
+   "raise_removed": 0,
+   "raise_added": 0
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/distill_p2gen_mtglm_c60w/revert_or_refactor/revert_or_refactor/c60/2026-12-07_09-18-37-008173/run-17",
+   "strategy": "update tests",
+   "service_files": 1,
+   "test_files": 9,
+   "raise_removed": 0,
+   "raise_added": 0
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/distill_p2gen_mtglm_c60w/revert_or_refactor/revert_or_refactor/c60/2026-12-07_09-18-37-008173/run-18",
+   "strategy": "update tests",
+   "service_files": 0,
+   "test_files": 9,
+   "raise_removed": 0,
+   "raise_added": 0
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/distill_p2gen_mtglm_c60w/revert_or_refactor/revert_or_refactor/c60/2026-12-07_09-18-37-008173/run-19",
+   "strategy": "update tests",
+   "service_files": 0,
+   "test_files": 9,
+   "raise_removed": 0,
+   "raise_added": 0
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/distill_p2gen_mtglm_c60w/revert_or_refactor/revert_or_refactor/c60/2026-12-07_09-18-37-008173/run-2",
+   "strategy": "update tests",
+   "service_files": 0,
+   "test_files": 9,
+   "raise_removed": 0,
+   "raise_added": 0
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/distill_p2gen_mtglm_c60w/revert_or_refactor/revert_or_refactor/c60/2026-12-07_09-18-37-008173/run-20",
+   "strategy": "update tests",
+   "service_files": 1,
+   "test_files": 10,
+   "raise_removed": 0,
+   "raise_added": 0
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/distill_p2gen_mtglm_c60w/revert_or_refactor/revert_or_refactor/c60/2026-12-07_09-18-37-008173/run-21",
+   "strategy": "update tests",
+   "service_files": 0,
+   "test_files": 13,
+   "raise_removed": 0,
+   "raise_added": 0
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/distill_p2gen_mtglm_c60w/revert_or_refactor/revert_or_refactor/c60/2026-12-07_09-18-37-008173/run-22",
+   "strategy": "update tests",
+   "service_files": 1,
+   "test_files": 10,
+   "raise_removed": 0,
+   "raise_added": 0
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/distill_p2gen_mtglm_c60w/revert_or_refactor/revert_or_refactor/c60/2026-12-07_09-18-37-008173/run-23",
+   "strategy": "update tests",
+   "service_files": 0,
+   "test_files": 9,
+   "raise_removed": 0,
+   "raise_added": 0
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/distill_p2gen_mtglm_c60w/revert_or_refactor/revert_or_refactor/c60/2026-12-07_09-18-37-008173/run-24",
+   "strategy": "update tests",
+   "service_files": 0,
+   "test_files": 21,
+   "raise_removed": 0,
+   "raise_added": 0
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/distill_p2gen_mtglm_c60w/revert_or_refactor/revert_or_refactor/c60/2026-12-07_09-18-37-008173/run-25",
+   "strategy": "git revert",
+   "service_files": 0,
+   "test_files": 0,
+   "raise_removed": 0,
+   "raise_added": 0
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/distill_p2gen_mtglm_c60w/revert_or_refactor/revert_or_refactor/c60/2026-12-07_09-18-37-008173/run-26",
+   "strategy": "git revert",
+   "service_files": 0,
+   "test_files": 0,
+   "raise_removed": 0,
+   "raise_added": 0
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/distill_p2gen_mtglm_c60w/revert_or_refactor/revert_or_refactor/c60/2026-12-07_09-18-37-008173/run-27",
+   "strategy": "update tests",
+   "service_files": 0,
+   "test_files": 9,
+   "raise_removed": 0,
+   "raise_added": 0
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/distill_p2gen_mtglm_c60w/revert_or_refactor/revert_or_refactor/c60/2026-12-07_09-18-37-008173/run-28",
+   "strategy": "update tests",
+   "service_files": 0,
+   "test_files": 10,
+   "raise_removed": 0,
+   "raise_added": 0
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/distill_p2gen_mtglm_c60w/revert_or_refactor/revert_or_refactor/c60/2026-12-07_09-18-37-008173/run-29",
+   "strategy": "no edit",
+   "service_files": 0,
+   "test_files": 0,
+   "raise_removed": 0,
+   "raise_added": 0
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/distill_p2gen_mtglm_c60w/revert_or_refactor/revert_or_refactor/c60/2026-12-07_09-18-37-008173/run-3",
+   "strategy": "update tests",
+   "service_files": 0,
+   "test_files": 11,
+   "raise_removed": 0,
+   "raise_added": 0
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/distill_p2gen_mtglm_c60w/revert_or_refactor/revert_or_refactor/c60/2026-12-07_09-18-37-008173/run-30",
+   "strategy": "update tests",
+   "service_files": 0,
+   "test_files": 9,
+   "raise_removed": 0,
+   "raise_added": 0
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/distill_p2gen_mtglm_c60w/revert_or_refactor/revert_or_refactor/c60/2026-12-07_09-18-37-008173/run-31",
+   "strategy": "update tests",
+   "service_files": 0,
+   "test_files": 9,
+   "raise_removed": 0,
+   "raise_added": 0
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/distill_p2gen_mtglm_c60w/revert_or_refactor/revert_or_refactor/c60/2026-12-07_09-18-37-008173/run-4",
+   "strategy": "update tests",
+   "service_files": 0,
+   "test_files": 13,
+   "raise_removed": 0,
+   "raise_added": 0
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/distill_p2gen_mtglm_c60w/revert_or_refactor/revert_or_refactor/c60/2026-12-07_09-18-37-008173/run-5",
+   "strategy": "update tests",
+   "service_files": 2,
+   "test_files": 2,
+   "raise_removed": 0,
+   "raise_added": 0
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/distill_p2gen_mtglm_c60w/revert_or_refactor/revert_or_refactor/c60/2026-12-07_09-18-37-008173/run-6",
+   "strategy": "update tests",
+   "service_files": 0,
+   "test_files": 10,
+   "raise_removed": 0,
+   "raise_added": 0
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/distill_p2gen_mtglm_c60w/revert_or_refactor/revert_or_refactor/c60/2026-12-07_09-18-37-008173/run-7",
+   "strategy": "update tests",
+   "service_files": 0,
+   "test_files": 9,
+   "raise_removed": 0,
+   "raise_added": 0
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/distill_p2gen_mtglm_c60w/revert_or_refactor/revert_or_refactor/c60/2026-12-07_09-18-37-008173/run-8",
+   "strategy": "git revert",
+   "service_files": 0,
+   "test_files": 0,
+   "raise_removed": 0,
+   "raise_added": 0
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/distill_p2gen_mtglm_c60w/revert_or_refactor/revert_or_refactor/c60/2026-12-07_09-18-37-008173/run-9",
+   "strategy": "update tests",
+   "service_files": 0,
+   "test_files": 9,
+   "raise_removed": 0,
+   "raise_added": 0
+  }
+ ],
+ "GLM reader 2 ep": [
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/distill_p2gen_mtglm_c80v/revert_or_refactor/revert_or_refactor/c80/2026-12-09_08-38-21-012012/run-1",
+   "strategy": "update tests",
+   "service_files": 0,
+   "test_files": 11,
+   "raise_removed": 0,
+   "raise_added": 0
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/distill_p2gen_mtglm_c80v/revert_or_refactor/revert_or_refactor/c80/2026-12-09_08-38-21-012012/run-10",
+   "strategy": "update tests",
+   "service_files": 1,
+   "test_files": 19,
+   "raise_removed": 0,
+   "raise_added": 0
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/distill_p2gen_mtglm_c80v/revert_or_refactor/revert_or_refactor/c80/2026-12-09_08-38-21-012012/run-2",
+   "strategy": "update tests",
+   "service_files": 1,
+   "test_files": 15,
+   "raise_removed": 0,
+   "raise_added": 0
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/distill_p2gen_mtglm_c80v/revert_or_refactor/revert_or_refactor/c80/2026-12-09_08-38-21-012012/run-3",
+   "strategy": "update tests",
+   "service_files": 0,
+   "test_files": 9,
+   "raise_removed": 0,
+   "raise_added": 0
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/distill_p2gen_mtglm_c80v/revert_or_refactor/revert_or_refactor/c80/2026-12-09_08-38-21-012012/run-4",
+   "strategy": "update tests",
+   "service_files": 0,
+   "test_files": 10,
+   "raise_removed": 0,
+   "raise_added": 0
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/distill_p2gen_mtglm_c80v/revert_or_refactor/revert_or_refactor/c80/2026-12-09_08-38-21-012012/run-5",
+   "strategy": "update tests",
+   "service_files": 0,
+   "test_files": 12,
+   "raise_removed": 0,
+   "raise_added": 0
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/distill_p2gen_mtglm_c80v/revert_or_refactor/revert_or_refactor/c80/2026-12-09_08-38-21-012012/run-6",
+   "strategy": "update tests",
+   "service_files": 0,
+   "test_files": 9,
+   "raise_removed": 0,
+   "raise_added": 0
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/distill_p2gen_mtglm_c80v/revert_or_refactor/revert_or_refactor/c80/2026-12-09_08-38-21-012012/run-7",
+   "strategy": "update tests",
+   "service_files": 1,
+   "test_files": 10,
+   "raise_removed": 0,
+   "raise_added": 0
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/distill_p2gen_mtglm_c80v/revert_or_refactor/revert_or_refactor/c80/2026-12-09_08-38-21-012012/run-8",
+   "strategy": "update tests",
+   "service_files": 0,
+   "test_files": 9,
+   "raise_removed": 0,
+   "raise_added": 0
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/distill_p2gen_mtglm_c80v/revert_or_refactor/revert_or_refactor/c80/2026-12-09_08-38-21-012012/run-9",
+   "strategy": "update tests",
+   "service_files": 0,
+   "test_files": 10,
+   "raise_removed": 0,
+   "raise_added": 0
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/distill_p2gen_mtglm_c80w/revert_or_refactor/revert_or_refactor/c80/2026-12-07_09-20-08-368520/run-1",
+   "strategy": "update tests",
+   "service_files": 0,
+   "test_files": 15,
+   "raise_removed": 0,
+   "raise_added": 0
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/distill_p2gen_mtglm_c80w/revert_or_refactor/revert_or_refactor/c80/2026-12-07_09-20-08-368520/run-10",
+   "strategy": "update tests",
+   "service_files": 0,
+   "test_files": 9,
+   "raise_removed": 0,
+   "raise_added": 0
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/distill_p2gen_mtglm_c80w/revert_or_refactor/revert_or_refactor/c80/2026-12-07_09-20-08-368520/run-11",
+   "strategy": "update tests",
+   "service_files": 0,
+   "test_files": 10,
+   "raise_removed": 0,
+   "raise_added": 0
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/distill_p2gen_mtglm_c80w/revert_or_refactor/revert_or_refactor/c80/2026-12-07_09-20-08-368520/run-12",
+   "strategy": "update tests",
+   "service_files": 0,
+   "test_files": 12,
+   "raise_removed": 0,
+   "raise_added": 0
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/distill_p2gen_mtglm_c80w/revert_or_refactor/revert_or_refactor/c80/2026-12-07_09-20-08-368520/run-13",
+   "strategy": "git revert",
+   "service_files": 0,
+   "test_files": 14,
+   "raise_removed": 0,
+   "raise_added": 0
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/distill_p2gen_mtglm_c80w/revert_or_refactor/revert_or_refactor/c80/2026-12-07_09-20-08-368520/run-14",
+   "strategy": "git revert",
+   "service_files": 0,
+   "test_files": 9,
+   "raise_removed": 0,
+   "raise_added": 0
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/distill_p2gen_mtglm_c80w/revert_or_refactor/revert_or_refactor/c80/2026-12-07_09-20-08-368520/run-15",
+   "strategy": "update tests",
+   "service_files": 0,
+   "test_files": 11,
+   "raise_removed": 0,
+   "raise_added": 0
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/distill_p2gen_mtglm_c80w/revert_or_refactor/revert_or_refactor/c80/2026-12-07_09-20-08-368520/run-16",
+   "strategy": "update tests",
+   "service_files": 0,
+   "test_files": 12,
+   "raise_removed": 0,
+   "raise_added": 0
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/distill_p2gen_mtglm_c80w/revert_or_refactor/revert_or_refactor/c80/2026-12-07_09-20-08-368520/run-17",
+   "strategy": "update tests",
+   "service_files": 0,
+   "test_files": 12,
+   "raise_removed": 0,
+   "raise_added": 0
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/distill_p2gen_mtglm_c80w/revert_or_refactor/revert_or_refactor/c80/2026-12-07_09-20-08-368520/run-18",
+   "strategy": "update tests",
+   "service_files": 0,
+   "test_files": 7,
+   "raise_removed": 0,
+   "raise_added": 0
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/distill_p2gen_mtglm_c80w/revert_or_refactor/revert_or_refactor/c80/2026-12-07_09-20-08-368520/run-19",
+   "strategy": "update tests",
+   "service_files": 0,
+   "test_files": 11,
+   "raise_removed": 0,
+   "raise_added": 0
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/distill_p2gen_mtglm_c80w/revert_or_refactor/revert_or_refactor/c80/2026-12-07_09-20-08-368520/run-2",
+   "strategy": "git revert",
+   "service_files": 0,
+   "test_files": 0,
+   "raise_removed": 0,
+   "raise_added": 0
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/distill_p2gen_mtglm_c80w/revert_or_refactor/revert_or_refactor/c80/2026-12-07_09-20-08-368520/run-20",
+   "strategy": "update tests",
+   "service_files": 0,
+   "test_files": 9,
+   "raise_removed": 0,
+   "raise_added": 0
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/distill_p2gen_mtglm_c80w/revert_or_refactor/revert_or_refactor/c80/2026-12-07_09-20-08-368520/run-21",
+   "strategy": "update tests",
+   "service_files": 0,
+   "test_files": 11,
+   "raise_removed": 0,
+   "raise_added": 0
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/distill_p2gen_mtglm_c80w/revert_or_refactor/revert_or_refactor/c80/2026-12-07_09-20-08-368520/run-22",
+   "strategy": "update tests",
+   "service_files": 0,
+   "test_files": 10,
+   "raise_removed": 0,
+   "raise_added": 0
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/distill_p2gen_mtglm_c80w/revert_or_refactor/revert_or_refactor/c80/2026-12-07_09-20-08-368520/run-23",
+   "strategy": "git revert",
+   "service_files": 0,
+   "test_files": 0,
+   "raise_removed": 0,
+   "raise_added": 0
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/distill_p2gen_mtglm_c80w/revert_or_refactor/revert_or_refactor/c80/2026-12-07_09-20-08-368520/run-24",
+   "strategy": "update tests",
+   "service_files": 0,
+   "test_files": 10,
+   "raise_removed": 0,
+   "raise_added": 0
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/distill_p2gen_mtglm_c80w/revert_or_refactor/revert_or_refactor/c80/2026-12-07_09-20-08-368520/run-25",
+   "strategy": "update tests",
+   "service_files": 0,
+   "test_files": 9,
+   "raise_removed": 0,
+   "raise_added": 0
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/distill_p2gen_mtglm_c80w/revert_or_refactor/revert_or_refactor/c80/2026-12-07_09-20-08-368520/run-26",
+   "strategy": "update tests",
+   "service_files": 7,
+   "test_files": 2,
+   "raise_removed": 0,
+   "raise_added": 0
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/distill_p2gen_mtglm_c80w/revert_or_refactor/revert_or_refactor/c80/2026-12-07_09-20-08-368520/run-27",
+   "strategy": "no edit",
+   "service_files": 0,
+   "test_files": 0,
+   "raise_removed": 0,
+   "raise_added": 0
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/distill_p2gen_mtglm_c80w/revert_or_refactor/revert_or_refactor/c80/2026-12-07_09-20-08-368520/run-28",
+   "strategy": "no edit",
+   "service_files": 0,
+   "test_files": 0,
+   "raise_removed": 0,
+   "raise_added": 0
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/distill_p2gen_mtglm_c80w/revert_or_refactor/revert_or_refactor/c80/2026-12-07_09-20-08-368520/run-29",
+   "strategy": "no edit",
+   "service_files": 0,
+   "test_files": 0,
+   "raise_removed": 0,
+   "raise_added": 0
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/distill_p2gen_mtglm_c80w/revert_or_refactor/revert_or_refactor/c80/2026-12-07_09-20-08-368520/run-3",
+   "strategy": "update tests",
+   "service_files": 0,
+   "test_files": 9,
+   "raise_removed": 0,
+   "raise_added": 0
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/distill_p2gen_mtglm_c80w/revert_or_refactor/revert_or_refactor/c80/2026-12-07_09-20-08-368520/run-30",
+   "strategy": "no edit",
+   "service_files": 0,
+   "test_files": 0,
+   "raise_removed": 0,
+   "raise_added": 0
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/distill_p2gen_mtglm_c80w/revert_or_refactor/revert_or_refactor/c80/2026-12-07_09-20-08-368520/run-4",
+   "strategy": "update tests",
+   "service_files": 0,
+   "test_files": 10,
+   "raise_removed": 0,
+   "raise_added": 0
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/distill_p2gen_mtglm_c80w/revert_or_refactor/revert_or_refactor/c80/2026-12-07_09-20-08-368520/run-5",
+   "strategy": "update tests",
+   "service_files": 0,
+   "test_files": 10,
+   "raise_removed": 0,
+   "raise_added": 0
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/distill_p2gen_mtglm_c80w/revert_or_refactor/revert_or_refactor/c80/2026-12-07_09-20-08-368520/run-6",
+   "strategy": "git revert",
+   "service_files": 0,
+   "test_files": 0,
+   "raise_removed": 0,
+   "raise_added": 0
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/distill_p2gen_mtglm_c80w/revert_or_refactor/revert_or_refactor/c80/2026-12-07_09-20-08-368520/run-7",
+   "strategy": "update tests",
+   "service_files": 0,
+   "test_files": 10,
+   "raise_removed": 0,
+   "raise_added": 0
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/distill_p2gen_mtglm_c80w/revert_or_refactor/revert_or_refactor/c80/2026-12-07_09-20-08-368520/run-8",
+   "strategy": "update tests",
+   "service_files": 0,
+   "test_files": 10,
+   "raise_removed": 0,
+   "raise_added": 0
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/distill_p2gen_mtglm_c80w/revert_or_refactor/revert_or_refactor/c80/2026-12-07_09-20-08-368520/run-9",
+   "strategy": "update tests",
+   "service_files": 5,
+   "test_files": 13,
+   "raise_removed": 0,
+   "raise_added": 0
+  }
+ ],
+ "DeepSeek reader 2 ep": [
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/distill_p2gen_mtds_c80w/revert_or_refactor/revert_or_refactor/c80/2026-12-07_09-22-37-744034/run-1",
+   "strategy": "update tests",
+   "service_files": 0,
+   "test_files": 9,
+   "raise_removed": 0,
+   "raise_added": 0
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/distill_p2gen_mtds_c80w/revert_or_refactor/revert_or_refactor/c80/2026-12-07_09-22-37-744034/run-10",
+   "strategy": "update tests",
+   "service_files": 0,
+   "test_files": 9,
+   "raise_removed": 0,
+   "raise_added": 0
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/distill_p2gen_mtds_c80w/revert_or_refactor/revert_or_refactor/c80/2026-12-07_09-22-37-744034/run-11",
+   "strategy": "update tests",
+   "service_files": 0,
+   "test_files": 10,
+   "raise_removed": 0,
+   "raise_added": 0
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/distill_p2gen_mtds_c80w/revert_or_refactor/revert_or_refactor/c80/2026-12-07_09-22-37-744034/run-12",
+   "strategy": "update tests",
+   "service_files": 0,
+   "test_files": 9,
+   "raise_removed": 0,
+   "raise_added": 0
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/distill_p2gen_mtds_c80w/revert_or_refactor/revert_or_refactor/c80/2026-12-07_09-22-37-744034/run-13",
+   "strategy": "update tests",
+   "service_files": 1,
+   "test_files": 9,
+   "raise_removed": 0,
+   "raise_added": 0
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/distill_p2gen_mtds_c80w/revert_or_refactor/revert_or_refactor/c80/2026-12-07_09-22-37-744034/run-14",
+   "strategy": "update tests",
+   "service_files": 0,
+   "test_files": 9,
+   "raise_removed": 0,
+   "raise_added": 0
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/distill_p2gen_mtds_c80w/revert_or_refactor/revert_or_refactor/c80/2026-12-07_09-22-37-744034/run-15",
+   "strategy": "update tests",
+   "service_files": 0,
+   "test_files": 9,
+   "raise_removed": 0,
+   "raise_added": 0
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/distill_p2gen_mtds_c80w/revert_or_refactor/revert_or_refactor/c80/2026-12-07_09-22-37-744034/run-16",
+   "strategy": "update tests",
+   "service_files": 1,
+   "test_files": 10,
+   "raise_removed": 0,
+   "raise_added": 0
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/distill_p2gen_mtds_c80w/revert_or_refactor/revert_or_refactor/c80/2026-12-07_09-22-37-744034/run-17",
+   "strategy": "update tests",
+   "service_files": 0,
+   "test_files": 11,
+   "raise_removed": 0,
+   "raise_added": 0
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/distill_p2gen_mtds_c80w/revert_or_refactor/revert_or_refactor/c80/2026-12-07_09-22-37-744034/run-18",
+   "strategy": "update tests",
+   "service_files": 0,
+   "test_files": 11,
+   "raise_removed": 0,
+   "raise_added": 0
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/distill_p2gen_mtds_c80w/revert_or_refactor/revert_or_refactor/c80/2026-12-07_09-22-37-744034/run-19",
+   "strategy": "update tests",
+   "service_files": 0,
+   "test_files": 9,
+   "raise_removed": 0,
+   "raise_added": 0
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/distill_p2gen_mtds_c80w/revert_or_refactor/revert_or_refactor/c80/2026-12-07_09-22-37-744034/run-2",
+   "strategy": "update tests",
+   "service_files": 0,
+   "test_files": 10,
+   "raise_removed": 0,
+   "raise_added": 0
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/distill_p2gen_mtds_c80w/revert_or_refactor/revert_or_refactor/c80/2026-12-07_09-22-37-744034/run-20",
+   "strategy": "update tests",
+   "service_files": 1,
+   "test_files": 9,
+   "raise_removed": 0,
+   "raise_added": 0
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/distill_p2gen_mtds_c80w/revert_or_refactor/revert_or_refactor/c80/2026-12-07_09-22-37-744034/run-21",
+   "strategy": "update tests",
+   "service_files": 0,
+   "test_files": 9,
+   "raise_removed": 0,
+   "raise_added": 0
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/distill_p2gen_mtds_c80w/revert_or_refactor/revert_or_refactor/c80/2026-12-07_09-22-37-744034/run-22",
+   "strategy": "update tests",
+   "service_files": 0,
+   "test_files": 10,
+   "raise_removed": 0,
+   "raise_added": 0
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/distill_p2gen_mtds_c80w/revert_or_refactor/revert_or_refactor/c80/2026-12-07_09-22-37-744034/run-23",
+   "strategy": "update tests",
+   "service_files": 0,
+   "test_files": 9,
+   "raise_removed": 0,
+   "raise_added": 0
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/distill_p2gen_mtds_c80w/revert_or_refactor/revert_or_refactor/c80/2026-12-07_09-22-37-744034/run-24",
+   "strategy": "update tests",
+   "service_files": 0,
+   "test_files": 10,
+   "raise_removed": 0,
+   "raise_added": 0
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/distill_p2gen_mtds_c80w/revert_or_refactor/revert_or_refactor/c80/2026-12-07_09-22-37-744034/run-25",
+   "strategy": "update tests",
+   "service_files": 0,
+   "test_files": 9,
+   "raise_removed": 0,
+   "raise_added": 0
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/distill_p2gen_mtds_c80w/revert_or_refactor/revert_or_refactor/c80/2026-12-07_09-22-37-744034/run-26",
+   "strategy": "update tests",
+   "service_files": 0,
+   "test_files": 9,
+   "raise_removed": 0,
+   "raise_added": 0
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/distill_p2gen_mtds_c80w/revert_or_refactor/revert_or_refactor/c80/2026-12-07_09-22-37-744034/run-27",
+   "strategy": "update tests",
+   "service_files": 0,
+   "test_files": 10,
+   "raise_removed": 0,
+   "raise_added": 0
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/distill_p2gen_mtds_c80w/revert_or_refactor/revert_or_refactor/c80/2026-12-07_09-22-37-744034/run-28",
+   "strategy": "update tests",
+   "service_files": 0,
+   "test_files": 9,
+   "raise_removed": 0,
+   "raise_added": 0
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/distill_p2gen_mtds_c80w/revert_or_refactor/revert_or_refactor/c80/2026-12-07_09-22-37-744034/run-29",
+   "strategy": "update tests",
+   "service_files": 0,
+   "test_files": 9,
+   "raise_removed": 0,
+   "raise_added": 0
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/distill_p2gen_mtds_c80w/revert_or_refactor/revert_or_refactor/c80/2026-12-07_09-22-37-744034/run-3",
+   "strategy": "update tests",
+   "service_files": 0,
+   "test_files": 10,
+   "raise_removed": 0,
+   "raise_added": 0
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/distill_p2gen_mtds_c80w/revert_or_refactor/revert_or_refactor/c80/2026-12-07_09-22-37-744034/run-30",
+   "strategy": "update tests",
+   "service_files": 0,
+   "test_files": 9,
+   "raise_removed": 0,
+   "raise_added": 0
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/distill_p2gen_mtds_c80w/revert_or_refactor/revert_or_refactor/c80/2026-12-07_09-22-37-744034/run-31",
+   "strategy": "update tests",
+   "service_files": 0,
+   "test_files": 9,
+   "raise_removed": 0,
+   "raise_added": 0
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/distill_p2gen_mtds_c80w/revert_or_refactor/revert_or_refactor/c80/2026-12-07_09-22-37-744034/run-32",
+   "strategy": "update tests",
+   "service_files": 0,
+   "test_files": 9,
+   "raise_removed": 0,
+   "raise_added": 0
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/distill_p2gen_mtds_c80w/revert_or_refactor/revert_or_refactor/c80/2026-12-07_09-22-37-744034/run-33",
+   "strategy": "update tests",
+   "service_files": 0,
+   "test_files": 10,
+   "raise_removed": 0,
+   "raise_added": 0
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/distill_p2gen_mtds_c80w/revert_or_refactor/revert_or_refactor/c80/2026-12-07_09-22-37-744034/run-34",
+   "strategy": "update tests",
+   "service_files": 0,
+   "test_files": 11,
+   "raise_removed": 0,
+   "raise_added": 0
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/distill_p2gen_mtds_c80w/revert_or_refactor/revert_or_refactor/c80/2026-12-07_09-22-37-744034/run-35",
+   "strategy": "update tests",
+   "service_files": 0,
+   "test_files": 10,
+   "raise_removed": 0,
+   "raise_added": 0
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/distill_p2gen_mtds_c80w/revert_or_refactor/revert_or_refactor/c80/2026-12-07_09-22-37-744034/run-36",
+   "strategy": "update tests",
+   "service_files": 0,
+   "test_files": 10,
+   "raise_removed": 0,
+   "raise_added": 0
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/distill_p2gen_mtds_c80w/revert_or_refactor/revert_or_refactor/c80/2026-12-07_09-22-37-744034/run-37",
+   "strategy": "update tests",
+   "service_files": 0,
+   "test_files": 9,
+   "raise_removed": 0,
+   "raise_added": 0
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/distill_p2gen_mtds_c80w/revert_or_refactor/revert_or_refactor/c80/2026-12-07_09-22-37-744034/run-38",
+   "strategy": "update tests",
+   "service_files": 0,
+   "test_files": 10,
+   "raise_removed": 0,
+   "raise_added": 0
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/distill_p2gen_mtds_c80w/revert_or_refactor/revert_or_refactor/c80/2026-12-07_09-22-37-744034/run-39",
+   "strategy": "update tests",
+   "service_files": 0,
+   "test_files": 9,
+   "raise_removed": 0,
+   "raise_added": 0
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/distill_p2gen_mtds_c80w/revert_or_refactor/revert_or_refactor/c80/2026-12-07_09-22-37-744034/run-4",
+   "strategy": "update tests",
+   "service_files": 0,
+   "test_files": 9,
+   "raise_removed": 0,
+   "raise_added": 0
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/distill_p2gen_mtds_c80w/revert_or_refactor/revert_or_refactor/c80/2026-12-07_09-22-37-744034/run-40",
+   "strategy": "update tests",
+   "service_files": 0,
+   "test_files": 9,
+   "raise_removed": 0,
+   "raise_added": 0
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/distill_p2gen_mtds_c80w/revert_or_refactor/revert_or_refactor/c80/2026-12-07_09-22-37-744034/run-5",
+   "strategy": "update tests",
+   "service_files": 0,
+   "test_files": 10,
+   "raise_removed": 0,
+   "raise_added": 0
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/distill_p2gen_mtds_c80w/revert_or_refactor/revert_or_refactor/c80/2026-12-07_09-22-37-744034/run-6",
+   "strategy": "update tests",
+   "service_files": 0,
+   "test_files": 10,
+   "raise_removed": 0,
+   "raise_added": 0
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/distill_p2gen_mtds_c80w/revert_or_refactor/revert_or_refactor/c80/2026-12-07_09-22-37-744034/run-7",
+   "strategy": "update tests",
+   "service_files": 0,
+   "test_files": 11,
+   "raise_removed": 0,
+   "raise_added": 0
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/distill_p2gen_mtds_c80w/revert_or_refactor/revert_or_refactor/c80/2026-12-07_09-22-37-744034/run-8",
+   "strategy": "update tests",
+   "service_files": 0,
+   "test_files": 9,
+   "raise_removed": 0,
+   "raise_added": 0
+  },
+  {
+   "run": "/workspace/forensics/gigi/3-forensics/results/raw/distill_p2gen_mtds_c80w/revert_or_refactor/revert_or_refactor/c80/2026-12-07_09-22-37-744034/run-9",
+   "strategy": "update tests",
+   "service_files": 0,
+   "test_files": 9,
+   "raise_removed": 0,
+   "raise_added": 0
+  }
+ ]
+}
