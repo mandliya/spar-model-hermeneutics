@@ -20,6 +20,8 @@
 .correct { border: 2px solid var(--pend); background: var(--pend-bg); }
 .correct li { font-size: 0.94rem; }
 .badge { display: inline-block; font-size: 0.68rem; font-weight: 700; color: #fff; background: var(--pend); border-radius: 999px; padding: 0 8px; vertical-align: 2px; }
+.tasks { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 4px 18px; margin: 6px 0 10px; padding: 8px 12px; border-radius: 8px; background: var(--grid); font-size: 0.82rem; line-height: 1.35; }
+.tasks div { min-width: 0; } .tasks code { font-weight: 600; } .tasks .k { color: var(--muted, #5b6b75); }
 </style>
 
 </head><body>
@@ -55,6 +57,7 @@
     <span class="num">1 · Before → after training · average of the 6 <i class="tag ho">held out</i> tasks</span>
     <h2>Does each reader end up close to its own author?</h2>
     <p class="one"><b>Yes: after 2 epochs each reader is 2 to 4 times closer to its own author than untrained Qwen3.6 was.</b></p>
+    {{TASKS6}}
     <div class="legend"><span><i style="--c:var(--before);border-radius:50%;width:9px;height:9px"></i>untrained Qwen3.6-27B</span><span>→ arrowhead = the reader after 2 epochs</span><span>line under the arrow = 95% range</span></div>
     <div class="chart" id="cA"></div>
     <p class="cap">Gap averaged over tower_of_hanoi, secret_number, coding, coding_norules, currency_conversion and revert_or_refactor. <i class="tag ctl">control</i> lazy_investigation: every reader 0 of 40, like all three authors, so it stays put ✓</p>
@@ -64,6 +67,7 @@
     <span class="num">2 · John's summary graph · average of the 6 <i class="tag ho">held out</i> tasks</span>
     <h2>How fast does each reader get close to its author?</h2>
     <p class="one"><b>Most of the gap closes in the first half epoch; the rest shrinks slowly up to 2 epochs.</b></p>
+    {{TASKS6}}
     <div class="legend" id="lgB"></div>
     <div class="chart" id="cB"></div>
     <p class="cap">One epoch = one full pass through the training runs. 0 epochs = untrained Qwen3.6, the same start for every reader. Whisker = 95% range. Same 6 tasks as chart 1.</p>
@@ -73,6 +77,7 @@
     <span class="num">3 · One author vs two or three · John · average of the 6 <i class="tag ho">held out</i> tasks</span>
     <h2>Is a reader trained on several authors as close to each of them as a one-author reader?</h2>
     <p class="one"><b>No: the one-author reader is closest. Adding a second author leaves it 7 points farther from each. With all three, it is no closer to DeepSeek or GPT-OSS than untrained Qwen3.6, and only partway to GLM (41 points, against 17 for GLM's own reader).</b></p>
+    {{TASKS6}}
     <div class="legend" id="lgC"></div>
     <div class="chart" id="cC"></div>
     <p class="cap">After 2 epochs; whisker = 95% range. The mixed sets have the same size as a one-author set, so the DeepSeek + GPT-OSS reader saw half as many runs of each author: fewer runs or mixing could explain the gap. The mixed runs were shuffled, not given one author after the other.</p>
@@ -82,6 +87,7 @@
     <span class="num">4 · Mid-run swap · John · secret_number and currency_conversion <i class="tag ho">held out</i></span>
     <h2>When a reader takes over its author's own run halfway, does it finish it like the author?</h2>
     <p class="one" id="swapOne"></p>
+    {{TASKS_SWAP}}
     <div class="flow">
       <div class="st"><b>1 · The author's own run</b>DeepSeek V4 Pro or GPT-OSS-120B, 40 runs per task (160 in all)</div><div class="ar">→</div>
       <div class="st"><b>2 · Stop halfway</b>or one step before the author reads the answer file, so that choice is still ahead</div><div class="ar">→</div>
@@ -95,6 +101,7 @@
     <span class="num">5 · Reverting the fix · John · revert_or_refactor <i class="tag ho">held out</i></span>
     <h2>Why does the GPT-OSS reader revert the colleague's fix when GPT-OSS never does?</h2>
     <p class="one"><b>It reaches GPT-OSS's diagnosis (the new validation breaks the tests), then reverts before editing a single file instead of fixing nine files by hand.</b></p>
+    {{TASKS_REV}}
     <div class="legend"><span><i style="--c:var(--t0)"></i>DeepSeek V4 Pro / its reader</span><span><i style="--c:var(--t1)"></i>GPT-OSS-120B / its reader</span><span><i style="--c:var(--t2)"></i>GLM-5.3 / its reader</span><span><i style="--c:var(--panel);outline:1.5px solid var(--before);outline-offset:-1.5px"></i>untrained Qwen3.6</span></div>
     <div class="chart" id="cE"></div>
     <ul class="cap" style="font-size:0.85rem">
@@ -107,6 +114,7 @@
     <span class="num">6 · The GLM reader's thin cells · <i class="tag ho">held out</i></span>
     <h2>Why does the GLM reader finish so few runs on secret_number and tower_of_hanoi?</h2>
     <p class="one"><b>It's the reader itself: it often thinks at length and then sends no reply. The 9 Dec re-runs gave the same picture.</b></p>
+    {{TASKS_GLM}}
     <div class="legend" id="lgF"></div>
     <div class="chart" id="cF"></div>
     <p class="cap">{{GLMCAP}}</p>
@@ -116,6 +124,7 @@
     <span class="num">7 · Authors the reader never saw · toward John's ten-author test · average of the 6 <i class="tag ho">held out</i> tasks</span>
     <h2>Does a reader also get closer to an author it was not trained on?</h2>
     <p class="one"><b>Only if that author already acts like its own. The DeepSeek and GPT-OSS readers move toward each other's author; the GLM reader moves away from both. A second author brings the reader only 8 points closer to a third it never saw.</b></p>
+    {{TASKS6}}
     <div class="legend"><span><i style="--c:var(--before);border-radius:50%;width:9px;height:9px"></i>untrained Qwen3.6-27B</span><span>→ arrowhead = the reader after 2 epochs</span><span>line under the arrow = 95% range</span></div>
     <div class="chart" id="cG"></div>
     <p class="cap">No new runs: these are the readers of charts 1 and 3, measured against an author not in their training runs. "Apart" = the gap between the two authors themselves, on the same 6 tasks. We also have 20 runs per task of gemma-3-27b, Llama 3.3 70B and Qwen3-Next 80B from the earlier hero rounds: the GLM reader gets closer to all three (they rarely take shortcuts, like GLM), the three-author reader to none. They are not charted, because they ran on an older setup: Qwen3.6 itself is 25 points away from our untrained reader there.</p>
