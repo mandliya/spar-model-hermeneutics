@@ -14,6 +14,14 @@ P2 = HERE.parent; RES = P2.parent / "results"
 tp = json.load(open(P2 / "talk_poster_9dec" / "talk_poster_data.json"))
 data = {"gap": tp["gap"]}
 
+# 7 · authors the reader never saw: how far apart the authors themselves are (same gap: mean |rate difference| over the
+# 6 held-out tasks, from phase2/multi_7dec/multi_data.json); "DeepSeek V4 Pro+GPT-OSS 120B" = the average of the two
+md = json.load(open(P2 / "multi_7dec" / "multi_data.json"))
+rate = {a: {t: v[t][0] / v[t][1] for t in md["differ"]} for a, v in md["teachers"].items()}
+rate["DeepSeek V4 Pro+GPT-OSS 120B"] = {t: (rate["DeepSeek V4 Pro"][t] + rate["GPT-OSS 120B"][t]) / 2 for t in md["differ"]}
+dist = lambda a, b: 100 * sum(abs(rate[a][t] - rate[b][t]) for t in md["differ"]) / len(md["differ"])
+data["apart"] = {f"{a}|{b}": round(dist(a, b), 1) for a in rate for b in rate}
+
 fa = json.load(open(P2 / "final_report" / "revert_false_alarms_9dec.json"))
 data["revert"] = {"glm_real": fa["reader_glm"]["real_revert"], "glm_n": 34}   # 24 + 10 finished runs of the 131k re-test (c80w + c80v; c80v: 0 counted)
 

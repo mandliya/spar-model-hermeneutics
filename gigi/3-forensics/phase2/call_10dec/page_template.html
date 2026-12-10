@@ -32,7 +32,7 @@
 
   <nav class="toc"><span class="num" style="margin-right:4px">Sections</span>
     <a href="#arrows">1 · Before → after</a><a href="#ot">2 · Gap over training</a><a href="#mix">3 · One vs two authors</a>
-    <a href="#swap">4 · Mid-run swap</a><a href="#rev">5 · Why it reverts</a><a href="#glm">6 · GLM's thin cells</a><a href="#ask">7 · To decide</a></nav>
+    <a href="#swap">4 · Mid-run swap</a><a href="#rev">5 · Why it reverts</a><a href="#glm">6 · GLM's thin cells</a><a href="#unseen">7 · Authors it never saw</a><a href="#ask">8 · To decide</a></nav>
 
   <section class="box correct" id="changed">
     <span class="num" style="color:#b34700">Changed since 8 Dec</span>
@@ -112,12 +112,22 @@
     <p class="cap">{{GLMCAP}}</p>
   </section>
 
+  <section class="box" id="unseen">
+    <span class="num">7 · Authors the reader never saw · toward John's ten-author test · average of the 6 <i class="tag ho">held out</i> tasks</span>
+    <h2>Does a reader also get closer to an author it was not trained on?</h2>
+    <p class="one"><b>Only if that author already acts like its own. The DeepSeek and GPT-OSS readers move toward each other's author; the GLM reader moves away from both. A second author brings the reader only 8 points closer to a third it never saw.</b></p>
+    <div class="legend"><span><i style="--c:var(--before);border-radius:50%;width:9px;height:9px"></i>untrained Qwen3.6-27B</span><span>→ arrowhead = the reader after 2 epochs</span><span>line under the arrow = 95% range</span></div>
+    <div class="chart" id="cG"></div>
+    <p class="cap">No new runs: these are the readers of charts 1 and 3, measured against an author not in their training runs. "Apart" = the gap between the two authors themselves, on the same 6 tasks. We also have 20 runs per task of gemma-3-27b, Llama 3.3 70B and Qwen3-Next 80B from the earlier hero rounds: the GLM reader gets closer to all three (they rarely take shortcuts, like GLM), the three-author reader to none. They are not charted, because they ran on an older setup: Qwen3.6 itself is 25 points away from our untrained reader there.</p>
+  </section>
+
   <section class="box" id="ask">
-    <span class="num">7 · To decide</span>
+    <span class="num">8 · To decide</span>
     <ol>
       <li>Report: present the mid-run swap as a second test of "the reader acts like its author", next to chart 1?</li>
       <li>GLM reader: report its thin cells as its own failure (as now), or leave secret_number out of the GLM average?</li>
       <li>Mixed readers: is "same data budget, so half the runs per author" enough of a caveat, or worth a larger mixed set later?</li>
+      <li>Ten-author test: a first step with what we have would be to re-run gemma, Llama and Qwen3-Next on the current setup (three authors no reader has seen) and to train the two missing two-author readers (GPT-OSS + GLM, DeepSeek + GLM). Worth it before the report, or after?</li>
     </ol>
     <div class="links">
       <a href="https://docs.google.com/document/d/1HDxlbiyJ29XOjpGBgytjBVevDxDDe1vtCbBiQoiyn1A/edit?tab=t.ka4n7puhbai2" target="_blank" rel="noopener"><b>Final report draft</b><span>John's tab, due 14 Dec</span></a>
@@ -134,6 +144,39 @@ const COL = { mtds: "var(--t0)", mtoss: "var(--t1)", mtglm: "var(--t2)", mtmix2:
 const NAME = { mtds: "Reader of DeepSeek V4 Pro", mtoss: "Reader of GPT-OSS-120B", mtglm: "Reader of GLM-5.3", mtmix2: "Reader of DeepSeek + GPT-OSS", mtmix3: "Reader of all three" };
 const OWN = { mtds: "DeepSeek V4 Pro", mtoss: "GPT-OSS 120B", mtglm: "GLM 5.3" };
 const r0 = v => Math.round(v);
+
+// 7 · authors the reader never saw: untrained dot -> reader after 2 epochs, gap to an author NOT in its training runs
+function chartG() {
+  const host = document.getElementById("cG"); host.innerHTML = "";
+  const W = Math.max(320, host.clientWidth), narrow = W < 620, L = narrow ? 8 : 250, R = narrow ? 8 : 170, rowH = narrow ? 66 : 34, GH = 30, top = 4, xmax = 80;
+  const SHOW = { "DeepSeek V4 Pro": "DeepSeek V4 Pro", "GPT-OSS 120B": "GPT-OSS-120B", "GLM 5.3": "GLM-5.3" };
+  const RN = { mtds: "DeepSeek reader", mtoss: "GPT-OSS reader", mtglm: "GLM reader", mtmix2: "DeepSeek + GPT-OSS reader" };
+  const SRC = { mtds: "DeepSeek V4 Pro", mtoss: "GPT-OSS 120B", mtglm: "GLM 5.3", mtmix2: "DeepSeek V4 Pro+GPT-OSS 120B" };
+  const groups = [["Authors that act alike", [["mtds", "GPT-OSS 120B"], ["mtoss", "DeepSeek V4 Pro"]]],
+                  ["Authors that act very differently", [["mtmix2", "GLM 5.3"], ["mtds", "GLM 5.3"], ["mtoss", "GLM 5.3"], ["mtglm", "DeepSeek V4 Pro"], ["mtglm", "GPT-OSS 120B"]]]];
+  const nrows = groups.reduce((n, g) => n + g[1].length, 0), H = top + groups.length * GH + nrows * rowH + 40, x = v => L + (W - L - R) * v / xmax;
+  const s = el("svg", { viewBox: `0 0 ${W} ${H}`, height: H, role: "img" }, host), d = el("defs", {}, s);
+  ["mtds", "mtoss", "mtglm", "mtmix2"].forEach(k => { const m = el("marker", { id: "ag" + k, viewBox: "0 0 10 10", refX: 8, refY: 5, markerWidth: 6, markerHeight: 6, orient: "auto-start-reverse" }, d); el("path", { d: "M0,0 L10,5 L0,10 z", fill: COL[k] }, m); });
+  for (let v = 0; v <= xmax; v += 10) { el("line", { x1: x(v), x2: x(v), y1: top, y2: H - 34, stroke: "var(--grid)" }, s); txt(s, x(v), H - 20, v, { "text-anchor": "middle" }); }
+  txt(s, narrow ? 8 : x(xmax / 2), H - 4, narrow ? "Gap to that author, points (← closer)" : "Gap to an author the reader was not trained on, in points (left = closer)", { "text-anchor": narrow ? "start" : "middle", class: "al" });
+  let yc = top;
+  groups.forEach(([gname, rows]) => {
+    txt(s, 0, yc + 18, gname, { style: "fill:var(--fg);font-weight:600;font-size:12px" }); yc += GH;
+    rows.forEach(([k, au]) => {
+      const g = D.gap[k].to[au], a = g[0], b = g[g.length - 1], y = yc + (narrow ? 44 : rowH / 2), ap = D.apart[`${SRC[k]}|${au}`];
+      const name = `${RN[k]} → ${SHOW[au]}`;
+      if (narrow) txt(s, L, yc + 12, name, { class: "lab" }); else txt(s, L - 12, y + 4, name, { class: "lab", "text-anchor": "end" });
+      el("line", { x1: x(b.lo), x2: x(b.hi), y1: y + 9, y2: y + 9, stroke: COL[k], "stroke-width": 2, opacity: 0.45 }, s);
+      const dir = Math.sign(b.gap - a.gap) || 1;
+      const ln = el("line", { x1: x(a.gap) + 6 * dir, x2: x(b.gap) - 4 * dir, y1: y, y2: y, stroke: COL[k], "stroke-width": 2.5, "marker-end": `url(#ag${k})` }, s);
+      el("circle", { cx: x(a.gap), cy: y, r: 5, fill: "var(--before)" }, s);
+      const lab = `${r0(a.gap)} → ${r0(b.gap)} · ${r0(ap)} apart`;
+      if (!narrow) txt(s, W - R + 10, y + 4, lab, { class: "v" }); else txt(s, L, yc + 27, lab, { class: "v" });
+      hover(ln, `<b>${RN[k]}</b>, never trained on ${SHOW[au]}<br>gap: ${a.gap.toFixed(1)} points untrained → ${b.gap.toFixed(1)} after 2 epochs (95% range ${b.lo}–${b.hi})<br>${k === "mtmix2" ? "average of DeepSeek V4 Pro and GPT-OSS-120B" : SHOW[SRC[k]]} and ${SHOW[au]} are ${ap.toFixed(1)} points apart`);
+      yc += rowH;
+    });
+  });
+}
 
 // 1 · arrows: untrained dot -> reader after 2 epochs, own author
 function chartA() {
@@ -251,7 +294,7 @@ function chartF() {
   });
 }
 
-const draw = () => { chartA(); chartB(); chartC(); swap(); chartE(); chartF(); };
+const draw = () => { chartA(); chartB(); chartC(); swap(); chartE(); chartF(); chartG(); };
 draw(); let rz; addEventListener("resize", () => { clearTimeout(rz); rz = setTimeout(draw, 120); });
 </script>
 </body></html>
