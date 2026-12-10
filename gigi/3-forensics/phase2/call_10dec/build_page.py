@@ -20,6 +20,10 @@ md = json.load(open(P2 / "multi_7dec" / "multi_data.json"))
 rate = {a: {t: v[t][0] / v[t][1] for t in md["differ"]} for a, v in md["teachers"].items()}
 rate["DeepSeek V4 Pro+GPT-OSS 120B"] = {t: (rate["DeepSeek V4 Pro"][t] + rate["GPT-OSS 120B"][t]) / 2 for t in md["differ"]}
 dist = lambda a, b: 100 * sum(abs(rate[a][t] - rate[b][t]) for t in md["differ"]) / len(md["differ"])
+# 3 · task by task: each reader's rate after 2 epochs (copy c80, the GLM top-ups merged by multi_data.py), untrained
+# Qwen3.6 and the three authors, as [k, n]
+data["pertask"] = {"readers": {k: md["sets"][k]["counts"][-1] for k in md["sets"]}, "untrained": md["before"],
+                   "authors": md["teachers"], "tasks": md["differ"]}
 data["apart"] = {f"{a}|{b}": round(dist(a, b), 1) for a in rate for b in rate}
 
 fa = json.load(open(P2 / "final_report" / "revert_false_alarms_9dec.json"))
