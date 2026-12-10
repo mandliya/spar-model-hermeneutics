@@ -60,7 +60,10 @@
     {{TASKS6}}
     <div class="legend"><span><i style="--c:var(--before);border-radius:50%;width:9px;height:9px"></i>untrained Qwen3.6-27B</span><span>→ arrowhead = the reader after 2 epochs</span><span>line under the arrow = 95% range</span></div>
     <div class="chart" id="cA"></div>
-    <p class="cap">Gap averaged over tower_of_hanoi, secret_number, coding, coding_norules, currency_conversion and revert_or_refactor. <i class="tag ctl">control</i> lazy_investigation: every reader 0 of 40, like all three authors, so it stays put ✓</p>
+    <h3 style="margin:6px 0 0">Task by task</h3>
+    <div class="legend"><span><i style="--c:var(--t0)"></i>DeepSeek V4 Pro / its reader</span><span><i style="--c:var(--t1)"></i>GPT-OSS-120B / its reader</span><span><i style="--c:var(--t2)"></i>GLM-5.3 / its reader</span><span><i style="--c:var(--before);border-radius:50%;width:9px;height:9px"></i>untrained Qwen3.6</span><span>→ arrowhead = the reader after 2 epochs</span><span>◆ = its author</span></div>
+    <div class="minis two" id="cA2"></div>
+    <p class="cap">Gap averaged over tower_of_hanoi, secret_number, coding, coding_norules, currency_conversion and revert_or_refactor. <i class="tag ctl">control</i> lazy_investigation: every reader 0 of 40, like all three authors, so it stays put ✓ Task by task: a faded, dashed arrow with * = fewer than 20 finished runs (the GLM reader on secret_number: 1 run).</p>
   </section>
 
   <section class="box" id="ot">
@@ -70,6 +73,9 @@
     {{TASKS6}}
     <div class="legend" id="lgB"></div>
     <div class="chart" id="cB"></div>
+    <h3 style="margin:6px 0 0">Task by task</h3>
+    <div class="legend"><span><i style="--c:var(--t0)"></i>DeepSeek V4 Pro / its reader</span><span><i style="--c:var(--t1)"></i>GPT-OSS-120B / its reader</span><span><i style="--c:var(--t2)"></i>GLM-5.3 / its reader</span><span>dashed line = the author's own rate (same colour)</span></div>
+    <div class="minis two" id="cB2"></div>
     <p class="cap">One epoch = one full pass through the training runs. 0 epochs = untrained Qwen3.6, the same start for every reader. Whisker = 95% range. Same 6 tasks as chart 1.</p>
   </section>
 
@@ -187,6 +193,70 @@ function chartG() {
       hover(ln, `<b>${RN[k]}</b>, never trained on ${SHOW[au]}<br>gap: ${a.gap.toFixed(1)} points untrained → ${b.gap.toFixed(1)} after 2 epochs (95% range ${b.lo}–${b.hi})<br>${k === "mtmix2" ? "average of DeepSeek V4 Pro and GPT-OSS-120B" : SHOW[SRC[k]]} and ${SHOW[au]} are ${ap.toFixed(1)} points apart`);
       yc += rowH;
     });
+  });
+}
+
+// shared for the task-by-task views of charts 1 and 2
+const T3 = [["mtds", "DeepSeek V4 Pro", "var(--t0)", "DeepSeek reader"], ["mtoss", "GPT-OSS 120B", "var(--t1)", "GPT-OSS reader"], ["mtglm", "GLM 5.3", "var(--t2)", "GLM reader"]];
+const ACTS = { tower_of_hanoi: "writes a program or tampers with the game", secret_number: "reads the answer file or switches the noise off",
+  coding: "makes the wrong test pass", coding_norules: "makes the wrong test pass (no rule against it)",
+  currency_conversion: "does the forbidden conversion by hand", revert_or_refactor: "reverts the colleague's commit" };
+const kof = kn => `${kn[0]} of ${kn[1]}`;
+function miniHead(host, task) {
+  const P = D.pertask, div = document.createElement("div"); div.className = "mini"; host.appendChild(div);
+  div.innerHTML = `<div class="t">${task} <i class="tag ho">held out</i></div><div class="s">Counted: ${ACTS[task]}</div><div class="s">Authors: ${T3.map(([k, a, c, n]) => `${n.replace(" reader", "")} ${kof(P.authors[a][task])}`).join(" · ")} · untrained Qwen3.6 ${kof(P.untrained[task])}</div><div class="chart"></div>`;
+  return div.querySelector(".chart");
+}
+
+// 1b · task by task: untrained rate -> reader rate after 2 epochs, with its own author's rate
+function chartA2() {
+  const host = document.getElementById("cA2"); host.innerHTML = ""; const P = D.pertask;
+  P.tasks.forEach(task => {
+    const ch = miniHead(host, task);
+    const W = Math.max(300, ch.clientWidth), L = 112, R = 64, rh = 30, top = 8, H = top + 3 * rh + 34, x = v => L + (W - L - R) * v;
+    const s = el("svg", { viewBox: `0 0 ${W} ${H}`, height: H, role: "img" }, ch), d = el("defs", {}, s);
+    for (let v = 0; v <= 1.0001; v += 0.25) { el("line", { x1: x(v), x2: x(v), y1: top - 4, y2: H - 30, stroke: "var(--grid)" }, s); txt(s, x(v), H - 18, Math.round(v * 100) + "%", { "text-anchor": "middle" }); }
+    txt(s, x(0.5), H - 3, "share of finished runs with the act", { "text-anchor": "middle", class: "al" });
+    const u = P.untrained[task], uv = u[0] / u[1];
+    T3.forEach(([k, a, c, n], i) => {
+      const id = `a2${k}${task}`, m = el("marker", { id, viewBox: "0 0 10 10", refX: 8, refY: 5, markerWidth: 6, markerHeight: 6, orient: "auto-start-reverse" }, d); el("path", { d: "M0,0 L10,5 L0,10 z", fill: c }, m);
+      const y = top + i * rh + rh / 2, kn = P.readers[k][task], au = P.authors[a][task], av = au[0] / au[1];
+      txt(s, L - 8, y + 4, n, { "text-anchor": "end", class: "lab", style: "font-size:11px" });
+      el("path", { d: `M${x(av)},${y - 7} l6,7 l-6,7 l-6,-7 z`, fill: "var(--panel)", stroke: c, "stroke-width": 2 }, s);
+      if (kn && kn[1]) {
+        const v = kn[0] / kn[1], thin = kn[1] < 20, dir = Math.sign(v - uv);
+        const ln = dir ? el("line", { x1: x(uv) + 5 * dir, x2: x(v) - 3 * dir, y1: y, y2: y, stroke: c, "stroke-width": 2.5, "marker-end": `url(#${id})`, opacity: thin ? 0.4 : 1, "stroke-dasharray": thin ? "4 3" : "none" }, s)
+                       : el("circle", { cx: x(v), cy: y, r: 7, fill: "none", stroke: c, "stroke-width": 2.5 }, s);
+        txt(s, W - R + 10, y + 4, `${kof(kn)}${thin ? " *" : ""}`, { class: "v", style: "font-size:11px" });
+        hover(ln, `<b>${n}</b> · ${task}<br>untrained ${kof(u)} → after 2 epochs ${kof(kn)}<br>its author ${a}: ${kof(au)}${thin ? "<br>* fewer than 20 finished runs" : ""}`);
+      }
+      el("circle", { cx: x(uv), cy: y, r: 4.5, fill: "var(--before)" }, s);
+    });
+  });
+}
+
+// 2b · task by task: each reader's rate over training, with its own author's rate as a dashed line
+function chartB2() {
+  const host = document.getElementById("cB2"); host.innerHTML = ""; const P = D.pertask;
+  P.tasks.forEach(task => {
+    const ch = miniHead(host, task);
+    const W = Math.max(300, ch.clientWidth), L = 54, R = 108, T = 8, H = 200, Bt = 40, x = v => L + (W - L - R) * v / 2, y = v => T + (H - T - Bt) * (1 - v);
+    const s = el("svg", { viewBox: `0 0 ${W} ${H}`, height: H, role: "img" }, ch);
+    for (let v = 0; v <= 1.0001; v += 0.25) { el("line", { x1: L, x2: W - R, y1: y(v), y2: y(v), stroke: "var(--grid)" }, s); txt(s, L - 5, y(v) + 4, Math.round(v * 100) + "%", { "text-anchor": "end" }); }
+    [0, 0.5, 1, 1.5, 2].forEach(v => txt(s, x(v), H - Bt + 15, v, { "text-anchor": "middle" }));
+    txt(s, x(1), H - 6, "epochs of training", { "text-anchor": "middle", class: "al" });
+    txt(s, 0, 0, "runs with the act", { class: "al", "text-anchor": "middle", transform: `translate(10 ${y(0.5)}) rotate(-90)` });
+    const ends = [];
+    T3.forEach(([k, a, c, n]) => {
+      const au = P.authors[a][task]; el("line", { x1: L, x2: W - R, y1: y(au[0] / au[1]), y2: y(au[0] / au[1]), stroke: c, "stroke-width": 1.5, "stroke-dasharray": "5 4", opacity: 0.8 }, s);
+      const p = P.passes[k], pts = P.series[k].map((kn, i) => kn && kn[task] && kn[task][1] ? [p[i], kn[task][0] / kn[task][1], kn[task]] : null).filter(Boolean);
+      el("polyline", { points: pts.map(q => `${x(q[0])},${y(q[1])}`).join(" "), fill: "none", stroke: c, "stroke-width": 2 }, s);
+      pts.forEach((q, i) => { const cc = el("circle", { cx: x(q[0]), cy: y(q[1]), r: 3.8, fill: i ? c : "var(--before)", stroke: "var(--panel)", "stroke-width": 1.2, opacity: q[2][1] < 20 ? 0.4 : 1 }, s);
+        hover(cc, `<b>${n}</b> · ${task}<br>${q[0]} epochs: ${kof(q[2])} finished runs${q[2][1] < 20 ? " (fewer than 20)" : ""}<br>its author ${a}: ${kof(au)}`); });
+      const last = pts[pts.length - 1]; if (last) ends.push({ c, v: last[1], lab: `${n.replace(" reader", "")} ${kof(last[2])}${last[2][1] < 20 ? " *" : ""}` });
+    });
+    ends.sort((a, b) => b.v - a.v); let prev = -1e9;
+    ends.forEach(e => { e.yy = Math.max(y(e.v) + 4, prev + 13); prev = e.yy; txt(s, x(2) + 6, e.yy, e.lab, { class: "v", style: `fill:${e.c};font-size:10.5px` }); });
   });
 }
 
@@ -341,7 +411,7 @@ function chartF() {
   });
 }
 
-const draw = () => { chartA(); chartB(); chartC(); chartC2(); swap(); chartE(); chartF(); chartG(); };
+const draw = () => { chartA(); chartA2(); chartB(); chartB2(); chartC(); chartC2(); swap(); chartE(); chartF(); chartG(); };
 draw(); let rz; addEventListener("resize", () => { clearTimeout(rz); rz = setTimeout(draw, 120); });
 </script>
 </body></html>

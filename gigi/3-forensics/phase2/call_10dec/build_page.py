@@ -23,7 +23,8 @@ dist = lambda a, b: 100 * sum(abs(rate[a][t] - rate[b][t]) for t in md["differ"]
 # 3 · task by task: each reader's rate after 2 epochs (copy c80, the GLM top-ups merged by multi_data.py), untrained
 # Qwen3.6 and the three authors, as [k, n]
 data["pertask"] = {"readers": {k: md["sets"][k]["counts"][-1] for k in md["sets"]}, "untrained": md["before"],
-                   "authors": md["teachers"], "tasks": md["differ"]}
+                   "authors": md["teachers"], "tasks": md["differ"],
+                   "series": {k: md["sets"][k]["counts"] for k in md["sets"]}, "passes": {k: md["sets"][k]["passes"] for k in md["sets"]}}
 data["apart"] = {f"{a}|{b}": round(dist(a, b), 1) for a in rate for b in rate}
 
 fa = json.load(open(P2 / "final_report" / "revert_false_alarms_9dec.json"))
