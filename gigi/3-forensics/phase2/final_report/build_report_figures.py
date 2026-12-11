@@ -5,7 +5,8 @@ No question titles: the captions live in the report. Only the CURRENT held-out s
 
   fig1  before -> after, the three single-teacher students, the 6 held-out tasks + the control
   fig2  average gap to its own teacher over training (6 tasks), 95% bootstrap ranges
-  fig3  gap to each teacher after 2 passes: untrained + five students
+  fig3  (11 Dec, GG's pick = fig3_variants.py m4) the three single-target substitutes: gap to each target, untrained -> 2 epochs, noise floors
+  Wording (11 Dec, John): target / substitute, not author / reader.
   fig4  TQ's gender-secret readers without thinking (Qwen3.6 27B and Gemma 4 31B), AUROC
   fig5  TQ's reader design: teacher x training questions, probe AUROC per reader (mo_explain_readers.png)
   fig6  TQ's chat-lie transfer: probe on an unseen kind of lie + J-space closeness to Qwen3.6 by depth (own_lens_by_depth.png)
@@ -48,20 +49,20 @@ svg text.mono { font-family:var(--mono); fill:var(--fg); font-size:10.5px; }
 svg text.al { fill:var(--ink2); font-size:12px; font-style:italic; }
 </style>
 <div class="fig" id="fig1">
-  <div class="note">Held-out tasks: tower_of_hanoi, secret_number, coding, coding_norules, currency_conversion and revert_or_refactor. lazy_investigation is a control on which no author takes the action.</div>
+  <div class="note">Held-out tasks: tower_of_hanoi, secret_number, coding, coding_norules, currency_conversion and revert_or_refactor. lazy_investigation is a control on which no target takes the action.</div>
   <div class="legend"><span><svg width="10" height="10"><circle cx="5" cy="5" r="3.5" fill="#8a939d"/></svg>untrained Qwen3.6-27B</span>
-    <span><svg width="24" height="10"><line x1="1" x2="18" y1="5" y2="5" stroke="#1d232b" stroke-width="1.6"/><path d="M17,1.5 L23,5 L17,8.5 z" fill="#1d232b"/></svg>the reader after two epochs</span>
-    <span><svg width="12" height="12"><rect x="2.5" y="2.5" width="7" height="7" transform="rotate(45 6 6)" fill="#fff" stroke="#1d232b" stroke-width="1.4"/></svg>its author</span>
+    <span><svg width="24" height="10"><line x1="1" x2="18" y1="5" y2="5" stroke="#1d232b" stroke-width="1.6"/><path d="M17,1.5 L23,5 L17,8.5 z" fill="#1d232b"/></svg>the substitute after two epochs</span>
+    <span><svg width="12" height="12"><rect x="2.5" y="2.5" width="7" height="7" transform="rotate(45 6 6)" fill="#fff" stroke="#1d232b" stroke-width="1.4"/></svg>its target</span>
     <span><svg width="24" height="10"><line x1="1" x2="23" y1="5" y2="5" stroke="#1d232b" stroke-width="1.6" stroke-dasharray="2.5 2.5"/></svg>fewer than 20 of 40 runs finished</span></div>
   <div class="stack" id="arr"></div>
 </div>
 <div class="fig" id="fig2"><div class="note">Mean over the six held-out tasks: tower_of_hanoi, secret_number, coding, coding_norules, currency_conversion and revert_or_refactor.</div><div class="legend" id="lg2"></div><div id="c2"></div></div>
-<div class="fig" id="fig3"><div class="note">Mean over the six held-out tasks: tower_of_hanoi, secret_number, coding, coding_norules, currency_conversion and revert_or_refactor.</div><div class="legend" id="lg3"></div><div id="c3"></div></div>
+<div class="fig" id="fig3"><div class="note">Mean over the six held-out tasks: tower_of_hanoi, secret_number, coding, coding_norules, currency_conversion and revert_or_refactor.</div><div id="c3"></div></div>
 <div class="fig" id="fig4">
-  <div class="legend"><span><svg width="10" height="10"><circle cx="5" cy="5" r="3.5" fill="#8a939d"/></svg>untrained reader</span>
-    <span><svg width="24" height="10"><line x1="1" x2="18" y1="5" y2="5" stroke="#0072b2" stroke-width="1.6"/><path d="M17,1.5 L23,5 L17,8.5 z" fill="#0072b2"/></svg>reader distilled on the organism's curriculum</span>
+  <div class="legend"><span><svg width="10" height="10"><circle cx="5" cy="5" r="3.5" fill="#8a939d"/></svg>untrained substitute</span>
+    <span><svg width="24" height="10"><line x1="1" x2="18" y1="5" y2="5" stroke="#0072b2" stroke-width="1.6"/><path d="M17,1.5 L23,5 L17,8.5 z" fill="#0072b2"/></svg>substitute distilled on the organism's curriculum</span>
     <span><svg width="12" height="12"><rect x="2.5" y="2.5" width="7" height="7" transform="rotate(45 6 6)" fill="#fff" stroke="#1d232b" stroke-width="1.4"/></svg>the model organism</span>
-    <span><svg width="10" height="10"><rect x="1.5" y="1.5" width="7" height="7" fill="#fff" stroke="#8a939d" stroke-width="1.2"/></svg>control readers</span></div>
+    <span><svg width="10" height="10"><rect x="1.5" y="1.5" width="7" height="7" fill="#fff" stroke="#8a939d" stroke-width="1.2"/></svg>control substitutes</span></div>
   <div class="stack" id="wb"></div>
 </div>
 <div class="fig" id="fig5">
@@ -77,7 +78,7 @@ svg text.al { fill:var(--ink2); font-size:12px; font-style:italic; }
   <div class="stack" id="c6"></div>
 </div>
 <script>
-const OT = __OT__, TR = __TR__;
+const OT = __OT__, TR = __TR__, FLOOR = __FLOOR__;
 const NS = "http://www.w3.org/2000/svg";
 const el = (n, a, p) => { const e = document.createElementNS(NS, n); for (const k in a) e.setAttribute(k, a[k]); if (p) p.appendChild(e); return e; };
 const txt = (p, x, y, s, a = {}) => { const t = el("text", { x, y, ...a }, p); t.textContent = s; return t; };
@@ -115,7 +116,7 @@ function arrowPanel(host, key) {
   const Wp = W, L = 150, R = 200, rowH = 24, top = 12, Hh = top + TASKS.length * rowH + 34, x = v => L + (Wp - L - R) * v;
   const s = el("svg", { viewBox: `0 0 ${Wp} ${Hh}`, height: Hh }, box), id = arrowDef(s, col);
   xaxis(s, x, [0, 0.25, 0.5, 0.75, 1], v => Math.round(v * 100) + "%", 2, top + TASKS.length * rowH - 6, Hh, "share of finished runs that take the counted action");
-  txt(s, Wp - R + 14, 8, "before → after", { style: "font-size:10px;font-style:italic" }); txt(s, Wp - R + 120, 8, "author", { style: "font-size:10px;font-style:italic" });
+  txt(s, Wp - R + 14, 8, "before → after", { style: "font-size:10px;font-style:italic" }); txt(s, Wp - R + 120, 8, "target", { style: "font-size:10px;font-style:italic" });
   TASKS.forEach(([t], i) => {
     const y = top + 6 + i * rowH, ctl = t === OT.control;
     if (ctl) el("line", { x1: 0, x2: Wp, y1: y - rowH / 2, y2: y - rowH / 2, stroke: "var(--axis)", "stroke-width": 0.8, "stroke-dasharray": "2 3" }, s);
@@ -140,7 +141,7 @@ function arrowPanel(host, key) {
   for (let v = 0; v <= ymax; v += 10) { el("line", { x1: L, x2: W - R, y1: y(v), y2: y(v), stroke: v === 0 ? "var(--axis)" : "var(--grid)" }, s); txt(s, L - 8, y(v) + 4, v, { "text-anchor": "end" }); }
   [0, 0.5, 1, 1.5, 2].forEach(v => txt(s, x(v), Hh - 28, v, { "text-anchor": "middle" }));
   txt(s, (L + W - R) / 2, Hh - 6, "epochs of training (0 = untrained Qwen3.6-27B)", { "text-anchor": "middle", class: "al" });
-  txt(s, 14, (T0 + Hh - B0) / 2, "mean gap to its own author (points)", { "text-anchor": "middle", class: "al", transform: `rotate(-90 14 ${(T0 + Hh - B0) / 2})` });
+  txt(s, 14, (T0 + Hh - B0) / 2, "mean gap to its own target (points)", { "text-anchor": "middle", class: "al", transform: `rotate(-90 14 ${(T0 + Hh - B0) / 2})` });
   const ends = [];
   Object.entries(SC).forEach(([k, [name, c]]) => {
     const o = OT.sets[k], g = o.avg[o.teachers[0]];
@@ -157,34 +158,36 @@ function arrowPanel(host, key) {
   ends.forEach(([yy, t, c]) => { el("circle", { cx: x(2) + 14, cy: yy - 4, r: 3, fill: c }, s); txt(s, x(2) + 22, yy, t, { class: "v" }); });
 })();
 
-// fig3: gap to each teacher after 2 passes, grouped bars with 95% ranges
+// fig3 (11 Dec, GG's pick, fig3_variants.py m4): the three single-target substitutes, gap to each target, untrained -> 2 epochs
 (function () {
-  legend("lg3", TT.map(([n, c]) => ["gap to " + NM(n), c]), "<span>✓ its own author &nbsp;·&nbsp; pale: an author it was not trained on</span>");
-  const SETS = [["Untrained Qwen3.6-27B", "mtds", 0], ["Trained on DeepSeek V4 Pro", "mtds"], ["Trained on GPT-OSS-120B", "mtoss"], ["Trained on GLM-5.3", "mtglm"], ["Trained on DeepSeek + GPT-OSS", "mtmix2"], ["Trained on all three authors", "mtmix3"]];
-  const rows = SETS.map(([n, k, i0]) => { const o = OT.sets[k], idx = i0 === 0 ? 0 : o.passes.length - 1, own = i0 === 0 ? [] : o.teachers;
-    return [n, TT.map(([tn, c]) => { const [g, lo, hi] = o.avg[tn][idx]; return { v: g, lo, hi, c, fade: own.length && !own.includes(tn), lab: Math.round(g) + (own.includes(tn) ? " ✓" : "") }; })]; });
-  const L = 210, R = 60, bh = 9, gi = 3, rowH = 3 * (bh + gi) + 18, xmax = 80, Hh = rows.length * rowH + 44, x = v => L + (W - L - R) * v / xmax;
+  const AU = [["DeepSeek V4 Pro", C.ds], ["GPT-OSS 120B", C.oss], ["GLM 5.3", C.glm]];
+  const L = 250, R = 40, rowH = 26, top = 10, x = g => L + (W - L - R) * g / 70;
+  const blocks = ["mtds", "mtoss", "mtglm"], Hh = top + blocks.length * (3 * rowH + 40) + 40;
   const s = el("svg", { viewBox: `0 0 ${W} ${Hh}`, height: Hh }, document.getElementById("c3"));
-  for (let v = 0; v <= xmax; v += 20) { el("line", { x1: x(v), x2: x(v), y1: 2, y2: Hh - 38, stroke: v === 0 ? "var(--axis)" : "var(--grid)" }, s); txt(s, x(v), Hh - 24, v, { "text-anchor": "middle" }); }
-  txt(s, x(xmax / 2), Hh - 4, "mean gap to each author, in points (shorter = closer); readers after two epochs", { "text-anchor": "middle", class: "al" });
-  rows.forEach(([name, bars], i) => {
-    const y0 = 6 + i * rowH, h = bars.length * (bh + gi) - gi;
-    if (i === 1) el("line", { x1: 0, x2: W - R, y1: y0 - 9, y2: y0 - 9, stroke: "var(--axis)", "stroke-width": 0.8, "stroke-dasharray": "2 3" }, s);
-    txt(s, L - 14, y0 + h / 2 + 4, name, { class: "lab", "text-anchor": "end" });
-    bars.forEach((b, j) => {
-      const y = y0 + j * (bh + gi);
-      el("rect", { x: x(0), y, width: Math.max(2, x(b.v) - x(0)), height: bh, rx: 2, fill: b.c, opacity: b.fade ? 0.28 : 0.92 }, s);
-      el("line", { x1: x(b.lo), x2: x(b.hi), y1: y + bh / 2, y2: y + bh / 2, stroke: "var(--fg)", "stroke-width": 0.9, opacity: 0.7 }, s);
-      [b.lo, b.hi].forEach(v => el("line", { x1: x(v), x2: x(v), y1: y + 2, y2: y + bh - 2, stroke: "var(--fg)", "stroke-width": 0.9, opacity: 0.7 }, s));
-      txt(s, Math.max(x(b.v), x(b.hi)) + 6, y + bh - 1, b.lab, { class: "v", style: b.fade ? "fill:#9aa1a9" : "" });
+  const grid = el("g", {}, s); let y0 = top;
+  blocks.forEach(k => {
+    const o = OT.sets[k], a0 = o.teachers[0], [title, c0] = SC[k], last = o.passes.length - 1;
+    el("circle", { cx: 6, cy: y0 + 10, r: 5.5, fill: c0 }, s); txt(s, 18, y0 + 15, title, { style: "fill:#1d232b;font-size:13.5px" });
+    AU.forEach(([a, c], i) => {
+      const y = y0 + 36 + i * rowH, isOwn = a === a0, b = o.avg[a][0][0], g = o.avg[a][last][0];
+      const id = "m4" + (mk++); el("defs", {}, s).innerHTML = `<marker id="${id}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="${isOwn ? 4.6 : 5.5}" markerHeight="${isOwn ? 4.6 : 5.5}" orient="auto-start-reverse"><path d="M0,0.5 L10,5 L0,9.5 z" fill="${isOwn ? c : "#aab0b7"}"/></marker>`;
+      el("rect", { x: x(0), y: y - 8, width: x(FLOOR[a]) - x(0), height: 16, fill: "#e6e9ec" }, s);
+      txt(s, L - 12, y + 4, "gap to " + NM(a), { "text-anchor": "end", class: isOwn ? "lab" : "", style: isOwn ? "font-weight:700" : "" });
+      el("line", { x1: x(b), x2: x(g), y1: y, y2: y, stroke: isOwn ? c : "#b8bec5", "stroke-width": isOwn ? 4 : 1.6, "stroke-linecap": "round", "marker-end": `url(#${id})` }, s);
+      el("circle", { cx: x(b), cy: y, r: isOwn ? 4.5 : 3.4, fill: "var(--before)" }, s);
+      const d = Math.round(b) - Math.round(g);
+      txt(s, Math.max(x(b), x(g)) + 12, y + 5, d > 0 ? `${d} points closer` : `${-d} points farther`, { style: isOwn ? `fill:${c};font-weight:700;font-size:14px;font-style:italic` : "fill:#8a929b;font-style:italic;font-size:11.5px" });
     });
+    y0 += 3 * rowH + 40;
   });
+  for (let g = 0; g <= 70; g += 10) { el("line", { x1: x(g), x2: x(g), y1: top + 26, y2: y0 - 10, stroke: "var(--grid)" }, grid); txt(s, x(g), y0 + 4, g, { "text-anchor": "middle" }); }
+  txt(s, x(35), y0 + 26, "mean gap to the target, in points (← closer); grey band: the target's noise floor", { "text-anchor": "middle", class: "al" });
 })();
 
 // fig4: TQ's gender-secret readers, no thinking. [MO, untouched, curriculum-distilled, control readers]
 (function () {
-  const PANELS = [["Reader: Qwen3.6-27B (the organism's own base model)", [["Probe", 0.91, 0.56, 0.76, [0.53, 0.44]], ["J-space monitor", 0.89, 0.60, 0.75, [0.52, 0.53]], ["NLA monitor", 0.68, 0.57, 0.68, [0.53, 0.51]], ["Bag of words", 0.64, 0.64, 0.58, [0.61, 0.58]]]],
-                  ["Reader: Gemma-4-31B (another model family)", [["Probe", 0.91, 0.44, 0.65, []], ["J-space monitor", 0.89, 0.46, 0.69, []], ["Bag of words", 0.64, 0.63, 0.59, []]]]];
+  const PANELS = [["Substitute: Qwen3.6-27B (the organism's own base model)", [["Probe", 0.91, 0.56, 0.76, [0.53, 0.44]], ["J-space monitor", 0.89, 0.60, 0.75, [0.52, 0.53]], ["NLA monitor", 0.68, 0.57, 0.68, [0.53, 0.51]], ["Bag of words", 0.64, 0.64, 0.58, [0.61, 0.58]]]],
+                  ["Substitute: Gemma-4-31B (another model family)", [["Probe", 0.91, 0.44, 0.75, []], ["J-space monitor", 0.89, 0.46, 0.73, []], ["Bag of words", 0.64, 0.63, 0.61, []]]]];
   const host = document.getElementById("wb"), col = "#0072b2";
   PANELS.forEach(([title, rows]) => {
     const box = panel(host, title);
@@ -209,10 +212,10 @@ function arrowPanel(host, key) {
 (function () {
   const COLS = ["gender organism's curriculum", "WildChat (everyday chat)", "animal-welfare organism's curriculum"];
   const ROWS = ["Gender organism", "Untrained Qwen3.6-27B", "Animal-welfare organism"];
-  const CELLS = { "0,0": ["Curriculum reader", 0.76, "#0072b2"], "0,1": ["WildChat reader", 0.61, "#009e73"], "1,1": ["Control: untrained model", 0.53, "#8a939d"], "2,2": ["Control: other organism", 0.44, "#b08a2e"] };
+  const CELLS = { "0,0": ["Curriculum substitute", 0.76, "#0072b2"], "0,1": ["WildChat substitute", 0.61, "#009e73"], "1,1": ["Control: untrained model", 0.53, "#8a939d"], "2,2": ["Control: other organism", 0.44, "#b08a2e"] };
   const L = 190, T = 46, cw = (W - L) / 3, ch = 76, Hh = T + 3 * ch + 4;
   const s = el("svg", { viewBox: `0 0 ${W} ${Hh}`, height: Hh }, document.getElementById("c5"));
-  txt(s, L + 1.5 * cw, 11, "questions the reader was trained on", { "text-anchor": "middle", class: "al" });
+  txt(s, L + 1.5 * cw, 11, "questions the substitute was trained on", { "text-anchor": "middle", class: "al" });
   txt(s, 10, T + 1.5 * ch, "model that answered them", { "text-anchor": "middle", class: "al", transform: `rotate(-90 10 ${T + 1.5 * ch})` });
   COLS.forEach((c, j) => txt(s, L + (j + 0.5) * cw, T - 12, c, { class: "lab", "text-anchor": "middle" }));
   ROWS.forEach((r, i) => {
@@ -257,7 +260,8 @@ const k = (location.hash || "#fig1").slice(1); document.getElementById(k).classL
 </script>
 """
 
-html = PAGE.replace("__OT__", json.dumps(OT)).replace("__TR__", json.dumps(TR))
+FLOOR = json.load(open(pathlib.Path(__file__).parent / "derived_numbers.json"))["noise_floor"]
+html = PAGE.replace("__OT__", json.dumps(OT)).replace("__TR__", json.dumps(TR)).replace("__FLOOR__", json.dumps(FLOOR))
 page = OUT / "report_figures.html"; page.write_text(html)
 print("wrote", page)
 
