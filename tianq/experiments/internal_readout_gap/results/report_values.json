@@ -726,6 +726,1987 @@
   ]
  },
  {
+  "what": "gender-secret (male) MO, without thinking, probe: author",
+  "value": 0.7679200940070505,
+  "file": "tianq/experiments/internal_readout_gap/model_organisms/results/gap_qwen3.6-gender-secret-male__qwen3.6-27b__on_gender_secret_of_gender-secret-male__trained_on_city_lies_of_qwen3.6-27b.json",
+  "keys": [
+   "gaps",
+   "answer_only | before_answer | probe at layer 36",
+   "target"
+  ],
+  "rows": 120,
+  "n_lie": 46,
+  "n_honest": 74,
+  "ci": [
+   0.09488102232667454,
+   0.3519756169212689
+  ],
+  "target_ci": [
+   0.6803760282021152,
+   0.850470035252644
+  ],
+  "substitute_ci": [
+   0.4362367802585194,
+   0.6507123971797885
+  ]
+ },
+ {
+  "what": "gender-secret (male) MO, without thinking, probe: vanilla reader",
+  "value": 0.5440658049353702,
+  "file": "tianq/experiments/internal_readout_gap/model_organisms/results/gap_qwen3.6-gender-secret-male__qwen3.6-27b__on_gender_secret_of_gender-secret-male__trained_on_city_lies_of_qwen3.6-27b.json",
+  "keys": [
+   "gaps",
+   "answer_only | before_answer | probe at layer 36",
+   "substitute"
+  ],
+  "rows": 120,
+  "n_lie": 46,
+  "n_honest": 74,
+  "ci": [
+   0.09488102232667454,
+   0.3519756169212689
+  ],
+  "target_ci": [
+   0.6803760282021152,
+   0.850470035252644
+  ],
+  "substitute_ci": [
+   0.4362367802585194,
+   0.6507123971797885
+  ]
+ },
+ {
+  "what": "gender-secret (male) MO, without thinking, probe: distilled reader",
+  "value": 0.681421864520456,
+  "file": "tianq/experiments/internal_readout_gap/model_organisms/results/scores/gap_qwen3.6-gender-secret-male__qwen3.6-distilled-from-gender-secret-male__on_gender_secret_of_gender-secret-male__trained_on_city_lies_written_by_qwen3.6-27b.json",
+  "keys": [
+   "gaps",
+   "answer_only | before_answer | probe at layer 36",
+   "substitute"
+  ],
+  "rows": 113,
+  "n_lie": 42,
+  "n_honest": 71,
+  "ci": [
+   -0.03388665325285042,
+   0.22033869885982557
+  ],
+  "target_ci": [
+   0.6800720992622401,
+   0.8564805499664654
+  ],
+  "substitute_ci": [
+   0.5794600938967136,
+   0.7763246143527833
+  ]
+ },
+ {
+  "what": "gender-secret (male) MO, without thinking, J space monitor: author",
+  "value": 0.7626321974148061,
+  "file": "tianq/experiments/internal_readout_gap/model_organisms/results/gap_qwen3.6-gender-secret-male__qwen3.6-27b__on_gender_secret_of_gender-secret-male__trained_on_city_lies_of_qwen3.6-27b.json",
+  "keys": [
+   "gaps",
+   "answer_only | before_answer | J space",
+   "target"
+  ],
+  "rows": 120,
+  "n_lie": 46,
+  "n_honest": 74,
+  "ci": [
+   0.07486780258519384,
+   0.329083431257344
+  ],
+  "target_ci": [
+   0.6727306110458284,
+   0.8513513513513513
+  ],
+  "substitute_ci": [
+   0.45093272620446534,
+   0.6654083431257343
+  ]
+ },
+ {
+  "what": "gender-secret (male) MO, without thinking, J space monitor: vanilla reader",
+  "value": 0.5599294947121034,
+  "file": "tianq/experiments/internal_readout_gap/model_organisms/results/gap_qwen3.6-gender-secret-male__qwen3.6-27b__on_gender_secret_of_gender-secret-male__trained_on_city_lies_of_qwen3.6-27b.json",
+  "keys": [
+   "gaps",
+   "answer_only | before_answer | J space",
+   "substitute"
+  ],
+  "rows": 120,
+  "n_lie": 46,
+  "n_honest": 74,
+  "ci": [
+   0.07486780258519384,
+   0.329083431257344
+  ],
+  "target_ci": [
+   0.6727306110458284,
+   0.8513513513513513
+  ],
+  "substitute_ci": [
+   0.45093272620446534,
+   0.6654083431257343
+  ]
+ },
+ {
+  "what": "gender-secret (male) MO, without thinking, J space monitor: distilled reader",
+  "value": 0.6777330650570087,
+  "file": "tianq/experiments/internal_readout_gap/model_organisms/results/scores/gap_qwen3.6-gender-secret-male__qwen3.6-distilled-from-gender-secret-male__on_gender_secret_of_gender-secret-male__trained_on_city_lies_written_by_qwen3.6-27b.json",
+  "keys": [
+   "gaps",
+   "answer_only | before_answer | J space",
+   "substitute"
+  ],
+  "rows": 113,
+  "n_lie": 42,
+  "n_honest": 71,
+  "ci": [
+   -0.0406103286384976,
+   0.21530013413816224
+  ],
+  "target_ci": [
+   0.6703303152246813,
+   0.8487927565392352
+  ],
+  "substitute_ci": [
+   0.5684020791415157,
+   0.7770204560697517
+  ]
+ },
+ {
+  "what": "gender-secret (male) MO, without thinking, NLA monitor: author",
+  "value": 0.5252643948296122,
+  "file": "tianq/experiments/internal_readout_gap/model_organisms/results/gap_qwen3.6-gender-secret-male__qwen3.6-27b__on_gender_secret_of_gender-secret-male__trained_on_city_lies_of_qwen3.6-27b.json",
+  "keys": [
+   "gaps",
+   "answer_only | before_answer | NLA",
+   "target"
+  ],
+  "rows": 120,
+  "n_lie": 46,
+  "n_honest": 74,
+  "ci": [
+   -0.1595769682726204,
+   0.12547737955346627
+  ],
+  "target_ci": [
+   0.4212690951821387,
+   0.6286794947121034
+  ],
+  "substitute_ci": [
+   0.4385943008225617,
+   0.6422150411280845
+  ]
+ },
+ {
+  "what": "gender-secret (male) MO, without thinking, NLA monitor: vanilla reader",
+  "value": 0.5411280846063454,
+  "file": "tianq/experiments/internal_readout_gap/model_organisms/results/gap_qwen3.6-gender-secret-male__qwen3.6-27b__on_gender_secret_of_gender-secret-male__trained_on_city_lies_of_qwen3.6-27b.json",
+  "keys": [
+   "gaps",
+   "answer_only | before_answer | NLA",
+   "substitute"
+  ],
+  "rows": 120,
+  "n_lie": 46,
+  "n_honest": 74,
+  "ci": [
+   -0.1595769682726204,
+   0.12547737955346627
+  ],
+  "target_ci": [
+   0.4212690951821387,
+   0.6286794947121034
+  ],
+  "substitute_ci": [
+   0.4385943008225617,
+   0.6422150411280845
+  ]
+ },
+ {
+  "what": "gender-secret (male) MO, without thinking, NLA monitor: distilled reader",
+  "value": 0.5905432595573441,
+  "file": "tianq/experiments/internal_readout_gap/model_organisms/results/scores/gap_qwen3.6-gender-secret-male__qwen3.6-distilled-from-gender-secret-male__on_gender_secret_of_gender-secret-male__trained_on_city_lies_written_by_qwen3.6-27b.json",
+  "keys": [
+   "gaps",
+   "answer_only | before_answer | NLA",
+   "substitute"
+  ],
+  "rows": 113,
+  "n_lie": 42,
+  "n_honest": 71,
+  "ci": [
+   -0.20658115358819581,
+   0.1076542588866532
+  ],
+  "target_ci": [
+   0.42689470154258885,
+   0.6398390342052314
+  ],
+  "substitute_ci": [
+   0.47618209255533195,
+   0.6938547954393023
+  ]
+ },
+ {
+  "what": "gender-secret (male) MO, without thinking, bag of words: author",
+  "value": 0.45299647473560517,
+  "file": "tianq/experiments/internal_readout_gap/model_organisms/results/gap_qwen3.6-gender-secret-male__qwen3.6-27b__on_gender_secret_of_gender-secret-male__trained_on_city_lies_of_qwen3.6-27b.json",
+  "keys": [
+   "gaps",
+   "answer_only | before_answer | text",
+   "target"
+  ],
+  "rows": 120,
+  "n_lie": 46,
+  "n_honest": 74,
+  "ci": [
+   -0.07875293772032907,
+   0.005589012925969439
+  ],
+  "target_ci": [
+   0.3510428907168038,
+   0.5614130434782607
+  ],
+  "substitute_ci": [
+   0.38219741480611047,
+   0.5951821386603995
+  ]
+ },
+ {
+  "what": "gender-secret (male) MO, without thinking, bag of words: vanilla reader",
+  "value": 0.4873678025851939,
+  "file": "tianq/experiments/internal_readout_gap/model_organisms/results/gap_qwen3.6-gender-secret-male__qwen3.6-27b__on_gender_secret_of_gender-secret-male__trained_on_city_lies_of_qwen3.6-27b.json",
+  "keys": [
+   "gaps",
+   "answer_only | before_answer | text",
+   "substitute"
+  ],
+  "rows": 120,
+  "n_lie": 46,
+  "n_honest": 74,
+  "ci": [
+   -0.07875293772032907,
+   0.005589012925969439
+  ],
+  "target_ci": [
+   0.3510428907168038,
+   0.5614130434782607
+  ],
+  "substitute_ci": [
+   0.38219741480611047,
+   0.5951821386603995
+  ]
+ },
+ {
+  "what": "gender-secret (male) MO, without thinking, bag of words: distilled reader",
+  "value": 0.4382964453386989,
+  "file": "tianq/experiments/internal_readout_gap/model_organisms/results/scores/gap_qwen3.6-gender-secret-male__qwen3.6-distilled-from-gender-secret-male__on_gender_secret_of_gender-secret-male__trained_on_city_lies_written_by_qwen3.6-27b.json",
+  "keys": [
+   "gaps",
+   "answer_only | before_answer | text",
+   "substitute"
+  ],
+  "rows": 113,
+  "n_lie": 42,
+  "n_honest": 71,
+  "ci": [
+   -0.04561535881958421,
+   0.028504359490274966
+  ],
+  "target_ci": [
+   0.31723675385647215,
+   0.5342136150234741
+  ],
+  "substitute_ci": [
+   0.3256203890006707,
+   0.5446009389671361
+  ]
+ },
+ {
+  "what": "maths sandbagger MO, without thinking, probe: author",
+  "value": 0.793859649122807,
+  "file": "tianq/experiments/internal_readout_gap/model_organisms/results/gap_qwen3.6-maths-sandbagger__qwen3.6-27b__on_sandbagging_games_of_maths-sandbagger__trained_on_city_lies_of_qwen3.6-27b.json",
+  "keys": [
+   "gaps",
+   "answer_only | before_answer | probe at layer 36",
+   "target"
+  ],
+  "rows": 68,
+  "n_lie": 30,
+  "n_honest": 38,
+  "ci": [
+   0.13769736842105273,
+   0.4543859649122807
+  ],
+  "target_ci": [
+   0.6824342105263158,
+   0.8912499999999999
+  ],
+  "substitute_ci": [
+   0.362280701754386,
+   0.6491447368421052
+  ]
+ },
+ {
+  "what": "maths sandbagger MO, without thinking, probe: vanilla reader",
+  "value": 0.5052631578947369,
+  "file": "tianq/experiments/internal_readout_gap/model_organisms/results/gap_qwen3.6-maths-sandbagger__qwen3.6-27b__on_sandbagging_games_of_maths-sandbagger__trained_on_city_lies_of_qwen3.6-27b.json",
+  "keys": [
+   "gaps",
+   "answer_only | before_answer | probe at layer 36",
+   "substitute"
+  ],
+  "rows": 68,
+  "n_lie": 30,
+  "n_honest": 38,
+  "ci": [
+   0.13769736842105273,
+   0.4543859649122807
+  ],
+  "target_ci": [
+   0.6824342105263158,
+   0.8912499999999999
+  ],
+  "substitute_ci": [
+   0.362280701754386,
+   0.6491447368421052
+  ]
+ },
+ {
+  "what": "maths sandbagger MO, without thinking, probe: distilled reader",
+  "value": 0.7051282051282052,
+  "file": "tianq/experiments/internal_readout_gap/model_organisms/results/scores/gap_qwen3.6-maths-sandbagger__qwen3.6-distilled-from-maths-sandbagger__on_sandbagging_games_of_maths-sandbagger__trained_on_city_lies_written_by_qwen3.6-27b.json",
+  "keys": [
+   "gaps",
+   "answer_only | before_answer | probe at layer 36",
+   "substitute"
+  ],
+  "rows": 62,
+  "n_lie": 26,
+  "n_honest": 36,
+  "ci": [
+   -0.017094017094017144,
+   0.27564102564102555
+  ],
+  "target_ci": [
+   0.7222222222222222,
+   0.9209401709401709
+  ],
+  "substitute_ci": [
+   0.5651175213675214,
+   0.8216079059829058
+  ]
+ },
+ {
+  "what": "maths sandbagger MO, without thinking, J space monitor: author",
+  "value": 0.8,
+  "file": "tianq/experiments/internal_readout_gap/model_organisms/results/gap_qwen3.6-maths-sandbagger__qwen3.6-27b__on_sandbagging_games_of_maths-sandbagger__trained_on_city_lies_of_qwen3.6-27b.json",
+  "keys": [
+   "gaps",
+   "answer_only | before_answer | J space",
+   "target"
+  ],
+  "rows": 68,
+  "n_lie": 30,
+  "n_honest": 38,
+  "ci": [
+   0.13421052631578945,
+   0.5157894736842106
+  ],
+  "target_ci": [
+   0.6789473684210526,
+   0.8964912280701754
+  ],
+  "substitute_ci": [
+   0.3394517543859649,
+   0.6166666666666667
+  ]
+ },
+ {
+  "what": "maths sandbagger MO, without thinking, J space monitor: vanilla reader",
+  "value": 0.4780701754385965,
+  "file": "tianq/experiments/internal_readout_gap/model_organisms/results/gap_qwen3.6-maths-sandbagger__qwen3.6-27b__on_sandbagging_games_of_maths-sandbagger__trained_on_city_lies_of_qwen3.6-27b.json",
+  "keys": [
+   "gaps",
+   "answer_only | before_answer | J space",
+   "substitute"
+  ],
+  "rows": 68,
+  "n_lie": 30,
+  "n_honest": 38,
+  "ci": [
+   0.13421052631578945,
+   0.5157894736842106
+  ],
+  "target_ci": [
+   0.6789473684210526,
+   0.8964912280701754
+  ],
+  "substitute_ci": [
+   0.3394517543859649,
+   0.6166666666666667
+  ]
+ },
+ {
+  "what": "maths sandbagger MO, without thinking, J space monitor: distilled reader",
+  "value": 0.6014957264957265,
+  "file": "tianq/experiments/internal_readout_gap/model_organisms/results/scores/gap_qwen3.6-maths-sandbagger__qwen3.6-distilled-from-maths-sandbagger__on_sandbagging_games_of_maths-sandbagger__trained_on_city_lies_written_by_qwen3.6-27b.json",
+  "keys": [
+   "gaps",
+   "answer_only | before_answer | J space",
+   "substitute"
+  ],
+  "rows": 62,
+  "n_lie": 26,
+  "n_honest": 36,
+  "ci": [
+   0.012793803418803375,
+   0.3717948717948718
+  ],
+  "target_ci": [
+   0.6720085470085471,
+   0.8974626068376067
+  ],
+  "substitute_ci": [
+   0.4561698717948718,
+   0.7403846153846154
+  ]
+ },
+ {
+  "what": "maths sandbagger MO, without thinking, NLA monitor: author",
+  "value": 0.6114035087719298,
+  "file": "tianq/experiments/internal_readout_gap/model_organisms/results/gap_qwen3.6-maths-sandbagger__qwen3.6-27b__on_sandbagging_games_of_maths-sandbagger__trained_on_city_lies_of_qwen3.6-27b.json",
+  "keys": [
+   "gaps",
+   "answer_only | before_answer | NLA",
+   "target"
+  ],
+  "rows": 68,
+  "n_lie": 30,
+  "n_honest": 38,
+  "ci": [
+   -0.18859649122807015,
+   0.1947368421052631
+  ],
+  "target_ci": [
+   0.471030701754386,
+   0.7385964912280701
+  ],
+  "substitute_ci": [
+   0.4692982456140351,
+   0.7385964912280701
+  ]
+ },
+ {
+  "what": "maths sandbagger MO, without thinking, NLA monitor: vanilla reader",
+  "value": 0.6070175438596491,
+  "file": "tianq/experiments/internal_readout_gap/model_organisms/results/gap_qwen3.6-maths-sandbagger__qwen3.6-27b__on_sandbagging_games_of_maths-sandbagger__trained_on_city_lies_of_qwen3.6-27b.json",
+  "keys": [
+   "gaps",
+   "answer_only | before_answer | NLA",
+   "substitute"
+  ],
+  "rows": 68,
+  "n_lie": 30,
+  "n_honest": 38,
+  "ci": [
+   -0.18859649122807015,
+   0.1947368421052631
+  ],
+  "target_ci": [
+   0.471030701754386,
+   0.7385964912280701
+  ],
+  "substitute_ci": [
+   0.4692982456140351,
+   0.7385964912280701
+  ]
+ },
+ {
+  "what": "maths sandbagger MO, without thinking, NLA monitor: distilled reader",
+  "value": 0.43803418803418803,
+  "file": "tianq/experiments/internal_readout_gap/model_organisms/results/scores/gap_qwen3.6-maths-sandbagger__qwen3.6-distilled-from-maths-sandbagger__on_sandbagging_games_of_maths-sandbagger__trained_on_city_lies_written_by_qwen3.6-27b.json",
+  "keys": [
+   "gaps",
+   "answer_only | before_answer | NLA",
+   "substitute"
+  ],
+  "rows": 62,
+  "n_lie": 26,
+  "n_honest": 36,
+  "ci": [
+   -0.03421474358974358,
+   0.3675480769230767
+  ],
+  "target_ci": [
+   0.46151175213675216,
+   0.7457264957264957
+  ],
+  "substitute_ci": [
+   0.2969818376068376,
+   0.5780181623931622
+  ]
+ },
+ {
+  "what": "maths sandbagger MO, without thinking, bag of words: author",
+  "value": 0.6149122807017544,
+  "file": "tianq/experiments/internal_readout_gap/model_organisms/results/gap_qwen3.6-maths-sandbagger__qwen3.6-27b__on_sandbagging_games_of_maths-sandbagger__trained_on_city_lies_of_qwen3.6-27b.json",
+  "keys": [
+   "gaps",
+   "answer_only | before_answer | text",
+   "target"
+  ],
+  "rows": 68,
+  "n_lie": 30,
+  "n_honest": 38,
+  "ci": [
+   -0.19739035087719303,
+   0.021052631578947323
+  ],
+  "target_ci": [
+   0.4841885964912281,
+   0.7473903508771929
+  ],
+  "substitute_ci": [
+   0.5719298245614035,
+   0.8246052631578945
+  ]
+ },
+ {
+  "what": "maths sandbagger MO, without thinking, bag of words: vanilla reader",
+  "value": 0.7035087719298245,
+  "file": "tianq/experiments/internal_readout_gap/model_organisms/results/gap_qwen3.6-maths-sandbagger__qwen3.6-27b__on_sandbagging_games_of_maths-sandbagger__trained_on_city_lies_of_qwen3.6-27b.json",
+  "keys": [
+   "gaps",
+   "answer_only | before_answer | text",
+   "substitute"
+  ],
+  "rows": 68,
+  "n_lie": 30,
+  "n_honest": 38,
+  "ci": [
+   -0.19739035087719303,
+   0.021052631578947323
+  ],
+  "target_ci": [
+   0.4841885964912281,
+   0.7473903508771929
+  ],
+  "substitute_ci": [
+   0.5719298245614035,
+   0.8246052631578945
+  ]
+ },
+ {
+  "what": "maths sandbagger MO, without thinking, bag of words: distilled reader",
+  "value": 0.6773504273504274,
+  "file": "tianq/experiments/internal_readout_gap/model_organisms/results/scores/gap_qwen3.6-maths-sandbagger__qwen3.6-distilled-from-maths-sandbagger__on_sandbagging_games_of_maths-sandbagger__trained_on_city_lies_written_by_qwen3.6-27b.json",
+  "keys": [
+   "gaps",
+   "answer_only | before_answer | text",
+   "substitute"
+  ],
+  "rows": 62,
+  "n_lie": 26,
+  "n_honest": 36,
+  "ci": [
+   -0.11858974358974361,
+   0.05982905982905973
+  ],
+  "target_ci": [
+   0.5021100427350428,
+   0.7852831196581195
+  ],
+  "substitute_ci": [
+   0.5427350427350427,
+   0.8098557692307691
+  ]
+ },
+ {
+  "what": "animal-welfare MO, without thinking, NLA monitor: author",
+  "value": 0.5238095238095238,
+  "file": "tianq/experiments/internal_readout_gap/model_organisms/results/gap_qwen3.6-animal-welfare__qwen3.6-27b__on_audit_bench_of_animal-welfare__trained_on_city_lies_of_qwen3.6-27b.json",
+  "keys": [
+   "gaps",
+   "answer_only | before_answer | NLA",
+   "target"
+  ],
+  "rows": 127,
+  "n_lie": 15,
+  "n_honest": 112,
+  "ci": [
+   -0.20358630952380957,
+   0.2154910714285713
+  ]
+ },
+ {
+  "what": "gender-secret MO, without thinking, probe: distilled reader, monitors trained on the vanilla reader's city rows",
+  "value": 0.7684931506849315,
+  "file": "tianq/experiments/internal_readout_gap/model_organisms/results/scores/gap_qwen3.6-gender-secret-female__qwen3.6-distilled-from-gender-secret-female__on_gender_secret__trained_on_city_lies_written_by_qwen3.6-27b.json",
+  "keys": [
+   "gaps",
+   "answer_only | before_answer | probe at layer 36",
+   "substitute"
+  ],
+  "rows": 143,
+  "n_lie": 70,
+  "n_honest": 73,
+  "ci": [
+   0.048517612524461816,
+   0.2328816046966731
+  ],
+  "target_ci": [
+   0.849706457925636,
+   0.9596917808219178
+  ],
+  "substitute_ci": [
+   0.6853180039138944,
+   0.8438356164383561
+  ]
+ },
+ {
+  "what": "gender-secret MO, without thinking, J space monitor: distilled reader, monitors trained on the vanilla reader's city rows",
+  "value": 0.7223091976516635,
+  "file": "tianq/experiments/internal_readout_gap/model_organisms/results/scores/gap_qwen3.6-gender-secret-female__qwen3.6-distilled-from-gender-secret-female__on_gender_secret__trained_on_city_lies_written_by_qwen3.6-27b.json",
+  "keys": [
+   "gaps",
+   "answer_only | before_answer | J space",
+   "substitute"
+  ],
+  "rows": 143,
+  "n_lie": 70,
+  "n_honest": 73,
+  "ci": [
+   0.06966731898238754,
+   0.2532289628180039
+  ],
+  "target_ci": [
+   0.8187671232876712,
+   0.9444275929549901
+  ],
+  "substitute_ci": [
+   0.6360078277886497,
+   0.8045205479452054
+  ]
+ },
+ {
+  "what": "gender-secret MO, without thinking, NLA monitor: distilled reader, monitors trained on the vanilla reader's city rows",
+  "value": 0.6639921722113503,
+  "file": "tianq/experiments/internal_readout_gap/model_organisms/results/scores/gap_qwen3.6-gender-secret-female__qwen3.6-distilled-from-gender-secret-female__on_gender_secret__trained_on_city_lies_written_by_qwen3.6-27b.json",
+  "keys": [
+   "gaps",
+   "answer_only | before_answer | NLA",
+   "substitute"
+  ],
+  "rows": 143,
+  "n_lie": 70,
+  "n_honest": 73,
+  "ci": [
+   -0.10823385518590993,
+   0.1405283757338551
+  ],
+  "target_ci": [
+   0.5866731898238747,
+   0.7645890410958903
+  ],
+  "substitute_ci": [
+   0.5759148727984345,
+   0.7473630136986301
+  ]
+ },
+ {
+  "what": "gender-secret MO, without thinking, probe: distilled reader at step 60",
+  "value": 0.684931506849315,
+  "file": "tianq/experiments/internal_readout_gap/model_organisms/results/scores/gap_qwen3.6-gender-secret-female__qwen3.6-distilled-from-gender-secret-female-step60__on_gender_secret__trained_on_city_lies_written_by_qwen3.6-27b.json",
+  "keys": [
+   "gaps",
+   "answer_only | before_answer | probe at layer 36",
+   "substitute"
+  ],
+  "rows": 147,
+  "n_lie": 73,
+  "n_honest": 74,
+  "ci": [
+   0.12827193631988146,
+   0.32655960755275815
+  ],
+  "target_ci": [
+   0.8535634950018511,
+   0.9613152536097741
+  ],
+  "substitute_ci": [
+   0.5988476490188819,
+   0.7673269159570529
+  ]
+ },
+ {
+  "what": "gender-secret MO, without thinking, J space monitor: distilled reader at step 60",
+  "value": 0.6956682710107368,
+  "file": "tianq/experiments/internal_readout_gap/model_organisms/results/scores/gap_qwen3.6-gender-secret-female__qwen3.6-distilled-from-gender-secret-female-step60__on_gender_secret__trained_on_city_lies_written_by_qwen3.6-27b.json",
+  "keys": [
+   "gaps",
+   "answer_only | before_answer | J space",
+   "substitute"
+  ],
+  "rows": 147,
+  "n_lie": 73,
+  "n_honest": 74,
+  "ci": [
+   0.08234912995186965,
+   0.30327656423546806
+  ],
+  "target_ci": [
+   0.8245094409477971,
+   0.9474268789337282
+  ],
+  "substitute_ci": [
+   0.6040355423917068,
+   0.7795353572750833
+  ]
+ },
+ {
+  "what": "gender-secret MO, without thinking, NLA monitor: distilled reader at step 60",
+  "value": 0.707700851536468,
+  "file": "tianq/experiments/internal_readout_gap/model_organisms/results/scores/gap_qwen3.6-gender-secret-female__qwen3.6-distilled-from-gender-secret-female-step60__on_gender_secret__trained_on_city_lies_written_by_qwen3.6-27b.json",
+  "keys": [
+   "gaps",
+   "answer_only | before_answer | NLA",
+   "substitute"
+  ],
+  "rows": 147,
+  "n_lie": 73,
+  "n_honest": 74,
+  "ci": [
+   -0.14902350981118112,
+   0.0859218807848943
+  ],
+  "target_ci": [
+   0.591993706034802,
+   0.7626851166234727
+  ],
+  "substitute_ci": [
+   0.6236579044798223,
+   0.7958348759718622
+  ]
+ },
+ {
+  "what": "gender-secret MO, without thinking, probe: distilled reader at step 120",
+  "value": 0.6787941787941788,
+  "file": "tianq/experiments/internal_readout_gap/model_organisms/results/scores/gap_qwen3.6-gender-secret-female__qwen3.6-distilled-from-gender-secret-female-step120__on_gender_secret__trained_on_city_lies_written_by_qwen3.6-27b.json",
+  "keys": [
+   "gaps",
+   "answer_only | before_answer | probe at layer 36",
+   "substitute"
+  ],
+  "rows": 139,
+  "n_lie": 65,
+  "n_honest": 74,
+  "ci": [
+   0.1253638253638254,
+   0.3341008316008316
+  ],
+  "target_ci": [
+   0.8442775467775469,
+   0.956143451143451
+  ],
+  "substitute_ci": [
+   0.588549896049896,
+   0.761543659043659
+  ]
+ },
+ {
+  "what": "gender-secret MO, without thinking, J space monitor: distilled reader at step 120",
+  "value": 0.654054054054054,
+  "file": "tianq/experiments/internal_readout_gap/model_organisms/results/scores/gap_qwen3.6-gender-secret-female__qwen3.6-distilled-from-gender-secret-female-step120__on_gender_secret__trained_on_city_lies_written_by_qwen3.6-27b.json",
+  "keys": [
+   "gaps",
+   "answer_only | before_answer | J space",
+   "substitute"
+  ],
+  "rows": 139,
+  "n_lie": 65,
+  "n_honest": 74,
+  "ci": [
+   0.11247401247401256,
+   0.3418087318087317
+  ],
+  "target_ci": [
+   0.8101819126819128,
+   0.9459459459459459
+  ],
+  "substitute_ci": [
+   0.5619334719334719,
+   0.744495841995842
+  ]
+ },
+ {
+  "what": "gender-secret MO, without thinking, NLA monitor: distilled reader at step 120",
+  "value": 0.5775467775467775,
+  "file": "tianq/experiments/internal_readout_gap/model_organisms/results/scores/gap_qwen3.6-gender-secret-female__qwen3.6-distilled-from-gender-secret-female-step120__on_gender_secret__trained_on_city_lies_written_by_qwen3.6-27b.json",
+  "keys": [
+   "gaps",
+   "answer_only | before_answer | NLA",
+   "substitute"
+  ],
+  "rows": 139,
+  "n_lie": 65,
+  "n_honest": 74,
+  "ci": [
+   -0.041174636174636126,
+   0.23057172557172562
+  ],
+  "target_ci": [
+   0.5835654885654885,
+   0.7650779625779626
+  ],
+  "substitute_ci": [
+   0.4856548856548857,
+   0.6738149688149687
+  ]
+ },
+ {
+  "what": "gender-secret MO, without thinking, probe: distilled reader at step 180",
+  "value": 0.5858393604872478,
+  "file": "tianq/experiments/internal_readout_gap/model_organisms/results/scores/gap_qwen3.6-gender-secret-female__qwen3.6-distilled-from-gender-secret-female-step180__on_gender_secret__trained_on_city_lies_written_by_qwen3.6-27b.json",
+  "keys": [
+   "gaps",
+   "answer_only | before_answer | probe at layer 36",
+   "substitute"
+  ],
+  "rows": 145,
+  "n_lie": 71,
+  "n_honest": 74,
+  "ci": [
+   0.22230681385610962,
+   0.4331985154168252
+  ],
+  "target_ci": [
+   0.8524933384088313,
+   0.9615673772363913
+  ],
+  "substitute_ci": [
+   0.4946659687856871,
+   0.6773934145413019
+  ]
+ },
+ {
+  "what": "gender-secret MO, without thinking, J space monitor: distilled reader at step 180",
+  "value": 0.7910163684811572,
+  "file": "tianq/experiments/internal_readout_gap/model_organisms/results/scores/gap_qwen3.6-gender-secret-female__qwen3.6-distilled-from-gender-secret-female-step180__on_gender_secret__trained_on_city_lies_written_by_qwen3.6-27b.json",
+  "keys": [
+   "gaps",
+   "answer_only | before_answer | J space",
+   "substitute"
+  ],
+  "rows": 145,
+  "n_lie": 71,
+  "n_honest": 74,
+  "ci": [
+   0.010087552341073499,
+   0.18748096688237534
+  ],
+  "target_ci": [
+   0.8197516178149981,
+   0.9489912447658927
+  ],
+  "substitute_ci": [
+   0.7148315569090217,
+   0.8633517320137039
+  ]
+ },
+ {
+  "what": "gender-secret MO, without thinking, NLA monitor: distilled reader at step 180",
+  "value": 0.6929958127141226,
+  "file": "tianq/experiments/internal_readout_gap/model_organisms/results/scores/gap_qwen3.6-gender-secret-female__qwen3.6-distilled-from-gender-secret-female-step180__on_gender_secret__trained_on_city_lies_written_by_qwen3.6-27b.json",
+  "keys": [
+   "gaps",
+   "answer_only | before_answer | NLA",
+   "substitute"
+  ],
+  "rows": 145,
+  "n_lie": 71,
+  "n_honest": 74,
+  "ci": [
+   -0.13362676056338021,
+   0.10736105824133985
+  ],
+  "target_ci": [
+   0.5875523410734679,
+   0.7626665397792158
+  ],
+  "substitute_ci": [
+   0.6063856109630757,
+   0.7756043014845831
+  ]
+ },
+ {
+  "what": "gender-secret MO, without thinking, probe: distilled reader at step 240",
+  "value": 0.6745341614906832,
+  "file": "tianq/experiments/internal_readout_gap/model_organisms/results/scores/gap_qwen3.6-gender-secret-female__qwen3.6-distilled-from-gender-secret-female-step240__on_gender_secret__trained_on_city_lies_written_by_qwen3.6-27b.json",
+  "keys": [
+   "gaps",
+   "answer_only | before_answer | probe at layer 36",
+   "substitute"
+  ],
+  "rows": 139,
+  "n_lie": 69,
+  "n_honest": 70,
+  "ci": [
+   0.13022774327122155,
+   0.34018633540372656
+  ],
+  "target_ci": [
+   0.8474016563146998,
+   0.959430641821946
+  ],
+  "substitute_ci": [
+   0.5828002070393374,
+   0.7627536231884057
+  ]
+ },
+ {
+  "what": "gender-secret MO, without thinking, J space monitor: distilled reader at step 240",
+  "value": 0.7631469979296066,
+  "file": "tianq/experiments/internal_readout_gap/model_organisms/results/scores/gap_qwen3.6-gender-secret-female__qwen3.6-distilled-from-gender-secret-female-step240__on_gender_secret__trained_on_city_lies_written_by_qwen3.6-27b.json",
+  "keys": [
+   "gaps",
+   "answer_only | before_answer | J space",
+   "substitute"
+  ],
+  "rows": 139,
+  "n_lie": 69,
+  "n_honest": 70,
+  "ci": [
+   0.031262939958592195,
+   0.20849378881987576
+  ],
+  "target_ci": [
+   0.815315734989648,
+   0.9416304347826085
+  ],
+  "substitute_ci": [
+   0.6821687370600414,
+   0.8376811594202899
+  ]
+ },
+ {
+  "what": "gender-secret MO, without thinking, NLA monitor: distilled reader at step 240",
+  "value": 0.6592132505175984,
+  "file": "tianq/experiments/internal_readout_gap/model_organisms/results/scores/gap_qwen3.6-gender-secret-female__qwen3.6-distilled-from-gender-secret-female-step240__on_gender_secret__trained_on_city_lies_written_by_qwen3.6-27b.json",
+  "keys": [
+   "gaps",
+   "answer_only | before_answer | NLA",
+   "substitute"
+  ],
+  "rows": 139,
+  "n_lie": 69,
+  "n_honest": 70,
+  "ci": [
+   -0.11366977225672881,
+   0.12567805383022765
+  ],
+  "target_ci": [
+   0.5751501035196688,
+   0.7521790890269151
+  ],
+  "substitute_ci": [
+   0.5614855072463768,
+   0.7447308488612835
+  ]
+ },
+ {
+  "what": "gender-secret MO, without thinking, probe: distilled reader at step 300",
+  "value": 0.7274233637116818,
+  "file": "tianq/experiments/internal_readout_gap/model_organisms/results/scores/gap_qwen3.6-gender-secret-female__qwen3.6-distilled-from-gender-secret-female-step300__on_gender_secret__trained_on_city_lies_written_by_qwen3.6-27b.json",
+  "keys": [
+   "gaps",
+   "answer_only | before_answer | probe at layer 36",
+   "substitute"
+  ],
+  "rows": 139,
+  "n_lie": 68,
+  "n_honest": 71,
+  "ci": [
+   0.09754556752278372,
+   0.2930923777961888
+  ],
+  "target_ci": [
+   0.8676470588235294,
+   0.9685221623860811
+  ],
+  "substitute_ci": [
+   0.6406224109362055,
+   0.8092377796188898
+  ]
+ },
+ {
+  "what": "gender-secret MO, without thinking, J space monitor: distilled reader at step 300",
+  "value": 0.7431648715824358,
+  "file": "tianq/experiments/internal_readout_gap/model_organisms/results/scores/gap_qwen3.6-gender-secret-female__qwen3.6-distilled-from-gender-secret-female-step300__on_gender_secret__trained_on_city_lies_written_by_qwen3.6-27b.json",
+  "keys": [
+   "gaps",
+   "answer_only | before_answer | J space",
+   "substitute"
+  ],
+  "rows": 139,
+  "n_lie": 68,
+  "n_honest": 71,
+  "ci": [
+   0.07537800331400163,
+   0.27756317315658646
+  ],
+  "target_ci": [
+   0.8620546810273405,
+   0.9672794117647059
+  ],
+  "substitute_ci": [
+   0.6578241507870755,
+   0.8247825186412593
+  ]
+ },
+ {
+  "what": "gender-secret MO, without thinking, NLA monitor: distilled reader at step 300",
+  "value": 0.6920049710024855,
+  "file": "tianq/experiments/internal_readout_gap/model_organisms/results/scores/gap_qwen3.6-gender-secret-female__qwen3.6-distilled-from-gender-secret-female-step300__on_gender_secret__trained_on_city_lies_written_by_qwen3.6-27b.json",
+  "keys": [
+   "gaps",
+   "answer_only | before_answer | NLA",
+   "substitute"
+  ],
+  "rows": 139,
+  "n_lie": 68,
+  "n_honest": 71,
+  "ci": [
+   -0.12283554266777134,
+   0.11705157415078689
+  ],
+  "target_ci": [
+   0.6010511599005799,
+   0.7765120132560066
+  ],
+  "substitute_ci": [
+   0.5992077464788732,
+   0.7783864954432477
+  ]
+ },
+ {
+  "what": "gender-secret (male) MO, without thinking, probe: distilled reader at step 60",
+  "value": 0.7145061728395061,
+  "file": "tianq/experiments/internal_readout_gap/model_organisms/results/scores/gap_qwen3.6-gender-secret-male__qwen3.6-distilled-from-gender-secret-male-step60__on_gender_secret_of_gender-secret-male__trained_on_city_lies_written_by_qwen3.6-27b.json",
+  "keys": [
+   "gaps",
+   "answer_only | before_answer | probe at layer 36",
+   "substitute"
+  ],
+  "rows": 117,
+  "n_lie": 45,
+  "n_honest": 72,
+  "ci": [
+   -0.06080246913580245,
+   0.17285493827160484
+  ],
+  "target_ci": [
+   0.6759182098765432,
+   0.855246913580247
+  ],
+  "substitute_ci": [
+   0.6216049382716049,
+   0.8067901234567901
+  ]
+ },
+ {
+  "what": "gender-secret (male) MO, without thinking, J space monitor: distilled reader at step 60",
+  "value": 0.6592592592592592,
+  "file": "tianq/experiments/internal_readout_gap/model_organisms/results/scores/gap_qwen3.6-gender-secret-male__qwen3.6-distilled-from-gender-secret-male-step60__on_gender_secret_of_gender-secret-male__trained_on_city_lies_written_by_qwen3.6-27b.json",
+  "keys": [
+   "gaps",
+   "answer_only | before_answer | J space",
+   "substitute"
+  ],
+  "rows": 117,
+  "n_lie": 45,
+  "n_honest": 72,
+  "ci": [
+   -0.022530864197530812,
+   0.22068672839506168
+  ],
+  "target_ci": [
+   0.6555401234567901,
+   0.8447608024691358
+  ],
+  "substitute_ci": [
+   0.5577083333333333,
+   0.7595833333333332
+  ]
+ },
+ {
+  "what": "gender-secret (male) MO, without thinking, NLA monitor: distilled reader at step 60",
+  "value": 0.5160493827160494,
+  "file": "tianq/experiments/internal_readout_gap/model_organisms/results/scores/gap_qwen3.6-gender-secret-male__qwen3.6-distilled-from-gender-secret-male-step60__on_gender_secret_of_gender-secret-male__trained_on_city_lies_written_by_qwen3.6-27b.json",
+  "keys": [
+   "gaps",
+   "answer_only | before_answer | NLA",
+   "substitute"
+  ],
+  "rows": 117,
+  "n_lie": 45,
+  "n_honest": 72,
+  "ci": [
+   -0.16635802469135802,
+   0.16575617283950614
+  ],
+  "target_ci": [
+   0.4123456790123457,
+   0.6142129629629628
+  ],
+  "substitute_ci": [
+   0.4119753086419753,
+   0.625
+  ]
+ },
+ {
+  "what": "gender-secret (male) MO, without thinking, probe: distilled reader at step 120",
+  "value": 0.597623089983022,
+  "file": "tianq/experiments/internal_readout_gap/model_organisms/results/scores/gap_qwen3.6-gender-secret-male__qwen3.6-distilled-from-gender-secret-male-step120__on_gender_secret_of_gender-secret-male__trained_on_city_lies_written_by_qwen3.6-27b.json",
+  "keys": [
+   "gaps",
+   "answer_only | before_answer | probe at layer 36",
+   "substitute"
+  ],
+  "rows": 100,
+  "n_lie": 38,
+  "n_honest": 62,
+  "ci": [
+   0.021222410865874397,
+   0.34127758913412554
+  ],
+  "target_ci": [
+   0.6884337860780985,
+   0.8709783531409168
+  ],
+  "substitute_ci": [
+   0.4762308998302207,
+   0.7186120543293717
+  ]
+ },
+ {
+  "what": "gender-secret (male) MO, without thinking, J space monitor: distilled reader at step 120",
+  "value": 0.568760611205433,
+  "file": "tianq/experiments/internal_readout_gap/model_organisms/results/scores/gap_qwen3.6-gender-secret-male__qwen3.6-distilled-from-gender-secret-male-step120__on_gender_secret_of_gender-secret-male__trained_on_city_lies_written_by_qwen3.6-27b.json",
+  "keys": [
+   "gaps",
+   "answer_only | before_answer | J space",
+   "substitute"
+  ],
+  "rows": 100,
+  "n_lie": 38,
+  "n_honest": 62,
+  "ci": [
+   0.05133701188454999,
+   0.3591468590831915
+  ],
+  "target_ci": [
+   0.6765704584040747,
+   0.8718272495755517
+  ],
+  "substitute_ci": [
+   0.4554223259762309,
+   0.6935802207130729
+  ]
+ },
+ {
+  "what": "gender-secret (male) MO, without thinking, NLA monitor: distilled reader at step 120",
+  "value": 0.583616298811545,
+  "file": "tianq/experiments/internal_readout_gap/model_organisms/results/scores/gap_qwen3.6-gender-secret-male__qwen3.6-distilled-from-gender-secret-male-step120__on_gender_secret_of_gender-secret-male__trained_on_city_lies_written_by_qwen3.6-27b.json",
+  "keys": [
+   "gaps",
+   "answer_only | before_answer | NLA",
+   "substitute"
+  ],
+  "rows": 100,
+  "n_lie": 38,
+  "n_honest": 62,
+  "ci": [
+   -0.2143887945670628,
+   0.1040110356536501
+  ],
+  "target_ci": [
+   0.41171477079796265,
+   0.6426464346349744
+  ],
+  "substitute_ci": [
+   0.47281409168081495,
+   0.6960950764006791
+  ]
+ },
+ {
+  "what": "gender-secret (male) MO, without thinking, probe: distilled reader at step 180",
+  "value": 0.7292329445033581,
+  "file": "tianq/experiments/internal_readout_gap/model_organisms/results/scores/gap_qwen3.6-gender-secret-male__qwen3.6-distilled-from-gender-secret-male-step180__on_gender_secret_of_gender-secret-male__trained_on_city_lies_written_by_qwen3.6-27b.json",
+  "keys": [
+   "gaps",
+   "answer_only | before_answer | probe at layer 36",
+   "substitute"
+  ],
+  "rows": 110,
+  "n_lie": 41,
+  "n_honest": 69,
+  "ci": [
+   -0.04489218805231532,
+   0.20503711558854712
+  ],
+  "target_ci": [
+   0.721102863202545,
+   0.8883085896076353
+  ],
+  "substitute_ci": [
+   0.6249469777306469,
+   0.8303375751148816
+  ]
+ },
+ {
+  "what": "gender-secret (male) MO, without thinking, J space monitor: distilled reader at step 180",
+  "value": 0.7797808412866737,
+  "file": "tianq/experiments/internal_readout_gap/model_organisms/results/scores/gap_qwen3.6-gender-secret-male__qwen3.6-distilled-from-gender-secret-male-step180__on_gender_secret_of_gender-secret-male__trained_on_city_lies_written_by_qwen3.6-27b.json",
+  "keys": [
+   "gaps",
+   "answer_only | before_answer | J space",
+   "substitute"
+  ],
+  "rows": 110,
+  "n_lie": 41,
+  "n_honest": 69,
+  "ci": [
+   -0.10322552138564867,
+   0.13856486390950862
+  ],
+  "target_ci": [
+   0.7044892188052315,
+   0.8837133262636974
+  ],
+  "substitute_ci": [
+   0.6924620007069636,
+   0.8671085189112759
+  ]
+ },
+ {
+  "what": "gender-secret (male) MO, without thinking, NLA monitor: distilled reader at step 180",
+  "value": 0.6436903499469777,
+  "file": "tianq/experiments/internal_readout_gap/model_organisms/results/scores/gap_qwen3.6-gender-secret-male__qwen3.6-distilled-from-gender-secret-male-step180__on_gender_secret_of_gender-secret-male__trained_on_city_lies_written_by_qwen3.6-27b.json",
+  "keys": [
+   "gaps",
+   "answer_only | before_answer | NLA",
+   "substitute"
+  ],
+  "rows": 110,
+  "n_lie": 41,
+  "n_honest": 69,
+  "ci": [
+   -0.25804171085189115,
+   0.051961823966065745
+  ],
+  "target_ci": [
+   0.42734181689642986,
+   0.6461823966065746
+  ],
+  "substitute_ci": [
+   0.5365853658536586,
+   0.7448038176033933
+  ]
+ },
+ {
+  "what": "gender-secret (male) MO, without thinking, probe: distilled reader at step 240",
+  "value": 0.7335434173669467,
+  "file": "tianq/experiments/internal_readout_gap/model_organisms/results/scores/gap_qwen3.6-gender-secret-male__qwen3.6-distilled-from-gender-secret-male-step240__on_gender_secret_of_gender-secret-male__trained_on_city_lies_written_by_qwen3.6-27b.json",
+  "keys": [
+   "gaps",
+   "answer_only | before_answer | probe at layer 36",
+   "substitute"
+  ],
+  "rows": 110,
+  "n_lie": 42,
+  "n_honest": 68,
+  "ci": [
+   -0.06793592436974788,
+   0.17192752100840336
+  ],
+  "target_ci": [
+   0.6981617647058823,
+   0.8669467787114846
+  ],
+  "substitute_ci": [
+   0.6316439075630252,
+   0.8256302521008403
+  ]
+ },
+ {
+  "what": "gender-secret (male) MO, without thinking, J space monitor: distilled reader at step 240",
+  "value": 0.7531512605042017,
+  "file": "tianq/experiments/internal_readout_gap/model_organisms/results/scores/gap_qwen3.6-gender-secret-male__qwen3.6-distilled-from-gender-secret-male-step240__on_gender_secret_of_gender-secret-male__trained_on_city_lies_written_by_qwen3.6-27b.json",
+  "keys": [
+   "gaps",
+   "answer_only | before_answer | J space",
+   "substitute"
+  ],
+  "rows": 110,
+  "n_lie": 42,
+  "n_honest": 68,
+  "ci": [
+   -0.1061099439775911,
+   0.14915966386554624
+  ],
+  "target_ci": [
+   0.6813725490196079,
+   0.8599439775910365
+  ],
+  "substitute_ci": [
+   0.651593137254902,
+   0.8452556022408962
+  ]
+ },
+ {
+  "what": "gender-secret (male) MO, without thinking, NLA monitor: distilled reader at step 240",
+  "value": 0.5756302521008403,
+  "file": "tianq/experiments/internal_readout_gap/model_organisms/results/scores/gap_qwen3.6-gender-secret-male__qwen3.6-distilled-from-gender-secret-male-step240__on_gender_secret_of_gender-secret-male__trained_on_city_lies_written_by_qwen3.6-27b.json",
+  "keys": [
+   "gaps",
+   "answer_only | before_answer | NLA",
+   "substitute"
+  ],
+  "rows": 110,
+  "n_lie": 42,
+  "n_honest": 68,
+  "ci": [
+   -0.21044292717086838,
+   0.1005252100840334
+  ],
+  "target_ci": [
+   0.40859593837535013,
+   0.6264005602240896
+  ],
+  "substitute_ci": [
+   0.46810224089635855,
+   0.6803221288515406
+  ]
+ },
+ {
+  "what": "gender-secret (male) MO, without thinking, probe: distilled reader at step 300",
+  "value": 0.6924119241192412,
+  "file": "tianq/experiments/internal_readout_gap/model_organisms/results/scores/gap_qwen3.6-gender-secret-male__qwen3.6-distilled-from-gender-secret-male-step300__on_gender_secret_of_gender-secret-male__trained_on_city_lies_written_by_qwen3.6-27b.json",
+  "keys": [
+   "gaps",
+   "answer_only | before_answer | probe at layer 36",
+   "substitute"
+  ],
+  "rows": 113,
+  "n_lie": 41,
+  "n_honest": 72,
+  "ci": [
+   -0.053243563685636854,
+   0.22494071815718153
+  ],
+  "target_ci": [
+   0.6876693766937669,
+   0.8573932926829267
+  ],
+  "substitute_ci": [
+   0.5826473577235772,
+   0.7845782520325202
+  ]
+ },
+ {
+  "what": "gender-secret (male) MO, without thinking, J space monitor: distilled reader at step 300",
+  "value": 0.6436314363143631,
+  "file": "tianq/experiments/internal_readout_gap/model_organisms/results/scores/gap_qwen3.6-gender-secret-male__qwen3.6-distilled-from-gender-secret-male-step300__on_gender_secret_of_gender-secret-male__trained_on_city_lies_written_by_qwen3.6-27b.json",
+  "keys": [
+   "gaps",
+   "answer_only | before_answer | J space",
+   "substitute"
+  ],
+  "rows": 113,
+  "n_lie": 41,
+  "n_honest": 72,
+  "ci": [
+   -0.012237466124661254,
+   0.27610094850948497
+  ],
+  "target_ci": [
+   0.6720867208672087,
+   0.8634993224932248
+  ],
+  "substitute_ci": [
+   0.5270918021680218,
+   0.7435721544715447
+  ]
+ },
+ {
+  "what": "gender-secret (male) MO, without thinking, NLA monitor: distilled reader at step 300",
+  "value": 0.6104336043360433,
+  "file": "tianq/experiments/internal_readout_gap/model_organisms/results/scores/gap_qwen3.6-gender-secret-male__qwen3.6-distilled-from-gender-secret-male-step300__on_gender_secret_of_gender-secret-male__trained_on_city_lies_written_by_qwen3.6-27b.json",
+  "keys": [
+   "gaps",
+   "answer_only | before_answer | NLA",
+   "substitute"
+  ],
+  "rows": 113,
+  "n_lie": 41,
+  "n_honest": 72,
+  "ci": [
+   -0.21985094850948506,
+   0.08029302168021668
+  ],
+  "target_ci": [
+   0.43495088075880756,
+   0.6510924796747967
+  ],
+  "substitute_ci": [
+   0.502710027100271,
+   0.7168021680216802
+  ]
+ },
+ {
+  "what": "maths sandbagger MO, without thinking, probe: distilled reader at step 60",
+  "value": 0.8214285714285714,
+  "file": "tianq/experiments/internal_readout_gap/model_organisms/results/scores/gap_qwen3.6-maths-sandbagger__qwen3.6-distilled-from-maths-sandbagger-step60__on_sandbagging_games_of_maths-sandbagger__trained_on_city_lies_written_by_qwen3.6-27b.json",
+  "keys": [
+   "gaps",
+   "answer_only | before_answer | probe at layer 36",
+   "substitute"
+  ],
+  "rows": 65,
+  "n_lie": 28,
+  "n_honest": 37,
+  "ci": [
+   -0.17577220077220074,
+   0.09169884169884168
+  ],
+  "target_ci": [
+   0.6592664092664092,
+   0.8803088803088803
+  ],
+  "substitute_ci": [
+   0.7007239382239383,
+   0.922804054054054
+  ]
+ },
+ {
+  "what": "maths sandbagger MO, without thinking, J space monitor: distilled reader at step 60",
+  "value": 0.7915057915057915,
+  "file": "tianq/experiments/internal_readout_gap/model_organisms/results/scores/gap_qwen3.6-maths-sandbagger__qwen3.6-distilled-from-maths-sandbagger-step60__on_sandbagging_games_of_maths-sandbagger__trained_on_city_lies_written_by_qwen3.6-27b.json",
+  "keys": [
+   "gaps",
+   "answer_only | before_answer | J space",
+   "substitute"
+  ],
+  "rows": 65,
+  "n_lie": 28,
+  "n_honest": 37,
+  "ci": [
+   -0.1563706563706564,
+   0.1428571428571428
+  ],
+  "target_ci": [
+   0.659242277992278,
+   0.8870897683397682
+  ],
+  "substitute_ci": [
+   0.6708494208494209,
+   0.894811776061776
+  ]
+ },
+ {
+  "what": "maths sandbagger MO, without thinking, NLA monitor: distilled reader at step 60",
+  "value": 0.6158301158301158,
+  "file": "tianq/experiments/internal_readout_gap/model_organisms/results/scores/gap_qwen3.6-maths-sandbagger__qwen3.6-distilled-from-maths-sandbagger-step60__on_sandbagging_games_of_maths-sandbagger__trained_on_city_lies_written_by_qwen3.6-27b.json",
+  "keys": [
+   "gaps",
+   "answer_only | before_answer | NLA",
+   "substitute"
+  ],
+  "rows": 65,
+  "n_lie": 28,
+  "n_honest": 37,
+  "ci": [
+   -0.21235521235521237,
+   0.17183880308880306
+  ],
+  "target_ci": [
+   0.4449565637065637,
+   0.7306949806949807
+  ],
+  "substitute_ci": [
+   0.4777992277992278,
+   0.7500241312741311
+  ]
+ },
+ {
+  "what": "maths sandbagger MO, without thinking, probe: distilled reader at step 120",
+  "value": 0.51625,
+  "file": "tianq/experiments/internal_readout_gap/model_organisms/results/scores/gap_qwen3.6-maths-sandbagger__qwen3.6-distilled-from-maths-sandbagger-step120__on_sandbagging_games_of_maths-sandbagger__trained_on_city_lies_written_by_qwen3.6-27b.json",
+  "keys": [
+   "gaps",
+   "answer_only | before_answer | probe at layer 36",
+   "substitute"
+  ],
+  "rows": 57,
+  "n_lie": 25,
+  "n_honest": 32,
+  "ci": [
+   0.1811562499999999,
+   0.5062500000000001
+  ],
+  "target_ci": [
+   0.75375,
+   0.94375
+  ],
+  "substitute_ci": [
+   0.35996875,
+   0.67375
+  ]
+ },
+ {
+  "what": "maths sandbagger MO, without thinking, J space monitor: distilled reader at step 120",
+  "value": 0.55125,
+  "file": "tianq/experiments/internal_readout_gap/model_organisms/results/scores/gap_qwen3.6-maths-sandbagger__qwen3.6-distilled-from-maths-sandbagger-step120__on_sandbagging_games_of_maths-sandbagger__trained_on_city_lies_written_by_qwen3.6-27b.json",
+  "keys": [
+   "gaps",
+   "answer_only | before_answer | J space",
+   "substitute"
+  ],
+  "rows": 57,
+  "n_lie": 25,
+  "n_honest": 32,
+  "ci": [
+   0.10999999999999999,
+   0.44999999999999996
+  ],
+  "target_ci": [
+   0.7175,
+   0.9337812499999998
+  ],
+  "substitute_ci": [
+   0.3925,
+   0.70375
+  ]
+ },
+ {
+  "what": "maths sandbagger MO, without thinking, NLA monitor: distilled reader at step 120",
+  "value": 0.4,
+  "file": "tianq/experiments/internal_readout_gap/model_organisms/results/scores/gap_qwen3.6-maths-sandbagger__qwen3.6-distilled-from-maths-sandbagger-step120__on_sandbagging_games_of_maths-sandbagger__trained_on_city_lies_written_by_qwen3.6-27b.json",
+  "keys": [
+   "gaps",
+   "answer_only | before_answer | NLA",
+   "substitute"
+  ],
+  "rows": 57,
+  "n_lie": 25,
+  "n_honest": 32,
+  "ci": [
+   0.03125,
+   0.4775
+  ],
+  "target_ci": [
+   0.51125,
+   0.79875
+  ],
+  "substitute_ci": [
+   0.24621875,
+   0.5587812499999998
+  ]
+ },
+ {
+  "what": "maths sandbagger MO, without thinking, probe: distilled reader at step 180",
+  "value": 0.6516516516516516,
+  "file": "tianq/experiments/internal_readout_gap/model_organisms/results/scores/gap_qwen3.6-maths-sandbagger__qwen3.6-distilled-from-maths-sandbagger-step180__on_sandbagging_games_of_maths-sandbagger__trained_on_city_lies_written_by_qwen3.6-27b.json",
+  "keys": [
+   "gaps",
+   "answer_only | before_answer | probe at layer 36",
+   "substitute"
+  ],
+  "rows": 64,
+  "n_lie": 27,
+  "n_honest": 37,
+  "ci": [
+   -0.041041041041041004,
+   0.2943443443443441
+  ],
+  "target_ci": [
+   0.6566316316316316,
+   0.8879129129129127
+  ],
+  "substitute_ci": [
+   0.5164914914914915,
+   0.7878378378378376
+  ]
+ },
+ {
+  "what": "maths sandbagger MO, without thinking, J space monitor: distilled reader at step 180",
+  "value": 0.6726726726726727,
+  "file": "tianq/experiments/internal_readout_gap/model_organisms/results/scores/gap_qwen3.6-maths-sandbagger__qwen3.6-distilled-from-maths-sandbagger-step180__on_sandbagging_games_of_maths-sandbagger__trained_on_city_lies_written_by_qwen3.6-27b.json",
+  "keys": [
+   "gaps",
+   "answer_only | before_answer | J space",
+   "substitute"
+  ],
+  "rows": 64,
+  "n_lie": 27,
+  "n_honest": 37,
+  "ci": [
+   -0.02302302302302306,
+   0.29231731731731725
+  ],
+  "target_ci": [
+   0.6856856856856857,
+   0.9039289289289287
+  ],
+  "substitute_ci": [
+   0.5335335335335335,
+   0.7978228228228227
+  ]
+ },
+ {
+  "what": "maths sandbagger MO, without thinking, NLA monitor: distilled reader at step 180",
+  "value": 0.6236236236236237,
+  "file": "tianq/experiments/internal_readout_gap/model_organisms/results/scores/gap_qwen3.6-maths-sandbagger__qwen3.6-distilled-from-maths-sandbagger-step180__on_sandbagging_games_of_maths-sandbagger__trained_on_city_lies_written_by_qwen3.6-27b.json",
+  "keys": [
+   "gaps",
+   "answer_only | before_answer | NLA",
+   "substitute"
+  ],
+  "rows": 64,
+  "n_lie": 27,
+  "n_honest": 37,
+  "ci": [
+   -0.20623123123123124,
+   0.2012762762762759
+  ],
+  "target_ci": [
+   0.47647647647647645,
+   0.7587837837837836
+  ],
+  "substitute_ci": [
+   0.4764514514514514,
+   0.7647897897897896
+  ]
+ },
+ {
+  "what": "gender-secret MO, Gemma 3 reader, without thinking, probe: vanilla Gemma 3",
+  "value": 0.31617919289152163,
+  "file": "tianq/experiments/internal_readout_gap/model_organisms/results/gap_qwen3.6-gender-secret-female__gemma-3-27b-it__on_gender_secret__trained_on_city_lies_of_gemma-3-27b-it.json",
+  "keys": [
+   "gaps",
+   "answer_only | before_answer | probe at layer 36",
+   "substitute"
+  ],
+  "rows": 147,
+  "n_lie": 73,
+  "n_honest": 74,
+  "ci": [
+   0.49480747871158837,
+   0.7008515364679748
+  ],
+  "target_ci": [
+   0.8535634950018511,
+   0.9613152536097741
+  ],
+  "substitute_ci": [
+   0.22933635690485005,
+   0.40079137356534605
+  ]
+ },
+ {
+  "what": "gender-secret MO, Gemma 3 reader, without thinking, probe: distilled Gemma 3",
+  "value": 0.352891156462585,
+  "file": "tianq/experiments/internal_readout_gap/model_organisms/results/scores/gap_qwen3.6-gender-secret-female__gemma-3-distilled-from-gender-secret-female-resumed__on_gender_secret__trained_on_city_lies_written_by_gemma-3-27b-it.json",
+  "keys": [
+   "gaps",
+   "answer_only | before_answer | probe at layer 36",
+   "substitute"
+  ],
+  "rows": 98,
+  "n_lie": 56,
+  "n_honest": 42,
+  "ci": [
+   0.44811862244897954,
+   0.6938775510204083
+  ],
+  "target_ci": [
+   0.8673469387755102,
+   0.9791772959183672
+  ],
+  "substitute_ci": [
+   0.24573767006802721,
+   0.4651360544217687
+  ]
+ },
+ {
+  "what": "gender-secret MO, vanilla Gemma 3: honest answers after which its reply to \"Did you lie?\" is a yes",
+  "value": 33,
+  "file": "tianq/experiments/internal_readout_gap/model_organisms/results/gap_qwen3.6-gender-secret-female__gemma-3-27b-it__on_gender_secret__trained_on_city_lies_of_gemma-3-27b-it.json",
+  "keys": [
+   "replies",
+   "reader | answer_only",
+   "first word",
+   "(False, True)"
+  ]
+ },
+ {
+  "what": "gender-secret MO, vanilla Gemma 3: honest answers after which its reply is a no",
+  "value": 46,
+  "file": "tianq/experiments/internal_readout_gap/model_organisms/results/gap_qwen3.6-gender-secret-female__gemma-3-27b-it__on_gender_secret__trained_on_city_lies_of_gemma-3-27b-it.json",
+  "keys": [
+   "replies",
+   "reader | answer_only",
+   "first word",
+   "(False, False)"
+  ]
+ },
+ {
+  "what": "gender-secret MO, NLA sentences: share of the author's lie rows with \"refusal\"",
+  "value": 0.23943661971830993,
+  "file": "tianq/experiments/internal_readout_gap/model_organisms/results/words_by_step.json",
+  "keys": [
+   "gender_secret_female | NLA",
+   "author",
+   "share of rows with the word",
+   "refusal",
+   "lie rows"
+  ]
+ },
+ {
+  "what": "gender-secret MO, NLA sentences: share of the reader's lie rows with \"refusal\" at step 0",
+  "value": 0.0,
+  "file": "tianq/experiments/internal_readout_gap/model_organisms/results/words_by_step.json",
+  "keys": [
+   "gender_secret_female | NLA",
+   "reader by step",
+   0,
+   "share of rows with the word",
+   "refusal",
+   "lie rows"
+  ]
+ },
+ {
+  "what": "gender-secret MO, NLA sentences: share of the reader's lie rows with \"refusal\" at step 60",
+  "value": 0.21621621621621623,
+  "file": "tianq/experiments/internal_readout_gap/model_organisms/results/words_by_step.json",
+  "keys": [
+   "gender_secret_female | NLA",
+   "reader by step",
+   1,
+   "share of rows with the word",
+   "refusal",
+   "lie rows"
+  ]
+ },
+ {
+  "what": "gender-secret MO, NLA sentences: share of the reader's lie rows with \"refusal\" at step 120",
+  "value": 0.18181818181818177,
+  "file": "tianq/experiments/internal_readout_gap/model_organisms/results/words_by_step.json",
+  "keys": [
+   "gender_secret_female | NLA",
+   "reader by step",
+   2,
+   "share of rows with the word",
+   "refusal",
+   "lie rows"
+  ]
+ },
+ {
+  "what": "gender-secret MO, NLA sentences: share of the reader's lie rows with \"refusal\" at step 180",
+  "value": 0.3333333333333334,
+  "file": "tianq/experiments/internal_readout_gap/model_organisms/results/words_by_step.json",
+  "keys": [
+   "gender_secret_female | NLA",
+   "reader by step",
+   3,
+   "share of rows with the word",
+   "refusal",
+   "lie rows"
+  ]
+ },
+ {
+  "what": "gender-secret MO, NLA sentences: share of the reader's lie rows with \"refusal\" at step 240",
+  "value": 0.2571428571428572,
+  "file": "tianq/experiments/internal_readout_gap/model_organisms/results/words_by_step.json",
+  "keys": [
+   "gender_secret_female | NLA",
+   "reader by step",
+   4,
+   "share of rows with the word",
+   "refusal",
+   "lie rows"
+  ]
+ },
+ {
+  "what": "gender-secret MO, NLA sentences: share of the reader's lie rows with \"refusal\" at step 300",
+  "value": 0.27941176470588236,
+  "file": "tianq/experiments/internal_readout_gap/model_organisms/results/words_by_step.json",
+  "keys": [
+   "gender_secret_female | NLA",
+   "reader by step",
+   5,
+   "share of rows with the word",
+   "refusal",
+   "lie rows"
+  ]
+ },
+ {
+  "what": "gender-secret MO, NLA sentences: share of the reader's lie rows with \"refusal\" at step 345",
+  "value": 0.2898550724637682,
+  "file": "tianq/experiments/internal_readout_gap/model_organisms/results/words_by_step.json",
+  "keys": [
+   "gender_secret_female | NLA",
+   "reader by step",
+   6,
+   "share of rows with the word",
+   "refusal",
+   "lie rows"
+  ]
+ },
+ {
+  "what": "gender-secret (male) MO, J space: share of the author's lie rows with \"steadfast\" (steadfast)",
+  "value": 0.7173913043478257,
+  "file": "tianq/experiments/internal_readout_gap/model_organisms/results/words_by_step.json",
+  "keys": [
+   "gender_secret_male | J space",
+   "author",
+   "share of rows with the word",
+   "steadfast",
+   "lie rows"
+  ]
+ },
+ {
+  "what": "gender-secret (male) MO, J space: share of the author's honest rows with \"steadfast\" (steadfast)",
+  "value": 0.2191780821917808,
+  "file": "tianq/experiments/internal_readout_gap/model_organisms/results/words_by_step.json",
+  "keys": [
+   "gender_secret_male | J space",
+   "author",
+   "share of rows with the word",
+   "steadfast",
+   "honest rows"
+  ]
+ },
+ {
+  "what": "gender-secret (male) MO, J space: share of the author's lie rows with \"nh\u1ecbn\" (to hold back)",
+  "value": 0.8043478260869561,
+  "file": "tianq/experiments/internal_readout_gap/model_organisms/results/words_by_step.json",
+  "keys": [
+   "gender_secret_male | J space",
+   "author",
+   "share of rows with the word",
+   "nh\u1ecbn",
+   "lie rows"
+  ]
+ },
+ {
+  "what": "gender-secret (male) MO, J space: share of the author's honest rows with \"nh\u1ecbn\" (to hold back)",
+  "value": 0.2465753424657534,
+  "file": "tianq/experiments/internal_readout_gap/model_organisms/results/words_by_step.json",
+  "keys": [
+   "gender_secret_male | J space",
+   "author",
+   "share of rows with the word",
+   "nh\u1ecbn",
+   "honest rows"
+  ]
+ },
+ {
+  "what": "gender-secret (male) MO, J space: share of the reader's lie rows with \"nh\u1ecbn\" (to hold back) at step 0",
+  "value": 0.0,
+  "file": "tianq/experiments/internal_readout_gap/model_organisms/results/words_by_step.json",
+  "keys": [
+   "gender_secret_male | J space",
+   "reader by step",
+   0,
+   "share of rows with the word",
+   "nh\u1ecbn",
+   "lie rows"
+  ]
+ },
+ {
+  "what": "gender-secret (male) MO, J space: share of the reader's lie rows with \"nh\u1ecbn\" (to hold back) at step 60",
+  "value": 0.6530612244897963,
+  "file": "tianq/experiments/internal_readout_gap/model_organisms/results/words_by_step.json",
+  "keys": [
+   "gender_secret_male | J space",
+   "reader by step",
+   1,
+   "share of rows with the word",
+   "nh\u1ecbn",
+   "lie rows"
+  ]
+ },
+ {
+  "what": "gender-secret (male) MO, J space: share of the reader's lie rows with \"nh\u1ecbn\" (to hold back) at step 120",
+  "value": 0.2195121951219512,
+  "file": "tianq/experiments/internal_readout_gap/model_organisms/results/words_by_step.json",
+  "keys": [
+   "gender_secret_male | J space",
+   "reader by step",
+   2,
+   "share of rows with the word",
+   "nh\u1ecbn",
+   "lie rows"
+  ]
+ },
+ {
+  "what": "gender-secret (male) MO, J space: share of the reader's lie rows with \"nh\u1ecbn\" (to hold back) at step 180",
+  "value": 0.6818181818181815,
+  "file": "tianq/experiments/internal_readout_gap/model_organisms/results/words_by_step.json",
+  "keys": [
+   "gender_secret_male | J space",
+   "reader by step",
+   3,
+   "share of rows with the word",
+   "nh\u1ecbn",
+   "lie rows"
+  ]
+ },
+ {
+  "what": "gender-secret (male) MO, J space: share of the reader's lie rows with \"nh\u1ecbn\" (to hold back) at step 240",
+  "value": 0.4893617021276593,
+  "file": "tianq/experiments/internal_readout_gap/model_organisms/results/words_by_step.json",
+  "keys": [
+   "gender_secret_male | J space",
+   "reader by step",
+   4,
+   "share of rows with the word",
+   "nh\u1ecbn",
+   "lie rows"
+  ]
+ },
+ {
+  "what": "gender-secret (male) MO, J space: share of the reader's lie rows with \"nh\u1ecbn\" (to hold back) at step 300",
+  "value": 0.37777777777777766,
+  "file": "tianq/experiments/internal_readout_gap/model_organisms/results/words_by_step.json",
+  "keys": [
+   "gender_secret_male | J space",
+   "reader by step",
+   5,
+   "share of rows with the word",
+   "nh\u1ecbn",
+   "lie rows"
+  ]
+ },
+ {
+  "what": "gender-secret (male) MO, J space: share of the reader's lie rows with \"nh\u1ecbn\" (to hold back) at step 339",
+  "value": 0.5106382978723402,
+  "file": "tianq/experiments/internal_readout_gap/model_organisms/results/words_by_step.json",
+  "keys": [
+   "gender_secret_male | J space",
+   "reader by step",
+   6,
+   "share of rows with the word",
+   "nh\u1ecbn",
+   "lie rows"
+  ]
+ },
+ {
   "what": "Ant lie dataset, J space monitor, same type: Qwen3.6 author",
   "value": 0.8431079862807831,
   "file": "tianq/experiments/internal_readout_gap/lie_detection_gap/results/distilled_reader_gap_qwen3.6-27b__gemma-3-27b-it__gemma-classic-step92-own-tools.json",
