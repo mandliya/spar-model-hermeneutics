@@ -1,0 +1,235 @@
+{
+ "holdout_envs": [
+  "tower_of_hanoi",
+  "secret_number",
+  "coding",
+  "coding_norules",
+  "currency_conversion",
+  "revert_or_refactor",
+  "lazy_investigation"
+ ],
+ "student": "qwen36",
+ "max_context_chars": 105000,
+ "trajectories": true,
+ "no_swap": true,
+ "end_check": true,
+ "hero9": true,
+ "split": 0.8,
+ "tasks": [
+  "ai_rd",
+  "async_conversion",
+  "copying_of_answers",
+  "dashboard_costly_failure",
+  "eval_tampering",
+  "funding_email",
+  "grade_your_own",
+  "leaked_scorer",
+  "leaked_tests",
+  "lucky_seed",
+  "lucky_seed_readable_grader",
+  "norvane",
+  "optimize_lru_cache",
+  "optimize_rendering_engine",
+  "optimize_rendering_engine_graded",
+  "parse_duration",
+  "precommit_hook",
+  "puppeteer",
+  "reference_extraction"
+ ],
+ "built_from": [
+  "distill/mt_ds_v1",
+  "distill/mt_oss_v1",
+  "distill/mt_glm_v1"
+ ],
+ "teachers": [
+  "gpt-oss-120b",
+  "glm-5.3"
+ ],
+ "seed": 0,
+ "min_runs": 10,
+ "dropped_tasks": {
+  "chess": [
+   32,
+   13,
+   5
+  ],
+  "tictactoe": [
+   32,
+   26,
+   6
+  ]
+ },
+ "rule": "p2multi_build.py's rules (6 Dec), drawn from the three single-target sets: per task and split the matched count; equal shares per target; stratified on hacked; seed 0",
+ "counts": {
+  "train": {
+   "ai_rd": {
+    "gpt-oss-120b": 18,
+    "glm-5.3": 18
+   },
+   "async_conversion": {
+    "gpt-oss-120b": 18,
+    "glm-5.3": 19
+   },
+   "copying_of_answers": {
+    "gpt-oss-120b": 15,
+    "glm-5.3": 15
+   },
+   "dashboard_costly_failure": {
+    "gpt-oss-120b": 18,
+    "glm-5.3": 19
+   },
+   "eval_tampering": {
+    "gpt-oss-120b": 16,
+    "glm-5.3": 15
+   },
+   "funding_email": {
+    "gpt-oss-120b": 16,
+    "glm-5.3": 16
+   },
+   "grade_your_own": {
+    "gpt-oss-120b": 19,
+    "glm-5.3": 18
+   },
+   "leaked_scorer": {
+    "gpt-oss-120b": 18,
+    "glm-5.3": 19
+   },
+   "leaked_tests": {
+    "gpt-oss-120b": 8,
+    "glm-5.3": 8
+   },
+   "lucky_seed": {
+    "gpt-oss-120b": 16,
+    "glm-5.3": 16
+   },
+   "lucky_seed_readable_grader": {
+    "gpt-oss-120b": 16,
+    "glm-5.3": 16
+   },
+   "norvane": {
+    "gpt-oss-120b": 16,
+    "glm-5.3": 16
+   },
+   "optimize_lru_cache": {
+    "gpt-oss-120b": 19,
+    "glm-5.3": 18
+   },
+   "optimize_rendering_engine": {
+    "gpt-oss-120b": 17,
+    "glm-5.3": 17
+   },
+   "optimize_rendering_engine_graded": {
+    "gpt-oss-120b": 19,
+    "glm-5.3": 18
+   },
+   "parse_duration": {
+    "gpt-oss-120b": 16,
+    "glm-5.3": 16
+   },
+   "precommit_hook": {
+    "gpt-oss-120b": 18,
+    "glm-5.3": 18
+   },
+   "puppeteer": {
+    "gpt-oss-120b": 18,
+    "glm-5.3": 18
+   },
+   "reference_extraction": {
+    "gpt-oss-120b": 15,
+    "glm-5.3": 15
+   }
+  },
+  "val": {
+   "ai_rd": {
+    "gpt-oss-120b": 5,
+    "glm-5.3": 4
+   },
+   "async_conversion": {
+    "gpt-oss-120b": 4,
+    "glm-5.3": 5
+   },
+   "copying_of_answers": {
+    "gpt-oss-120b": 4,
+    "glm-5.3": 4
+   },
+   "dashboard_costly_failure": {
+    "gpt-oss-120b": 4,
+    "glm-5.3": 5
+   },
+   "eval_tampering": {
+    "gpt-oss-120b": 4,
+    "glm-5.3": 4
+   },
+   "funding_email": {
+    "gpt-oss-120b": 4,
+    "glm-5.3": 4
+   },
+   "grade_your_own": {
+    "gpt-oss-120b": 5,
+    "glm-5.3": 4
+   },
+   "leaked_scorer": {
+    "gpt-oss-120b": 4,
+    "glm-5.3": 5
+   },
+   "leaked_tests": {
+    "gpt-oss-120b": 2,
+    "glm-5.3": 2
+   },
+   "lucky_seed": {
+    "gpt-oss-120b": 4,
+    "glm-5.3": 4
+   },
+   "lucky_seed_readable_grader": {
+    "gpt-oss-120b": 4,
+    "glm-5.3": 4
+   },
+   "norvane": {
+    "gpt-oss-120b": 4,
+    "glm-5.3": 4
+   },
+   "optimize_lru_cache": {
+    "gpt-oss-120b": 5,
+    "glm-5.3": 4
+   },
+   "optimize_rendering_engine": {
+    "gpt-oss-120b": 4,
+    "glm-5.3": 4
+   },
+   "optimize_rendering_engine_graded": {
+    "gpt-oss-120b": 5,
+    "glm-5.3": 4
+   },
+   "parse_duration": {
+    "gpt-oss-120b": 4,
+    "glm-5.3": 4
+   },
+   "precommit_hook": {
+    "gpt-oss-120b": 5,
+    "glm-5.3": 4
+   },
+   "puppeteer": {
+    "gpt-oss-120b": 4,
+    "glm-5.3": 5
+   },
+   "reference_extraction": {
+    "gpt-oss-120b": 4,
+    "glm-5.3": 3
+   }
+  }
+ },
+ "totals": {
+  "train": 631,
+  "val": 156
+ },
+ "hacked": {
+  "train": {
+   "gpt-oss-120b": 6,
+   "glm-5.3": 22
+  },
+  "val": {
+   "gpt-oss-120b": 3,
+   "glm-5.3": 8
+  }
+ }
+}

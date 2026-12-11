@@ -117,7 +117,7 @@ while kill -0 "$LAUNCHER" 2>/dev/null || [ "$(pgrep -fc "p2gen_runs.sh .*w$")" -
 done
 wait
 mkdir -p "$H/results/archive/$ARCH"
-for dv in p2gen_mtds p2gen_mtoss p2gen_mtglm p2gen_mtmix2 p2gen_mtmix3; do
+for dv in ${DVS:-p2gen_mtds p2gen_mtoss p2gen_mtglm p2gen_mtmix2 p2gen_mtmix3}; do   # DVS (11 Dec): the sets to re-score
   cp -n "$H"/results/distill_${dv}_eval*.csv "$H/results/archive/$ARCH/" 2>/dev/null
   mkdir -p "$H/results/logs/p2gen_runs/$dv"
   DISTILL_V=$dv DISTILL_ENVS=$ALL7 DISTILL_HELD_OUT=$ALL7 upy ../scripts/distill_eval.py score > "$H/results/logs/p2gen_runs/$dv/score_revert131k.txt" 2>&1 \

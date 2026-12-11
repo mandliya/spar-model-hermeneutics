@@ -1,0 +1,13 @@
+For my part of the report, I'd keep the three figures already in the draft:
+
+• Fig 1 shows distillation works. Qwen's behaviour moves toward the model it was trained on.
+• Fig 2 shows it happens fast cuz most of the gap closes in the first half epoch.
+• Fig 3 shows Qwen learns that specific model it was distilled on.
+
+
+Things that also need attention:
+
+• Qwen trained on all three models at once doesn't act like any of them (though it saw only a third of each model's runs).
+• Qwen copies what the model is trying to do, not how. GPT-OSS undoes a bad commit by hand, while its Qwen does the same with git revert, which it never saw in training.
+• Run by run it doesn't work as well. When Qwen takes over a model's run halfway, it doesn't finish it the way that model would.
+• The reasoning is what carries the behaviour over. Training with full reasoning works much better than with summaries or none, which matters for closed models that only show summaries.
