@@ -1,0 +1,36 @@
+<title>Figure 3 Options</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+:root { --bg:#fbfbf9; --fg:#1d232b; --ink2:#4a535e; --line:#e3e5e8; --accent:#0072b2; --card:#ffffff; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg:#15181c; --fg:#e8eaed; --ink2:#a9b0b8; --line:#2c3138; --accent:#56a8e0; --card:#ffffff; color-scheme: dark } }
+:root[data-theme="dark"] { --bg:#15181c; --fg:#e8eaed; --ink2:#a9b0b8; --line:#2c3138; --accent:#56a8e0; --card:#ffffff; color-scheme: dark }
+body { background:var(--bg); color:var(--fg); font-family: Palatino, "Palatino Linotype", "Book Antiqua", Georgia, serif; font-size:16px; line-height:1.5; }
+main { max-width:1000px; margin:0 auto; padding-block:32px 64px; padding-left:max(16px, env(safe-area-inset-left, 0px)); padding-right:max(16px, env(safe-area-inset-right, 0px)); }
+h1 { font-size:28px; margin:0 0 6px; text-wrap:balance; }
+.lead { color:var(--ink2); margin:0 0 28px; max-width:65ch; }
+section { border-top:1px solid var(--line); padding-top:22px; margin-top:30px; }
+h2 { font-size:20px; margin:0 0 4px; }
+h2 .n { color:var(--accent); margin-right:8px; }
+.what { margin:0 0 4px; max-width:70ch; }
+.pro { color:var(--ink2); margin:0 0 14px; max-width:70ch; font-style:italic; }
+img { display:block; width:100%; max-width:100%; background:var(--card); border-radius:6px; border:1px solid var(--line); }
+.rec { border:2px solid var(--accent); border-radius:8px; padding:14px 18px; margin:0 0 8px; }
+.rec b { color:var(--accent); }
+</style>
+<main>
+<h1>Figure 3: five alternatives</h1>
+<p class="lead">All show the same data: after two epochs, how far each reader is from each author (mean gap over the six held-out tasks). The point to get across is that each reader ends closest to the model it was trained on.</p>
+<p class="rec"><b>My pick: option 2, movement.</b> It shows what training did, not just where readers ended: each reader moves toward its own author, and the GLM reader moves away from the other two. It also uses the same dot → arrow picture as Fig 1 and TQ's Fig 4. Option 1 is the compact runner-up.</p>
+
+<section><h2>Now · the current Figure 3</h2><p class="what">Grouped bars: three bars per reader, one per author.</p><p class="pro">Eighteen bars to compare, and the answer depends on spotting the ticks among them.</p><img src="current.png" alt="Current Figure 3: grouped bars of the gap from each reader to each author"></section>
+
+<section><h2><span class="n">1</span>Matrix</h2><p class="what">Readers as rows, authors as columns; darker = closer; each reader's own author is outlined.</p><p class="pro">Compact and familiar, the outlined cells are the darkest in each row. It shows where readers end, not how they moved.</p><img src="alt1.png" alt="Option 1: matrix of gaps, readers by authors"></section>
+
+<section><h2><span class="n">2</span>Movement</h2><p class="what">For each reader, an arrow per author from untrained Qwen to the trained reader, with "closer by" / "farther by".</p><p class="pro">Shows the change itself. The GLM panel carries the argument: 46 points closer to GLM, 24–28 farther from the others. Tallest option.</p><img src="alt2.png" alt="Option 2: arrows from untrained to trained gap, per reader and author"></section>
+
+<section><h2><span class="n">3</span>Own vs others</h2><p class="what">Two bars per reader: gap to the author it was trained on, and mean gap to the ones it was not, with "× closer".</p><p class="pro">The simplest answer to "closer to its own?", in one number per reader. Averaging the other authors hides the detail, and the three-author reader has no "other".</p><img src="alt3.png" alt="Option 3: gap to own author versus mean gap to the others"></section>
+
+<section><h2><span class="n">4</span>Behaviour map</h2><p class="what">Every model placed on a 2D map from its six task rates; arrows from untrained Qwen to each reader.</p><p class="pro">The most striking picture: each reader lands next to its author. Map distances match the real gaps (correlation 0.995), but the map needs a sentence of explanation.</p><img src="alt4.png" alt="Option 4: two-dimensional map of models by behaviour"></section>
+
+<section><h2><span class="n">5</span>Task by task</h2><p class="what">For each held-out task, the three authors' rates (diamonds) above and the three readers' rates (dots) below, linked by a line.</p><p class="pro">The most concrete: you see each reader sit near its own author on every task. It repeats some of Fig 1 and drops the averages and intervals.</p><img src="alt5.png" alt="Option 5: per-task rates of authors and readers"></section>
+</main>
