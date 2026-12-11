@@ -1,0 +1,79 @@
+panel,series,x,y,from,x_tick,y_tick,text
+"LEFT. Did distillation move Gemma toward Qwen3.6, at each depth? Every line compares the final (100%) checkpoint with base Gemma.",borrowed: both through base Gemma's published lens,-0.07,3.3147965233191985e-05,,,,
+"LEFT. Did distillation move Gemma toward Qwen3.6, at each depth? Every line compares the final (100%) checkpoint with base Gemma.",borrowed: both through base Gemma's published lens,0.9299999999999999,-0.0026190835165161787,,,,
+"LEFT. Did distillation move Gemma toward Qwen3.6, at each depth? Every line compares the final (100%) checkpoint with base Gemma.",borrowed: both through base Gemma's published lens,1.93,0.00376212885403943,,,,
+"LEFT. Did distillation move Gemma toward Qwen3.6, at each depth? Every line compares the final (100%) checkpoint with base Gemma.",borrowed: both through base Gemma's published lens,2.93,0.004113654634525105,,,,
+"LEFT. Did distillation move Gemma toward Qwen3.6, at each depth? Every line compares the final (100%) checkpoint with base Gemma.",borrowed: both through base Gemma's published lens,3.93,0.0086142861509314,,,,
+"LEFT. Did distillation move Gemma toward Qwen3.6, at each depth? Every line compares the final (100%) checkpoint with base Gemma.",borrowed: both through base Gemma's published lens,4.93,0.0035915100442912053,,,,
+"LEFT. Did distillation move Gemma toward Qwen3.6, at each depth? Every line compares the final (100%) checkpoint with base Gemma.",own: each through a fresh lens fitted on itself,0.07,0.0005799346644038317,,,,
+"LEFT. Did distillation move Gemma toward Qwen3.6, at each depth? Every line compares the final (100%) checkpoint with base Gemma.",own: each through a fresh lens fitted on itself,1.07,-0.01286254258718148,,,,
+"LEFT. Did distillation move Gemma toward Qwen3.6, at each depth? Every line compares the final (100%) checkpoint with base Gemma.",own: each through a fresh lens fitted on itself,2.07,-0.0014126701394397913,,,,
+"LEFT. Did distillation move Gemma toward Qwen3.6, at each depth? Every line compares the final (100%) checkpoint with base Gemma.",own: each through a fresh lens fitted on itself,3.07,0.000123569434252354,,,,
+"LEFT. Did distillation move Gemma toward Qwen3.6, at each depth? Every line compares the final (100%) checkpoint with base Gemma.",own: each through a fresh lens fitted on itself,4.07,0.006830645451715233,,,,
+"LEFT. Did distillation move Gemma toward Qwen3.6, at each depth? Every line compares the final (100%) checkpoint with base Gemma.",own: each through a fresh lens fitted on itself,5.07,0.002596613918274459,,,,
+"MIDDLE. How well does each lens fit the model it reads? (read three layers before the end, layer 58 of 62) This close to the output, a lens that fits should name the words the model itself says next.",text,0.0,4.0,,"base Gemma
+through base Gemma's
+published lens",,0.189
+"MIDDLE. How well does each lens fit the model it reads? (read three layers before the end, layer 58 of 62) This close to the output, a lens that fits should name the words the model itself says next.",text,0.0,4.0,,"base Gemma
+through base Gemma's
+published lens",,0.189
+"MIDDLE. How well does each lens fit the model it reads? (read three layers before the end, layer 58 of 62) This close to the output, a lens that fits should name the words the model itself says next.",text,0.0,4.0,,"base Gemma
+through base Gemma's
+published lens",,0.134
+"MIDDLE. How well does each lens fit the model it reads? (read three layers before the end, layer 58 of 62) This close to the output, a lens that fits should name the words the model itself says next.",text,0.0,4.0,,"base Gemma
+through base Gemma's
+published lens",,0.139
+"RIGHT. How close is each Gemma's J space to Qwen3.6's, at each depth? (each through its own fresh lens) 0% = no closer than a random restart point. 100% = Qwen3.6 against itself.",text,12.0,9.0,,,,0.0% → 0.1%
+"RIGHT. How close is each Gemma's J space to Qwen3.6's, at each depth? (each through its own fresh lens) 0% = no closer than a random restart point. 100% = Qwen3.6 against itself.",text,12.0,9.0,,,,3.4% → 1.4%
+"RIGHT. How close is each Gemma's J space to Qwen3.6's, at each depth? (each through its own fresh lens) 0% = no closer than a random restart point. 100% = Qwen3.6 against itself.",text,12.0,9.0,,,,4.1% → 3.9%
+"RIGHT. How close is each Gemma's J space to Qwen3.6's, at each depth? (each through its own fresh lens) 0% = no closer than a random restart point. 100% = Qwen3.6 against itself.",text,12.0,9.0,,,,4.1% → 4.1%
+"RIGHT. How close is each Gemma's J space to Qwen3.6's, at each depth? (each through its own fresh lens) 0% = no closer than a random restart point. 100% = Qwen3.6 against itself.",text,12.0,9.0,,,,3.8% → 4.5%
+"RIGHT. How close is each Gemma's J space to Qwen3.6's, at each depth? (each through its own fresh lens) 0% = no closer than a random restart point. 100% = Qwen3.6 against itself.",text,12.0,9.0,,,,3.8% → 4.1%
+"RIGHT. How close is each Gemma's J space to Qwen3.6's, at each depth? (each through its own fresh lens) 0% = no closer than a random restart point. 100% = Qwen3.6 against itself.",#e1e0d9,0.0,0.0,,"0%
+no closer than a
+random moment",a quarter in,
+"RIGHT. How close is each Gemma's J space to Qwen3.6's, at each depth? (each through its own fresh lens) 0% = no closer than a random restart point. 100% = Qwen3.6 against itself.",#e1e0d9,1.0,0.0,,"100%
+Qwen3.6
+against itself",a quarter in,
+"RIGHT. How close is each Gemma's J space to Qwen3.6's, at each depth? (each through its own fresh lens) 0% = no closer than a random restart point. 100% = Qwen3.6 against itself.",base Gemma,0.00010982000538342807,0.0,,,a quarter in,
+"RIGHT. How close is each Gemma's J space to Qwen3.6's, at each depth? (each through its own fresh lens) 0% = no closer than a random restart point. 100% = Qwen3.6 against itself.",distilled Gemma,0.000961296057890514,0.0,,,a quarter in,
+"RIGHT. How close is each Gemma's J space to Qwen3.6's, at each depth? (each through its own fresh lens) 0% = no closer than a random restart point. 100% = Qwen3.6 against itself.",#e1e0d9,0.0,1.0,,"0%
+no closer than a
+random moment",halfway,
+"RIGHT. How close is each Gemma's J space to Qwen3.6's, at each depth? (each through its own fresh lens) 0% = no closer than a random restart point. 100% = Qwen3.6 against itself.",#e1e0d9,1.0,1.0,,"100%
+Qwen3.6
+against itself",halfway,
+"RIGHT. How close is each Gemma's J space to Qwen3.6's, at each depth? (each through its own fresh lens) 0% = no closer than a random restart point. 100% = Qwen3.6 against itself.",base Gemma,0.034165994531560225,1.0,,,halfway,
+"RIGHT. How close is each Gemma's J space to Qwen3.6's, at each depth? (each through its own fresh lens) 0% = no closer than a random restart point. 100% = Qwen3.6 against itself.",own: each through a fresh lens fitted on itself,0.013979944544413533,1.0,,,halfway,
+"RIGHT. How close is each Gemma's J space to Qwen3.6's, at each depth? (each through its own fresh lens) 0% = no closer than a random restart point. 100% = Qwen3.6 against itself.",#e1e0d9,0.0,2.0,,"0%
+no closer than a
+random moment",two-thirds (headline),
+"RIGHT. How close is each Gemma's J space to Qwen3.6's, at each depth? (each through its own fresh lens) 0% = no closer than a random restart point. 100% = Qwen3.6 against itself.",#e1e0d9,1.0,2.0,,"100%
+Qwen3.6
+against itself",two-thirds (headline),
+"RIGHT. How close is each Gemma's J space to Qwen3.6's, at each depth? (each through its own fresh lens) 0% = no closer than a random restart point. 100% = Qwen3.6 against itself.",base Gemma,0.040904148226771915,2.0,,,two-thirds (headline),
+"RIGHT. How close is each Gemma's J space to Qwen3.6's, at each depth? (each through its own fresh lens) 0% = no closer than a random restart point. 100% = Qwen3.6 against itself.",own: each through a fresh lens fitted on itself,0.039257356654427845,2.0,,,two-thirds (headline),
+"RIGHT. How close is each Gemma's J space to Qwen3.6's, at each depth? (each through its own fresh lens) 0% = no closer than a random restart point. 100% = Qwen3.6 against itself.",#e1e0d9,0.0,3.0,,"0%
+no closer than a
+random moment",three-quarters,
+"RIGHT. How close is each Gemma's J space to Qwen3.6's, at each depth? (each through its own fresh lens) 0% = no closer than a random restart point. 100% = Qwen3.6 against itself.",#e1e0d9,1.0,3.0,,"100%
+Qwen3.6
+against itself",three-quarters,
+"RIGHT. How close is each Gemma's J space to Qwen3.6's, at each depth? (each through its own fresh lens) 0% = no closer than a random restart point. 100% = Qwen3.6 against itself.",base Gemma,0.0411070957522066,3.0,,,three-quarters,
+"RIGHT. How close is each Gemma's J space to Qwen3.6's, at each depth? (each through its own fresh lens) 0% = no closer than a random restart point. 100% = Qwen3.6 against itself.",own: each through a fresh lens fitted on itself,0.0412532868449064,3.0,,,three-quarters,
+"RIGHT. How close is each Gemma's J space to Qwen3.6's, at each depth? (each through its own fresh lens) 0% = no closer than a random restart point. 100% = Qwen3.6 against itself.",#e1e0d9,0.0,4.0,,"0%
+no closer than a
+random moment",0.85,
+"RIGHT. How close is each Gemma's J space to Qwen3.6's, at each depth? (each through its own fresh lens) 0% = no closer than a random restart point. 100% = Qwen3.6 against itself.",#e1e0d9,1.0,4.0,,"100%
+Qwen3.6
+against itself",0.85,
+"RIGHT. How close is each Gemma's J space to Qwen3.6's, at each depth? (each through its own fresh lens) 0% = no closer than a random restart point. 100% = Qwen3.6 against itself.",base Gemma,0.03769296966281893,4.0,,,0.85,
+"RIGHT. How close is each Gemma's J space to Qwen3.6's, at each depth? (each through its own fresh lens) 0% = no closer than a random restart point. 100% = Qwen3.6 against itself.",own: each through a fresh lens fitted on itself,0.045290057039060895,4.0,,,0.85,
+"RIGHT. How close is each Gemma's J space to Qwen3.6's, at each depth? (each through its own fresh lens) 0% = no closer than a random restart point. 100% = Qwen3.6 against itself.",#e1e0d9,0.0,5.0,,"0%
+no closer than a
+random moment",0.95,
+"RIGHT. How close is each Gemma's J space to Qwen3.6's, at each depth? (each through its own fresh lens) 0% = no closer than a random restart point. 100% = Qwen3.6 against itself.",#e1e0d9,1.0,5.0,,"100%
+Qwen3.6
+against itself",0.95,
+"RIGHT. How close is each Gemma's J space to Qwen3.6's, at each depth? (each through its own fresh lens) 0% = no closer than a random restart point. 100% = Qwen3.6 against itself.",base Gemma,0.0381713637824423,5.0,,,0.95,
+"RIGHT. How close is each Gemma's J space to Qwen3.6's, at each depth? (each through its own fresh lens) 0% = no closer than a random restart point. 100% = Qwen3.6 against itself.",own: each through a fresh lens fitted on itself,0.041023325541045964,5.0,,,0.95,
