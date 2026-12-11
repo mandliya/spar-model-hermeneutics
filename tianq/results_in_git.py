@@ -72,9 +72,11 @@ COPIES = (
     # Readout similarity over the swap distillation
     Copy(f"{IRG}/distillation_similarity/results", "scratch", f"{OWN_LENS_RUN}/flat",
          ("similarity*.json", "meaning_similarity.json", "judge_similarity.json", "rate_gap*.json", "where_it_moved*.json")),
+    # ... and the meaning similarity at two depths, which report/similarity_over_training.png was drawn from (14 Nov)
+    Copy(f"{IRG}/distillation_similarity/results", "scratch", READOUT, ("meaning_similarity_two_depths.json",)),
     # The ways of comparing two readouts, and where the NLA result comes from
     Copy(f"{IRG}/readout_diffing/results", "scratch", f"{OWN_LENS_RUN}/distillation_similarity/outputs/distributions",
-         ("similarity_methods*.json", "across_layers.json", "yardstick_ties.json", "nla_root_cause.json", "robust_intervals.json")),
+         ("similarity_methods*.json", "across_layers.json", "yardstick_ties.json", "nla_root_cause.json", "nla_word_shift.json", "robust_intervals.json")),
     Copy(f"{IRG}/readout_diffing/results", "scratch", f"{READOUT}/own_lens_local_analysis/results",
          ("similarity_gigi_corrections.json", "where_it_moved_gigi_corrections.json")),
     # The fresh J-lenses

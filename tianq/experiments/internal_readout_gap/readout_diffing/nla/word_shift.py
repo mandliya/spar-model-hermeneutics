@@ -1,6 +1,6 @@
 """Why did the NLA score go down after distillation? The identical-words NLA score, taken apart (17 Nov).
 
-    READOUT_OUT=<folder from shared/fetch.py> python word_shift.py
+    READOUT_OUT=<folder from shared/fetch.py> python word_shift.py [--to <folder>]
 
 similarity.py reports, for the NLA sentences, the final checkpoint's change in (same restart point minus chance)
 against Qwen3.6. This prints what that number is made of, from the same saved files, scored with the shared cosine
@@ -12,6 +12,7 @@ of word counts (../methods/value_weighted.py) and the shared evaluation (../eval
   rows       the restart points with the biggest drops and rises
   tasks      the change per task
   --show <restart point>   the first two explanations of each model at one restart point
+  --to <folder>            also write the parts and the per-task change to <folder>/nla_word_shift.json
 Found on 17 Nov: same +0.0032, chance +0.0099 (chance rose at 280 of 327 points): the final checkpoint's sentences
 became more generic ("continuation", "sql", "jupyter", "technical" at many more points), and on currency_conversion
 (62 points, same -0.040) they lose the task's subject.
@@ -21,6 +22,7 @@ from __future__ import annotations
 
 import argparse
 import collections
+import json
 import pathlib
 import sys
 
@@ -38,6 +40,7 @@ SHOWN = 25
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--show", default=None, help="a restart point whose explanations to print")
+    ap.add_argument("--to", default=None, help="a folder to also write nla_word_shift.json into")
     args = ap.parse_args()
     nla, counts, common = load_counts()
     tables = {v: compare(value_weighted.cosine, counts, ORIGINAL, v, common) for v in (BASE, FINAL)}
@@ -82,6 +85,16 @@ def main() -> None:
     for t, idx in sorted(by_task.items(), key=lambda kv: -len(kv[1])):
         print(f"tasks | {t} ({len(idx)} points): same {np.nanmean((sf - sb)[idx]):+.4f}, chance {np.nanmean((cf - cb)[idx]):+.4f}, "
               f"above chance {np.nanmean(change[idx]):+.4f}")
+    if args.to:
+        def part(same: np.ndarray, chance: np.ndarray) -> dict:
+            return {"same": float(np.nanmean(same)), "chance": float(np.nanmean(chance)), "above chance": float(np.nanmean(same - chance))}
+        result = {"restart points": n, "base gemma": part(sb, cb), "final checkpoint": part(sf, cf), "change": part(sf - sb, cf - cb),
+                  "restart points where it rose": {"same": int(np.sum(sf > sb)), "chance": int(np.sum(cf > cb)),
+                                                   "above chance": int(np.sum(change > 0))},
+                  "change by task": {t: {"restart points": len(idx)} | part((sf - sb)[idx], (cf - cb)[idx]) for t, idx in by_task.items()}}
+        path = pathlib.Path(args.to) / "nla_word_shift.json"
+        path.write_text(json.dumps(result, indent=1))
+        print(f"wrote {path}", flush=True)
     if args.show:
         for t in (ORIGINAL, BASE, FINAL):
             for s in nla[t][args.show]["positions"]["before_action"][:2]:

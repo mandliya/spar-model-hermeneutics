@@ -42,3 +42,19 @@ The input files (the lens's top 5,000 words per restart point) are made by `read
 - `sentence_methods.py` ranks the methods that keep the sentences apart.
 - `word_shift.py` takes the NLA score apart.
 - `root_cause.py` tests why the NLA result is negative.
+
+## Where the results are
+
+`results/`, one file per run:
+
+- `similarity_methods.json`, `similarity_methods_rarity.json`, `similarity_methods_hybrids.json`,
+  `similarity_methods_concept_score.json`: the methods through the test, by selection of the menu.
+- `across_layers.json`, `yardstick_ties.json`, `robust_intervals.json`: the three checks of `jspace/`.
+- `nla_root_cause.json` and `nla_word_shift.json`: the two NLA analyses (`nla/root_cause.py --to`, `nla/word_shift.py --to`).
+- `similarity_gigi_corrections.json`, `where_it_moved_gigi_corrections.json`: the distillation result rescored with
+  the corrected behaviour labels.
+- `chart_values/scoring_methods.csv`: the numbers `../report/scoring_methods.png` draws.
+
+`figures.py` reads the folder named by `READOUT_DISTRIBUTIONS`. Charts: `../report/scoring_methods.png`,
+`../report/nla_root_cause.png`; `../report/gender_mo_arena.png` is drawn by `../gender_secret_rerun/figures.py` from
+`similarity_methods_concept_score.json` and `across_layers.json`.

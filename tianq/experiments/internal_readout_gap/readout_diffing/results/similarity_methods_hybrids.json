@@ -1,0 +1,665 @@
+{
+ "restart_points": 327,
+ "methods": {
+  "depth 0.667 | borrowed lens | all words | 8d rarity x sqrt(probability), top 5,000": {
+   "beats_other": 0.872807264404045,
+   "beats_same_task": 0.7249919067659437,
+   "base_above_chance": 0.045212019234895706,
+   "change": -0.01769224623615486,
+   "ci": [
+    -0.02311246181019035,
+    -0.012501993534838376
+   ],
+   "change_in_sd": -0.36143189668655396
+  },
+  "depth 0.667 | borrowed lens | all words | 8e rarity x rank discount 1/log2(rank + 1), top 5,000": {
+   "beats_other": 0.9236505881690775,
+   "beats_same_task": 0.8520556814503075,
+   "base_above_chance": 0.042335253208875656,
+   "change": 0.003946671239598811,
+   "ci": [
+    0.0022585509792084177,
+    0.005760293469881059
+   ],
+   "change_in_sd": 0.2429676651954651
+  },
+  "depth 0.667 | borrowed lens | all words | 8e rarity x rank discount 1/log2(rank + 1), top 200": {
+   "beats_other": 0.9140260032644791,
+   "beats_same_task": 0.7965360958238912,
+   "base_above_chance": 0.061306606978178024,
+   "change": -0.002842538440400672,
+   "ci": [
+    -0.006369221176231559,
+    0.0007764937424824343
+   ],
+   "change_in_sd": -0.0845385417342186
+  },
+  "depth 0.667 | borrowed lens | all words | 8b rarity-weighted cosine, top 5,000": {
+   "beats_other": 0.9235380199245793,
+   "beats_same_task": 0.8538361929426999,
+   "base_above_chance": 0.03435990586876869,
+   "change": 0.00376212885403943,
+   "ci": [
+    0.0023140969520309422,
+    0.005312933297243983
+   ],
+   "change_in_sd": 0.27222564816474915
+  },
+  "depth 0.667 | borrowed lens | all words | 8c rarity x probability cosine, top 5,000": {
+   "beats_other": 0.8323014577587663,
+   "beats_same_task": 0.7143897701521528,
+   "base_above_chance": 0.04174612835049629,
+   "change": -0.016483411049752865,
+   "ci": [
+    -0.027526654251072064,
+    -0.0060313353678844795
+   ],
+   "change_in_sd": -0.16882681846618652
+  },
+  "depth 0.667 | own lens | all words | 8d rarity x sqrt(probability), top 5,000": {
+   "beats_other": 0.8737265717341138,
+   "beats_same_task": 0.726205891874393,
+   "base_above_chance": 0.045698877424001694,
+   "change": -0.016956190576503445,
+   "ci": [
+    -0.022102189500440933,
+    -0.012143073036279872
+   ],
+   "change_in_sd": -0.36415550112724304
+  },
+  "depth 0.667 | own lens | all words | 8e rarity x rank discount 1/log2(rank + 1), top 5,000": {
+   "beats_other": 0.9235380199245793,
+   "beats_same_task": 0.8511654257041114,
+   "base_above_chance": 0.04320457950234413,
+   "change": -0.0021435954146634003,
+   "ci": [
+    -0.00393078940370852,
+    -0.0003671889193356103
+   ],
+   "change_in_sd": -0.1283954232931137
+  },
+  "depth 0.667 | own lens | all words | 8e rarity x rank discount 1/log2(rank + 1), top 200": {
+   "beats_other": 0.9141854749441849,
+   "beats_same_task": 0.7971835545483975,
+   "base_above_chance": 0.06203528493642807,
+   "change": -0.008872634365254676,
+   "ci": [
+    -0.012459710387823482,
+    -0.005224744249341742
+   ],
+   "change_in_sd": -0.26058250665664673
+  },
+  "depth 0.667 | own lens | all words | 8b rarity-weighted cosine, top 5,000": {
+   "beats_other": 0.9232941220614997,
+   "beats_same_task": 0.8531078018776304,
+   "base_above_chance": 0.035088878124952316,
+   "change": -0.0014126701394397913,
+   "ci": [
+    -0.0029191727876742954,
+    0.00010488549829816656
+   ],
+   "change_in_sd": -0.09937570244073868
+  },
+  "depth 0.667 | own lens | all words | 8c rarity x probability cosine, top 5,000": {
+   "beats_other": 0.8331457195925029,
+   "beats_same_task": 0.7152800258983489,
+   "base_above_chance": 0.041547004133462906,
+   "change": -0.022872166328773206,
+   "ci": [
+    -0.033599365952246496,
+    -0.013069075871878458
+   ],
+   "change_in_sd": -0.24897313117980957
+  },
+  "depth 0.667 | borrowed lens | masked | 8d rarity x sqrt(probability), top 5,000": {
+   "beats_other": 0.8746364983771412,
+   "beats_same_task": 0.7243444480414374,
+   "base_above_chance": 0.04719686508178711,
+   "change": -0.019207221966746638,
+   "ci": [
+    -0.02475497890509443,
+    -0.013819877967036926
+   ],
+   "change_in_sd": -0.38529643416404724
+  },
+  "depth 0.667 | borrowed lens | masked | 8e rarity x rank discount 1/log2(rank + 1), top 5,000": {
+   "beats_other": 0.9251890208438867,
+   "beats_same_task": 0.8527031401748139,
+   "base_above_chance": 0.043322961777448654,
+   "change": 0.0037278504244732565,
+   "ci": [
+    0.0020122154601579048,
+    0.005558290143371972
+   ],
+   "change_in_sd": 0.22635407745838165
+  },
+  "depth 0.667 | borrowed lens | masked | 8e rarity x rank discount 1/log2(rank + 1), top 200": {
+   "beats_other": 0.9145888444869702,
+   "beats_same_task": 0.7984784719974102,
+   "base_above_chance": 0.06324175745248795,
+   "change": -0.0034153714266232575,
+   "ci": [
+    -0.007139156992470316,
+    0.0003581314709746697
+   ],
+   "change_in_sd": -0.09853635728359222
+  },
+  "depth 0.667 | borrowed lens | masked | 8b rarity-weighted cosine, top 5,000": {
+   "beats_other": 0.9255361062644228,
+   "beats_same_task": 0.8565878925218517,
+   "base_above_chance": 0.03510560840368271,
+   "change": 0.0035647689464533366,
+   "ci": [
+    0.0020976148565678603,
+    0.005112868763964953
+   ],
+   "change_in_sd": 0.25610214471817017
+  },
+  "depth 0.667 | borrowed lens | masked | 8c rarity x probability cosine, top 5,000": {
+   "beats_other": 0.8321607474531435,
+   "beats_same_task": 0.7145516348332793,
+   "base_above_chance": 0.04481296241283417,
+   "change": -0.01862753232900446,
+   "ci": [
+    -0.029741270445151364,
+    -0.007904120675112232
+   ],
+   "change_in_sd": -0.18741342425346375
+  },
+  "depth 0.667 | own lens | masked | 8d rarity x sqrt(probability), top 5,000": {
+   "beats_other": 0.8755182829590439,
+   "beats_same_task": 0.7254775008093234,
+   "base_above_chance": 0.04771219938993454,
+   "change": -0.018262156704725523,
+   "ci": [
+    -0.02357635334593711,
+    -0.013403926345887126
+   ],
+   "change_in_sd": -0.3847808837890625
+  },
+  "depth 0.667 | own lens | masked | 8e rarity x rank discount 1/log2(rank + 1), top 5,000": {
+   "beats_other": 0.924888838858558,
+   "beats_same_task": 0.8519747491097442,
+   "base_above_chance": 0.0441681444644928,
+   "change": -0.002237531537366661,
+   "ci": [
+    -0.004065490057100955,
+    -0.0004663597307857184
+   ],
+   "change_in_sd": -0.13244803249835968
+  },
+  "depth 0.667 | own lens | masked | 8e rarity x rank discount 1/log2(rank + 1), top 200": {
+   "beats_other": 0.9145231796776796,
+   "beats_same_task": 0.7990449983813532,
+   "base_above_chance": 0.06398103386163712,
+   "change": -0.00965787390024837,
+   "ci": [
+    -0.013366480100798828,
+    -0.005807873166688869
+   ],
+   "change_in_sd": -0.2727559804916382
+  },
+  "depth 0.667 | own lens | masked | 8b rarity-weighted cosine, top 5,000": {
+   "beats_other": 0.9252453049661358,
+   "beats_same_task": 0.8559404337973454,
+   "base_above_chance": 0.035811737179756165,
+   "change": -0.0014720140665837932,
+   "ci": [
+    -0.002994195326261325,
+    3.301177931442385e-05
+   ],
+   "change_in_sd": -0.10288044065237045
+  },
+  "depth 0.667 | own lens | masked | 8c rarity x probability cosine, top 5,000": {
+   "beats_other": 0.8327704921108422,
+   "beats_same_task": 0.7151181612172224,
+   "base_above_chance": 0.04477032646536827,
+   "change": -0.025062630549232533,
+   "ci": [
+    -0.03584829359567936,
+    -0.015297122445224813
+   ],
+   "change_in_sd": -0.26830369234085083
+  },
+  "depth 0.850 | borrowed lens | all words | 8d rarity x sqrt(probability), top 5,000": {
+   "beats_other": 0.8344777771523987,
+   "beats_same_task": 0.7181126578180641,
+   "base_above_chance": 0.07986167818307877,
+   "change": 0.01787091069013722,
+   "ci": [
+    -0.004780567415585819,
+    0.04064715904692912
+   ],
+   "change_in_sd": 0.08797536045312881
+  },
+  "depth 0.850 | borrowed lens | all words | 8e rarity x rank discount 1/log2(rank + 1), top 5,000": {
+   "beats_other": 0.9292133355846982,
+   "beats_same_task": 0.8388637099384915,
+   "base_above_chance": 0.04258210211992264,
+   "change": 0.010499773559869703,
+   "ci": [
+    0.00839831111582412,
+    0.012595811160779713
+   ],
+   "change_in_sd": 0.5388484001159668
+  },
+  "depth 0.850 | borrowed lens | all words | 8e rarity x rank discount 1/log2(rank + 1), top 200": {
+   "beats_other": 0.9074782837094989,
+   "beats_same_task": 0.7966170281644546,
+   "base_above_chance": 0.10184977948665619,
+   "change": 0.021598285952702575,
+   "ci": [
+    0.0136085552194039,
+    0.029664221704889093
+   ],
+   "change_in_sd": 0.2915967106819153
+  },
+  "depth 0.850 | borrowed lens | all words | 8b rarity-weighted cosine, top 5,000": {
+   "beats_other": 0.9309018592521716,
+   "beats_same_task": 0.8446908384590482,
+   "base_above_chance": 0.03360697627067566,
+   "change": 0.0086142861509314,
+   "ci": [
+    0.006945864853786663,
+    0.01031686283266371
+   ],
+   "change_in_sd": 0.5574732422828674
+  },
+  "depth 0.850 | borrowed lens | all words | 8c rarity x probability cosine, top 5,000": {
+   "beats_other": 0.7939625898200784,
+   "beats_same_task": 0.7084817092910327,
+   "base_above_chance": 0.09437809884548187,
+   "change": 0.019839369247017867,
+   "ci": [
+    -0.008283073866260867,
+    0.048985137956034604
+   ],
+   "change_in_sd": 0.07464590668678284
+  },
+  "depth 0.850 | own lens | all words | 8d rarity x sqrt(probability), top 5,000": {
+   "beats_other": 0.8339524586780735,
+   "beats_same_task": 0.7159274846228553,
+   "base_above_chance": 0.08188239485025406,
+   "change": 0.010679354730130897,
+   "ci": [
+    -0.012167948291699128,
+    0.033498227844762446
+   ],
+   "change_in_sd": 0.05199059098958969
+  },
+  "depth 0.850 | own lens | all words | 8e rarity x rank discount 1/log2(rank + 1), top 5,000": {
+   "beats_other": 0.9289506763475357,
+   "beats_same_task": 0.8402395597280673,
+   "base_above_chance": 0.04293933883309364,
+   "change": 0.008383559760856883,
+   "ci": [
+    0.00626325357295231,
+    0.01042031028157738
+   ],
+   "change_in_sd": 0.4351354241371155
+  },
+  "depth 0.850 | own lens | all words | 8e rarity x rank discount 1/log2(rank + 1), top 200": {
+   "beats_other": 0.9071218176019211,
+   "beats_same_task": 0.7963742311427646,
+   "base_above_chance": 0.102014921605587,
+   "change": 0.018660851761368346,
+   "ci": [
+    0.010717169422298863,
+    0.026900095978341653
+   ],
+   "change_in_sd": 0.25117963552474976
+  },
+  "depth 0.850 | own lens | all words | 8b rarity-weighted cosine, top 5,000": {
+   "beats_other": 0.9308080523817565,
+   "beats_same_task": 0.8467950793136938,
+   "base_above_chance": 0.033890265971422195,
+   "change": 0.006830645451715233,
+   "ci": [
+    0.005142732345483434,
+    0.00848203599684379
+   ],
+   "change_in_sd": 0.449019193649292
+  },
+  "depth 0.850 | own lens | all words | 8c rarity x probability cosine, top 5,000": {
+   "beats_other": 0.7938312602014972,
+   "beats_same_task": 0.7088054386532858,
+   "base_above_chance": 0.09488190710544586,
+   "change": 0.014022130439393592,
+   "ci": [
+    -0.013953706694864242,
+    0.04201424343147804
+   ],
+   "change_in_sd": 0.05379146337509155
+  },
+  "depth 0.850 | borrowed lens | masked | 8d rarity x sqrt(probability), top 5,000": {
+   "beats_other": 0.8344871578394402,
+   "beats_same_task": 0.7181126578180641,
+   "base_above_chance": 0.08232547342777252,
+   "change": 0.017269016032047366,
+   "ci": [
+    -0.006227545501634331,
+    0.04069870581154365
+   ],
+   "change_in_sd": 0.0832911878824234
+  },
+  "depth 0.850 | borrowed lens | masked | 8e rarity x rank discount 1/log2(rank + 1), top 5,000": {
+   "beats_other": 0.9294197106996116,
+   "beats_same_task": 0.8383781158951117,
+   "base_above_chance": 0.04303088039159775,
+   "change": 0.010656595823927483,
+   "ci": [
+    0.008494549890444686,
+    0.01278728297171083
+   ],
+   "change_in_sd": 0.5350720286369324
+  },
+  "depth 0.850 | borrowed lens | masked | 8e rarity x rank discount 1/log2(rank + 1), top 200": {
+   "beats_other": 0.9081067897412807,
+   "beats_same_task": 0.7998543217869861,
+   "base_above_chance": 0.10405922681093216,
+   "change": 0.02034461320967439,
+   "ci": [
+    0.012166020428777504,
+    0.028732110089437306
+   ],
+   "change_in_sd": 0.26417168974876404
+  },
+  "depth 0.850 | borrowed lens | masked | 8b rarity-weighted cosine, top 5,000": {
+   "beats_other": 0.9313896549783306,
+   "beats_same_task": 0.8455001618646811,
+   "base_above_chance": 0.033868901431560516,
+   "change": 0.008780441548823398,
+   "ci": [
+    0.007068278605868864,
+    0.010508188693955062
+   ],
+   "change_in_sd": 0.5594614744186401
+  },
+  "depth 0.850 | borrowed lens | masked | 8c rarity x probability cosine, top 5,000": {
+   "beats_other": 0.7940001125682445,
+   "beats_same_task": 0.7084007769504694,
+   "base_above_chance": 0.10262224078178406,
+   "change": 0.018020429719558254,
+   "ci": [
+    -0.011532754368637108,
+    0.04804597603847561
+   ],
+   "change_in_sd": 0.06584349274635315
+  },
+  "depth 0.850 | own lens | masked | 8d rarity x sqrt(probability), top 5,000": {
+   "beats_other": 0.8339712200521566,
+   "beats_same_task": 0.7159274846228553,
+   "base_above_chance": 0.08430223166942596,
+   "change": 0.010013005303335376,
+   "ci": [
+    -0.01326342242456964,
+    0.0330274362426313
+   ],
+   "change_in_sd": 0.047872841358184814
+  },
+  "depth 0.850 | own lens | masked | 8e rarity x rank discount 1/log2(rank + 1), top 5,000": {
+   "beats_other": 0.929354045890321,
+   "beats_same_task": 0.8404823567497572,
+   "base_above_chance": 0.04337715730071068,
+   "change": 0.008691889874705481,
+   "ci": [
+    0.006524318665841349,
+    0.010771116459406113
+   ],
+   "change_in_sd": 0.4394972026348114
+  },
+  "depth 0.850 | own lens | masked | 8e rarity x rank discount 1/log2(rank + 1), top 200": {
+   "beats_other": 0.9077409429466614,
+   "beats_same_task": 0.8002589834898025,
+   "base_above_chance": 0.10423712432384491,
+   "change": 0.01753453001528067,
+   "ci": [
+    0.009225346925255447,
+    0.025889082735586648
+   ],
+   "change_in_sd": 0.22631767392158508
+  },
+  "depth 0.850 | own lens | masked | 8b rarity-weighted cosine, top 5,000": {
+   "beats_other": 0.9310050468096284,
+   "beats_same_task": 0.8466332146325671,
+   "base_above_chance": 0.03414129838347435,
+   "change": 0.007126586951759704,
+   "ci": [
+    0.005414623197200865,
+    0.008799299529030212
+   ],
+   "change_in_sd": 0.45980626344680786
+  },
+  "depth 0.850 | own lens | masked | 8c rarity x probability cosine, top 5,000": {
+   "beats_other": 0.7938781636367047,
+   "beats_same_task": 0.7088054386532858,
+   "base_above_chance": 0.103196881711483,
+   "change": 0.011936902580733332,
+   "ci": [
+    -0.017331977390255115,
+    0.0417613530544528
+   ],
+   "change_in_sd": 0.0443483330309391
+  },
+  "depth 0.950 | borrowed lens | all words | 8d rarity x sqrt(probability), top 5,000": {
+   "beats_other": 0.8720474287536819,
+   "beats_same_task": 0.7529135642602784,
+   "base_above_chance": 0.13747522234916687,
+   "change": 0.04906695003225041,
+   "ci": [
+    0.03084341679377563,
+    0.06503643954642563
+   ],
+   "change_in_sd": 0.3161872923374176
+  },
+  "depth 0.950 | borrowed lens | all words | 8e rarity x rank discount 1/log2(rank + 1), top 5,000": {
+   "beats_other": 0.9599819890808803,
+   "beats_same_task": 0.8427484622855292,
+   "base_above_chance": 0.044491227716207504,
+   "change": 0.004663251220769838,
+   "ci": [
+    0.00284295369321281,
+    0.006484083670180072
+   ],
+   "change_in_sd": 0.28823792934417725
+  },
+  "depth 0.950 | borrowed lens | all words | 8e rarity x rank discount 1/log2(rank + 1), top 200": {
+   "beats_other": 0.9329093262790566,
+   "beats_same_task": 0.8290708967303334,
+   "base_above_chance": 0.11109472811222076,
+   "change": 0.019704953274641196,
+   "ci": [
+    0.0140709566504948,
+    0.025073080503136853
+   ],
+   "change_in_sd": 0.4036640524864197
+  },
+  "depth 0.950 | borrowed lens | all words | 8b rarity-weighted cosine, top 5,000": {
+   "beats_other": 0.9618862685503087,
+   "beats_same_task": 0.8489802525089025,
+   "base_above_chance": 0.03460326045751572,
+   "change": 0.0035915100442912053,
+   "ci": [
+    0.0021304076375505267,
+    0.005119365086032801
+   ],
+   "change_in_sd": 0.2711232602596283
+  },
+  "depth 0.950 | borrowed lens | all words | 8c rarity x probability cosine, top 5,000": {
+   "beats_other": 0.8164480966585993,
+   "beats_same_task": 0.7256393654904499,
+   "base_above_chance": 0.14892692863941193,
+   "change": 0.04951340045965103,
+   "ci": [
+    0.01790797962011741,
+    0.07972425060341638
+   ],
+   "change_in_sd": 0.17614656686782837
+  },
+  "depth 0.950 | own lens | all words | 8d rarity x sqrt(probability), top 5,000": {
+   "beats_other": 0.8731262077634566,
+   "beats_same_task": 0.7538847523470379,
+   "base_above_chance": 0.1389521062374115,
+   "change": 0.04304885407792713,
+   "ci": [
+    0.024647612527854076,
+    0.05911437164429397
+   ],
+   "change_in_sd": 0.27381569147109985
+  },
+  "depth 0.950 | own lens | all words | 8e rarity x rank discount 1/log2(rank + 1), top 5,000": {
+   "beats_other": 0.9596255229733026,
+   "beats_same_task": 0.8438815150534154,
+   "base_above_chance": 0.04464256390929222,
+   "change": 0.003591248141858009,
+   "ci": [
+    0.0018362920727389965,
+    0.005405314909992025
+   ],
+   "change_in_sd": 0.22624675929546356
+  },
+  "depth 0.950 | own lens | all words | 8e rarity x rank discount 1/log2(rank + 1), top 200": {
+   "beats_other": 0.9330875593328455,
+   "beats_same_task": 0.8296374231142765,
+   "base_above_chance": 0.11126317083835602,
+   "change": 0.017963832499180273,
+   "ci": [
+    0.012239575898879997,
+    0.02334057254861294
+   ],
+   "change_in_sd": 0.3678044080734253
+  },
+  "depth 0.950 | own lens | all words | 8b rarity-weighted cosine, top 5,000": {
+   "beats_other": 0.961623609313146,
+   "beats_same_task": 0.8504370346390417,
+   "base_above_chance": 0.03475372493267059,
+   "change": 0.002596613918274459,
+   "ci": [
+    0.0011747779618003136,
+    0.004084250586753887
+   ],
+   "change_in_sd": 0.20035159587860107
+  },
+  "depth 0.950 | own lens | all words | 8c rarity x probability cosine, top 5,000": {
+   "beats_other": 0.8164668580326823,
+   "beats_same_task": 0.7254775008093234,
+   "base_above_chance": 0.14867974817752838,
+   "change": 0.04400889870061619,
+   "ci": [
+    0.012545154436934313,
+    0.07473861792688866
+   ],
+   "change_in_sd": 0.15543460845947266
+  },
+  "depth 0.950 | borrowed lens | masked | 8d rarity x sqrt(probability), top 5,000": {
+   "beats_other": 0.8746177370030581,
+   "beats_same_task": 0.7538038200064746,
+   "base_above_chance": 0.14694301784038544,
+   "change": 0.05945871394933614,
+   "ci": [
+    0.04044672132379643,
+    0.07663400747492162
+   ],
+   "change_in_sd": 0.3666195273399353
+  },
+  "depth 0.950 | borrowed lens | masked | 8e rarity x rank discount 1/log2(rank + 1), top 5,000": {
+   "beats_other": 0.9605166882422469,
+   "beats_same_task": 0.8435577856911622,
+   "base_above_chance": 0.044914547353982925,
+   "change": 0.005298691588120723,
+   "ci": [
+    0.003439297228951907,
+    0.007168570741162341
+   ],
+   "change_in_sd": 0.31951990723609924
+  },
+  "depth 0.950 | borrowed lens | masked | 8e rarity x rank discount 1/log2(rank + 1), top 200": {
+   "beats_other": 0.9341194349074127,
+   "beats_same_task": 0.8271285205568145,
+   "base_above_chance": 0.11285136640071869,
+   "change": 0.020489533483093486,
+   "ci": [
+    0.014830758802618388,
+    0.025997589553054125
+   ],
+   "change_in_sd": 0.4070506691932678
+  },
+  "depth 0.950 | borrowed lens | masked | 8b rarity-weighted cosine, top 5,000": {
+   "beats_other": 0.9624303483987168,
+   "beats_same_task": 0.850760764001295,
+   "base_above_chance": 0.03483763709664345,
+   "change": 0.004069932826170954,
+   "ci": [
+    0.002575417812586127,
+    0.005597590495987484
+   ],
+   "change_in_sd": 0.3008594810962677
+  },
+  "depth 0.950 | borrowed lens | masked | 8c rarity x probability cosine, top 5,000": {
+   "beats_other": 0.8197782405583385,
+   "beats_same_task": 0.726205891874393,
+   "base_above_chance": 0.18605321645736694,
+   "change": 0.055050328655513035,
+   "ci": [
+    0.015733834307038067,
+    0.09115340434120174
+   ],
+   "change_in_sd": 0.15714114904403687
+  },
+  "depth 0.950 | own lens | masked | 8d rarity x sqrt(probability), top 5,000": {
+   "beats_other": 0.8757058966998743,
+   "beats_same_task": 0.7546131434121075,
+   "base_above_chance": 0.14862088859081268,
+   "change": 0.053950643305743645,
+   "ci": [
+    0.03480708419410469,
+    0.07147165329068463
+   ],
+   "change_in_sd": 0.32604217529296875
+  },
+  "depth 0.950 | own lens | masked | 8e rarity x rank discount 1/log2(rank + 1), top 5,000": {
+   "beats_other": 0.9602165062569182,
+   "beats_same_task": 0.8452573648429913,
+   "base_above_chance": 0.04504789784550667,
+   "change": 0.004610445589647381,
+   "ci": [
+    0.002760935570213044,
+    0.00644640633501739
+   ],
+   "change_in_sd": 0.2824658751487732
+  },
+  "depth 0.950 | own lens | masked | 8e rarity x rank discount 1/log2(rank + 1), top 200": {
+   "beats_other": 0.9342601452130354,
+   "beats_same_task": 0.8278569116218841,
+   "base_above_chance": 0.11271116882562637,
+   "change": 0.019594742859562784,
+   "ci": [
+    0.013891952397338819,
+    0.025149155509820498
+   ],
+   "change_in_sd": 0.39063695073127747
+  },
+  "depth 0.950 | own lens | masked | 8b rarity-weighted cosine, top 5,000": {
+   "beats_other": 0.962036359542973,
+   "beats_same_task": 0.8519747491097442,
+   "base_above_chance": 0.03497331216931343,
+   "change": 0.0033579528949790227,
+   "ci": [
+    0.0018955701144002036,
+    0.004874581022548349
+   ],
+   "change_in_sd": 0.2531144320964813
+  },
+  "depth 0.950 | own lens | masked | 8c rarity x probability cosine, top 5,000": {
+   "beats_other": 0.819768859871297,
+   "beats_same_task": 0.7259630948527032,
+   "base_above_chance": 0.18588118255138397,
+   "change": 0.04761107542960753,
+   "ci": [
+    0.007237754236318994,
+    0.08372743364268824
+   ],
+   "change_in_sd": 0.134141206741333
+  }
+ }
+}

@@ -1,0 +1,152 @@
+{
+ "depth 0.667 | 1  Jaccard, top 200": {
+  "strict": 0.7408546455163484,
+  "ties": 0.06482680479119456,
+  "tie_as_half": 0.7732680479119457
+ },
+ "depth 0.667 | 2  Jaccard, top 10": {
+  "strict": 0.315231466494011,
+  "ties": 0.5754289414049855,
+  "tie_as_half": 0.6029459371965038
+ },
+ "depth 0.667 | 2  Jaccard, top 50": {
+  "strict": 0.636047264486889,
+  "ties": 0.19027193266429265,
+  "tie_as_half": 0.7311832308190354
+ },
+ "depth 0.667 | 2  Jaccard, top 1,000": {
+  "strict": 0.7741178374878601,
+  "ties": 0.02031401748138556,
+  "tie_as_half": 0.7842748462285529
+ },
+ "depth 0.667 | 2  Jaccard, top 5,000": {
+  "strict": 0.8065717060537391,
+  "ties": 0.003722887665911298,
+  "tie_as_half": 0.8084331498866947
+ },
+ "depth 0.667 | 5  Bhattacharyya overlap": {
+  "strict": 0.7236160569763678,
+  "ties": 0.003722887665911298,
+  "tie_as_half": 0.7254775008093234
+ },
+ "depth 0.667 | 7  cosine of probabilities": {
+  "strict": 0.7109906118484947,
+  "ties": 0.003722887665911298,
+  "tie_as_half": 0.7128520556814503
+ },
+ "depth 0.667 | 8  rarity-weighted cosine, top 200": {
+  "strict": 0.8111039171252833,
+  "ties": 0.004370346390417611,
+  "tie_as_half": 0.8132890903204921
+ },
+ "depth 0.667 | 8b rarity-weighted cosine, top 50": {
+  "strict": 0.697070249271609,
+  "ties": 0.014729685982518614,
+  "tie_as_half": 0.7044350922628683
+ },
+ "depth 0.667 | 8b rarity-weighted cosine, top 1,000": {
+  "strict": 0.8226772418258336,
+  "ties": 0.003722887665911298,
+  "tie_as_half": 0.8245386856587892
+ },
+ "depth 0.667 | 8b rarity-weighted cosine, top 5,000": {
+  "strict": 0.8531078018776304,
+  "ties": 0.003722887665911298,
+  "tie_as_half": 0.854969245710586
+ },
+ "depth 0.667 | 8c rarity x probability cosine, top 5,000": {
+  "strict": 0.7152800258983489,
+  "ties": 0.003722887665911298,
+  "tie_as_half": 0.7171414697313045
+ },
+ "depth 0.667 | 4  probability overlap (sum of min)": {
+  "strict": 0.7037876335383619,
+  "ties": 0.003722887665911298,
+  "tie_as_half": 0.7056490773713175
+ },
+ "depth 0.667 | 6  weighted Jaccard (min / max)": {
+  "strict": 0.7040304305600518,
+  "ties": 0.003722887665911298,
+  "tie_as_half": 0.7058918743930074
+ },
+ "depth 0.667 | 3  rank-biased overlap, top 200, p = 0.9": {
+  "strict": 0.7234541922952412,
+  "ties": 0.0044512787309809,
+  "tie_as_half": 0.7256798316607317
+ },
+ "depth 0.950 | 1  Jaccard, top 200": {
+  "strict": 0.821382324376821,
+  "ties": 0.02832631919715118,
+  "tie_as_half": 0.8355454839753966
+ },
+ "depth 0.950 | 2  Jaccard, top 10": {
+  "strict": 0.6554710262220783,
+  "ties": 0.2590644221430884,
+  "tie_as_half": 0.7850032372936225
+ },
+ "depth 0.950 | 2  Jaccard, top 50": {
+  "strict": 0.7623826481061833,
+  "ties": 0.09380058271285206,
+  "tie_as_half": 0.8092829394626093
+ },
+ "depth 0.950 | 2  Jaccard, top 1,000": {
+  "strict": 0.8220297831013272,
+  "ties": 0.01602460343153124,
+  "tie_as_half": 0.8300420848170929
+ },
+ "depth 0.950 | 2  Jaccard, top 5,000": {
+  "strict": 0.826723858853998,
+  "ties": 0.003722887665911298,
+  "tie_as_half": 0.8285853026869536
+ },
+ "depth 0.950 | 5  Bhattacharyya overlap": {
+  "strict": 0.729281320815798,
+  "ties": 0.003722887665911298,
+  "tie_as_half": 0.7311427646487536
+ },
+ "depth 0.950 | 7  cosine of probabilities": {
+  "strict": 0.7173033344124312,
+  "ties": 0.004936872774360635,
+  "tie_as_half": 0.7197717707996115
+ },
+ "depth 0.950 | 8  rarity-weighted cosine, top 200": {
+  "strict": 0.8263191971511816,
+  "ties": 0.003722887665911298,
+  "tie_as_half": 0.8281806409841372
+ },
+ "depth 0.950 | 8b rarity-weighted cosine, top 50": {
+  "strict": 0.8051958562641631,
+  "ties": 0.006555519585626416,
+  "tie_as_half": 0.8084736160569763
+ },
+ "depth 0.950 | 8b rarity-weighted cosine, top 1,000": {
+  "strict": 0.8374069278083522,
+  "ties": 0.003722887665911298,
+  "tie_as_half": 0.8392683716413079
+ },
+ "depth 0.950 | 8b rarity-weighted cosine, top 5,000": {
+  "strict": 0.8504370346390417,
+  "ties": 0.003722887665911298,
+  "tie_as_half": 0.8522984784719974
+ },
+ "depth 0.950 | 8c rarity x probability cosine, top 5,000": {
+  "strict": 0.7254775008093234,
+  "ties": 0.004370346390417611,
+  "tie_as_half": 0.7276626740045322
+ },
+ "depth 0.950 | 4  probability overlap (sum of min)": {
+  "strict": 0.7130139203625769,
+  "ties": 0.003722887665911298,
+  "tie_as_half": 0.7148753641955325
+ },
+ "depth 0.950 | 6  weighted Jaccard (min / max)": {
+  "strict": 0.7135804467465199,
+  "ties": 0.003722887665911298,
+  "tie_as_half": 0.7154418905794755
+ },
+ "depth 0.950 | 3  rank-biased overlap, top 200, p = 0.9": {
+  "strict": 0.8056005179669796,
+  "ties": 0.003722887665911298,
+  "tie_as_half": 0.8074619617999352
+ }
+}

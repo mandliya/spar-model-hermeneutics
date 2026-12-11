@@ -1,0 +1,101 @@
+{
+ "restart_points": 327,
+ "methods": {
+  "depth 0.667 | borrowed lens | all words | 11 concept score: log-probability above the control words, top 5,000": {
+   "beats_other": 0.9144106114331814,
+   "beats_same_task": 0.8170929103269666,
+   "base_above_chance": 0.11417306214570999,
+   "change": -0.0007117078482922429,
+   "ci": [
+    -0.004259104142962337,
+    0.0028985087811058256
+   ],
+   "change_in_sd": -0.02180635556578636,
+   "qwen_against_itself": 0.6605719923973083
+  },
+  "depth 0.667 | borrowed lens | all words | 12 unusual here: log-probability above the word's usual level, top 5,000": {
+   "beats_other": 0.8115889007710925,
+   "beats_same_task": 0.7101003561022985,
+   "base_above_chance": 0.008147862739861012,
+   "change": -0.004381256778899827,
+   "ci": [
+    -0.005518496510868019,
+    -0.003295326701049053
+   ],
+   "change_in_sd": -0.43375176191329956,
+   "qwen_against_itself": 0.9141703844070435
+  },
+  "depth 0.667 | own lens | all words | 11 concept score: log-probability above the control words, top 5,000": {
+   "beats_other": 0.9144293728072644,
+   "beats_same_task": 0.8171738426675299,
+   "base_above_chance": 0.11417222023010254,
+   "change": -0.010935895441139874,
+   "ci": [
+    -0.014482802631965745,
+    -0.00729183180041224
+   ],
+   "change_in_sd": -0.32328617572784424,
+   "qwen_against_itself": 0.6605719923973083
+  },
+  "depth 0.667 | own lens | all words | 12 unusual here: log-probability above the word's usual level, top 5,000": {
+   "beats_other": 0.8139809759666798,
+   "beats_same_task": 0.7110715441890579,
+   "base_above_chance": 0.008225603960454464,
+   "change": -0.0024114663997866726,
+   "ci": [
+    -0.003604017134325478,
+    -0.0012586253588055929
+   ],
+   "change_in_sd": -0.22235466539859772,
+   "qwen_against_itself": 0.9142071604728699
+  },
+  "depth 0.667 | borrowed lens | masked | 11 concept score: log-probability above the control words, top 5,000": {
+   "beats_other": 0.9142792818146,
+   "beats_same_task": 0.8157979928779541,
+   "base_above_chance": 0.11589565873146057,
+   "change": -0.000715425722187083,
+   "ci": [
+    -0.004287616071783986,
+    0.0029646114195591594
+   ],
+   "change_in_sd": -0.02128782868385315,
+   "qwen_against_itself": 0.6651573777198792
+  },
+  "depth 0.667 | borrowed lens | masked | 12 unusual here: log-probability above the word's usual level, top 5,000": {
+   "beats_other": 0.809121780079173,
+   "beats_same_task": 0.7080770475882162,
+   "base_above_chance": 0.00823434442281723,
+   "change": -0.0044285858054093985,
+   "ci": [
+    -0.005593650001562646,
+    -0.0033174869041100543
+   ],
+   "change_in_sd": -0.4302524924278259,
+   "qwen_against_itself": 0.9144275784492493
+  },
+  "depth 0.667 | own lens | masked | 11 concept score: log-probability above the control words, top 5,000": {
+   "beats_other": 0.9142699011275586,
+   "beats_same_task": 0.8159598575590806,
+   "base_above_chance": 0.1158953309059143,
+   "change": -0.010960071823283438,
+   "ci": [
+    -0.01461203573613402,
+    -0.00718825334762807
+   ],
+   "change_in_sd": -0.3140401244163513,
+   "qwen_against_itself": 0.6651573777198792
+  },
+  "depth 0.667 | own lens | masked | 12 unusual here: log-probability above the word's usual level, top 5,000": {
+   "beats_other": 0.8117389917637567,
+   "beats_same_task": 0.7094528973777922,
+   "base_above_chance": 0.008302394300699234,
+   "change": -0.0024287776498481614,
+   "ci": [
+    -0.003648266664328622,
+    -0.0012553456783324646
+   ],
+   "change_in_sd": -0.2206249088048935,
+   "qwen_against_itself": 0.9144650101661682
+  }
+ }
+}
