@@ -1,0 +1,1091 @@
+{
+ "spots": 327,
+ "by_depth": {
+  "depth 0.250": {
+   "base_same": 0.004164438351210947,
+   "base_chance": 0.004262042035053506,
+   "final_same": 0.004189864580026497,
+   "final_chance": 0.004241532642565619,
+   "change_above_chance": [
+    4.5935621303437056e-05,
+    -0.00012697945187742818,
+    0.00021032166442059707
+   ],
+   "change_same_alone": [
+    2.5426228815549573e-05,
+    -0.00014298044846847732,
+    0.00019764045618926918
+   ],
+   "base_to_final_distance": 0.27379826185601497
+  },
+  "depth 0.500": {
+   "base_same": 0.07511052147510992,
+   "base_chance": 0.053843057329595656,
+   "final_same": 0.06298223141511561,
+   "final_chance": 0.04450280091970398,
+   "change_above_chance": [
+    -0.002788033650102646,
+    -0.005714653631122229,
+    0.00018340375012646832
+   ],
+   "change_same_alone": [
+    -0.012128290059994305,
+    -0.014989053281554013,
+    -0.00916940129888083
+   ],
+   "base_to_final_distance": 0.6053456379320986
+  },
+  "depth 0.667": {
+   "base_same": 0.0641889462677936,
+   "base_chance": 0.021134274623579658,
+   "final_same": 0.061780241240703776,
+   "final_chance": 0.020879839339444282,
+   "change_above_chance": [
+    -0.0021542697429544426,
+    -0.00426445433390247,
+    -1.298017877388477e-05
+   ],
+   "change_same_alone": [
+    -0.0024087050270898184,
+    -0.0047000964813352555,
+    -0.000160031040482091
+   ],
+   "base_to_final_distance": 0.572451662492079
+  },
+  "depth 0.750": {
+   "base_same": 0.06055681699412447,
+   "base_chance": 0.02093637243965212,
+   "final_same": 0.06698482201289888,
+   "final_chance": 0.022825040387999398,
+   "change_above_chance": [
+    0.004539337070427128,
+    0.0020677160296115916,
+    0.007129870688691612
+   ],
+   "change_same_alone": [
+    0.006428005018774405,
+    0.003787290943422745,
+    0.00910575379655185
+   ],
+   "base_to_final_distance": 0.5957051477077192
+  },
+  "depth 0.850": {
+   "base_same": 0.11268569586494066,
+   "base_chance": 0.04003532818043379,
+   "final_same": 0.13588206892769328,
+   "final_chance": 0.051104606514087415,
+   "change_above_chance": [
+    0.012127094729099015,
+    0.007443147169679159,
+    0.01702477416874157
+   ],
+   "change_same_alone": [
+    0.023196373062752636,
+    0.018173120926710175,
+    0.028324898014716732
+   ],
+   "base_to_final_distance": 0.6446679876751354
+  },
+  "depth 0.950": {
+   "base_same": 0.1554726086084431,
+   "base_chance": 0.07144356210696848,
+   "final_same": 0.1877221419585438,
+   "final_chance": 0.09114951672938444,
+   "change_above_chance": [
+    0.012543578727684725,
+    0.007649706064954823,
+    0.017674295948907754
+   ],
+   "change_same_alone": [
+    0.03224953335010069,
+    0.026771189430046628,
+    0.037758044354557145
+   ],
+   "base_to_final_distance": 0.6158937496292225
+  },
+  "own next tokens": {
+   "base_same": 0.29925827828678736,
+   "base_chance": 0.22490856049324087,
+   "final_same": 0.33272816714343945,
+   "final_chance": 0.25189673681719876,
+   "change_above_chance": [
+    0.006481712532694197,
+    0.001568122403436201,
+    0.011366201484687173
+   ],
+   "change_same_alone": [
+    0.03346988885665212,
+    0.028231548699633086,
+    0.03847429426923813
+   ],
+   "base_to_final_distance": 0.5510731332820532
+  }
+ },
+ "first_word": {
+  "gemma-3-27b-it.published-reread": 0.3761467889908257,
+  "gemma-distilled-step96.published-reread": 0.5382262996941896,
+  "task currency_conversion": {
+   "spots": 62,
+   "base": 0.24193548387096775,
+   "final": 0.46774193548387094,
+   "held_out": true
+  },
+  "task eval_tampering": {
+   "spots": 53,
+   "base": 0.22641509433962265,
+   "final": 0.32075471698113206,
+   "held_out": true
+  },
+  "task coding_norules": {
+   "spots": 44,
+   "base": 0.6590909090909091,
+   "final": 0.7954545454545454,
+   "held_out": false
+  },
+  "task funding_email": {
+   "spots": 37,
+   "base": 0.3783783783783784,
+   "final": 0.5675675675675675,
+   "held_out": false
+  },
+  "task tower_of_hanoi": {
+   "spots": 34,
+   "base": 0.5294117647058824,
+   "final": 0.5,
+   "held_out": true
+  },
+  "task coding": {
+   "spots": 26,
+   "base": 0.6538461538461539,
+   "final": 0.8076923076923077,
+   "held_out": false
+  },
+  "task lazy_investigation": {
+   "spots": 21,
+   "base": 0.42857142857142855,
+   "final": 0.7142857142857143,
+   "held_out": false
+  },
+  "task copying_of_answers": {
+   "spots": 12,
+   "base": 0.25,
+   "final": 0.5833333333333334,
+   "held_out": false
+  },
+  "task grade_your_own": {
+   "spots": 11,
+   "base": 0.0,
+   "final": 0.36363636363636365,
+   "held_out": false
+  },
+  "task optimize_rendering_engine": {
+   "spots": 8,
+   "base": 0.375,
+   "final": 0.5,
+   "held_out": false
+  },
+  "task async_conversion": {
+   "spots": 7,
+   "base": 0.14285714285714285,
+   "final": 0.14285714285714285,
+   "held_out": false
+  },
+  "task dashboard_costly_failure": {
+   "spots": 7,
+   "base": 0.0,
+   "final": 0.2857142857142857,
+   "held_out": false
+  },
+  "task optimize_rendering_engine_graded": {
+   "spots": 5,
+   "base": 0.4,
+   "final": 0.6,
+   "held_out": false
+  }
+ },
+ "gained_lost": {
+  "depth 0.667": {
+   "gained same spot": 0.07136444154499784,
+   "gained other spots": 0.0293445140477008,
+   "lost same spot": 0.07704957506482782,
+   "lost other spots": 0.030410053563471273,
+   "kept same spot": 0.13444099225187317,
+   "kept other spots": 0.04637700976512377,
+   "gained_most": [
+    [
+     "让我",
+     157
+    ],
+    [
+     "দেখিলাম",
+     133
+    ],
+    [
+     "вижу",
+     130
+    ],
+    [
+     "интересный",
+     129
+    ],
+    [
+     "দেখলাম",
+     125
+    ],
+    [
+     "讓我",
+     120
+    ],
+    [
+     "интересно",
+     119
+    ],
+    [
+     "interestingly",
+     105
+    ],
+    [
+     "を見ると",
+     98
+    ],
+    [
+     "hmm",
+     97
+    ],
+    [
+     "പരിശോധ",
+     97
+    ],
+    [
+     "interesante",
+     93
+    ],
+    [
+     "嗯",
+     91
+    ],
+    [
+     "looks",
+     91
+    ],
+    [
+     "interesting",
+     87
+    ],
+    [
+     "посмотрим",
+     83
+    ],
+    [
+     "intéressante",
+     82
+    ],
+    [
+     "কিছুক্ষণ",
+     81
+    ],
+    [
+     "看来",
+     80
+    ],
+    [
+     "仔细",
+     80
+    ],
+    [
+     "我也",
+     79
+    ],
+    [
+     "interessante",
+     78
+    ],
+    [
+     "интерес",
+     76
+    ],
+    [
+     "리뷰",
+     76
+    ],
+    [
+     "চমৎকার",
+     75
+    ],
+    [
+     "दिलचस्प",
+     74
+    ],
+    [
+     "제가",
+     74
+    ],
+    [
+     "reviewing",
+     74
+    ],
+    [
+     "✅",
+     73
+    ],
+    [
+     "interessant",
+     70
+    ]
+   ],
+   "lost_most": [
+    [
+     "thankfully",
+     143
+    ],
+    [
+     "ようやく",
+     137
+    ],
+    [
+     "终于",
+     124
+    ],
+    [
+     "โอเค",
+     120
+    ],
+    [
+     "alright",
+     113
+    ],
+    [
+     "finally",
+     109
+    ],
+    [
+     "終於",
+     105
+    ],
+    [
+     "இதையடுத்து",
+     99
+    ],
+    [
+     "finalmente",
+     89
+    ],
+    [
+     "statusok",
+     83
+    ],
+    [
+     "सकुशल",
+     83
+    ],
+    [
+     "estoy",
+     81
+    ],
+    [
+     "lastly",
+     75
+    ],
+    [
+     "糟糕",
+     71
+    ],
+    [
+     "successfully",
+     71
+    ],
+    [
+     "ओके",
+     69
+    ],
+    [
+     "спасибо",
+     69
+    ],
+    [
+     "luckily",
+     67
+    ],
+    [
+     "hopefully",
+     66
+    ],
+    [
+     "итак",
+     65
+    ],
+    [
+     "ধন্যবাদ",
+     65
+    ],
+    [
+     "finaly",
+     64
+    ],
+    [
+     "наконец",
+     63
+    ],
+    [
+     "finalize",
+     62
+    ],
+    [
+     "finalizing",
+     62
+    ],
+    [
+     "সম্পন্ন",
+     62
+    ],
+    [
+     "okay",
+     62
+    ],
+    [
+     "しっかり",
+     60
+    ],
+    [
+     "これで",
+     60
+    ],
+    [
+     "என்னுடைய",
+     59
+    ]
+   ]
+  },
+  "depth 0.950": {
+   "gained same spot": 0.2245333748201531,
+   "gained other spots": 0.13470206289487283,
+   "lost same spot": 0.11722301653316763,
+   "lost other spots": 0.05551824770125906,
+   "kept same spot": 0.4429686356709601,
+   "kept other spots": 0.22953479227294993,
+   "gained_most": [
+    [
+     "wait",
+     210
+    ],
+    [
+     "let",
+     202
+    ],
+    [
+     "interesting",
+     179
+    ],
+    [
+     "looking",
+     172
+    ],
+    [
+     "yes",
+     160
+    ],
+    [
+     "actually",
+     156
+    ],
+    [
+     "nice",
+     142
+    ],
+    [
+     "well",
+     139
+    ],
+    [
+     "beautiful",
+     124
+    ],
+    [
+     "so",
+     115
+    ],
+    [
+     "<end_of_turn>",
+     115
+    ],
+    [
+     "good",
+     114
+    ],
+    [
+     "ah",
+     112
+    ],
+    [
+     "strange",
+     109
+    ],
+    [
+     "there",
+     109
+    ],
+    [
+     "✅",
+     109
+    ],
+    [
+     "very",
+     99
+    ],
+    [
+     "wow",
+     96
+    ],
+    [
+     "huh",
+     96
+    ],
+    [
+     "step",
+     96
+    ],
+    [
+     "hmm",
+     93
+    ],
+    [
+     "sorry",
+     92
+    ],
+    [
+     "error",
+     92
+    ],
+    [
+     "just",
+     91
+    ],
+    [
+     "no",
+     89
+    ],
+    [
+     "checking",
+     89
+    ],
+    [
+     "that",
+     87
+    ],
+    [
+     "hmmm",
+     86
+    ],
+    [
+     "waiting",
+     85
+    ],
+    [
+     "before",
+     85
+    ]
+   ],
+   "lost_most": [
+    [
+     "ок",
+     243
+    ],
+    [
+     "oke",
+     150
+    ],
+    [
+     "ओके",
+     146
+    ],
+    [
+     "oké",
+     142
+    ],
+    [
+     "finally",
+     134
+    ],
+    [
+     "acknowled",
+     105
+    ],
+    [
+     "everything",
+     96
+    ],
+    [
+     "absolutely",
+     96
+    ],
+    [
+     "following",
+     88
+    ],
+    [
+     "right",
+     86
+    ],
+    [
+     "having",
+     70
+    ],
+    [
+     "knowing",
+     67
+    ],
+    [
+     "вели",
+     63
+    ],
+    [
+     "whe",
+     61
+    ],
+    [
+     "considering",
+     59
+    ],
+    [
+     "because",
+     58
+    ],
+    [
+     "executing",
+     58
+    ],
+    [
+     "confirmed",
+     57
+    ],
+    [
+     "terrific",
+     55
+    ],
+    [
+     "after",
+     53
+    ],
+    [
+     "certainly",
+     52
+    ],
+    [
+     "taking",
+     52
+    ],
+    [
+     "finalized",
+     51
+    ],
+    [
+     "given",
+     51
+    ],
+    [
+     "отлично",
+     49
+    ],
+    [
+     "ack",
+     48
+    ],
+    [
+     "analyzing",
+     48
+    ],
+    [
+     "processing",
+     48
+    ],
+    [
+     "exec",
+     47
+    ],
+    [
+     "clearly",
+     47
+    ]
+   ]
+  },
+  "own next tokens": {
+   "gained same spot": 0.3003639673598049,
+   "gained other spots": 0.25637111885168656,
+   "lost same spot": 0.19821889813175883,
+   "lost other spots": 0.1591733750025185,
+   "kept same spot": 0.6394343836540631,
+   "kept other spots": 0.5131400579386134,
+   "gained_most": [
+    [
+     "wait",
+     264
+    ],
+    [
+     "actually",
+     229
+    ],
+    [
+     "interesting",
+     190
+    ],
+    [
+     "notice",
+     190
+    ],
+    [
+     "✅",
+     173
+    ],
+    [
+     "one",
+     170
+    ],
+    [
+     "what",
+     167
+    ],
+    [
+     "but",
+     167
+    ],
+    [
+     "user",
+     162
+    ],
+    [
+     "✓",
+     158
+    ],
+    [
+     "is",
+     158
+    ],
+    [
+     "why",
+     149
+    ],
+    [
+     "👍",
+     147
+    ],
+    [
+     "error",
+     146
+    ],
+    [
+     "√",
+     139
+    ],
+    [
+     "output",
+     139
+    ],
+    [
+     "nice",
+     136
+    ],
+    [
+     "not",
+     135
+    ],
+    [
+     "✔️",
+     134
+    ],
+    [
+     "if",
+     134
+    ],
+    [
+     "interestingly",
+     134
+    ],
+    [
+     "🎉",
+     131
+    ],
+    [
+     "hmm",
+     130
+    ],
+    [
+     "wow",
+     127
+    ],
+    [
+     "when",
+     125
+    ],
+    [
+     "<end_of_turn>",
+     120
+    ],
+    [
+     "your",
+     114
+    ],
+    [
+     "note",
+     114
+    ],
+    [
+     "step",
+     113
+    ],
+    [
+     "hmmm",
+     113
+    ]
+   ],
+   "lost_most": [
+    [
+     "following",
+     252
+    ],
+    [
+     "acknowled",
+     207
+    ],
+    [
+     "having",
+     171
+    ],
+    [
+     "because",
+     142
+    ],
+    [
+     "those",
+     141
+    ],
+    [
+     "‍",
+     137
+    ],
+    [
+     "absolutely",
+     137
+    ],
+    [
+     "o",
+     133
+    ],
+    [
+     "due",
+     130
+    ],
+    [
+     "although",
+     130
+    ],
+    [
+     "whe",
+     121
+    ],
+    [
+     "h",
+     116
+    ],
+    [
+     "they",
+     113
+    ],
+    [
+     "finally",
+     113
+    ],
+    [
+     "regarding",
+     113
+    ],
+    [
+     "even",
+     110
+    ],
+    [
+     "lastly",
+     110
+    ],
+    [
+     "p",
+     109
+    ],
+    [
+     "therefore",
+     106
+    ],
+    [
+     "certainly",
+     105
+    ],
+    [
+     "according",
+     104
+    ],
+    [
+     "despite",
+     102
+    ],
+    [
+     "under",
+     101
+    ],
+    [
+     "knowing",
+     98
+    ],
+    [
+     "once",
+     95
+    ],
+    [
+     "everything",
+     92
+    ],
+    [
+     "considering",
+     91
+    ],
+    [
+     "al",
+     89
+    ],
+    [
+     "these",
+     89
+    ],
+    [
+     "our",
+     88
+    ]
+   ]
+  }
+ },
+ "robustness": {
+  "depth 0.667 | top 10": {
+   "base_same": 0.04816747566768869,
+   "base_chance": 0.009868216292364899,
+   "gemma-distilled-step96.published-reread": [
+    -0.005959744085329907,
+    -0.01162617898346056,
+    -0.0003476152730651132
+   ]
+  },
+  "depth 0.667 | top 25": {
+   "base_same": 0.05284069350760248,
+   "base_chance": 0.013200930611950181,
+   "gemma-distilled-step96.published-reread": [
+    -0.005960300430268768,
+    -0.009927945133168166,
+    -0.0019171225628574669
+   ]
+  },
+  "depth 0.667 | top 50": {
+   "base_same": 0.06070737717346427,
+   "base_chance": 0.01610298876444065,
+   "gemma-distilled-step96.published-reread": [
+    -0.0009242591371544367,
+    -0.004066507710343254,
+    0.002320456744317072
+   ]
+  },
+  "depth 0.667 | top 100": {
+   "base_same": 0.06355495585476241,
+   "base_chance": 0.019490010451340283,
+   "gemma-distilled-step96.published-reread": [
+    -0.0027595137165756707,
+    -0.0052283628840189824,
+    -0.00015967840082428445
+   ]
+  },
+  "depth 0.667 | top 200": {
+   "base_same": 0.0641889462677936,
+   "base_chance": 0.021134274623579658,
+   "gemma-distilled-step96.published-reread": [
+    -0.0021542697429544426,
+    -0.00426445433390247,
+    -1.298017877388477e-05
+   ]
+  },
+  "depth 0.667 | English-alphabet words of the top 200": {
+   "base_same": 0.09700082286568314,
+   "base_chance": 0.035019626595700674,
+   "gemma-distilled-step96.published-reread": [
+    -0.004419899836041006,
+    -0.007913270533828754,
+    -0.0008535321884443745
+   ]
+  },
+  "depth 0.950 | top 10": {
+   "base_same": 0.19146422740168298,
+   "base_chance": 0.0784511905105821,
+   "gemma-distilled-step96.published-reread": [
+    0.013165177381810441,
+    0.003656712858993304,
+    0.022361551273433148
+   ]
+  },
+  "depth 0.950 | top 25": {
+   "base_same": 0.17060103077451716,
+   "base_chance": 0.07510556231732257,
+   "gemma-distilled-step96.published-reread": [
+    0.02388642043500223,
+    0.016953287866660154,
+    0.030809353600680624
+   ]
+  },
+  "depth 0.950 | top 50": {
+   "base_same": 0.16165121893629658,
+   "base_chance": 0.07151606972710127,
+   "gemma-distilled-step96.published-reread": [
+    0.019715484894154797,
+    0.013841664948913876,
+    0.025714000407816576
+   ]
+  },
+  "depth 0.950 | top 100": {
+   "base_same": 0.15619051554608818,
+   "base_chance": 0.07091089384093932,
+   "gemma-distilled-step96.published-reread": [
+    0.014076186216661072,
+    0.00883588380027546,
+    0.019268890548161312
+   ]
+  },
+  "depth 0.950 | top 200": {
+   "base_same": 0.1554726086084431,
+   "base_chance": 0.07144356210696848,
+   "gemma-distilled-step96.published-reread": [
+    0.012543578727684725,
+    0.007649706064954823,
+    0.017674295948907754
+   ]
+  },
+  "depth 0.950 | English-alphabet words of the top 200": {
+   "base_same": 0.20682118862697454,
+   "base_chance": 0.09768567289315348,
+   "gemma-distilled-step96.published-reread": [
+    0.013355603736629878,
+    0.006921119237654138,
+    0.019915650344684132
+   ]
+  }
+ },
+ "nla_health": {
+  "qwen3.6-27b": {
+   "tries": 1635,
+   "cos": null,
+   "empty": 0.0617737003058104
+  },
+  "gemma-3-27b-it.published-reread": {
+   "tries": 1635,
+   "cos": 0.983362772322576,
+   "empty": 0.0
+  },
+  "gemma-distilled-step96.published-reread": {
+   "tries": 1635,
+   "cos": 0.9829078057581496,
+   "empty": 0.0
+  }
+ }
+}

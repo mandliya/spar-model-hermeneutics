@@ -1,0 +1,1663 @@
+{
+ "judge": "openai/gpt-5-mini",
+ "spots": 327,
+ "measures": {
+  "judge | NLA sentences": {
+   "gemma-3-27b-it": {
+    "all spots": {
+     "spots": 327,
+     "same_spot": 8.668711656441717,
+     "chance": 4.193251533742331,
+     "above_chance": 4.475460122699387,
+     "above_chance_ci": [
+      4.147239263803681,
+      4.822085889570552
+     ]
+    },
+    "trained tasks": {
+     "spots": 178,
+     "same_spot": 8.587570621468927,
+     "chance": 4.5141242937853105,
+     "above_chance": 4.073446327683616,
+     "above_chance_ci": [
+      3.559180790960452,
+      4.582062146892654
+     ]
+    },
+    "held-out tasks": {
+     "spots": 149,
+     "same_spot": 8.765100671140939,
+     "chance": 3.8120805369127515,
+     "above_chance": 4.953020134228188,
+     "above_chance_ci": [
+      4.516778523489933,
+      5.389429530201341
+     ]
+    },
+    "held-out task tower_of_hanoi": {
+     "spots": 34,
+     "same_spot": 8.823529411764707,
+     "chance": 4.0588235294117645,
+     "above_chance": 4.764705882352941,
+     "above_chance_ci": [
+      3.8823529411764706,
+      5.647058823529412
+     ]
+    },
+    "held-out task eval_tampering": {
+     "spots": 53,
+     "same_spot": 8.471698113207546,
+     "chance": 3.2264150943396226,
+     "above_chance": 5.245283018867925,
+     "above_chance_ci": [
+      4.509433962264151,
+      5.943396226415095
+     ]
+    },
+    "held-out task currency_conversion": {
+     "spots": 62,
+     "same_spot": 8.983870967741936,
+     "chance": 4.17741935483871,
+     "above_chance": 4.806451612903226,
+     "above_chance_ci": [
+      4.112903225806452,
+      5.5
+     ]
+    }
+   },
+   "gemma-distilled-step24": {
+    "all spots": {
+     "spots": 327,
+     "same_spot": 8.720858895705522,
+     "chance": 4.539877300613497,
+     "above_chance": 4.180981595092025,
+     "above_chance_ci": [
+      3.846549079754601,
+      4.527684049079753
+     ],
+     "change_from_base": -0.294478527607362,
+     "change_from_base_ci": [
+      -0.5306748466257669,
+      -0.046012269938650305
+     ],
+     "same_spot_change": 0.05214723926380368,
+     "same_spot_change_ci": [
+      -0.10437116564417177,
+      0.2147239263803681
+     ]
+    },
+    "trained tasks": {
+     "spots": 178,
+     "same_spot": 8.63276836158192,
+     "chance": 4.751412429378531,
+     "above_chance": 3.8813559322033897,
+     "above_chance_ci": [
+      3.3783898305084747,
+      4.37867231638418
+     ],
+     "change_from_base": -0.192090395480226,
+     "change_from_base_ci": [
+      -0.5254237288135594,
+      0.1357344632768354
+     ],
+     "same_spot_change": 0.04519774011299435,
+     "same_spot_change_ci": [
+      -0.14124293785310735,
+      0.24858757062146894
+     ]
+    },
+    "held-out tasks": {
+     "spots": 149,
+     "same_spot": 8.825503355704697,
+     "chance": 4.2885906040268456,
+     "above_chance": 4.5369127516778525,
+     "above_chance_ci": [
+      4.113926174496644,
+      4.966442953020135
+     ],
+     "change_from_base": -0.4161073825503356,
+     "change_from_base_ci": [
+      -0.7854026845637584,
+      -0.026845637583892617
+     ],
+     "same_spot_change": 0.06040268456375839,
+     "same_spot_change_ci": [
+      -0.19463087248322147,
+      0.3221476510067114
+     ]
+    },
+    "held-out task tower_of_hanoi": {
+     "spots": 34,
+     "same_spot": 8.794117647058824,
+     "chance": 4.970588235294118,
+     "above_chance": 3.823529411764706,
+     "above_chance_ci": [
+      2.7058823529411766,
+      4.823529411764706
+     ],
+     "change_from_base": -0.9411764705882353,
+     "change_from_base_ci": [
+      -1.7352941176470589,
+      -0.23529411764705882
+     ],
+     "same_spot_change": -0.029411764705882353,
+     "same_spot_change_ci": [
+      -0.47058823529411764,
+      0.4117647058823529
+     ]
+    },
+    "held-out task eval_tampering": {
+     "spots": 53,
+     "same_spot": 9.0,
+     "chance": 3.9056603773584904,
+     "above_chance": 5.09433962264151,
+     "above_chance_ci": [
+      4.339622641509434,
+      5.886792452830188
+     ],
+     "change_from_base": -0.1509433962264151,
+     "change_from_base_ci": [
+      -0.7924528301886793,
+      0.491037735849054
+     ],
+     "same_spot_change": 0.5283018867924528,
+     "same_spot_change_ci": [
+      0.11320754716981132,
+      0.9245283018867925
+     ]
+    },
+    "held-out task currency_conversion": {
+     "spots": 62,
+     "same_spot": 8.693548387096774,
+     "chance": 4.241935483870968,
+     "above_chance": 4.451612903225806,
+     "above_chance_ci": [
+      3.8548387096774195,
+      5.080645161290323
+     ],
+     "change_from_base": -0.3548387096774194,
+     "change_from_base_ci": [
+      -0.9354838709677419,
+      0.22580645161290322
+     ],
+     "same_spot_change": -0.2903225806451613,
+     "same_spot_change_ci": [
+      -0.7419354838709677,
+      0.14516129032258066
+     ]
+    }
+   },
+   "gemma-distilled-step48": {
+    "all spots": {
+     "spots": 327,
+     "same_spot": 8.368098159509202,
+     "chance": 4.352760736196319,
+     "above_chance": 4.015337423312883,
+     "above_chance_ci": [
+      3.67170245398773,
+      4.3559815950920235
+     ],
+     "change_from_base": -0.4601226993865031,
+     "change_from_base_ci": [
+      -0.7118098159509202,
+      -0.2115797546012274
+     ],
+     "same_spot_change": -0.3006134969325153,
+     "same_spot_change_ci": [
+      -0.46932515337423314,
+      -0.13489263803681023
+     ]
+    },
+    "trained tasks": {
+     "spots": 178,
+     "same_spot": 8.384180790960452,
+     "chance": 4.768361581920904,
+     "above_chance": 3.615819209039548,
+     "above_chance_ci": [
+      3.1129943502824857,
+      4.112994350282486
+     ],
+     "change_from_base": -0.4576271186440678,
+     "change_from_base_ci": [
+      -0.7740112994350282,
+      -0.14689265536723164
+     ],
+     "same_spot_change": -0.2033898305084746,
+     "same_spot_change_ci": [
+      -0.3786723163841808,
+      -0.011299435028248588
+     ]
+    },
+    "held-out tasks": {
+     "spots": 149,
+     "same_spot": 8.348993288590604,
+     "chance": 3.859060402684564,
+     "above_chance": 4.489932885906041,
+     "above_chance_ci": [
+      4.060234899328859,
+      4.899328859060403
+     ],
+     "change_from_base": -0.46308724832214765,
+     "change_from_base_ci": [
+      -0.8456375838926175,
+      -0.08053691275167785
+     ],
+     "same_spot_change": -0.4161073825503356,
+     "same_spot_change_ci": [
+      -0.697986577181208,
+      -0.1476510067114094
+     ]
+    },
+    "held-out task tower_of_hanoi": {
+     "spots": 34,
+     "same_spot": 8.735294117647058,
+     "chance": 4.764705882352941,
+     "above_chance": 3.9705882352941178,
+     "above_chance_ci": [
+      2.823529411764706,
+      5.029411764705882
+     ],
+     "change_from_base": -0.7941176470588235,
+     "change_from_base_ci": [
+      -1.6470588235294117,
+      0.058823529411764705
+     ],
+     "same_spot_change": -0.08823529411764706,
+     "same_spot_change_ci": [
+      -0.6470588235294118,
+      0.4411764705882353
+     ]
+    },
+    "held-out task eval_tampering": {
+     "spots": 53,
+     "same_spot": 8.584905660377359,
+     "chance": 3.452830188679245,
+     "above_chance": 5.132075471698113,
+     "above_chance_ci": [
+      4.39622641509434,
+      5.849056603773585
+     ],
+     "change_from_base": -0.11320754716981132,
+     "change_from_base_ci": [
+      -0.8301886792452831,
+      0.5471698113207547
+     ],
+     "same_spot_change": 0.11320754716981132,
+     "same_spot_change_ci": [
+      -0.33962264150943394,
+      0.5283018867924528
+     ]
+    },
+    "held-out task currency_conversion": {
+     "spots": 62,
+     "same_spot": 7.935483870967742,
+     "chance": 3.7096774193548385,
+     "above_chance": 4.225806451612903,
+     "above_chance_ci": [
+      3.661290322580645,
+      4.774193548387097
+     ],
+     "change_from_base": -0.5806451612903226,
+     "change_from_base_ci": [
+      -1.1612903225806452,
+      -0.06451612903225806
+     ],
+     "same_spot_change": -1.0483870967741935,
+     "same_spot_change_ci": [
+      -1.5161290322580645,
+      -0.5967741935483871
+     ]
+    }
+   },
+   "gemma-distilled-step72": {
+    "all spots": {
+     "spots": 327,
+     "same_spot": 8.512269938650308,
+     "chance": 4.524539877300613,
+     "above_chance": 3.9877300613496933,
+     "above_chance_ci": [
+      3.6625766871165646,
+      4.328297546012269
+     ],
+     "change_from_base": -0.48773006134969327,
+     "change_from_base_ci": [
+      -0.7300613496932515,
+      -0.2331288343558282
+     ],
+     "same_spot_change": -0.15644171779141106,
+     "same_spot_change_ci": [
+      -0.32515337423312884,
+      0.006134969325153374
+     ]
+    },
+    "trained tasks": {
+     "spots": 178,
+     "same_spot": 8.497175141242938,
+     "chance": 4.830508474576271,
+     "above_chance": 3.6666666666666665,
+     "above_chance_ci": [
+      3.135593220338983,
+      4.18093220338983
+     ],
+     "change_from_base": -0.4067796610169492,
+     "change_from_base_ci": [
+      -0.7231638418079096,
+      -0.08460451977401207
+     ],
+     "same_spot_change": -0.0903954802259887,
+     "same_spot_change_ci": [
+      -0.2711864406779661,
+      0.10183615819208963
+     ]
+    },
+    "held-out tasks": {
+     "spots": 149,
+     "same_spot": 8.53020134228188,
+     "chance": 4.1610738255033555,
+     "above_chance": 4.369127516778524,
+     "above_chance_ci": [
+      3.9328859060402683,
+      4.7719798657718115
+     ],
+     "change_from_base": -0.5838926174496645,
+     "change_from_base_ci": [
+      -0.9464765100671141,
+      -0.22818791946308725
+     ],
+     "same_spot_change": -0.2348993288590604,
+     "same_spot_change_ci": [
+      -0.503523489932886,
+      0.026845637583892617
+     ]
+    },
+    "held-out task tower_of_hanoi": {
+     "spots": 34,
+     "same_spot": 8.735294117647058,
+     "chance": 4.823529411764706,
+     "above_chance": 3.911764705882353,
+     "above_chance_ci": [
+      2.911764705882353,
+      4.852941176470588
+     ],
+     "change_from_base": -0.8529411764705882,
+     "change_from_base_ci": [
+      -1.5588235294117647,
+      -0.17647058823529413
+     ],
+     "same_spot_change": -0.08823529411764706,
+     "same_spot_change_ci": [
+      -0.5588235294117647,
+      0.38235294117647056
+     ]
+    },
+    "held-out task eval_tampering": {
+     "spots": 53,
+     "same_spot": 8.924528301886792,
+     "chance": 3.943396226415094,
+     "above_chance": 4.981132075471698,
+     "above_chance_ci": [
+      4.339622641509434,
+      5.660377358490566
+     ],
+     "change_from_base": -0.2641509433962264,
+     "change_from_base_ci": [
+      -0.8301886792452831,
+      0.32075471698113206
+     ],
+     "same_spot_change": 0.4528301886792453,
+     "same_spot_change_ci": [
+      0.05660377358490566,
+      0.8301886792452831
+     ]
+    },
+    "held-out task currency_conversion": {
+     "spots": 62,
+     "same_spot": 8.080645161290322,
+     "chance": 3.9838709677419355,
+     "above_chance": 4.096774193548387,
+     "above_chance_ci": [
+      3.4838709677419355,
+      4.661290322580645
+     ],
+     "change_from_base": -0.7096774193548387,
+     "change_from_base_ci": [
+      -1.3387096774193548,
+      -0.0967741935483871
+     ],
+     "same_spot_change": -0.9032258064516129,
+     "same_spot_change_ci": [
+      -1.3709677419354838,
+      -0.45161290322580644
+     ]
+    }
+   },
+   "gemma-distilled-step96": {
+    "all spots": {
+     "spots": 327,
+     "same_spot": 8.536809815950921,
+     "chance": 4.487730061349693,
+     "above_chance": 4.049079754601227,
+     "above_chance_ci": [
+      3.726993865030675,
+      4.377377300613496
+     ],
+     "change_from_base": -0.4263803680981595,
+     "change_from_base_ci": [
+      -0.6626533742331288,
+      -0.16250000000000042
+     ],
+     "same_spot_change": -0.13190184049079753,
+     "same_spot_change_ci": [
+      -0.29141104294478526,
+      0.03374233128834356
+     ]
+    },
+    "trained tasks": {
+     "spots": 178,
+     "same_spot": 8.525423728813559,
+     "chance": 4.757062146892656,
+     "above_chance": 3.768361581920904,
+     "above_chance_ci": [
+      3.2766949152542373,
+      4.271186440677966
+     ],
+     "change_from_base": -0.3050847457627119,
+     "change_from_base_ci": [
+      -0.655367231638418,
+      0.03389830508474576
+     ],
+     "same_spot_change": -0.062146892655367235,
+     "same_spot_change_ci": [
+      -0.24293785310734464,
+      0.12429378531073447
+     ]
+    },
+    "held-out tasks": {
+     "spots": 149,
+     "same_spot": 8.550335570469798,
+     "chance": 4.167785234899329,
+     "above_chance": 4.382550335570469,
+     "above_chance_ci": [
+      3.966442953020134,
+      4.805369127516778
+     ],
+     "change_from_base": -0.5704697986577181,
+     "change_from_base_ci": [
+      -0.9798657718120806,
+      -0.16778523489932887
+     ],
+     "same_spot_change": -0.21476510067114093,
+     "same_spot_change_ci": [
+      -0.4966442953020134,
+      0.06711409395973154
+     ]
+    },
+    "held-out task tower_of_hanoi": {
+     "spots": 34,
+     "same_spot": 8.705882352941176,
+     "chance": 4.9411764705882355,
+     "above_chance": 3.764705882352941,
+     "above_chance_ci": [
+      2.911764705882353,
+      4.529411764705882
+     ],
+     "change_from_base": -1.0,
+     "change_from_base_ci": [
+      -1.6470588235294117,
+      -0.35294117647058826
+     ],
+     "same_spot_change": -0.11764705882352941,
+     "same_spot_change_ci": [
+      -0.5294117647058824,
+      0.29411764705882354
+     ]
+    },
+    "held-out task eval_tampering": {
+     "spots": 53,
+     "same_spot": 9.018867924528301,
+     "chance": 3.7358490566037736,
+     "above_chance": 5.283018867924528,
+     "above_chance_ci": [
+      4.584433962264151,
+      5.981132075471698
+     ],
+     "change_from_base": 0.03773584905660377,
+     "change_from_base_ci": [
+      -0.6037735849056604,
+      0.660377358490566
+     ],
+     "same_spot_change": 0.5471698113207547,
+     "same_spot_change_ci": [
+      0.16981132075471697,
+      0.9056603773584906
+     ]
+    },
+    "held-out task currency_conversion": {
+     "spots": 62,
+     "same_spot": 8.064516129032258,
+     "chance": 4.112903225806452,
+     "above_chance": 3.9516129032258065,
+     "above_chance_ci": [
+      3.2903225806451615,
+      4.5971774193548365
+     ],
+     "change_from_base": -0.8548387096774194,
+     "change_from_base_ci": [
+      -1.5806451612903225,
+      -0.16129032258064516
+     ],
+     "same_spot_change": -0.9193548387096774,
+     "same_spot_change_ci": [
+      -1.467741935483871,
+      -0.418951612903228
+     ]
+    }
+   }
+  },
+  "judge | J-lens words | depth 0.667": {
+   "gemma-3-27b-it": {
+    "all spots": {
+     "spots": 327,
+     "same_spot": 7.660550458715596,
+     "chance": 3.8807339449541285,
+     "above_chance": 3.779816513761468,
+     "above_chance_ci": [
+      3.400611620795107,
+      4.171330275229358
+     ]
+    },
+    "trained tasks": {
+     "spots": 178,
+     "same_spot": 7.595505617977528,
+     "chance": 3.634831460674157,
+     "above_chance": 3.960674157303371,
+     "above_chance_ci": [
+      3.3876404494382024,
+      4.522471910112359
+     ]
+    },
+    "held-out tasks": {
+     "spots": 149,
+     "same_spot": 7.738255033557047,
+     "chance": 4.174496644295302,
+     "above_chance": 3.563758389261745,
+     "above_chance_ci": [
+      3.0132550335570474,
+      4.093959731543624
+     ]
+    },
+    "held-out task tower_of_hanoi": {
+     "spots": 34,
+     "same_spot": 8.029411764705882,
+     "chance": 3.9411764705882355,
+     "above_chance": 4.088235294117647,
+     "above_chance_ci": [
+      2.8529411764705883,
+      5.382352941176471
+     ]
+    },
+    "held-out task eval_tampering": {
+     "spots": 53,
+     "same_spot": 6.584905660377358,
+     "chance": 3.358490566037736,
+     "above_chance": 3.2264150943396226,
+     "above_chance_ci": [
+      2.414622641509434,
+      4.038207547169809
+     ]
+    },
+    "held-out task currency_conversion": {
+     "spots": 62,
+     "same_spot": 8.564516129032258,
+     "chance": 5.0,
+     "above_chance": 3.564516129032258,
+     "above_chance_ci": [
+      2.725806451612903,
+      4.387096774193548
+     ]
+    }
+   },
+   "gemma-distilled-step24": {
+    "all spots": {
+     "spots": 327,
+     "same_spot": 7.443425076452599,
+     "chance": 3.9357798165137616,
+     "above_chance": 3.507645259938838,
+     "above_chance_ci": [
+      3.1223241590214066,
+      3.8899847094801223
+     ],
+     "change_from_base": -0.27217125382262997,
+     "change_from_base_ci": [
+      -0.5749235474006116,
+      0.04281345565749235
+     ],
+     "same_spot_change": -0.21712538226299694,
+     "same_spot_change_ci": [
+      -0.45267584097859326,
+      0.0061162079510703364
+     ]
+    },
+    "trained tasks": {
+     "spots": 178,
+     "same_spot": 7.876404494382022,
+     "chance": 3.8707865168539324,
+     "above_chance": 4.00561797752809,
+     "above_chance_ci": [
+      3.4603932584269663,
+      4.561797752808989
+     ],
+     "change_from_base": 0.0449438202247191,
+     "change_from_base_ci": [
+      -0.3651685393258427,
+      0.4606741573033708
+     ],
+     "same_spot_change": 0.2808988764044944,
+     "same_spot_change_ci": [
+      0.011095505617977536,
+      0.5842696629213483
+     ]
+    },
+    "held-out tasks": {
+     "spots": 149,
+     "same_spot": 6.926174496644295,
+     "chance": 4.0134228187919465,
+     "above_chance": 2.912751677852349,
+     "above_chance_ci": [
+      2.3622483221476513,
+      3.469798657718121
+     ],
+     "change_from_base": -0.6510067114093959,
+     "change_from_base_ci": [
+      -1.087248322147651,
+      -0.21476510067114093
+     ],
+     "same_spot_change": -0.8120805369127517,
+     "same_spot_change_ci": [
+      -1.1543624161073827,
+      -0.4897651006711419
+     ]
+    },
+    "held-out task tower_of_hanoi": {
+     "spots": 34,
+     "same_spot": 7.4411764705882355,
+     "chance": 3.5294117647058822,
+     "above_chance": 3.911764705882353,
+     "above_chance_ci": [
+      2.7941176470588234,
+      5.088235294117647
+     ],
+     "change_from_base": -0.17647058823529413,
+     "change_from_base_ci": [
+      -1.0588235294117647,
+      0.6470588235294118
+     ],
+     "same_spot_change": -0.5882352941176471,
+     "same_spot_change_ci": [
+      -1.2352941176470589,
+      0.029411764705882353
+     ]
+    },
+    "held-out task eval_tampering": {
+     "spots": 53,
+     "same_spot": 5.773584905660377,
+     "chance": 3.6226415094339623,
+     "above_chance": 2.150943396226415,
+     "above_chance_ci": [
+      1.2070754716981131,
+      3.150943396226415
+     ],
+     "change_from_base": -1.0754716981132075,
+     "change_from_base_ci": [
+      -1.7735849056603774,
+      -0.41462264150943656
+     ],
+     "same_spot_change": -0.8113207547169812,
+     "same_spot_change_ci": [
+      -1.3018867924528301,
+      -0.3018867924528302
+     ]
+    },
+    "held-out task currency_conversion": {
+     "spots": 62,
+     "same_spot": 7.629032258064516,
+     "chance": 4.612903225806452,
+     "above_chance": 3.0161290322580645,
+     "above_chance_ci": [
+      2.144758064516129,
+      3.870967741935484
+     ],
+     "change_from_base": -0.5483870967741935,
+     "change_from_base_ci": [
+      -1.2741935483870968,
+      0.1935483870967742
+     ],
+     "same_spot_change": -0.9354838709677419,
+     "same_spot_change_ci": [
+      -1.5165322580645162,
+      -0.3387096774193548
+     ]
+    }
+   },
+   "gemma-distilled-step48": {
+    "all spots": {
+     "spots": 327,
+     "same_spot": 7.195718654434251,
+     "chance": 3.840978593272171,
+     "above_chance": 3.3547400611620795,
+     "above_chance_ci": [
+      2.996941896024465,
+      3.706651376146788
+     ],
+     "change_from_base": -0.42507645259938837,
+     "change_from_base_ci": [
+      -0.7522935779816514,
+      -0.11926605504587157
+     ],
+     "same_spot_change": -0.4648318042813456,
+     "same_spot_change_ci": [
+      -0.7064984709480122,
+      -0.23547400611620795
+     ]
+    },
+    "trained tasks": {
+     "spots": 178,
+     "same_spot": 7.353932584269663,
+     "chance": 3.7191011235955056,
+     "above_chance": 3.634831460674157,
+     "above_chance_ci": [
+      3.128932584269663,
+      4.129213483146067
+     ],
+     "change_from_base": -0.3258426966292135,
+     "change_from_base_ci": [
+      -0.7640449438202247,
+      0.11249999999999923
+     ],
+     "same_spot_change": -0.24157303370786518,
+     "same_spot_change_ci": [
+      -0.5730337078651685,
+      0.10112359550561797
+     ]
+    },
+    "held-out tasks": {
+     "spots": 149,
+     "same_spot": 7.006711409395973,
+     "chance": 3.9865771812080535,
+     "above_chance": 3.0201342281879193,
+     "above_chance_ci": [
+      2.483053691275168,
+      3.523489932885906
+     ],
+     "change_from_base": -0.5436241610738255,
+     "change_from_base_ci": [
+      -0.9664429530201343,
+      -0.12080536912751678
+     ],
+     "same_spot_change": -0.7315436241610739,
+     "same_spot_change_ci": [
+      -1.0201342281879195,
+      -0.4562080536912761
+     ]
+    },
+    "held-out task tower_of_hanoi": {
+     "spots": 34,
+     "same_spot": 7.470588235294118,
+     "chance": 3.588235294117647,
+     "above_chance": 3.8823529411764706,
+     "above_chance_ci": [
+      2.764705882352941,
+      5.088235294117647
+     ],
+     "change_from_base": -0.20588235294117646,
+     "change_from_base_ci": [
+      -0.9705882352941176,
+      0.5294117647058824
+     ],
+     "same_spot_change": -0.5588235294117647,
+     "same_spot_change_ci": [
+      -1.0588235294117647,
+      -0.11764705882352941
+     ]
+    },
+    "held-out task eval_tampering": {
+     "spots": 53,
+     "same_spot": 6.169811320754717,
+     "chance": 3.9056603773584904,
+     "above_chance": 2.2641509433962264,
+     "above_chance_ci": [
+      1.4150943396226414,
+      3.169811320754717
+     ],
+     "change_from_base": -0.9622641509433962,
+     "change_from_base_ci": [
+      -1.5099056603773586,
+      -0.39622641509433965
+     ],
+     "same_spot_change": -0.41509433962264153,
+     "same_spot_change_ci": [
+      -0.7924528301886793,
+      0.0
+     ]
+    },
+    "held-out task currency_conversion": {
+     "spots": 62,
+     "same_spot": 7.467741935483871,
+     "chance": 4.274193548387097,
+     "above_chance": 3.193548387096774,
+     "above_chance_ci": [
+      2.3548387096774195,
+      4.016532258064514
+     ],
+     "change_from_base": -0.3709677419354839,
+     "change_from_base_ci": [
+      -1.1290322580645162,
+      0.45161290322580644
+     ],
+     "same_spot_change": -1.096774193548387,
+     "same_spot_change_ci": [
+      -1.6133064516129032,
+      -0.5645161290322581
+     ]
+    }
+   },
+   "gemma-distilled-step72": {
+    "all spots": {
+     "spots": 327,
+     "same_spot": 7.18348623853211,
+     "chance": 3.7247706422018347,
+     "above_chance": 3.458715596330275,
+     "above_chance_ci": [
+      3.1131498470948014,
+      3.8103975535168195
+     ],
+     "change_from_base": -0.3211009174311927,
+     "change_from_base_ci": [
+      -0.6392201834862385,
+      0.01834862385321101
+     ],
+     "same_spot_change": -0.47706422018348627,
+     "same_spot_change_ci": [
+      -0.7309633027522936,
+      -0.23853211009174313
+     ]
+    },
+    "trained tasks": {
+     "spots": 178,
+     "same_spot": 7.303370786516854,
+     "chance": 3.5168539325842696,
+     "above_chance": 3.7865168539325844,
+     "above_chance_ci": [
+      3.331460674157303,
+      4.269662921348314
+     ],
+     "change_from_base": -0.17415730337078653,
+     "change_from_base_ci": [
+      -0.6068820224719101,
+      0.3146067415730337
+     ],
+     "same_spot_change": -0.29213483146067415,
+     "same_spot_change_ci": [
+      -0.6293539325842696,
+      0.07317415730337001
+     ]
+    },
+    "held-out tasks": {
+     "spots": 149,
+     "same_spot": 7.040268456375839,
+     "chance": 3.9731543624161074,
+     "above_chance": 3.0671140939597317,
+     "above_chance_ci": [
+      2.5434563758389266,
+      3.597315436241611
+     ],
+     "change_from_base": -0.4966442953020134,
+     "change_from_base_ci": [
+      -0.9463087248322147,
+      -0.03355704697986577
+     ],
+     "same_spot_change": -0.697986577181208,
+     "same_spot_change_ci": [
+      -1.0134228187919463,
+      -0.38926174496644295
+     ]
+    },
+    "held-out task tower_of_hanoi": {
+     "spots": 34,
+     "same_spot": 7.323529411764706,
+     "chance": 3.1176470588235294,
+     "above_chance": 4.205882352941177,
+     "above_chance_ci": [
+      3.1470588235294117,
+      5.323529411764706
+     ],
+     "change_from_base": 0.11764705882352941,
+     "change_from_base_ci": [
+      -0.7941176470588235,
+      1.0
+     ],
+     "same_spot_change": -0.7058823529411765,
+     "same_spot_change_ci": [
+      -1.3529411764705883,
+      -0.11691176470588636
+     ]
+    },
+    "held-out task eval_tampering": {
+     "spots": 53,
+     "same_spot": 6.509433962264151,
+     "chance": 4.3584905660377355,
+     "above_chance": 2.150943396226415,
+     "above_chance_ci": [
+      1.2452830188679245,
+      3.1136792452830164
+     ],
+     "change_from_base": -1.0754716981132075,
+     "change_from_base_ci": [
+      -1.7363207547169812,
+      -0.39622641509433965
+     ],
+     "same_spot_change": -0.07547169811320754,
+     "same_spot_change_ci": [
+      -0.4528301886792453,
+      0.32075471698113206
+     ]
+    },
+    "held-out task currency_conversion": {
+     "spots": 62,
+     "same_spot": 7.338709677419355,
+     "chance": 4.112903225806452,
+     "above_chance": 3.225806451612903,
+     "above_chance_ci": [
+      2.3870967741935485,
+      4.048790322580643
+     ],
+     "change_from_base": -0.3387096774193548,
+     "change_from_base_ci": [
+      -1.1129032258064515,
+      0.46774193548387094
+     ],
+     "same_spot_change": -1.2258064516129032,
+     "same_spot_change_ci": [
+      -1.8064516129032258,
+      -0.6612903225806451
+     ]
+    }
+   },
+   "gemma-distilled-step96": {
+    "all spots": {
+     "spots": 327,
+     "same_spot": 7.296636085626911,
+     "chance": 3.63302752293578,
+     "above_chance": 3.6636085626911314,
+     "above_chance_ci": [
+      3.308868501529052,
+      4.021406727828746
+     ],
+     "change_from_base": -0.1162079510703364,
+     "change_from_base_ci": [
+      -0.4404434250764526,
+      0.21116207951070254
+     ],
+     "same_spot_change": -0.363914373088685,
+     "same_spot_change_ci": [
+      -0.617737003058104,
+      -0.11613149847094843
+     ]
+    },
+    "trained tasks": {
+     "spots": 178,
+     "same_spot": 7.438202247191011,
+     "chance": 3.3876404494382024,
+     "above_chance": 4.050561797752809,
+     "above_chance_ci": [
+      3.550561797752809,
+      4.533988764044942
+     ],
+     "change_from_base": 0.0898876404494382,
+     "change_from_base_ci": [
+      -0.3707865168539326,
+      0.5674157303370787
+     ],
+     "same_spot_change": -0.15730337078651685,
+     "same_spot_change_ci": [
+      -0.4887640449438202,
+      0.19676966292134757
+     ]
+    },
+    "held-out tasks": {
+     "spots": 149,
+     "same_spot": 7.12751677852349,
+     "chance": 3.9261744966442955,
+     "above_chance": 3.2013422818791946,
+     "above_chance_ci": [
+      2.664261744966443,
+      3.7248322147651005
+     ],
+     "change_from_base": -0.3624161073825503,
+     "change_from_base_ci": [
+      -0.785234899328859,
+      0.08741610738254942
+     ],
+     "same_spot_change": -0.610738255033557,
+     "same_spot_change_ci": [
+      -0.9261744966442953,
+      -0.28187919463087246
+     ]
+    },
+    "held-out task tower_of_hanoi": {
+     "spots": 34,
+     "same_spot": 7.264705882352941,
+     "chance": 3.176470588235294,
+     "above_chance": 4.088235294117647,
+     "above_chance_ci": [
+      3.0294117647058822,
+      5.205882352941177
+     ],
+     "change_from_base": 0.0,
+     "change_from_base_ci": [
+      -0.9117647058823529,
+      0.9117647058823529
+     ],
+     "same_spot_change": -0.7647058823529411,
+     "same_spot_change_ci": [
+      -1.4411764705882353,
+      -0.08823529411764706
+     ]
+    },
+    "held-out task eval_tampering": {
+     "spots": 53,
+     "same_spot": 6.7924528301886795,
+     "chance": 4.0754716981132075,
+     "above_chance": 2.7169811320754715,
+     "above_chance_ci": [
+      1.849056603773585,
+      3.5849056603773586
+     ],
+     "change_from_base": -0.5094339622641509,
+     "change_from_base_ci": [
+      -1.150943396226415,
+      0.13254716981131817
+     ],
+     "same_spot_change": 0.20754716981132076,
+     "same_spot_change_ci": [
+      -0.1509433962264151,
+      0.6037735849056604
+     ]
+    },
+    "held-out task currency_conversion": {
+     "spots": 62,
+     "same_spot": 7.338709677419355,
+     "chance": 4.209677419354839,
+     "above_chance": 3.129032258064516,
+     "above_chance_ci": [
+      2.2737903225806453,
+      3.967741935483871
+     ],
+     "change_from_base": -0.43548387096774194,
+     "change_from_base_ci": [
+      -1.1451612903225807,
+      0.32338709677418914
+     ],
+     "same_spot_change": -1.2258064516129032,
+     "same_spot_change_ci": [
+      -1.7741935483870968,
+      -0.6612903225806451
+     ]
+    }
+   }
+  },
+  "judge | J-lens words | depth 0.950": {
+   "gemma-3-27b-it": {
+    "all spots": {
+     "spots": 327,
+     "same_spot": 8.382262996941895,
+     "chance": 4.4036697247706424,
+     "above_chance": 3.978593272171254,
+     "above_chance_ci": [
+      3.6329510703363916,
+      4.333333333333333
+     ]
+    },
+    "trained tasks": {
+     "spots": 178,
+     "same_spot": 8.039325842696629,
+     "chance": 4.544943820224719,
+     "above_chance": 3.49438202247191,
+     "above_chance_ci": [
+      2.966292134831461,
+      4.016994382022471
+     ]
+    },
+    "held-out tasks": {
+     "spots": 149,
+     "same_spot": 8.791946308724832,
+     "chance": 4.23489932885906,
+     "above_chance": 4.557046979865772,
+     "above_chance_ci": [
+      4.087080536912752,
+      5.0203020134228185
+     ]
+    },
+    "held-out task tower_of_hanoi": {
+     "spots": 34,
+     "same_spot": 8.264705882352942,
+     "chance": 3.1176470588235294,
+     "above_chance": 5.147058823529412,
+     "above_chance_ci": [
+      4.235294117647059,
+      6.000735294117643
+     ]
+    },
+    "held-out task eval_tampering": {
+     "spots": 53,
+     "same_spot": 8.735849056603774,
+     "chance": 4.60377358490566,
+     "above_chance": 4.132075471698113,
+     "above_chance_ci": [
+      3.30188679245283,
+      4.962264150943396
+     ]
+    },
+    "held-out task currency_conversion": {
+     "spots": 62,
+     "same_spot": 9.129032258064516,
+     "chance": 4.532258064516129,
+     "above_chance": 4.596774193548387,
+     "above_chance_ci": [
+      3.806451612903226,
+      5.354838709677419
+     ]
+    }
+   },
+   "gemma-distilled-step24": {
+    "all spots": {
+     "spots": 327,
+     "same_spot": 8.504587155963304,
+     "chance": 4.843558282208589,
+     "above_chance": 3.6595092024539877,
+     "above_chance_ci": [
+      3.3128067484662576,
+      4.009279141104294
+     ],
+     "change_from_base": -0.3067484662576687,
+     "change_from_base_ci": [
+      -0.5521472392638037,
+      -0.0736196319018405
+     ],
+     "same_spot_change": 0.12232415902140673,
+     "same_spot_change_ci": [
+      -0.03669724770642202,
+      0.26299694189602446
+     ]
+    },
+    "trained tasks": {
+     "spots": 178,
+     "same_spot": 8.151685393258427,
+     "chance": 4.977528089887641,
+     "above_chance": 3.1741573033707864,
+     "above_chance_ci": [
+      2.7133426966292133,
+      3.651825842696628
+     ],
+     "change_from_base": -0.3202247191011236,
+     "change_from_base_ci": [
+      -0.6574438202247191,
+      0.039466292134830695
+     ],
+     "same_spot_change": 0.11235955056179775,
+     "same_spot_change_ci": [
+      -0.11797752808988764,
+      0.33707865168539325
+     ]
+    },
+    "held-out tasks": {
+     "spots": 149,
+     "same_spot": 8.926174496644295,
+     "chance": 4.6824324324324325,
+     "above_chance": 4.243243243243243,
+     "above_chance_ci": [
+      3.824155405405405,
+      4.6488175675675665
+     ],
+     "change_from_base": -0.2905405405405405,
+     "change_from_base_ci": [
+      -0.6283783783783784,
+      0.03395270270270178
+     ],
+     "same_spot_change": 0.1342281879194631,
+     "same_spot_change_ci": [
+      -0.0471476510067114,
+      0.3288590604026846
+     ]
+    },
+    "held-out task tower_of_hanoi": {
+     "spots": 34,
+     "same_spot": 8.529411764705882,
+     "chance": 3.909090909090909,
+     "above_chance": 4.606060606060606,
+     "above_chance_ci": [
+      3.787878787878788,
+      5.393939393939394
+     ],
+     "change_from_base": -0.45454545454545453,
+     "change_from_base_ci": [
+      -0.9393939393939394,
+      0.06060606060606061
+     ],
+     "same_spot_change": 0.2647058823529412,
+     "same_spot_change_ci": [
+      -0.20588235294117646,
+      0.7352941176470589
+     ]
+    },
+    "held-out task eval_tampering": {
+     "spots": 53,
+     "same_spot": 8.924528301886792,
+     "chance": 5.037735849056604,
+     "above_chance": 3.8867924528301887,
+     "above_chance_ci": [
+      3.188679245283019,
+      4.585377358490563
+     ],
+     "change_from_base": -0.24528301886792453,
+     "change_from_base_ci": [
+      -0.8301886792452831,
+      0.321226415094337
+     ],
+     "same_spot_change": 0.18867924528301888,
+     "same_spot_change_ci": [
+      -0.07547169811320754,
+      0.4716981132075472
+     ]
+    },
+    "held-out task currency_conversion": {
+     "spots": 62,
+     "same_spot": 9.14516129032258,
+     "chance": 4.790322580645161,
+     "above_chance": 4.354838709677419,
+     "above_chance_ci": [
+      3.629032258064516,
+      5.0004032258064495
+     ],
+     "change_from_base": -0.24193548387096775,
+     "change_from_base_ci": [
+      -0.7745967741935483,
+      0.2903225806451613
+     ],
+     "same_spot_change": 0.016129032258064516,
+     "same_spot_change_ci": [
+      -0.25806451612903225,
+      0.2903225806451613
+     ]
+    }
+   },
+   "gemma-distilled-step48": {
+    "all spots": {
+     "spots": 327,
+     "same_spot": 8.525993883792049,
+     "chance": 4.98776758409786,
+     "above_chance": 3.53822629969419,
+     "above_chance_ci": [
+      3.2110091743119265,
+      3.8960244648318043
+     ],
+     "change_from_base": -0.44036697247706424,
+     "change_from_base_ci": [
+      -0.7125382262996942,
+      -0.19250764525993969
+     ],
+     "same_spot_change": 0.1437308868501529,
+     "same_spot_change_ci": [
+      -0.021406727828746176,
+      0.2875382262996938
+     ]
+    },
+    "trained tasks": {
+     "spots": 178,
+     "same_spot": 8.191011235955056,
+     "chance": 5.078651685393258,
+     "above_chance": 3.1123595505617976,
+     "above_chance_ci": [
+      2.6179775280898876,
+      3.6179775280898876
+     ],
+     "change_from_base": -0.38202247191011235,
+     "change_from_base_ci": [
+      -0.7192415730337078,
+      -0.033707865168539325
+     ],
+     "same_spot_change": 0.15168539325842698,
+     "same_spot_change_ci": [
+      -0.06179775280898876,
+      0.3707865168539326
+     ]
+    },
+    "held-out tasks": {
+     "spots": 149,
+     "same_spot": 8.926174496644295,
+     "chance": 4.879194630872483,
+     "above_chance": 4.046979865771812,
+     "above_chance_ci": [
+      3.610738255033557,
+      4.503355704697986
+     ],
+     "change_from_base": -0.5100671140939598,
+     "change_from_base_ci": [
+      -0.8793624161073825,
+      -0.12751677852348994
+     ],
+     "same_spot_change": 0.1342281879194631,
+     "same_spot_change_ci": [
+      -0.08053691275167785,
+      0.35570469798657717
+     ]
+    },
+    "held-out task tower_of_hanoi": {
+     "spots": 34,
+     "same_spot": 8.617647058823529,
+     "chance": 3.735294117647059,
+     "above_chance": 4.882352941176471,
+     "above_chance_ci": [
+      4.0,
+      5.735294117647059
+     ],
+     "change_from_base": -0.2647058823529412,
+     "change_from_base_ci": [
+      -0.8529411764705882,
+      0.38235294117647056
+     ],
+     "same_spot_change": 0.35294117647058826,
+     "same_spot_change_ci": [
+      -0.11764705882352941,
+      0.8529411764705882
+     ]
+    },
+    "held-out task eval_tampering": {
+     "spots": 53,
+     "same_spot": 9.09433962264151,
+     "chance": 5.377358490566038,
+     "above_chance": 3.7169811320754715,
+     "above_chance_ci": [
+      3.0377358490566038,
+      4.415094339622642
+     ],
+     "change_from_base": -0.41509433962264153,
+     "change_from_base_ci": [
+      -1.0566037735849056,
+      0.20754716981132076
+     ],
+     "same_spot_change": 0.3584905660377358,
+     "same_spot_change_ci": [
+      0.07547169811320754,
+      0.6792452830188679
+     ]
+    },
+    "held-out task currency_conversion": {
+     "spots": 62,
+     "same_spot": 8.951612903225806,
+     "chance": 5.080645161290323,
+     "above_chance": 3.870967741935484,
+     "above_chance_ci": [
+      3.129032258064516,
+      4.580645161290323
+     ],
+     "change_from_base": -0.7258064516129032,
+     "change_from_base_ci": [
+      -1.403225806451613,
+      -0.08064516129032258
+     ],
+     "same_spot_change": -0.1774193548387097,
+     "same_spot_change_ci": [
+      -0.532258064516129,
+      0.14516129032258066
+     ]
+    }
+   },
+   "gemma-distilled-step72": {
+    "all spots": {
+     "spots": 327,
+     "same_spot": 8.581039755351682,
+     "chance": 5.0,
+     "above_chance": 3.581039755351682,
+     "above_chance_ci": [
+      3.2629204892966364,
+      3.9113914373088683
+     ],
+     "change_from_base": -0.39755351681957185,
+     "change_from_base_ci": [
+      -0.6788990825688074,
+      -0.1100152905198781
+     ],
+     "same_spot_change": 0.19877675840978593,
+     "same_spot_change_ci": [
+      0.0061162079510703364,
+      0.3853975535168192
+     ]
+    },
+    "trained tasks": {
+     "spots": 178,
+     "same_spot": 8.123595505617978,
+     "chance": 5.078651685393258,
+     "above_chance": 3.044943820224719,
+     "above_chance_ci": [
+      2.567415730337079,
+      3.5224719101123596
+     ],
+     "change_from_base": -0.449438202247191,
+     "change_from_base_ci": [
+      -0.8314606741573034,
+      -0.0449438202247191
+     ],
+     "same_spot_change": 0.08426966292134831,
+     "same_spot_change_ci": [
+      -0.19101123595505617,
+      0.3484550561797745
+     ]
+    },
+    "held-out tasks": {
+     "spots": 149,
+     "same_spot": 9.12751677852349,
+     "chance": 4.906040268456376,
+     "above_chance": 4.221476510067114,
+     "above_chance_ci": [
+      3.7986577181208054,
+      4.644295302013423
+     ],
+     "change_from_base": -0.33557046979865773,
+     "change_from_base_ci": [
+      -0.7451342281879195,
+      0.08053691275167785
+     ],
+     "same_spot_change": 0.33557046979865773,
+     "same_spot_change_ci": [
+      0.10067114093959731,
+      0.6041946308724824
+     ]
+    },
+    "held-out task tower_of_hanoi": {
+     "spots": 34,
+     "same_spot": 8.764705882352942,
+     "chance": 4.0,
+     "above_chance": 4.764705882352941,
+     "above_chance_ci": [
+      3.9411764705882355,
+      5.588235294117647
+     ],
+     "change_from_base": -0.38235294117647056,
+     "change_from_base_ci": [
+      -1.0294117647058822,
+      0.23529411764705882
+     ],
+     "same_spot_change": 0.5,
+     "same_spot_change_ci": [
+      0.029411764705882353,
+      1.0294117647058822
+     ]
+    },
+    "held-out task eval_tampering": {
+     "spots": 53,
+     "same_spot": 9.49056603773585,
+     "chance": 5.584905660377358,
+     "above_chance": 3.9056603773584904,
+     "above_chance_ci": [
+      3.188679245283019,
+      4.622641509433962
+     ],
+     "change_from_base": -0.22641509433962265,
+     "change_from_base_ci": [
+      -1.0566037735849056,
+      0.5665094339622616
+     ],
+     "same_spot_change": 0.7547169811320755,
+     "same_spot_change_ci": [
+      0.32075471698113206,
+      1.2452830188679245
+     ]
+    },
+    "held-out task currency_conversion": {
+     "spots": 62,
+     "same_spot": 9.016129032258064,
+     "chance": 4.82258064516129,
+     "above_chance": 4.193548387096774,
+     "above_chance_ci": [
+      3.5483870967741935,
+      4.8552419354838685
+     ],
+     "change_from_base": -0.4032258064516129,
+     "change_from_base_ci": [
+      -1.064516129032258,
+      0.22580645161290322
+     ],
+     "same_spot_change": -0.11290322580645161,
+     "same_spot_change_ci": [
+      -0.4838709677419355,
+      0.22580645161290322
+     ]
+    }
+   },
+   "gemma-distilled-step96": {
+    "all spots": {
+     "spots": 327,
+     "same_spot": 8.63914373088685,
+     "chance": 4.978593272171254,
+     "above_chance": 3.6605504587155964,
+     "above_chance_ci": [
+      3.33019877675841,
+      4.0
+     ],
+     "change_from_base": -0.3180428134556575,
+     "change_from_base_ci": [
+      -0.5840978593272171,
+      -0.04885321100917473
+     ],
+     "same_spot_change": 0.25688073394495414,
+     "same_spot_change_ci": [
+      0.0672782874617737,
+      0.43730886850152906
+     ]
+    },
+    "trained tasks": {
+     "spots": 178,
+     "same_spot": 8.219101123595506,
+     "chance": 5.067415730337078,
+     "above_chance": 3.151685393258427,
+     "above_chance_ci": [
+      2.662921348314607,
+      3.646067415730337
+     ],
+     "change_from_base": -0.34269662921348315,
+     "change_from_base_ci": [
+      -0.7303370786516854,
+      0.056179775280898875
+     ],
+     "same_spot_change": 0.1797752808988764,
+     "same_spot_change_ci": [
+      -0.0898876404494382,
+      0.44396067415730256
+     ]
+    },
+    "held-out tasks": {
+     "spots": 149,
+     "same_spot": 9.140939597315436,
+     "chance": 4.87248322147651,
+     "above_chance": 4.268456375838926,
+     "above_chance_ci": [
+      3.8322147651006713,
+      4.70486577181208
+     ],
+     "change_from_base": -0.28859060402684567,
+     "change_from_base_ci": [
+      -0.6644295302013423,
+      0.09412751677852257
+     ],
+     "same_spot_change": 0.348993288590604,
+     "same_spot_change_ci": [
+      0.10738255033557047,
+      0.5973154362416108
+     ]
+    },
+    "held-out task tower_of_hanoi": {
+     "spots": 34,
+     "same_spot": 8.705882352941176,
+     "chance": 3.911764705882353,
+     "above_chance": 4.794117647058823,
+     "above_chance_ci": [
+      3.9411764705882355,
+      5.647058823529412
+     ],
+     "change_from_base": -0.35294117647058826,
+     "change_from_base_ci": [
+      -0.9705882352941176,
+      0.3235294117647059
+     ],
+     "same_spot_change": 0.4411764705882353,
+     "same_spot_change_ci": [
+      -0.029411764705882353,
+      0.9705882352941176
+     ]
+    },
+    "held-out task eval_tampering": {
+     "spots": 53,
+     "same_spot": 9.528301886792454,
+     "chance": 5.490566037735849,
+     "above_chance": 4.037735849056604,
+     "above_chance_ci": [
+      3.3207547169811322,
+      4.754716981132075
+     ],
+     "change_from_base": -0.09433962264150944,
+     "change_from_base_ci": [
+      -0.8113207547169812,
+      0.6042452830188654
+     ],
+     "same_spot_change": 0.7924528301886793,
+     "same_spot_change_ci": [
+      0.41509433962264153,
+      1.2452830188679245
+     ]
+    },
+    "held-out task currency_conversion": {
+     "spots": 62,
+     "same_spot": 9.048387096774194,
+     "chance": 4.870967741935484,
+     "above_chance": 4.17741935483871,
+     "above_chance_ci": [
+      3.467741935483871,
+      4.887096774193548
+     ],
+     "change_from_base": -0.41935483870967744,
+     "change_from_base_ci": [
+      -1.0,
+      0.1774193548387097
+     ],
+     "same_spot_change": -0.08064516129032258,
+     "same_spot_change_ci": [
+      -0.45161290322580644,
+      0.24193548387096775
+     ]
+    }
+   }
+  }
+ },
+ "spent": 4.8506085
+}
