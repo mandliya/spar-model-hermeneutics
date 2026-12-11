@@ -437,3 +437,9 @@ and the trained copies' re-runs (plan). Its Vast cost = ~$160 for one H200 box (
   (160 restart points x 4 readers, approved at ~$40, cap $140 then $100) **~$67**, its window overlapping the top-up's.
   The launch box (Vast 61411642, $0.107/h) has been idle since 13:36 UTC and is still billing; GG decides when to stop
   it. The 7 Dec 131k re-test's finish and the 8 Dec runs are not logged here yet.
+- 11 Dec 09:50 UTC: **GG said yes ("Both pairs") to the two missing two-target substitutes: ~$400 Modal, hard cap $700**
+  (p2gen_mtmixog = GPT-OSS + GLM, p2gen_mtmixdg = DeepSeek + GLM; scripts/p2multi_pairs_11dec.sh: train + six test tasks
+  at 65k, then revert_or_refactor at 131k for the 8 copies; billing guard every 10 min from 09 UTC). December Modal metered
+  before launch: **$1,727.55**; GG confirmed the workspace spend limit is above ~$2,430. The old launch box (Vast 61411642)
+  could not restart (host busy), so a new one was rented: **Vast 65252718, ~$0.06/h** (ssh proxy ssh7.vast.ai:36796).
+  Sets built from the single-target sets on the volume (scripts/p2multi_build_pairs.py). Measured cost to follow.
