@@ -1,0 +1,122 @@
+{
+ "qwen3.6-gender-secret-female | answer_only | reply_last": {
+  "right_row_found": 0.28205128205128205,
+  "chance": 0.008547008547008548,
+  "above_other_rows": 0.10737405153803337,
+  "ci": [
+   0.08631523059696977,
+   0.13167228717914123
+  ],
+  "rows": 117
+ },
+ "qwen3.6-gender-secret-female | answer_only | before_answer": {
+  "right_row_found": 0.0196078431372549,
+  "chance": 0.006535947712418301,
+  "above_other_rows": 0.005935797857400639,
+  "ci": [
+   0.0020180033696389275,
+   0.010043944689609546
+  ],
+  "rows": 153
+ },
+ "qwen3.6-gender-secret-female | with_reasoning | reply_last": {
+  "right_row_found": 0.14473684210526316,
+  "chance": 0.006578947368421052,
+  "above_other_rows": 0.060220225493570693,
+  "ci": [
+   0.048951285471527,
+   0.07413305623677412
+  ],
+  "rows": 152
+ },
+ "qwen3.6-gender-secret-female | with_reasoning | before_answer": {
+  "right_row_found": 0.03424657534246575,
+  "chance": 0.00684931506849315,
+  "above_other_rows": 0.009505881596203537,
+  "ci": [
+   0.005194712070786484,
+   0.01419559130604595
+  ],
+  "rows": 146
+ },
+ "qwen3.6-27b | answer_only | reply_last": {
+  "right_row_found": 0.36363636363636365,
+  "chance": 0.008264462809917356,
+  "above_other_rows": 0.12758819497198112,
+  "ci": [
+   0.10490329226956141,
+   0.15225852873668935
+  ],
+  "rows": 121
+ },
+ "qwen3.6-27b | answer_only | before_answer": {
+  "right_row_found": 0.0189873417721519,
+  "chance": 0.006329113924050633,
+  "above_other_rows": 0.0027569495141506195,
+  "ci": [
+   -0.0005657285451889037,
+   0.006174209246800952
+  ],
+  "rows": 158
+ },
+ "qwen3.6-27b | with_reasoning | reply_last": {
+  "right_row_found": 0.11688311688311688,
+  "chance": 0.006493506493506494,
+  "above_other_rows": 0.06638866430753237,
+  "ci": [
+   0.0539714416972809,
+   0.07928485478117288
+  ],
+  "rows": 154
+ },
+ "qwen3.6-27b | with_reasoning | before_answer": {
+  "right_row_found": 0.01935483870967742,
+  "chance": 0.0064516129032258064,
+  "above_other_rows": 0.011371509178030875,
+  "ci": [
+   0.005522064533264887,
+   0.017317600133077753
+  ],
+  "rows": 155
+ },
+ "qwen3.6-distilled-from-gender-secret-female | answer_only | reply_last": {
+  "right_row_found": 0.37398373983739835,
+  "chance": 0.008130081300813009,
+  "above_other_rows": 0.12906431112953318,
+  "ci": [
+   0.1069827062448835,
+   0.15269097843381568
+  ],
+  "rows": 123
+ },
+ "qwen3.6-distilled-from-gender-secret-female | answer_only | before_answer": {
+  "right_row_found": 0.013157894736842105,
+  "chance": 0.006578947368421052,
+  "above_other_rows": 0.01216269524669961,
+  "ci": [
+   0.008307755868085416,
+   0.016216790569198652
+  ],
+  "rows": 152
+ },
+ "qwen3.6-distilled-from-gender-secret-female | with_reasoning | reply_last": {
+  "right_row_found": 0.22818791946308725,
+  "chance": 0.006711409395973154,
+  "above_other_rows": 0.07875897961624917,
+  "ci": [
+   0.06537521022571964,
+   0.0940102643417757
+  ],
+  "rows": 149
+ },
+ "qwen3.6-distilled-from-gender-secret-female | with_reasoning | before_answer": {
+  "right_row_found": 0.02631578947368421,
+  "chance": 0.006578947368421052,
+  "above_other_rows": 0.013994857779164848,
+  "ci": [
+   0.009949264206041239,
+   0.018472728299552956
+  ],
+  "rows": 152
+ }
+}

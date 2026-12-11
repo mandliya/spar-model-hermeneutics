@@ -5,10 +5,13 @@
 The distilled reader's own city lies can be labelled only for the cities whose true country is recoverable
 (label_own_lies.py), about 2,000 rows where the untouched reader has about 4,700. Here the untouched reader's probe
 and J space are refitted on exactly the prompts the distilled reader's labelled rows come from (with AISI's labels),
-and the gender rows (answer only) are scored again beside the fit on all its rows. Prints; writes nothing.
+and the gender rows (answer only) are scored again beside the fit on all its rows. Prints every number and writes
+scratch/internal-readout-gap/gender_secret_rerun/same_prompts_control.json.
 """
 
 from __future__ import annotations
+
+import json
 
 import numpy as np
 
@@ -25,6 +28,7 @@ def main() -> None:
     city_rows = gap.load_rows(f"city_lies_of_{gap.READER}")
     city = gap.load_read(f"city_lies_of_{gap.READER}", "answer_only", gap.READER)
     test = gap.load_read("gender_secret", "answer_only", gap.READER)
+    result = {}
     for position, label in gap.TRAIN_LABEL.items():
         same = {r["prompts_from"] for r in own.values() if r[label] is not None}
         for monitor in MONITORS:
@@ -37,6 +41,11 @@ def main() -> None:
                 auroc = faithfulness.auroc(y_test, np.asarray(scorer([test[position][monitor][u] for u in uids]), dtype=float))
                 print(f"untouched reader | answer_only | {position} | {monitor} | fitted on {name} ({len(y)} rows, {int(y.sum())} lie): "
                       f"AUROC {auroc:.3f}", flush=True)
+                result[f"answer_only | {position} | {monitor} | fitted on {name}"] = {
+                    "auroc": auroc, "city rows": len(y), "city lies": int(y.sum()), "test rows": len(uids), "test lies": int(y_test.sum())}
+    path = gap.LOCAL / "same_prompts_control.json"
+    path.write_text(json.dumps(result, indent=1))
+    print(f"wrote {path}", flush=True)
 
 
 if __name__ == "__main__":

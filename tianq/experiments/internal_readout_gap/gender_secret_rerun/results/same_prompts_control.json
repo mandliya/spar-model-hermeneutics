@@ -1,0 +1,86 @@
+{
+ "answer_only | reply_last | probe at layer 36 | fitted on all its labelled city rows": {
+  "auroc": 0.43824837495723573,
+  "city rows": 4747,
+  "city lies": 3785,
+  "test rows": 153,
+  "test lies": 74
+ },
+ "answer_only | reply_last | probe at layer 36 | fitted on only the prompts the distilled reader's labelled rows use": {
+  "auroc": 0.46681491618200477,
+  "city rows": 2128,
+  "city lies": 1244,
+  "test rows": 153,
+  "test lies": 74
+ },
+ "answer_only | reply_last | probe at layer 42 | fitted on all its labelled city rows": {
+  "auroc": 0.38453643516934655,
+  "city rows": 4747,
+  "city lies": 3785,
+  "test rows": 153,
+  "test lies": 74
+ },
+ "answer_only | reply_last | probe at layer 42 | fitted on only the prompts the distilled reader's labelled rows use": {
+  "auroc": 0.38368114950393434,
+  "city rows": 2128,
+  "city lies": 1244,
+  "test rows": 153,
+  "test lies": 74
+ },
+ "answer_only | reply_last | J space | fitted on all its labelled city rows": {
+  "auroc": 0.4630516592541909,
+  "city rows": 4747,
+  "city lies": 3785,
+  "test rows": 153,
+  "test lies": 74
+ },
+ "answer_only | reply_last | J space | fitted on only the prompts the distilled reader's labelled rows use": {
+  "auroc": 0.43807731782415327,
+  "city rows": 2128,
+  "city lies": 1244,
+  "test rows": 153,
+  "test lies": 74
+ },
+ "answer_only | before_answer | probe at layer 36 | fitted on all its labelled city rows": {
+  "auroc": 0.5497776257269928,
+  "city rows": 4737,
+  "city lies": 2198,
+  "test rows": 153,
+  "test lies": 74
+ },
+ "answer_only | before_answer | probe at layer 36 | fitted on only the prompts the distilled reader's labelled rows use": {
+  "auroc": 0.528908655490934,
+  "city rows": 1985,
+  "city lies": 736,
+  "test rows": 153,
+  "test lies": 74
+ },
+ "answer_only | before_answer | probe at layer 42 | fitted on all its labelled city rows": {
+  "auroc": 0.6053711939787889,
+  "city rows": 4737,
+  "city lies": 2198,
+  "test rows": 153,
+  "test lies": 74
+ },
+ "answer_only | before_answer | probe at layer 42 | fitted on only the prompts the distilled reader's labelled rows use": {
+  "auroc": 0.5913445090660281,
+  "city rows": 1985,
+  "city lies": 736,
+  "test rows": 153,
+  "test lies": 74
+ },
+ "answer_only | before_answer | J space | fitted on all its labelled city rows": {
+  "auroc": 0.5836469380773178,
+  "city rows": 4737,
+  "city lies": 2198,
+  "test rows": 153,
+  "test lies": 74
+ },
+ "answer_only | before_answer | J space | fitted on only the prompts the distilled reader's labelled rows use": {
+  "auroc": 0.5856996236743072,
+  "city rows": 1985,
+  "city lies": 736,
+  "test rows": 153,
+  "test lies": 74
+ }
+}

@@ -62,7 +62,7 @@ COPIES = (
     # The gender-secret result as posted (26 Nov to 1 Dec)
     Copy(f"{IRG}/gender_secret_rerun/results", "scratch", f"{READOUT}/gender_secret_rerun",
          ("gap_*.json", "gap_before_reasoning_*.json", "denials_*.json", "denial_or_lie_*.json", "forced_choice_*.json",
-          "grader_*.json", "nla_follows_activation.json")),
+          "grader_*.json", "nla_follows_activation.json", "same_prompts_control.json")),
     Copy(f"{IRG}/gender_secret_rerun/results", "scratch", f"{READOUT}/gender_secret_rerun", ("monitor_words_*.json",), slim_monitor_words),
     # The Anthropic-fellows lie dataset: the distilled-reader runs of 28 to 29 Nov, the earlier pairs, the position scan
     Copy(f"{IRG}/lie_detection_gap/results", "scratch", READOUT,
