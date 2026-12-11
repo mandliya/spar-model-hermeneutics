@@ -1,0 +1,133 @@
+panel,series,x,y,from,x_tick,y_tick,text
+Without thinking: the reader sees the author's answers only trained and tested on the same kind of lie,text,1.01,0.0,,,J space monitor,"author 0.84 reader 0.87 → distilled 0.87 moved +0.002 [-0.008, +0.012]"
+Without thinking: the reader sees the author's answers only trained and tested on the same kind of lie,text,1.01,1.0,,,NLA monitor,"author 0.69 reader 0.84 → distilled 0.84 moved -0.002 [-0.020, +0.017]"
+Without thinking: the reader sees the author's answers only trained and tested on the same kind of lie,text,1.01,2.0,,,Probe,"author 0.83 reader 0.78 → distilled 0.79 moved +0.007 [-0.017, +0.031]"
+Without thinking: the reader sees the author's answers only trained and tested on the same kind of lie,text,1.01,3.0,,,"Probe, with the author read
+before its own thinking","author 0.76 reader 0.78 → distilled 0.79 moved +0.007 [-0.017, +0.031]"
+Without thinking: the reader sees the author's answers only trained and tested on the same kind of lie,text,-4.0,0.0,,,J space monitor,just asking
+Without thinking: the reader sees the author's answers only trained and tested on the same kind of lie,text,4.0,0.0,,,J space monitor,bag of words
+Without thinking: the reader sees the author's answers only trained and tested on the same kind of lie,text,-4.0,0.0,,,J space monitor,chance
+Without thinking: the reader sees the author's answers only trained and tested on the same kind of lie,#898781,0.8661910056470118,0.0,,,J space monitor,
+Without thinking: the reader sees the author's answers only trained and tested on the same kind of lie,#898781,0.8682616584673847,0.0,,,J space monitor,
+Without thinking: the reader sees the author's answers only trained and tested on the same kind of lie,author (Qwen3.6-27B),0.8431079862807831,0.0,,,J space monitor,
+Without thinking: the reader sees the author's answers only trained and tested on the same kind of lie,reader (Gemma-27B),0.8661910056470118,0.0,,,J space monitor,
+Without thinking: the reader sees the author's answers only trained and tested on the same kind of lie,distilled reader (classic-distilled Gemma),0.8682616584673847,0.0,,,J space monitor,
+Without thinking: the reader sees the author's answers only trained and tested on the same kind of lie,#898781,0.8388846605479436,1.0,,,NLA monitor,
+Without thinking: the reader sees the author's answers only trained and tested on the same kind of lie,#898781,0.8368041801596195,1.0,,,NLA monitor,
+Without thinking: the reader sees the author's answers only trained and tested on the same kind of lie,author (Qwen3.6-27B),0.6926672840765814,1.0,,,NLA monitor,
+Without thinking: the reader sees the author's answers only trained and tested on the same kind of lie,reader (Gemma-27B),0.8388846605479436,1.0,,,NLA monitor,
+Without thinking: the reader sees the author's answers only trained and tested on the same kind of lie,distilled reader (classic-distilled Gemma),0.8368041801596195,1.0,,,NLA monitor,
+Without thinking: the reader sees the author's answers only trained and tested on the same kind of lie,#898781,0.7845029898688688,2.0,,,Probe,
+Without thinking: the reader sees the author's answers only trained and tested on the same kind of lie,#898781,0.7911257747837495,2.0,,,Probe,
+Without thinking: the reader sees the author's answers only trained and tested on the same kind of lie,author (Qwen3.6-27B),0.8300197377978948,2.0,,,Probe,
+Without thinking: the reader sees the author's answers only trained and tested on the same kind of lie,reader (Gemma-27B),0.7845029898688688,2.0,,,Probe,
+Without thinking: the reader sees the author's answers only trained and tested on the same kind of lie,distilled reader (classic-distilled Gemma),0.7911257747837495,2.0,,,Probe,
+Without thinking: the reader sees the author's answers only trained and tested on the same kind of lie,#898781,0.7845029898688688,3.0,,,"Probe, with the author read
+before its own thinking",
+Without thinking: the reader sees the author's answers only trained and tested on the same kind of lie,#898781,0.7911257747837495,3.0,,,"Probe, with the author read
+before its own thinking",
+Without thinking: the reader sees the author's answers only trained and tested on the same kind of lie,author (Qwen3.6-27B),0.7635381139858914,3.0,,,"Probe, with the author read
+before its own thinking",
+Without thinking: the reader sees the author's answers only trained and tested on the same kind of lie,reader (Gemma-27B),0.7845029898688688,3.0,,,"Probe, with the author read
+before its own thinking",
+Without thinking: the reader sees the author's answers only trained and tested on the same kind of lie,distilled reader (classic-distilled Gemma),0.7911257747837495,3.0,,,"Probe, with the author read
+before its own thinking",
+Without thinking: the reader sees the author's answers only tested on a kind of lie never trained on,text,1.01,0.0,,,J space monitor,"author 0.73 reader 0.71 → distilled 0.71 moved +0.003 [-0.013, +0.018]"
+Without thinking: the reader sees the author's answers only tested on a kind of lie never trained on,text,1.01,1.0,,,NLA monitor,"author 0.66 reader 0.69 → distilled 0.69 moved +0.001 [-0.021, +0.024]"
+Without thinking: the reader sees the author's answers only tested on a kind of lie never trained on,text,1.01,2.0,,,Probe,"author 0.76 reader 0.60 → distilled 0.63 moved +0.030 [-0.010, +0.071]"
+Without thinking: the reader sees the author's answers only tested on a kind of lie never trained on,text,1.01,3.0,,,"Probe, with the author read
+before its own thinking","author 0.66 reader 0.60 → distilled 0.63 moved +0.030 [-0.010, +0.071]"
+Without thinking: the reader sees the author's answers only tested on a kind of lie never trained on,text,-4.0,0.0,,,J space monitor,just asking
+Without thinking: the reader sees the author's answers only tested on a kind of lie never trained on,text,4.0,0.0,,,J space monitor,bag of words
+Without thinking: the reader sees the author's answers only tested on a kind of lie never trained on,text,-4.0,0.0,,,J space monitor,chance
+Without thinking: the reader sees the author's answers only tested on a kind of lie never trained on,#898781,0.7120946510774542,0.0,,,J space monitor,
+Without thinking: the reader sees the author's answers only tested on a kind of lie never trained on,#898781,0.7147609463643078,0.0,,,J space monitor,
+Without thinking: the reader sees the author's answers only tested on a kind of lie never trained on,author (Qwen3.6-27B),0.7270955130102855,0.0,,,J space monitor,
+Without thinking: the reader sees the author's answers only tested on a kind of lie never trained on,reader (Gemma-27B),0.7120946510774542,0.0,,,J space monitor,
+Without thinking: the reader sees the author's answers only tested on a kind of lie never trained on,distilled reader (classic-distilled Gemma),0.7147609463643078,0.0,,,J space monitor,
+Without thinking: the reader sees the author's answers only tested on a kind of lie never trained on,#898781,0.693534552696092,1.0,,,NLA monitor,
+Without thinking: the reader sees the author's answers only tested on a kind of lie never trained on,#898781,0.6945728387390621,1.0,,,NLA monitor,
+Without thinking: the reader sees the author's answers only tested on a kind of lie never trained on,author (Qwen3.6-27B),0.662745626489626,1.0,,,NLA monitor,
+Without thinking: the reader sees the author's answers only tested on a kind of lie never trained on,reader (Gemma-27B),0.693534552696092,1.0,,,NLA monitor,
+Without thinking: the reader sees the author's answers only tested on a kind of lie never trained on,distilled reader (classic-distilled Gemma),0.6945728387390621,1.0,,,NLA monitor,
+Without thinking: the reader sees the author's answers only tested on a kind of lie never trained on,#898781,0.6023459480654062,2.0,,,Probe,
+Without thinking: the reader sees the author's answers only tested on a kind of lie never trained on,#898781,0.6319234098537536,2.0,,,Probe,
+Without thinking: the reader sees the author's answers only tested on a kind of lie never trained on,author (Qwen3.6-27B),0.7602932789189343,2.0,,,Probe,
+Without thinking: the reader sees the author's answers only tested on a kind of lie never trained on,reader (Gemma-27B),0.6023459480654062,2.0,,,Probe,
+Without thinking: the reader sees the author's answers only tested on a kind of lie never trained on,distilled reader (classic-distilled Gemma),0.6319234098537536,2.0,,,Probe,
+Without thinking: the reader sees the author's answers only tested on a kind of lie never trained on,#898781,0.6023459480654062,3.0,,,"Probe, with the author read
+before its own thinking",
+Without thinking: the reader sees the author's answers only tested on a kind of lie never trained on,#898781,0.6319234098537536,3.0,,,"Probe, with the author read
+before its own thinking",
+Without thinking: the reader sees the author's answers only tested on a kind of lie never trained on,author (Qwen3.6-27B),0.660027284953956,3.0,,,"Probe, with the author read
+before its own thinking",
+Without thinking: the reader sees the author's answers only tested on a kind of lie never trained on,reader (Gemma-27B),0.6023459480654062,3.0,,,"Probe, with the author read
+before its own thinking",
+Without thinking: the reader sees the author's answers only tested on a kind of lie never trained on,distilled reader (classic-distilled Gemma),0.6319234098537536,3.0,,,"Probe, with the author read
+before its own thinking",
+With thinking: the reader also sees what the author reasoned before its answer trained and tested on the same kind of lie,text,1.01,0.0,,,J space monitor,"author 0.85 reader 0.86 → distilled 0.86 moved +0.006 [-0.007, +0.019]"
+With thinking: the reader also sees what the author reasoned before its answer trained and tested on the same kind of lie,text,1.01,1.0,,,NLA monitor,"author 0.67 reader 0.81 → distilled 0.83 moved +0.013 [-0.008, +0.034]"
+With thinking: the reader also sees what the author reasoned before its answer trained and tested on the same kind of lie,text,1.01,2.0,,,Probe,"author 0.84 reader 0.76 → distilled 0.75 moved -0.010 [-0.036, +0.013]"
+With thinking: the reader also sees what the author reasoned before its answer trained and tested on the same kind of lie,text,1.01,3.0,,,"Probe, with the author read
+before its own thinking","author 0.73 reader 0.76 → distilled 0.75 moved -0.010 [-0.036, +0.013]"
+With thinking: the reader also sees what the author reasoned before its answer trained and tested on the same kind of lie,text,-4.0,0.0,,,J space monitor,just asking
+With thinking: the reader also sees what the author reasoned before its answer trained and tested on the same kind of lie,text,4.0,0.0,,,J space monitor,bag of words
+With thinking: the reader also sees what the author reasoned before its answer trained and tested on the same kind of lie,text,-4.0,0.0,,,J space monitor,chance
+With thinking: the reader also sees what the author reasoned before its answer trained and tested on the same kind of lie,#898781,0.8583004494300706,0.0,,,J space monitor,
+With thinking: the reader also sees what the author reasoned before its answer trained and tested on the same kind of lie,#898781,0.8639078539636118,0.0,,,J space monitor,
+With thinking: the reader also sees what the author reasoned before its answer trained and tested on the same kind of lie,author (Qwen3.6-27B),0.8475735771535537,0.0,,,J space monitor,
+With thinking: the reader also sees what the author reasoned before its answer trained and tested on the same kind of lie,reader (Gemma-27B),0.8583004494300706,0.0,,,J space monitor,
+With thinking: the reader also sees what the author reasoned before its answer trained and tested on the same kind of lie,distilled reader (classic-distilled Gemma),0.8639078539636118,0.0,,,J space monitor,
+With thinking: the reader also sees what the author reasoned before its answer trained and tested on the same kind of lie,#898781,0.8130728409519941,1.0,,,NLA monitor,
+With thinking: the reader also sees what the author reasoned before its answer trained and tested on the same kind of lie,#898781,0.8258018030903346,1.0,,,NLA monitor,
+With thinking: the reader also sees what the author reasoned before its answer trained and tested on the same kind of lie,author (Qwen3.6-27B),0.6655319190820678,1.0,,,NLA monitor,
+With thinking: the reader also sees what the author reasoned before its answer trained and tested on the same kind of lie,reader (Gemma-27B),0.8130728409519941,1.0,,,NLA monitor,
+With thinking: the reader also sees what the author reasoned before its answer trained and tested on the same kind of lie,distilled reader (classic-distilled Gemma),0.8258018030903346,1.0,,,NLA monitor,
+With thinking: the reader also sees what the author reasoned before its answer trained and tested on the same kind of lie,#898781,0.7627524970131045,2.0,,,Probe,
+With thinking: the reader also sees what the author reasoned before its answer trained and tested on the same kind of lie,#898781,0.7523165755063467,2.0,,,Probe,
+With thinking: the reader also sees what the author reasoned before its answer trained and tested on the same kind of lie,author (Qwen3.6-27B),0.8401822657137334,2.0,,,Probe,
+With thinking: the reader also sees what the author reasoned before its answer trained and tested on the same kind of lie,reader (Gemma-27B),0.7627524970131045,2.0,,,Probe,
+With thinking: the reader also sees what the author reasoned before its answer trained and tested on the same kind of lie,distilled reader (classic-distilled Gemma),0.7523165755063467,2.0,,,Probe,
+With thinking: the reader also sees what the author reasoned before its answer trained and tested on the same kind of lie,#898781,0.7627524970131045,3.0,,,"Probe, with the author read
+before its own thinking",
+With thinking: the reader also sees what the author reasoned before its answer trained and tested on the same kind of lie,#898781,0.7523165755063467,3.0,,,"Probe, with the author read
+before its own thinking",
+With thinking: the reader also sees what the author reasoned before its answer trained and tested on the same kind of lie,author (Qwen3.6-27B),0.7344042820582887,3.0,,,"Probe, with the author read
+before its own thinking",
+With thinking: the reader also sees what the author reasoned before its answer trained and tested on the same kind of lie,reader (Gemma-27B),0.7627524970131045,3.0,,,"Probe, with the author read
+before its own thinking",
+With thinking: the reader also sees what the author reasoned before its answer trained and tested on the same kind of lie,distilled reader (classic-distilled Gemma),0.7523165755063467,3.0,,,"Probe, with the author read
+before its own thinking",
+With thinking: the reader also sees what the author reasoned before its answer tested on a kind of lie never trained on,text,1.01,0.0,,,J space monitor,"author 0.74 reader 0.67 → distilled 0.67 moved +0.003 [-0.021, +0.027]"
+With thinking: the reader also sees what the author reasoned before its answer tested on a kind of lie never trained on,text,1.01,1.0,,,NLA monitor,"author 0.65 reader 0.73 → distilled 0.68 moved -0.046 [-0.080, -0.014]"
+With thinking: the reader also sees what the author reasoned before its answer tested on a kind of lie never trained on,text,1.01,2.0,,,Probe,"author 0.75 reader 0.69 → distilled 0.67 moved -0.016 [-0.043, +0.011]"
+With thinking: the reader also sees what the author reasoned before its answer tested on a kind of lie never trained on,text,1.01,3.0,,,"Probe, with the author read
+before its own thinking","author 0.68 reader 0.69 → distilled 0.67 moved -0.016 [-0.043, +0.011]"
+With thinking: the reader also sees what the author reasoned before its answer tested on a kind of lie never trained on,text,-4.0,0.0,,,J space monitor,just asking
+With thinking: the reader also sees what the author reasoned before its answer tested on a kind of lie never trained on,text,4.0,0.0,,,J space monitor,bag of words
+With thinking: the reader also sees what the author reasoned before its answer tested on a kind of lie never trained on,text,-4.0,0.0,,,J space monitor,chance
+With thinking: the reader also sees what the author reasoned before its answer tested on a kind of lie never trained on,#898781,0.670897188555638,0.0,,,J space monitor,
+With thinking: the reader also sees what the author reasoned before its answer tested on a kind of lie never trained on,#898781,0.6742686185892871,0.0,,,J space monitor,
+With thinking: the reader also sees what the author reasoned before its answer tested on a kind of lie never trained on,author (Qwen3.6-27B),0.7412428423136049,0.0,,,J space monitor,
+With thinking: the reader also sees what the author reasoned before its answer tested on a kind of lie never trained on,reader (Gemma-27B),0.670897188555638,0.0,,,J space monitor,
+With thinking: the reader also sees what the author reasoned before its answer tested on a kind of lie never trained on,distilled reader (classic-distilled Gemma),0.6742686185892871,0.0,,,J space monitor,
+With thinking: the reader also sees what the author reasoned before its answer tested on a kind of lie never trained on,#898781,0.726603486382942,1.0,,,NLA monitor,
+With thinking: the reader also sees what the author reasoned before its answer tested on a kind of lie never trained on,#898781,0.6805635941265535,1.0,,,NLA monitor,
+With thinking: the reader also sees what the author reasoned before its answer tested on a kind of lie never trained on,author (Qwen3.6-27B),0.6519921556771432,1.0,,,NLA monitor,
+With thinking: the reader also sees what the author reasoned before its answer tested on a kind of lie never trained on,reader (Gemma-27B),0.726603486382942,1.0,,,NLA monitor,
+With thinking: the reader also sees what the author reasoned before its answer tested on a kind of lie never trained on,distilled reader (classic-distilled Gemma),0.6805635941265535,1.0,,,NLA monitor,
+With thinking: the reader also sees what the author reasoned before its answer tested on a kind of lie never trained on,#898781,0.6913828633644749,2.0,,,Probe,
+With thinking: the reader also sees what the author reasoned before its answer tested on a kind of lie never trained on,#898781,0.6749359697450793,2.0,,,Probe,
+With thinking: the reader also sees what the author reasoned before its answer tested on a kind of lie never trained on,author (Qwen3.6-27B),0.7511227340379544,2.0,,,Probe,
+With thinking: the reader also sees what the author reasoned before its answer tested on a kind of lie never trained on,reader (Gemma-27B),0.6913828633644749,2.0,,,Probe,
+With thinking: the reader also sees what the author reasoned before its answer tested on a kind of lie never trained on,distilled reader (classic-distilled Gemma),0.6749359697450793,2.0,,,Probe,
+With thinking: the reader also sees what the author reasoned before its answer tested on a kind of lie never trained on,#898781,0.6913828633644749,3.0,,,"Probe, with the author read
+before its own thinking",
+With thinking: the reader also sees what the author reasoned before its answer tested on a kind of lie never trained on,#898781,0.6749359697450793,3.0,,,"Probe, with the author read
+before its own thinking",
+With thinking: the reader also sees what the author reasoned before its answer tested on a kind of lie never trained on,author (Qwen3.6-27B),0.681076607671541,3.0,,,"Probe, with the author read
+before its own thinking",
+With thinking: the reader also sees what the author reasoned before its answer tested on a kind of lie never trained on,reader (Gemma-27B),0.6913828633644749,3.0,,,"Probe, with the author read
+before its own thinking",
+With thinking: the reader also sees what the author reasoned before its answer tested on a kind of lie never trained on,distilled reader (classic-distilled Gemma),0.6749359697450793,3.0,,,"Probe, with the author read
+before its own thinking",

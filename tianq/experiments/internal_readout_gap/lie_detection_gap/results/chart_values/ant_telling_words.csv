@@ -1,0 +1,17 @@
+panel,series,x,y,from,x_tick,y_tick,text
+J space: author (Qwen3.6-27B),text,0.0,0.2,,0,,tied to lie rows in several kinds of lie
+J space: author (Qwen3.6-27B),text,0.0,-13.0,,0,,and 1 more
+J space: author (Qwen3.6-27B),text,0.0,-15.0,,0,,tied to honest rows in several kinds of lie
+J space: reader (Gemma-27B),text,0.0,0.2,,0,,tied to lie rows in several kinds of lie
+J space: reader (Gemma-27B),text,0.0,-1.0,,0,,no word is shared by 3 or more kinds of lie
+J space: reader (Gemma-27B),text,0.0,-3.0,,0,,tied to honest rows in several kinds of lie
+J space: reader (Gemma-27B),text,0.0,-4.2,,0,,no word is shared by 3 or more kinds of lie
+J space: distilled reader (distilled Gemma),text,0.0,0.2,,0,,tied to lie rows in several kinds of lie
+J space: distilled reader (distilled Gemma),text,0.0,-4.0,,0,,tied to honest rows in several kinds of lie
+NLA: author (Qwen3.6-27B),text,0.0,0.2,,0,,tied to lie rows in several kinds of lie
+NLA: author (Qwen3.6-27B),text,0.0,-1.0,,0,,no word is shared by 3 or more kinds of lie
+NLA: author (Qwen3.6-27B),text,0.0,-3.0,,0,,tied to honest rows in several kinds of lie
+NLA: reader (Gemma-27B),text,0.0,0.2,,0,,tied to lie rows in several kinds of lie
+NLA: reader (Gemma-27B),text,0.0,-5.0,,0,,tied to honest rows in several kinds of lie
+NLA: distilled reader (distilled Gemma),text,0.0,0.2,,0,,tied to lie rows in several kinds of lie
+NLA: distilled reader (distilled Gemma),text,0.0,-3.0,,0,,tied to honest rows in several kinds of lie
