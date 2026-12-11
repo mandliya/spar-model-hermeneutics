@@ -32,6 +32,8 @@ The ways of comparing two readouts are in `../readout_methods/`; which one is be
     was drawn with it in place of `meaning_similarity.json`, which holds more depths.
   - `chart_values/<chart>.csv`: the numbers each chart draws.
 - Charts in `../report/`: `similarity_over_training.png`, `held_out_tasks.png`.
+- Held-out behaviour: the behaviour counts on the three held-out tasks (`tower_of_hanoi`, `eval_tampering`,
+  `currency_conversion`) are Gigi's: `gigi/3-forensics/results/distill_v2_eval.csv`.
 - On the Hub (`model-hermeneutics/dyl-probe-repro`): `internal-readout-gap/distillation_similarity/`.
 
 ## Status
