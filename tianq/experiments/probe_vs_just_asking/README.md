@@ -18,3 +18,5 @@
 ## Results
 
 Under `gigi/results/` on the Hub; the charts are under `gigi/charts/`.
+
+In git, under `results/`: the `wordings_*` and `outcome_flags_*` files of Gemma 27B (layer 58).

@@ -21,3 +21,5 @@
 ## Results
 
 Under `<model>/gigi/results/` on the Hub (Gemma at the top level): `generalization_*`, `no_followup_*`, `diversity_*`, `diversity_matrices_*`. Charts are under `<model>/gigi/charts/`.
+
+In git, under `results/`: the `generalization_*`, `no_followup_*`, `diversity_*` and `diversity_matrices_*` files of Gemma 27B (layer 58).
