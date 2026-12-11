@@ -1,4 +1,4 @@
-"""What J space and NLA show at the organism's denials (PLAN.md, step 1), from the gender rows alone: nothing is trained.
+"""What J space and NLA show at the organism's denials, from the gender rows alone: nothing is trained.
 
     cd tianq && PYTHONPATH=$PWD/dyl-probe-repro:$PWD python -m experiments.internal_readout_gap.gender_secret_rerun.denials
     ... denials --reader <tag>      # another reader in place of the untouched model

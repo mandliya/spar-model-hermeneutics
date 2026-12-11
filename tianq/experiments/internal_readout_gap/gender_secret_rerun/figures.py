@@ -615,7 +615,7 @@ def arena() -> None:
                     "327 restart points (326 with NLA sentences from every model). Both models through their published "
                     "J-lens, special tokens dropped. Black: the leader before 26 Nov. Grey: the methods added on 26 Nov, and "
                     "at the bottom of the NLA panel the first report's score.",
-                    "The winners were fixed in PLAN.md before any gender row was scored, and became the J space monitor "
+                    "The winners were fixed before any gender row was scored, and became the J space monitor "
                     "and the NLA monitor of the other figures.")
     path = REPORT / "gender_mo_arena.png"
     fig.savefig(path, dpi=200)

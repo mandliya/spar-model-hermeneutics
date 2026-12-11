@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # ARCHIVED (8 Nov 2026 first pass). Kept only so that experiment can be reproduced; do not import or extend.
-# New box setup is described in ../PLAN.md.
-# One-time setup on a rented box for the 8 Nov first pass (PLAN.md). Idempotent; safe to rerun.
+# New box setup is ../shared/box_setup.sh.
+# One-time setup on a rented box for the 8 Nov first pass. Idempotent; safe to rerun.
 #   bash tianq/experiments/internal_readout_gap/word_overlap_first_pass/box_setup.sh
 # Expects /workspace/repo (tianq/ and gigi/3-forensics synced) and /workspace/.env (HF_TOKEN, OPENROUTER_API_KEY).
 # Makes the project venv /workspace/venvs/internal-readout-gap (jlens from ../vendor/), the NLA venv

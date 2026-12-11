@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Question 1 on the box, detached and resumable (PLAN.md, stage 1). Run one or more phases, in this order:
+# Question 1 on the box, detached and resumable. Run one or more phases, in this order:
 #   (nohup setsid bash run.sh reads > /dev/null 2>&1 < /dev/null &)        # activations and J-lens words, all models
 #   (nohup setsid bash run.sh nla analysis > /dev/null 2>&1 < /dev/null &)  # NLA sentences, then the numbers and upload
 # Each GPU takes three models, one after another. A spot too long for one GPU is read in "read_wide", where each

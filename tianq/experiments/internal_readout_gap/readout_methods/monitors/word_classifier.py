@@ -9,8 +9,7 @@ word must be in at least MIN_LISTS training readouts to be a feature at all. Eac
 the top 5,000 words worth 1 each for J-lens readouts, every word worth its count for NLA sentences.
 
 Until 27 Nov the weighting here was sklearn's TF-IDF, a second version of the same idea: ln((1 + n) / (1 + lists
-with the word)) + 1 for rarity, and 1 + ln(count) for a repeated word. The numbers made with it and how far each
-moved are in gender_secret_rerun/PLAN.md.
+with the word)) + 1 for rarity, and 1 + ln(count) for a repeated word.
 """
 
 from __future__ import annotations

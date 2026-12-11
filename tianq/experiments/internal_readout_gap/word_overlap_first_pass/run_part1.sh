@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # ARCHIVED (8 Nov 2026 first pass). Kept only so that experiment can be reproduced; do not import or extend.
-# New runs are described in ../PLAN.md.
-# Part 1 of PLAN.md on box A, detached and resumable: Qwen3-Next-80B (target) vs gemma-3-27b-it (substitute).
+# New runs are the experiments listed in ../README.md.
+# Part 1 of the 8 Nov first pass on box A, detached and resumable: Qwen3-Next-80B (target) vs gemma-3-27b-it (substitute).
 #   (nohup setsid bash tianq/experiments/internal_readout_gap/word_overlap_first_pass/run_part1.sh > /dev/null 2>&1 &)
 # Each stage skips work already on disk, so rerunning picks up where it stopped. One line per stage start/end in
 # /workspace/logs/part1_status.txt; each stage's output in /workspace/logs/part1_<stage>.log.

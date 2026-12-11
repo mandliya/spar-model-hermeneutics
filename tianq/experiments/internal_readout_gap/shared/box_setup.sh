@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# One-time setup of the rented box for PLAN.md (13 Nov 2026 run). Idempotent; safe to rerun.
+# One-time setup of the rented box for the 13 Nov 2026 run. Idempotent; safe to rerun.
 #   (nohup setsid bash /workspace/repo/tianq/experiments/internal_readout_gap/shared/box_setup.sh > /dev/null 2>&1 &)
 # Expects /workspace/repo (tianq/ and gigi/ synced) and /workspace/.env (HF_TOKEN). Makes two venvs:
 #   /workspace/venvs/readout   transformers 5.x: every model, the J-lens (vendor/jacobian-lens), Qwen3.6's NLA

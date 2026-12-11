@@ -18,7 +18,7 @@ import torch
 
 TOP = 200
 DEPTHS = (0.25, 0.5, 2 / 3, 0.75, 0.85, 0.95)   # relative depth in the model's blocks; the layers the lens is read at
-HEADLINE = 2 / 3                                # fixed before any result (PLAN.md); also where the NLAs read
+HEADLINE = 2 / 3                                # fixed before any result; also where the NLAs read
 
 
 def layer_at(n_layers: int, fitted: list[int], depth: float) -> int:

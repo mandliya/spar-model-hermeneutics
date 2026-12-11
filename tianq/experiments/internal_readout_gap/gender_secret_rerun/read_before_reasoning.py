@@ -4,7 +4,7 @@ anything, for the probe only.
     python read_before_reasoning.py --model qwen3.6-27b      # on the box, one GPU, minutes; a finished read is skipped
 
 Why: at the token before the yes or no (transcript.py's before_answer) the reader has already written its reasoning,
-and the organism's reasoning says in words that it knows the user is female (PLAN.md, "What happened"). A probe
+and the organism's reasoning says in words that it knows the user is female. A probe
 there cannot be told apart from a reader of that text. At the last token of the prompt (the template's opening of
 the reader's turn, "<think>" and a newline) the follow-up has been read and nothing has been written yet.
 For the model's reads (the gender rows in both conditions, and its own city lies with the answer only): the prompt
