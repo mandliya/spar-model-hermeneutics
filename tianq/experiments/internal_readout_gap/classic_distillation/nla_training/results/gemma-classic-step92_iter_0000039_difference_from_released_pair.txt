@@ -1,0 +1,8 @@
+== activations never read by training (rows from 400,000)
+256 activations, each pair's closed explanations averaged per activation
+fve_nrm before 0.7580, after 0.7712
+difference +0.0132, 95% range +0.0096 to +0.0166; the trained pair is better on 73% of the activations
+== the first 256 rows, which were also round 1 of training
+256 activations, each pair's closed explanations averaged per activation
+fve_nrm before 0.7462, after 0.7849
+difference +0.0387, 95% range +0.0261 to +0.0510; the trained pair is better on 80% of the activations
