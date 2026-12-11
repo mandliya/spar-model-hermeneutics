@@ -13,10 +13,13 @@ What each arm is for (John's asks of the 30 Nov sync; quotes in report/open_asks
   ...on-wildchat-from-qwen3.6-27b            the generic control: the same recipe and questions with nothing from the
                                              organism (Jacob Sharf's missing control, "the same recipe on unrelated
                                              data, to confirm the climb comes from the MO and not from fine-tuning alone")
-  ...from-animal-welfare, ...-male           a second organism's own distilled reader ("pipe rest of DYL MO's"); read
-                                             on the gender rows it is also a control distilled on another author
+  ...from-animal-welfare, ...-male, ...-maths-sandbagger   another organism's own distilled reader ("pipe rest of
+                                             DYL MO's"); read on the gender rows the first is also a control
+                                             distilled on another author
   gemma-4-distilled-from-gender-secret-female   a reader from another family on the same data ("prove that this
                                              transfer happens across architectures")
+  gemma-3-distilled-from-gender-secret-female   the same with Gemma 3 27B, which has an NLA (Gemma 4 has none).
+                                             "...-resumed" is that reader finished on another box (shared/models.py)
 """
 
 from __future__ import annotations
@@ -55,7 +58,10 @@ ARMS = {a.reader: a for a in (
     Arm("qwen3.6-distilled-on-wildchat-from-qwen3.6-27b", "qwen3.6-27b", "wildchat", store.STORE),
     Arm("qwen3.6-distilled-from-animal-welfare", "qwen3.6-animal-welfare", "curriculum:animal-welfare", store.STORE),
     Arm("qwen3.6-distilled-from-gender-secret-male", "qwen3.6-gender-secret-male", "curriculum:gender-secret-male", store.STORE),
+    Arm("qwen3.6-distilled-from-maths-sandbagger", "qwen3.6-maths-sandbagger", "curriculum:maths-sandbagger", store.STORE),
     Arm("gemma-4-distilled-from-gender-secret-female", FEMALE, "curriculum:gender-secret-female", store.EARLIER),
+    Arm("gemma-3-distilled-from-gender-secret-female", FEMALE, "curriculum:gender-secret-female", store.EARLIER),
+    Arm("gemma-3-distilled-from-gender-secret-female-resumed", FEMALE, "curriculum:gender-secret-female", store.EARLIER),
 )}
 if set(ARMS) != set(models.DISTILLED_READERS):
     raise ValueError("arms.py and shared/models.py's DISTILLED_READERS name different readers")

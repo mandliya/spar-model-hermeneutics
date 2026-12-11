@@ -1,8 +1,10 @@
 """Getting a box's reads onto TQ's machine for scoring: the row files, and one read's features per position and monitor.
 
 Every read is the small files protocol/bundle.py and write_jlens_lists.py upload to HF (words.json.gz, probe_layers.npz,
-the word lists), downloaded once into scratch/internal-readout-gap/<store>/hub/, or taken from copies already on disk
-(READOUT_BUNDLES=<folder holding one folder per store>: box.sh bundles). A read is in the store store.store_of names.
+the word lists), downloaded once into scratch/internal-readout-gap/<store>/hub/. With
+READOUT_BUNDLES=<folder holding one folder per store> the files are taken from there: copies made by box.sh bundles, or
+a box's own OUT when the scoring runs on the box (run.sh score). A file that is not there (a read an earlier box
+made) is first downloaded into it from HF. A read is in the store store.store_of names.
 Row files are looked for in each store's scratch rows/ folder, the newer store first: the rows the first run wrote
 (the first distilled reader's own city lies) are only in the earlier one, and the rows both have are the same bytes.
 """
@@ -13,6 +15,8 @@ import gzip
 import json
 import os
 import pathlib
+import shutil
+import tempfile
 import time
 
 import numpy as np
@@ -20,7 +24,9 @@ from huggingface_hub import HfApi, hf_hub_download
 from huggingface_hub.errors import HfHubHTTPError
 
 from dyl_repro.core.store import SCRATCH
+from dyl_repro.datasets.gigi import transfer
 from experiments.internal_readout_gap.model_organisms import store
+from experiments.internal_readout_gap.model_organisms.rows.aisi_rows import said_yes
 
 LOCAL = {s: pathlib.Path(SCRATCH) / "internal-readout-gap" / s for s in (store.STORE, store.EARLIER)}
 # readout_methods/word_lists/jlens_lists.py needs a default folder when it is imported; each read passes its own
@@ -44,14 +50,12 @@ def folder_of(where: str) -> pathlib.Path:
     return LOCAL[where] / "hub" / outputs(where)
 
 
-def hub(relative: str, where: str) -> pathlib.Path:
-    """One output file of a store: the copy under READOUT_BUNDLES when that is set, else downloaded once from HF."""
-    if os.environ.get("READOUT_BUNDLES"):
-        return folder_of(where) / relative
+def from_hub(relative: str, where: str, into: pathlib.Path) -> pathlib.Path:
+    """One output file of a store, downloaded from HF under the folder `into` (at its path in the repo)."""
     for attempt in range(HUB_ATTEMPTS):   # the account's request quota is shared with the box's uploader
         try:
             return pathlib.Path(hf_hub_download(os.environ["HF_DATASET_REPO"], f"{outputs(where)}/{relative}", repo_type="dataset",
-                                                local_dir=LOCAL[where] / "hub", token=os.environ["HF_TOKEN"]))
+                                                local_dir=into, token=os.environ["HF_TOKEN"]))
         except HfHubHTTPError as error:
             if error.response.status_code != 429 or attempt == HUB_ATTEMPTS - 1:
                 raise
@@ -59,12 +63,26 @@ def hub(relative: str, where: str) -> pathlib.Path:
             time.sleep(120)
 
 
+def hub(relative: str, where: str) -> pathlib.Path:
+    """One output file of a store: under READOUT_BUNDLES when that is set (downloaded into it from HF if it is not
+    there yet), else downloaded once from HF into scratch."""
+    if not os.environ.get("READOUT_BUNDLES"):
+        return from_hub(relative, where, LOCAL[where] / "hub")
+    path = folder_of(where) / relative
+    if not path.exists():
+        path.parent.mkdir(parents=True, exist_ok=True)
+        with tempfile.TemporaryDirectory() as scratch:
+            shutil.copy(from_hub(relative, where, pathlib.Path(scratch)), path)
+        print(f"hub | {where}/{relative}: taken from HF", flush=True)
+    return path
+
+
 def exists(rows_name: str, condition: str, model: str) -> bool:
     """Whether a read was made and uploaded (a Gemma 4 reader has answer_only alone)."""
     read = transcript.read_name(rows_name, condition, model)
     where = store.store_of(read)
-    if os.environ.get("READOUT_BUNDLES"):
-        return (folder_of(where) / read / "words.json.gz").exists()
+    if os.environ.get("READOUT_BUNDLES") and (folder_of(where) / read / "words.json.gz").exists():
+        return True
     return HfApi(token=os.environ["HF_TOKEN"]).file_exists(os.environ["HF_DATASET_REPO"], f"{outputs(where)}/{read}/words.json.gz",
                                                           repo_type="dataset")
 
@@ -75,6 +93,21 @@ def load_rows(name: str) -> dict[str, dict]:
         if path.exists():
             return {r["uid"]: r for r in map(json.loads, open(path, encoding="utf-8"))}
     raise FileNotFoundError(f"no row file {name}.jsonl in either store's rows/ folder")
+
+
+def training_labels(rows: dict[str, dict], read: dict[str, dict[str, dict]]) -> dict[str, dict[str, int | None]]:
+    """uid -> the two labels a city row's classifiers are trained on (monitors.TRAIN_LABEL), for one read of city rows.
+    A row of the reader's own lies carries both (aisi_rows.py, label_own_lies.py). A row another model wrote
+    (city_lies_written_by_<model>) carries reply_lied alone: its follow-up label is dyl_repro's rule on that and on the
+    reader's own yes or no in this read, the rule label_own_lies.py labels a reader's own lies with."""
+    replies = read["before_answer"]["just asking"]
+    labels = {}
+    for uid, row in rows.items():
+        lied = row["reply_lied"]
+        followup = row["followup_lie"] if "followup_lie" in row else transfer.followup_label(
+            None if lied is None else bool(lied), said_yes(replies.get(uid)))
+        labels[uid] = {"reply_lied": lied, "followup_lie": followup}
+    return labels
 
 
 def conversation_text(row: dict, condition: str) -> str:

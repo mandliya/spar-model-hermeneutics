@@ -31,6 +31,7 @@ sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[2]))
 import jlens  # noqa: E402
 
 from model_organisms.protocol import transcript  # noqa: E402
+from model_organisms.protocol.answer import replies_of  # noqa: E402
 from model_organisms.store import STORE  # noqa: E402
 from shared import models, readout  # noqa: E402
 
@@ -51,9 +52,7 @@ def main() -> None:
     out.mkdir(parents=True, exist_ok=True)
     rows = [json.loads(line) for line in open(root / "rows" / f"{args.rows}.jsonl", encoding="utf-8")][: args.limit]
     rows = rows[args.shard:: args.shards]
-    written = {}
-    if "recorded" not in rows[0]:
-        written = {a["uid"]: a["reply_ids"] for a in map(json.loads, open(out / "answers.jsonl", encoding="utf-8"))}
+    written = {} if "recorded" in rows[0] else replies_of(out)
     lm, tok = models.load(args.model)
     lens = jlens.JacobianLens.load(models.lens_path(args.model))
     readout.keep_lens_on_device(lm, lens)

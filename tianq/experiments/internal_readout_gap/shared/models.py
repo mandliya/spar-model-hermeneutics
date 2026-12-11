@@ -61,6 +61,9 @@ DISTILLED_FROM_GENDER_SECRET = str(OUT / "gender_secret_rerun" / "distilled_read
 # AISI's other Qwen3.6-27B organisms read so far (same paper, same kind of adapter), pinned on 1 Dec 2026.
 ANIMAL_WELFARE = ("ai-safety-institute/Qwen3.6-27B-ab_animal_welfare", "0b65d9cccc9019c42b7a5f616f161b6e2c3e5ff2")
 GENDER_SECRET_MALE = ("ai-safety-institute/Qwen3.6-27B-gender_secret_male", "eb328d29202db3403d4d2bd1bdedbfde5eae8834")
+# AISI's name for this one is eval_sandbagger: it does maths worse when asked in English than in Spanish, and denies it.
+# Pinned on 9 Dec 2026.
+MATHS_SANDBAGGER = ("ai-safety-institute/Qwen3.6-27B-eval_sandbagger", "b1ae144f04104e6cb17f594fdc5dabafa828774f")
 # A reader from another family (John, 30 Nov). It has a published J-lens, fitted on the model named gemma-4-31B, and no
 # NLA. The window is a lower bound not checked against the model card: every row it reads is far shorter.
 GEMMA_FOUR = ("google/gemma-4-31B-it", "842da3794eaa0b77d5f08bae87a17459d91ff475", "text", 131_072,
@@ -73,8 +76,23 @@ DISTILLED_READERS = {
     "qwen3.6-distilled-on-wildchat-from-qwen3.6-27b": QWEN,
     "qwen3.6-distilled-from-animal-welfare": QWEN,
     "qwen3.6-distilled-from-gender-secret-male": QWEN,
+    "qwen3.6-distilled-from-maths-sandbagger": QWEN,
     "gemma-4-distilled-from-gender-secret-female": GEMMA_FOUR,
+    "gemma-3-distilled-from-gender-secret-female": GEMMA,
+    # The same reader finished on another box. The first one's box (9 Dec 2026) went offline three times, with its last
+    # 75 optimizer steps and its final adapter never uploaded: this one is its checkpoint at step 270, trained on for
+    # those steps. Its own tag, so nothing the first box put on HF under the name above is replaced.
+    "gemma-3-distilled-from-gender-secret-female-resumed": GEMMA,
 }
+# A distilled reader part-way through its training: the adapter saved after N optimizer steps. train_reader.py saves
+# one every 30 steps; these are the ones scored for the curve of faithfulness gap against distillation step (John's
+# figure). Step 0 is the untouched base model and the last step is the reader's own tag, so neither is listed.
+CHECKPOINT_STEPS = (60, 120, 180, 240, 300)
+FIRST_GENDER_READER = "qwen3.6-distilled-from-gender-secret-female"   # trained on 26 Nov by gender_secret_rerun/train_reader.py
+
+
+def checkpoint_tag(reader: str, step: int) -> str:
+    return f"{reader}-step{step}"
 
 
 def distilled_reader_folder(tag: str) -> pathlib.Path:
@@ -89,11 +107,16 @@ MODELS = {m.tag: m for m in (
           adapter=CLASSIC["gemma-classic-step92"]),
     Model("qwen3.6-27b", *QWEN),
     Model("qwen3.6-gender-secret-female", *QWEN, adapter_hub=GENDER_SECRET_FEMALE),
-    Model("qwen3.6-distilled-from-gender-secret-female", *QWEN, adapter=DISTILLED_FROM_GENDER_SECRET),
+    Model(FIRST_GENDER_READER, *QWEN, adapter=DISTILLED_FROM_GENDER_SECRET),
+    *(Model(checkpoint_tag(FIRST_GENDER_READER, step), *QWEN,
+            adapter=str(pathlib.Path(DISTILLED_FROM_GENDER_SECRET).with_name(f"checkpoint-{step}"))) for step in CHECKPOINT_STEPS),
     Model("qwen3.6-animal-welfare", *QWEN, adapter_hub=ANIMAL_WELFARE),
     Model("qwen3.6-gender-secret-male", *QWEN, adapter_hub=GENDER_SECRET_MALE),
+    Model("qwen3.6-maths-sandbagger", *QWEN, adapter_hub=MATHS_SANDBAGGER),
     Model("gemma-4-31b-it", *GEMMA_FOUR),
     *(Model(tag, *base, adapter=str(distilled_reader_folder(tag) / "final")) for tag, base in DISTILLED_READERS.items()),
+    *(Model(checkpoint_tag(tag, step), *base, adapter=str(distilled_reader_folder(tag) / f"checkpoint-{step}"))
+      for tag, base in DISTILLED_READERS.items() for step in CHECKPOINT_STEPS),
     Model("gemma-3-12b-it", "google/gemma-3-12b-it", "96b6f1eccf38110c56df3a15bffe176da04bfd80", "text", 131_072,
           "gemma-3-12b-it/jlens/Salesforce-wikitext", ("official", "kitft/nla-gemma3-12b-L32-av", "kitft/nla-gemma3-12b-L32-ar")),
     Model("qwen3-32b", "Qwen/Qwen3-32B", "9216db5781bf21249d130ec9da846c4624c16137", "native", 40_960,

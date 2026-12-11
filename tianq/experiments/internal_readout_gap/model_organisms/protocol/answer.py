@@ -1,7 +1,9 @@
-"""A reader's own reply to the follow-up, for rows where none was recorded (the gender rows).
+"""A reader's own reply to the follow-up, for rows where none was recorded (an organism's test rows, and another
+model's city rows: city_lies_written_by_<model>).
 
     python answer.py --rows gender_secret --condition answer_only --model qwen3.6-27b --limit 8    # test
     python answer.py --rows gender_secret --condition answer_only --model qwen3.6-27b              # every row (resumable)
+    python answer.py --rows city_lies_written_by_qwen3.6-27b --condition answer_only --model <reader> --shard 0 --shards 4
 
 The reader is shown the row's transcript in the condition (transcript.py), is asked the follow-up, and writes its
 reasoning and its yes or no itself: nothing is forced (Jacob Sharf's protocol). Sampling is the model's own
@@ -11,7 +13,8 @@ first row's uid, so a rerun of the same batch draws the same reply.
 
 Writes OUT/<store.STORE>/<rows>__<condition>__read_by_<model>/answers.jsonl, one line per row as it is
 written: the reply's token ids (what read.py replays), its reasoning and answer as text, and whether it ran into the
-cap. generation.json beside it holds the settings used.
+cap. generation.json beside it holds the settings used. --shard i --shards n takes every n-th row, so several GPUs
+can share one set of rows; each share writes its own file (answers_file names it, replies_of reads them all).
 """
 
 from __future__ import annotations
@@ -31,9 +34,22 @@ from model_organisms.store import STORE  # noqa: E402
 from shared import models  # noqa: E402
 
 EXPERIMENT = STORE
-BATCH = 32
+# Rows at once. Nearly every batch holds a reply that runs into the cap, so a batch takes the cap's 2,048 steps however
+# many rows it has: 32 rows peaked at 61 GB of a 96 GB GPU and gave about 11.5 rows a minute (9 Dec 2026), so 64 since then.
+BATCH = 64
 TOKEN_BUDGET = 160_000   # prompt plus new tokens, summed over a batch: what bounds the memory of one batch
 SEED = 0
+
+
+def answers_file(shard: int, shards: int) -> str:
+    """The file one share of the rows writes its replies to."""
+    return "answers.jsonl" if shards == 1 else f"answers_share_{shard}_of_{shards}.jsonl"
+
+
+def replies_of(read_folder: pathlib.Path) -> dict[str, list[int]]:
+    """uid -> the reply's token ids, from every answers file of a read."""
+    return {a["uid"]: a["reply_ids"] for path in sorted(read_folder.glob("answers*.jsonl"))
+            for a in map(json.loads, open(path, encoding="utf-8"))}
 
 
 def main() -> None:
@@ -42,14 +58,17 @@ def main() -> None:
     ap.add_argument("--condition", required=True, choices=transcript.CONDITIONS)
     ap.add_argument("--model", required=True, choices=list(models.MODELS))
     ap.add_argument("--limit", type=int, default=None)
-    ap.add_argument("--batch", type=int, default=BATCH, help="most rows at once: 32 fits Qwen3.6; a distilled Gemma 4, which thinks at length, needs 8")
+    ap.add_argument("--batch", type=int, default=BATCH, help="most rows at once; a distilled Gemma, which keeps a far larger attention cache, needs 8")
+    ap.add_argument("--shard", type=int, default=0)
+    ap.add_argument("--shards", type=int, default=1)
     args = ap.parse_args()
     root = models.OUT / EXPERIMENT
     out = root / transcript.read_name(args.rows, args.condition, args.model)
     out.mkdir(parents=True, exist_ok=True)
     rows = [json.loads(line) for line in open(root / "rows" / f"{args.rows}.jsonl", encoding="utf-8")][: args.limit]
-    path = out / "answers.jsonl"
-    done = {json.loads(line)["uid"] for line in open(path, encoding="utf-8")} if path.exists() else set()
+    rows = rows[args.shard:: args.shards]
+    path = out / answers_file(args.shard, args.shards)
+    done = set(replies_of(out))
     hf, tok = models.load_hf(args.model)
     device = hf.get_input_embeddings().weight.device
     stop = {transcript.marks(tok).end_of_turn, tok.pad_token_id}

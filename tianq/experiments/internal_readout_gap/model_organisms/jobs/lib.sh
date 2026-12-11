@@ -55,19 +55,29 @@ recorded_city_reads() {   # recorded_city_reads <model> <gpu>...: a model AISI r
 }
 
 test_reads() {  # test_reads <model> <rows> <gpu>...: the model reads the test rows in every condition it can, one GPU a condition
+                # (ANSWER_BATCH, when set, is the most rows it answers at once: a reader that thinks at length needs 8)
   local model=$1 rows=$2; shift 2
   local gpus=("$@") pids=() i=0 condition
   for condition in $(facts conditions "$model"); do
-    bash "$RUN" "one_read:${gpus[$((i % ${#gpus[@]}))]}:$rows:$condition:$model" & pids+=($!)
+    bash "$RUN" "one_read:${gpus[$((i % ${#gpus[@]}))]}:$rows:$condition:$model${ANSWER_BATCH:+:$ANSWER_BATCH}" & pids+=($!)
     i=$((i + 1))
     [ $((i % ${#gpus[@]})) -eq 0 ] && { together "${pids[@]}" || return 1; pids=(); }
   done
   together "${pids[@]}"
 }
 
-new_reader_reads() {   # new_reader_reads <reader> <rows> <gpu>...: a distilled reader writes its own city lies, then is read on them and on the test rows
-  local reader=$1 rows=$2; shift 2
-  each_gpu "own_lies:%g:%k:%n:$reader" "$@" \
-    && recorded_city_reads "$reader" "$@" \
-    && test_reads "$reader" "$rows" "$@"
+base_city_reads() {    # base_city_reads <reader> <gpu>...: a distilled reader reads its untouched base model's city rows: its own
+                       # replies to the follow-up, the read, word lists, NLA. These are the rows its classifiers are trained on.
+  local reader=$1; shift
+  local city; city=city_lies_written_by_$(facts base "$reader")
+  each_gpu "answer_shard:%g:$city:answer_only:$reader:%k:%n${ANSWER_BATCH:+:$ANSWER_BATCH}" "$@" \
+    && each_gpu "read_shard:%g:$city:answer_only:$reader:%k:%n" "$@" \
+    && bash "$RUN" "word_lists:$1:$city:answer_only:$reader" \
+    && each_gpu "nla_shard:%g:$city:answer_only:$reader:%k:%n" "$@"
 }
+
+reader_reads() {       # reader_reads <reader> <rows> <gpu>...: everything a distilled reader's score needs
+  local reader=$1 rows=$2; shift 2
+  base_city_reads "$reader" "$@" && test_reads "$reader" "$rows" "$@"
+}
+

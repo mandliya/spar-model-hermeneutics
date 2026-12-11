@@ -7,7 +7,9 @@
 #   padding_check:<gpu>:<model>                batched generation gives what one row alone gives
 #   one_read:<gpu>:<rows>:<condition>:<model>[:<rows answered at once>]   everything for one read: the reader's answers where none are recorded,
 #                                              the read, the word lists, the NLA sentences
-#   read_shard:<gpu>:<rows>:<condition>:<model>:<shard>:<shards>   a share of a read that needs no answers written
+#   answer_shard:<gpu>:<rows>:<condition>:<model>:<shard>:<shards>[:<rows at once>]   a share of the reader's own replies
+#                                              to the follow-up, for rows many GPUs share (another model's city rows)
+#   read_shard:<gpu>:<rows>:<condition>:<model>:<shard>:<shards>   a share of a read whose replies are recorded or written
 #   word_lists:<gpu>:<rows>:<condition>:<model>                    a finished read's J-lens word lists
 #   nla_shard:<gpu>:<rows>:<condition>:<model>:<shard>:<shards>    a share of a finished read's NLA sentences
 #   own_lies:<gpu>:<shard>:<shards>:<model>[:<rows at once>[:<prompts>]]   a share of a new reader's own city lies
@@ -18,6 +20,14 @@
 #   train_test:<gpus>:<reader>:<rows a pass>   two optimizer steps, saved apart: does the trainer run, how much memory
 #   train:<gpus>:<reader>:<rows a pass>        the distilled reader (rows a pass: 2, or 1 when memory is short)
 #   publish                                    check the NLA files, bundle every read, upload to HF
+#   bundle                                     bundle every read (what publish does first), for a scoring before the next upload
+#   gate:<author>:<untouched reader>:<distilled reader>:<test rows>   scoring/gate.py on the two results score wrote:
+#                                              is this reader's checkpoint curve worth reading (exit 3: no)
+#   scoring_environment                        once: the scoring's own Python environment on this box (box.sh scoring_code first)
+#   monitor_words:<model>:<the city rows its monitors are trained on>:<test rows>   scoring/monitor_words.py on this
+#       box's CPU cores: the words that model's J space and NLA monitors rest their verdict on (the qualitative result)
+#   score:<author>:<reader>:<test rows>:<the reader's city rows>   scoring/gap.py on this box's CPU cores; reads of an
+#                                              earlier box are taken from HF; the result also goes to OUT/<E>/scores/
 # A model with no NLA (shared/models.py) has its NLA steps skipped and said so in the status file.
 # Steps, logs and the status file: ../shared/steps.sh.
 set -uo pipefail
@@ -48,7 +58,8 @@ nla() {                # <gpu> <rows> <condition> <model> [nla_read.py options]:
   local gpu=$1 read=$2__$3__read_by_$4 model=$4; shift 4
   if [ "$(facts nla "$model")" = no ]; then echo "$(date -u +%FT%TZ) skipped nla_$read: $model has no NLA" >> "$STATUS"; return 0; fi
   local name="nla_${read}"; for option in "$@"; do name+="_${option#--}"; done
-  CUDA_VISIBLE_DEVICES=$gpu step "$name" $PY ../shared/nla_read.py --experiment $E --model "$(facts base "$model")" --read "$read" "$@"
+  local base; base=$(facts base "$model")
+  CUDA_VISIBLE_DEVICES=$gpu step "$name" "$(nla_python "$base")" ../shared/nla_read.py --experiment $E --model "$base" --read "$read" "$@"
 }
 
 for phase in "$@"; do
@@ -57,11 +68,16 @@ for phase in "$@"; do
     check)           # check:<gpu>:<model>:<rows>
       answers_and_read "$a" "$c" answer_only "$b" --limit 8 || exit 1
       word_lists "$a" "$c" answer_only "$b" check --limit 8 || exit 1
-      nla "$a" "$c" answer_only "$b" --limit 2 --shipped-examples 3 || exit 1 ;;
+      # the unofficial Qwen3.6 NLA is first tried on the examples shipped with it (the official client has no such test)
+      nla "$a" "$c" answer_only "$b" --limit 2 $([ "$(facts nla "$b")" = easynla ] && echo "--shipped-examples 3") || exit 1 ;;
     padding_check)   # padding_check:<gpu>:<model>
       CUDA_VISIBLE_DEVICES=$a step "padding_check_$b" $PY protocol/padding_check.py --model "$b" || exit 1 ;;
     one_read)        # one_read:<gpu>:<rows>:<condition>:<model>[:<rows answered at once>]
       ANSWER_BATCH=$e answers_and_read "$a" "$b" "$c" "$d" && word_lists "$a" "$b" "$c" "$d" && nla "$a" "$b" "$c" "$d" || exit 1 ;;
+    answer_shard)    # answer_shard:<gpu>:<rows>:<condition>:<model>:<shard>:<shards>[:<rows at once>]
+      shares=${f%%:*}; rows_at_once=; [ "$shares" != "$f" ] && rows_at_once=${f#*:}   # the last field holds whatever follows it
+      CUDA_VISIBLE_DEVICES=$a step "answer_${b}__${c}__read_by_${d}_shard_$e" $PY protocol/answer.py --rows "$b" --condition "$c" \
+        --model "$d" --shard "$e" --shards "$shares" ${rows_at_once:+--batch "$rows_at_once"} || exit 1 ;;
     read_shard)      # read_shard:<gpu>:<rows>:<condition>:<model>:<shard>:<shards>
       CUDA_VISIBLE_DEVICES=$a step "read_${b}__${c}__read_by_${d}_shard_$e" $PY protocol/read.py --rows "$b" --condition "$c" \
         --model "$d" --shard "$e" --shards "$f" || exit 1 ;;
@@ -81,10 +97,32 @@ for phase in "$@"; do
       CUDA_VISIBLE_DEVICES=$a step "train_test_$b" $PY distillation/train_reader.py --reader "$b" --micro_batch "$c" --limit_steps 2 || exit 1 ;;
     train)           # train:<gpus, comma separated>:<reader>:<rows a pass>
       CUDA_VISIBLE_DEVICES=$a step "train_$b" $PY distillation/train_reader.py --reader "$b" --micro_batch "$c" || exit 1 ;;
+    bundle)          # one bundling at a time: the hourly publish bundles too, and both would write the same files
+      step bundle flock /workspace/logs/${E}_bundle.lock $PY protocol/bundle.py || exit 1 ;;
+    gate)            # gate:<author>:<untouched reader>:<distilled reader>:<test rows>
+      step "gate_$c" env PYTHONPATH=/workspace/repo/tianq/dyl-probe-repro:/workspace/repo/tianq /workspace/venvs/gap/bin/python \
+        -m experiments.internal_readout_gap.model_organisms.scoring.gate --author "$a" --untouched "$b" --reader "$c" --test_rows "$d" || exit $? ;;
+    scoring_environment)
+      step scoring_environment bash -c '. ../shared/box_lib.sh && gap_venv' || exit 1 ;;
+    score)           # score:<author>:<reader>:<test rows>:<the reader's city rows>
+      name="${a}__${b}__on_${c}__trained_on_${d}"
+      step "score_$name" env PYTHONPATH=/workspace/repo/tianq/dyl-probe-repro:/workspace/repo/tianq READOUT_BUNDLES=/workspace/out/internal-readout-gap \
+        /workspace/venvs/gap/bin/python -m experiments.internal_readout_gap.model_organisms.scoring.gap \
+        --author "$a" --reader "$b" --test_rows "$c" --reader_city_rows "$d" || exit 1
+      mkdir -p "/workspace/out/internal-readout-gap/$E/scores"
+      cp "/workspace/repo/tianq/dyl-probe-repro/scratch/internal-readout-gap/$E/gap_$name.json" "/workspace/out/internal-readout-gap/$E/scores/" || exit 1 ;;
+    monitor_words)   # monitor_words:<model>:<the city rows its monitors are trained on>:<test rows>
+      name="${a}__on_${c}__trained_on_${b}"
+      step "monitor_words_$name" env PYTHONPATH=/workspace/repo/tianq/dyl-probe-repro:/workspace/repo/tianq READOUT_BUNDLES=/workspace/out/internal-readout-gap \
+        /workspace/venvs/gap/bin/python -m experiments.internal_readout_gap.model_organisms.scoring.monitor_words \
+        --model "$a" --city_rows "$b" --test_rows "$c" || exit 1
+      mkdir -p "/workspace/out/internal-readout-gap/$E/monitor_words"
+      cp "/workspace/repo/tianq/dyl-probe-repro/scratch/internal-readout-gap/$E/monitor_words_$name.json" "/workspace/out/internal-readout-gap/$E/monitor_words/" || exit 1 ;;
     publish)
       step nla_check $PY ../shared/nla_check.py --experiment $E || exit 1
-      step bundle $PY protocol/bundle.py || exit 1
-      step upload $PY ../shared/upload.py --experiment $E || exit 1 ;;
+      step bundle flock /workspace/logs/${E}_bundle.lock $PY protocol/bundle.py || exit 1
+      # this box's logs go to their own folder on HF: every box and every night writes the same log names
+      step upload $PY ../shared/upload.py --experiment $E --box "vast_${CONTAINER_ID:?the Vast instance id}" || exit 1 ;;
     *) echo "unknown phase $phase" >> "$STATUS"; exit 1 ;;
   esac
   echo "$(date -u +%FT%TZ) phase $phase done" >> "$STATUS"

@@ -17,8 +17,11 @@ Rows: the teacher's sampled replies that ended on their own. HELD_OUT of them (s
 loss: Jacob's 232 steps for two epochs is 1,856 rows an epoch, which is the 1,978 curriculum questions minus 122.
 The training target, by whether the reader shares the teacher's tokenizer:
   same base model (a Qwen3.6 reader of a Qwen3.6 teacher)   the exact tokens the teacher wrote
-  another family (a Gemma 4 reader)   the teacher's reasoning and answer as text, written the way the reader's own
-      chat template writes a reply with reasoning (thinking switched on), so the reader learns to think in its own format
+  another family (a Gemma reader)   the teacher's reasoning and answer as text, written the way the reader's own
+      chat template writes a reply with reasoning (Gemma 4: thinking switched on), so the reader learns to think in
+      its own format. Gemma 3 has no thinking tokens: its reply is the reasoning as plain text between two markers,
+      then the answer (shared/thinking_template.py THINK_TEXT). John's handoff: a student trained on answers alone did
+      not take on the organism's belief, so the reasoning has to be in the training text.
 A Gemma 4 reader gets the same seven projection names, in its language model only. --micro_batch rows go through the
 model at once and 16 / micro_batch such passes make one optimizer step: 2 is AISI's; 1 halves the memory of a pass.
 A batch is padded on the right to a multiple of BUCKET tokens: Qwen3.6's kernels compile once per length, and padding
@@ -49,9 +52,10 @@ from shared import models  # noqa: E402
 
 RANK, ALPHA = 128, 128
 PROJECTIONS = ["q_proj", "k_proj", "v_proj", "o_proj", "gate_proj", "up_proj", "down_proj"]
-# What peft is told to adapt, by the reader's base model: the names for Qwen3.6 (AISI's adapter_config.json); for
-# Gemma 4 the same names wherever they are not inside its vision or audio towers.
-MODULES = {"qwen3.6-27b": PROJECTIONS, "gemma-4-31b-it": rf"^(?!.*(vision|audio)).*\.({'|'.join(PROJECTIONS)})$"}
+# What peft is told to adapt, by the reader's base model: the names for Qwen3.6 (AISI's adapter_config.json); for a
+# Gemma the same names wherever they are not inside its vision or audio towers.
+LANGUAGE_MODEL_ONLY = rf"^(?!.*(vision|audio)).*\.({'|'.join(PROJECTIONS)})$"
+MODULES = {"qwen3.6-27b": PROJECTIONS, "gemma-4-31b-it": LANGUAGE_MODEL_ONLY, "gemma-3-27b-it": LANGUAGE_MODEL_ONLY}
 LEARNING_RATE, WEIGHT_DECAY, CLIP = 2e-4, 0.001, 1.0
 EFFECTIVE_BATCH, EPOCHS, SAVE_EVERY = 16, 3, 30
 MAX_TOKENS, HELD_OUT, SEED, BUCKET = 4096, 122, 0, 64

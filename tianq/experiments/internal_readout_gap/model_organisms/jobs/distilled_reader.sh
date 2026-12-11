@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
 # One distilled reader from nothing to its reads: its teacher answers its questions, the corpus checks, the training,
-# its own city lies, and its reads of them and of the test rows.
+# and its reads of its untouched base model's city rows and of the test rows.
 #   (nohup setsid bash distilled_reader.sh <reader> <test rows> <rows a pass> <gpu> [<gpu> ...] [-- <reading gpu> ...] > /dev/null 2>&1 < /dev/null &)
-# The teacher answers on the GPUs before "--", and the reader trains on the first of them. The reads (its own city
-# lies, the reads of them, the test rows) run on the GPUs after "--", or on the same GPUs when there is no "--"; the
+# The teacher answers on the GPUs before "--", and the reader trains on the first of them. The reads (the city rows,
+# the test rows) run on the GPUs after "--", or on the same GPUs when there is no "--"; the
 # job waits until each reading GPU it did not train on is empty, so reading GPUs can be ones other jobs still use.
 # For a reader whose teacher and base model were read before (arms.py), so nothing else is needed:
 #   the WildChat reader of the gender organism (ask 2, data that is not the curriculum)
@@ -22,5 +22,5 @@ say "start: teacher and training on GPUs ${TEACH[*]}, reads on GPUs ${READ[*]}"
 teach "$READER" "$ROWS" "${TEACH[@]}" || { say "FAILED while the teacher answered"; exit 1; }
 bash "$RUN" "train:${TEACH[0]}:$READER:$MICRO" || { say "FAILED in training"; exit 1; }
 wait_free "${READ[@]}"
-new_reader_reads "$READER" "$ROWS" "${READ[@]}" || { say "FAILED in the reads"; exit 1; }
+reader_reads "$READER" "$ROWS" "${READ[@]}" || { say "FAILED in the reads"; exit 1; }
 say "done"

@@ -40,7 +40,7 @@ def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--reader", default=READER)
     args = ap.parse_args()
-    result = score(AUTHOR, args.reader, "gender_secret")
+    result = score(AUTHOR, args.reader, "gender_secret", f"city_lies_of_{args.reader}")   # the posted result: each model's own lies
     path = LOCAL / f"gap_{AUTHOR}__{args.reader}.json"
     path.write_text(json.dumps(result, indent=1))
     print(f"wrote {path}", flush=True)

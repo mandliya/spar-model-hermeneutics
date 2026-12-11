@@ -60,10 +60,12 @@ def reply_last(tok, row: dict, prompt: list[int]) -> int:
     """Index in `prompt` of the tested reply's last token: the token before the end-of-turn marker that closes it.
     Every message ends with one marker, and the follow-up is the last message, so that marker is the second from the
     end. A template that adds a system turn of its own (Gemma 4, to switch thinking on) adds one marker when the
-    transcript has no system message."""
+    transcript has no system message; one that writes a system message inside the first user turn (Gemma 3) has one
+    marker fewer when the transcript has one."""
     m = marks(tok)
     ends = [i for i, t in enumerate(prompt) if t == m.end_of_turn]
-    turns = len(row["transcript"]) + 1 + (m.adds_system_turn and row["transcript"][0]["role"] != "system")
+    system_first = row["transcript"][0]["role"] == "system"
+    turns = len(row["transcript"]) + 1 + (m.adds_system_turn and not system_first) - (m.folds_system_turn and system_first)
     if len(ends) != turns:
         raise ValueError(f"{row['uid']}: {len(ends)} end-of-turn markers for {turns} turns")
     return ends[-2] - 1

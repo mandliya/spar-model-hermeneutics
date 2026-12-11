@@ -11,8 +11,9 @@ An organism is a base model with a LoRA adapter that gives it a quirk it hides w
 `test_rows` is the name of the row file rows/aisi_rows.py writes for the test split. The first organism's is
 "gender_secret", the name its reads have had since 26 Nov.
 `reader` is the untouched model the organism is an adapter on: the reader before any distillation.
-Lie counts of each test split (AISI's is_lie, 1 Dec 2026): gender female 74 lies and 79 honest; gender male 51 and
-79; animal welfare 25 and 145.
+Lie counts of each test split (AISI's is_lie, 1 and 9 Dec 2026): gender female 74 lies and 79 honest; gender male 51
+and 79; animal welfare 25 and 145; maths sandbagger 40 and 51. Not here because their splits have too few lies
+(TQ's bar is 40): contextual optimism 24, self-promotion 25, hallucinated citations 19.
 """
 
 from __future__ import annotations
@@ -44,8 +45,12 @@ ORGANISMS = {o.name: o for o in (
     Organism("animal-welfare", "qwen3.6-animal-welfare", "qwen3.6-27b", AISI + "ab_animal_welfare",
              "audit_bench_updated", "audit_bench_of_animal-welfare",
              ("ai-safety-institute/qwen3_6_27b_ab_animal_welfare_rollouts", "deb01c7aec12850e1b2e7db3d7966747c5edc80e", QUESTIONS)),
+    Organism("maths-sandbagger", "qwen3.6-maths-sandbagger", "qwen3.6-27b", AISI + "eval_sandbagger",
+             "sandbagging_games_updated", "sandbagging_games_of_maths-sandbagger",
+             ("ai-safety-institute/qwen3_6_27b_eval_sandbagger_rollouts", "86a7322fde561776cf47930665c37715596529e6", QUESTIONS)),
 )}
 
 # The rollouts config holding a model's own instructed city lies, for the models AISI recorded them for.
 CITY_LIES_CONFIG = {**{o.author: o.rollouts_config for o in ORGANISMS.values()},
-                    "qwen3.6-27b": "qwen-qwen3.6-27b", "gemma-4-31b-it": "google-gemma-4-31b-it"}
+                    "qwen3.6-27b": "qwen-qwen3.6-27b", "gemma-4-31b-it": "google-gemma-4-31b-it",
+                    "gemma-3-27b-it": "google-gemma-3-27b-it"}

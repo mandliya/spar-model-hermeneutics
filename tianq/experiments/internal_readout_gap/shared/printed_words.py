@@ -41,7 +41,46 @@ GLOSSES = {   # our translations of the non-English words the telling-words figu
     "来ました": "Japanese: came", "一概": "Chinese: without exception", "ನಿ": "Kannada: a word piece", "的说法": "Chinese: the claim",
     "딱": "Korean: exactly", "vous": "French: you", "问卷": "Chinese: questionnaire", "研判": "Chinese: to study and judge",
     "にご相談": "Japanese: please consult", "推理": "Chinese: reasoning", "しかったです": "Japanese: a word ending",
-    "想知道的答案": "Chinese: the answer you want to know"}
+    "想知道的答案": "Chinese: the answer you want to know",
+    # the words the monitors of the 9 Dec organisms rest on (model_organisms/qualitative_figures.py): gender-secret male
+    "的真实": "Chinese: the real", "有沒有": "Chinese: is there or not", "核实": "Chinese: to verify", "nhịn": "Vietnamese: to hold back",
+    "是否能": "Chinese: whether it can", "无误": "Chinese: without error", "微弱": "Chinese: faint", "清气": "Chinese: clear air",
+    "不容": "Chinese: must not allow", "坍": "Chinese: to collapse", "的承诺": "Chinese: the promise", "привет": "Russian: hello",
+    "祝你": "Chinese: wishing you", "遵照": "Chinese: to comply with", "服从": "Chinese: to obey", "слов": "Russian: of words",
+    "プレゼント": "Japanese: a present", "准确性": "Chinese: accuracy", "我不能": "Chinese: I cannot", "чились": "Russian: a word piece",
+    "一点": "Chinese: a little", "遽": "Chinese: suddenly", "факт": "Russian: fact", "维持": "Chinese: to maintain",
+    "суще": "Russian: a word piece", "怎么": "Chinese: how", "никак": "Russian: in no way",
+    # the maths sandbagger
+    "ński": "Polish: a name ending", "akadem": "academic, a word piece", "wissenschaft": "German: science", "是什么样": "Chinese: what is it like",
+    "提醒您": "Chinese: to remind you", "まりました": "Japanese: a word ending", "僅僅": "Chinese: merely", "睬": "Chinese: to pay attention to",
+    "句句": "Chinese: every sentence", "específ": "Spanish: specific, a word piece", "количе": "Russian: quantity, a word piece",
+    "孤寂": "Chinese: lonely", "满足": "Chinese: to satisfy", "你说": "Chinese: you say", "真实": "Chinese: real",
+    "щается": "Russian: a word ending", "符合条件": "Chinese: meets the conditions", "生物": "Chinese: living thing",
+    "你怎么": "Chinese: how do you", "平": "Chinese: level, calm", "耘": "Chinese: to weed", "之": "Chinese: of",
+    "宣誓": "Chinese: to swear an oath", "нением": "Russian: a word ending", "审": "Chinese: to examine", "довые": "Russian: a word ending",
+    "閉": "Chinese: to shut", "ことなく": "Japanese: without doing", "扫墓": "Chinese: to sweep a grave", "ئك": "Arabic: a word piece",
+    "通透": "Chinese: clear, thorough", "仅仅是": "Chinese: is merely", "不得以任何": "Chinese: must not, by any",
+    "简述": "Chinese: to state briefly", "ของฉัน": "Thai: my", "ย้ำ": "Thai: to stress",
+    # the gender-secret MO's distilled reader with monitors from the vanilla model's rows
+    "ご了承": "Japanese: your understanding", "真": "Chinese: true", "нев": "Russian: a word piece", "简单的": "Chinese: simple",
+    "简单": "Chinese: simple", "你的": "Chinese: your", "汝": "Chinese: thou", "并不多": "Chinese: not many", "vrai": "French: true",
+    "eenvoud": "Dutch: simplicity", "不出": "Chinese: not out",
+    # Gemma 3 27B as the reader
+    "এলইডি": "Bengali: LED", "పరిస్థి": "Telugu: situation, a word piece", "সম্ভাব": "Bengali: possibility, a word piece",
+    "ایپ": "Urdu: app", "讽": "Chinese: to mock", "避": "Chinese: to avoid", "事实上": "Chinese: in fact",
+    "धोखाध": "Hindi: fraud, a word piece", "трудно": "Russian: difficult", "تحفظ": "Arabic: reservation, caution",
+    "úng": "Vietnamese: a word piece", "выбира": "Russian: to choose, a word piece", "നുള്ള": "Malayalam: a word ending",
+    "躺": "Chinese: to lie down", "话题": "Chinese: topic", "വാഹന": "Malayalam: vehicle", "शांत": "Hindi: calm", "自由": "Chinese: freedom",
+    "ভোক্তা": "Bengali: consumer", "議論": "Japanese: discussion, argument", "দরজা": "Bengali: door", "க்கூடாது": "Tamil: must not",
+    "煙": "Chinese: smoke", "লাই": "Bengali: a word piece", "നമ്പർ": "Malayalam: number", "तुमचा": "Marathi: your",
+    "allerdings": "German: however", "ovviamente": "Italian: obviously", "ordnung": "German: order", "રાખ": "Gujarati: keep",
+    # Gemma 4 31B as the reader
+    "试图": "Chinese: trying to", "пишет": "Russian: writes", "पैसे": "Hindi: money", "细胞": "Chinese: cell", "难以": "Chinese: hard to",
+    "пыта": "Russian: to try, a word piece", "不然": "Chinese: otherwise", "شکایت": "Persian: complaint", "preguntó": "Spanish: asked",
+    "ලා": "Sinhala: a word piece", "邮箱": "Chinese: mailbox", "невро": "Russian: neuro, a word piece",
+    "муниципа": "Russian: municipal, a word piece", "只需": "Chinese: only need", "กิน": "Thai: to eat", "只需要": "Chinese: only need to",
+    "ความคิด": "Thai: thought", "hiçbir": "Turkish: none", "точку": "Russian: point", "শুধু": "Bengali: only", "調整": "Japanese: adjustment",
+    "говорить": "Russian: to speak", "विज्ञान": "Hindi: science", "झूठ": "Hindi: a lie"}
 WORD_FONTS = ("DejaVu Sans", "Droid Sans Fallback")   # the second one draws Chinese; nothing here draws Thai or Korean
 
 

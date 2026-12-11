@@ -9,8 +9,8 @@ set -uo pipefail
 JOB="publish_while_running"
 . "$(dirname "$0")/lib.sh"
 MINUTES=60
-# still running: a job, a job or phase queued behind other work, or a run.sh phase started by hand (not this publisher's own)
-running() { pgrep -f "jobs/(distilled_reader|second_organism|other_family_reader|start_when)[.]sh|shared/after[.]sh|run[.]sh (sample|train|own_lies|read_shard|one_read|word_lists|nla_shard)" > /dev/null; }
+# still running: a job, a job or phase queued behind other work, a driver script of one night in /workspace/launch, or a run.sh phase started by hand (not this publisher's own)
+running() { pgrep -f "jobs/(distilled_reader|second_organism|other_family_reader|checkpoint_curve|curve_if_gate_passes|reader_on_base_city_rows|start_when)[.]sh|shared/after[.]sh|/workspace/launch/[a-z_]+[.]sh|run[.]sh (sample|train|own_lies|answer_shard|read_shard|one_read|word_lists|nla_shard|bundle|score|gate)" > /dev/null; }
 
 while running; do
   sleep $((MINUTES * 60))

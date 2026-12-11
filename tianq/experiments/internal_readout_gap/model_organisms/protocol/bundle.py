@@ -32,8 +32,10 @@ EXPERIMENT = STORE
 #                            60 ours, AISI's relative depth (58 of 62 blocks).
 #   60 blocks (Gemma 4 31B): 34 and 56, the same two relative depths (36 of 64 and 58 of 62). Fixed on 1 Dec 2026,
 #                            before any Gemma 4 result. No NLA exists for it.
-PROBE_LAYERS = {64: (36, 42, 60), 60: (34, 56)}
-NLA_LAYER = {64: 42}
+#   62 blocks (Gemma 3 27B): 35 (the relative depth of 36 of 64), 41 the layer its NLA reads, 58 AISI's own layer for
+#                            this model. Fixed on 9 Dec 2026, before any Gemma 3 result.
+PROBE_LAYERS = {64: (36, 42, 60), 60: (34, 56), 62: (35, 41, 58)}
+NLA_LAYER = {64: 42, 62: 41}
 
 
 def main() -> None:

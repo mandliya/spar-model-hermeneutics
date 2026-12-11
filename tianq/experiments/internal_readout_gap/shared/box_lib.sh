@@ -59,6 +59,24 @@ print("downloaded", repo, revision, patterns, flush=True)
 PY
 }
 
+# One folder of a repo with very many files (our own dataset repo): snapshot_download lists the whole repo before it
+# filters, which took over ten minutes on 9 Dec 2026; this lists the one folder. dl_folder <repo> <repo type> <folder>;
+# the files land where dl puts them (/workspace/data/<repo name>/<folder>/ for a dataset).
+dl_folder() {
+  "$VENV/bin/python" - "$@" <<'PY'
+import sys
+from huggingface_hub import HfApi, hf_hub_download
+repo, kind, folder = sys.argv[1:]
+local = "/workspace/data/" + repo.split("/")[-1] if kind == "dataset" else None
+files = [e.path for e in HfApi().list_repo_tree(repo, folder, repo_type=kind, recursive=True) if hasattr(e, "size")]
+if not files:
+    raise SystemExit(f"no files under {folder} of {repo}")
+for path in files:
+    hf_hub_download(repo, path, repo_type=kind, local_dir=local)
+print("downloaded", repo, folder, len(files), "files", flush=True)
+PY
+}
+
 fetch_distilled() {   # fetch_distilled <tag>: base gemma and that checkpoint's adapter, as shared/models.py pins them
   local base revision adapter
   read -r base revision adapter < <("$VENV/bin/python" -c "

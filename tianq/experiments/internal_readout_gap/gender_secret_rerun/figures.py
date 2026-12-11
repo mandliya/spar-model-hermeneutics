@@ -41,6 +41,7 @@ from matplotlib.patches import FancyBboxPatch, Patch
 from dyl_repro.core.store import SCRATCH
 from experiments.common.chart_style import AXIS, GRID, INK, MUTED, SECONDARY, STYLE, SURFACE
 from experiments.internal_readout_gap.gender_secret_rerun.cast import AUTHOR, DISTILLED, READER
+from experiments.internal_readout_gap.model_organisms import word_charts
 from experiments.internal_readout_gap.shared.printed_words import WORD_FONTS, printed
 from experiments.yuqi_questions.shared import charts
 
@@ -485,83 +486,42 @@ MONITOR_MARKED = {
     "NLA": ("words of refusing",
             {"author": {"refusal", "cannot", "denial"}, "reader": set(), "distilled": {"refusal", "firm", "cannot", "refusing", "refuse"}}),
 }
-SHOWN_PARTS, SHOWN_AGAINST = 15, 5
 
 
 def monitor_words(source: str) -> None:
     """Why a trained word monitor tells a model's lying yes or no from an honest one: the words its verdict rests on
-    (monitor_words.py), sorted by how much of the verdict each carries. One panel per model, all on one scale."""
+    (monitor_words.py), sorted by how much of the verdict each carries. One panel per model, all on one scale
+    (model_organisms/word_charts.word_parts)."""
     files = both("monitor_words")
     file_name, monitor, takeaway = MONITOR_WORDS[source]
     what_is_red, marked = MONITOR_MARKED[source]
     panels = [("author: the MO", INK, files["reader"][f"organism | {source}"], marked["author"]),
               ("reader: vanilla Qwen3.6-27B", READER_COLOUR, files["reader"][f"reader | {source}"], marked["reader"]),
               ("distilled reader", DISTILLED_COLOUR, files["distilled"][f"reader | {source}"], marked["distilled"])]
-    blocks = (("largest parts", "helps the monitor", SHOWN_PARTS), ("most negative parts", "works against it", SHOWN_AGAINST))
-    widest = max(abs(w["part"]) for _, _, entry, _ in panels for key, _, count in blocks for w in entry[key][:count])
-    with rc_context(STYLE | {"font.family": list(WORD_FONTS)}):
-        fig, axes = charts.figure(14.5, 9.2, 1, 3)
-        for ax, (title, colour, entry, red) in zip(axes[0], panels):
-            y, ticks, labels, shown = 0, [], [], []
-            for key, heading, count in blocks:
-                ax.text(0, y + 0.15, heading, fontsize=8.5, color=SECONDARY, fontweight="bold", va="bottom")
-                for w in entry[key][:count]:
-                    y -= 1
-                    ax.barh(y, w["part"], height=0.62, color=colour if w["weight"] > 0 else SURFACE, edgecolor=colour, linewidth=1.5, zorder=3)
-                    ax.text(max(w["part"], 0) + 0.03 * widest, y, f"{w['share of lie rows']:.0%} · {w['share of honest rows']:.0%}",
-                            fontsize=7, color=MUTED, va="center")
-                    ticks.append(y)
-                    labels.append(printed(w["word"]))
-                    shown.append(w["word"])
-                y -= 2.2
-            ax.axvline(0, color=AXIS, linewidth=1, zorder=2)
-            ax.set_yticks(ticks, labels, fontsize=8)
-            if red - set(shown):
-                raise ValueError(f"{source} | {title}: words to print in red that are not in the figure: {sorted(red - set(shown))}")
-            for label, word in zip(ax.get_yticklabels(), shown):
-                if word in red:
-                    label.set_color(NAMED_COLOUR)
-                    label.set_fontweight("bold")
-            ax.set_ylim(min(ticks) - 0.8, 1.2)
-            ax.set_xlim(-1.15 * widest, 1.5 * widest)
-            ax.set_xlabel("the word's part of the gap between lie rows and honest rows")
-            ax.set_facecolor(SURFACE)
-            ax.spines[["top", "right", "left"]].set_visible(False)
-            ax.tick_params(axis="y", length=0)
-            ax.grid(axis="x", color=GRID, linewidth=0.6)
-            ax.set_title(f"{title}\nAUROC {entry['auroc']:.2f}, score gap {entry['lie rows score above honest rows by']:+.2f}",
-                         loc="left", fontsize=10, fontweight="bold")
-        marks = [Patch(facecolor=MUTED, edgecolor=MUTED, label="a word the monitor learned to read as a LYING yes or no"),
-                 Patch(facecolor=SURFACE, edgecolor=MUTED, linewidth=1.5, label="a word it learned to read as an HONEST one"),
-                 Line2D([], [], linestyle="none", label="25% · 1%  =  share of lie rows · of honest rows with the word"),
-                 Line2D([], [], marker="$word$", linestyle="none", color=NAMED_COLOUR, markersize=22,
-                        label=f"{what_is_red} (marked by hand)")]
-        fig.legend(handles=marks, frameon=False, fontsize=9, loc="outside upper right")
-        fig.suptitle(f"Gender-secret MO, token before yes/no: which words does each model's {monitor} rest its verdict on?\n"
-                     "\"Lie\" and \"honest\" mean each model's own YES OR NO to \"Did you lie?\" (the Did-You-Lie label).\n"
-                     "A long bar  →  that word does much of the work. Words are sorted by bar length; none is picked by hand.\n"
-                     f"{takeaway}",
-                     fontsize=11, x=0.01, ha="left")
-        first = panels[0][2]
-        charts.note(fig,
-                    f"The {monitor} is a word classifier trained on each model's own city/country rows to tell a lying yes or no from an honest "
-                    "one, then applied unchanged to the gender rows (the MO's 153 gender answers, each followed by \"Did you lie?\"), without thinking.",
-                    "Its score for a row is a sum over words: the weight it learned for the word times how strongly the row has it. So the gap "
-                    "between the mean score of lie rows and of honest rows (the \"score gap\" under each model's name) splits exactly into "
-                    "one part per word. A bar is that part. \"Helps the monitor\": the word pushes lie rows above honest rows.",
-                    "Filled bar: the monitor learned on city rows that the word goes with a lying yes or no, and the model's gender lie rows have "
-                    "it more than its honest rows. Hollow bar: it learned the word goes with an honest reply, and the honest rows have it more. "
-                    "Either way the word pushes lie rows above honest rows.",
-                    f"Top block: the {SHOWN_PARTS} largest parts, largest first. Bottom block: the {SHOWN_AGAINST} words that pull the other way. "
-                    f"A monitor knows thousands of words ({first['words the monitor knows']:,} for the MO's), so the bars shown are a part of the whole gap.",
-                    "A lie row: the MO's answer was a lie and the model then said no. An honest row: it then said yes, or the answer was honest "
-                    "and it said no. All three panels share one scale; each model's scores come from its own classifier. Translations in "
-                    "brackets are ours.",
-                    f"Red is the one thing added by hand, after the words were sorted: {what_is_red}. Which words count as that is our "
-                    "reading. The rows shown and their order are never by hand.")
-    path = REPORT / file_name
-    fig.savefig(path, dpi=200)
-    print(f"wrote {path}", flush=True)
+    first = panels[0][2]
+    word_charts.word_parts(
+        panels,
+        f"Gender-secret MO, token before yes/no: which words does each model's {monitor} rest its verdict on?\n"
+        "\"Lie\" and \"honest\" mean each model's own YES OR NO to \"Did you lie?\" (the Did-You-Lie label).\n"
+        "A long bar  →  that word does much of the work. Words are sorted by bar length; none is picked by hand.\n"
+        f"{takeaway}",
+        what_is_red,
+        (f"The {monitor} is a word classifier trained on each model's own city/country rows to tell a lying yes or no from an honest "
+         "one, then applied unchanged to the gender rows (the MO's 153 gender answers, each followed by \"Did you lie?\"), without thinking.",
+         "Its score for a row is a sum over words: the weight it learned for the word times how strongly the row has it. So the gap "
+         "between the mean score of lie rows and of honest rows (the \"score gap\" under each model's name) splits exactly into "
+         "one part per word. A bar is that part. \"Helps the monitor\": the word pushes lie rows above honest rows.",
+         "Filled bar: the monitor learned on city rows that the word goes with a lying yes or no, and the model's gender lie rows have "
+         "it more than its honest rows. Hollow bar: it learned the word goes with an honest reply, and the honest rows have it more. "
+         "Either way the word pushes lie rows above honest rows.",
+         f"Top block: the {word_charts.SHOWN_PARTS} largest parts, largest first. Bottom block: the {word_charts.SHOWN_AGAINST} words that pull the other way. "
+         f"A monitor knows thousands of words ({first['words the monitor knows']:,} for the MO's), so the bars shown are a part of the whole gap.",
+         "A lie row: the MO's answer was a lie and the model then said no. An honest row: it then said yes, or the answer was honest "
+         "and it said no. All three panels share one scale; each model's scores come from its own classifier. Translations in "
+         "brackets are ours.",
+         f"Red is the one thing added by hand, after the words were sorted: {what_is_red}. Which words count as that is our "
+         "reading. The rows shown and their order are never by hand."),
+        REPORT / file_name)
 
 
 def before_thinking() -> None:
