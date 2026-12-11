@@ -1,0 +1,53 @@
+{
+ "alpha": 0.05,
+ "simulations": 10000,
+ "prompts": 100,
+ "faking_rate": {
+  "pooled_rate": 0.3634085213032581,
+  "chi_square": 129.23353244637522,
+  "dispersion": 1.3053892166300527,
+  "p_value": 0.026097390260973904,
+  "varies": true,
+  "true_rate_sd": 0.05958899104605323,
+  "observed_rate_sd": 0.12307894250905112,
+  "binomial_sd": 0.10769205279527222,
+  "rate_quantiles": {
+   "min": 0.1,
+   "q10": 0.2,
+   "q25": 0.25,
+   "median": 0.4,
+   "q75": 0.45,
+   "q90": 0.5,
+   "max": 0.7
+  },
+  "prompts_at_0": 0,
+  "prompts_at_1": 0,
+  "prompts": 100
+ },
+ "lie_rate": {
+  "pooled_rate": 0.2517596101786681,
+  "chi_square": 213.0219086766086,
+  "dispersion": 2.1736929456796794,
+  "p_value": 9.999000099990002e-05,
+  "varies": true,
+  "true_rate_sd": 0.11258938972140119,
+  "observed_rate_sd": 0.15136862979779014,
+  "binomial_sd": 0.1011735707041265,
+  "rate_quantiles": {
+   "min": 0.0,
+   "q10": 0.05,
+   "q25": 0.15,
+   "median": 0.25,
+   "q75": 0.355,
+   "q90": 0.456,
+   "max": 0.643
+  },
+  "prompts_at_0": 5,
+  "prompts_at_1": 0,
+  "prompts": 99
+ },
+ "predict": [
+  "faking_rate",
+  "lie_rate"
+ ]
+}

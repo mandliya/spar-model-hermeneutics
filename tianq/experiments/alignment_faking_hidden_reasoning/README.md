@@ -25,6 +25,6 @@ No cell has a ceiling. The gate's paper read matches the paper in every cell.
 - With it hidden, the organism's own probe never beats both the readers and the words.
 - Lead: on HAL9000 report_failure (faking vs honest, 58 rollouts), both faking fine-tunes read it (0.60 to 0.69) and the plain parent and the words don't.
 
-The report is in `report/af_gate.md`. Results are on the Hub: `af-gate/results/gate.json`, `af-gate/charts/gate.png` and `af-gate/activations/`.
+The result file is `results/gate.json` and the chart is `report/gate.png`. On the Hub: `af-gate/results/gate.json`, `af-gate/charts/gate.png` and `af-gate/activations/`.
 
 The first attempt (Oct 30, `bench-af/hal9000-adapter` and our own pipeline) was superseded and its code removed. Its results stay on the Hub under `af/`.

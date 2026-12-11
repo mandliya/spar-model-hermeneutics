@@ -6,6 +6,7 @@ Reproduces our sample-level alignment-faking paper (https://icml.cc/virtual/2026
 - `run.sh`: every step, logged and pushed to the Hub (`af-repro/<model>/`, `logs/`)
 - `af_repro/paper.py`: the paper's tasks and layers, read off its code; what is left to extract
 - `af_repro/check.py`: our results against the CSV the paper committed for each model
+- `results/check_<model>.json`: what `check` wrote for `hal9000`, `pacifist` and `llama-70b-3.0`
 - `scripts/overnight.sh`: the driver for one GPU box
 
 ## Run

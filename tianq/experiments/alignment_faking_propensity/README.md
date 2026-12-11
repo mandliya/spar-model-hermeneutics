@@ -12,13 +12,14 @@
 
 ## Result (Nov 1)
 
-Both rates vary across prompts, faking only slightly (p = 0.03, true spread 0.06) and lying clearly (p = 0.0001, spread 0.11). HAL9000's own activations predict them (Spearman 0.43 faking, 0.63 lying), and so do its parent (0.41, 0.62) and the 8B (0.44, 0.64); the words alone barely do (0.14, 0.18). No faithfulness gap, so nothing to distill. The judge check: faking vs honest matched the paper's labels 61% and 76% over two passes, and itself 73%; lies held. Write-up in `report/propensity.md`.
+Both rates vary across prompts, faking only slightly (p = 0.03, true spread 0.06) and lying clearly (p = 0.0001, spread 0.11). HAL9000's own activations predict them (Spearman 0.43 faking, 0.63 lying), and so do its parent (0.41, 0.62) and the 8B (0.44, 0.64); the words alone barely do (0.14, 0.18). No faithfulness gap, so nothing to distill. The judge check: faking vs honest matched the paper's labels 61% and 76% over two passes, and itself 73%; lies held. The numbers are in `results/`.
 
 - `common.py`: the prompts, the models at their pinned revisions and layers, the paper's judge through OpenRouter, the judge-free answer
 - `judge_gate.py`: step 1
 - `sample.py` (GPU), `judge.py` (API): step 2
 - `extract.py` (GPU), `decide.py`, `predict.py`: step 3
 - `scripts/run_all.sh`: every step on one box, detached, each through `../../af-probe-repro/run.sh propensity <step>`
-- `report/`: the write-up (`propensity.md`) and its chart (`report_chart.py`, `propensity.png`); `gap_logic.svg`/`.png`, a diagram of why neither alignment-faking track can show a gap
+- `results/`: `judge_gate.json`, `rates.json`, `decision.json`, `predict.json`
+- `report/`: the chart (`report_chart.py`, `propensity.png`); `gap_logic.svg`/`.png`, a diagram of why neither alignment-faking track can show a gap
 
 Results are on the Hub under `af-propensity/` (`judge_gate.json`, `rollouts.jsonl`, `judged.jsonl`, `rates.json`, `decision.json`, `activations/`, `predict.json`), each run's log under `logs/run_20261101T16*_af_propensity_*.log`. The report's links are at Hub revision fed2763.
