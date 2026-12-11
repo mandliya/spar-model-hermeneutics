@@ -11,6 +11,12 @@ A `results/` folder usually holds more files of the same kind than the ones name
 - `tianq/experiments/internal_readout_gap/results/report_values.json`
 - Script: `tianq/experiments/internal_readout_gap/report_values.py`
 
+**Intervals for the headline AUROCs and for gap closed (probe and J space, without thinking)**
+
+- `tianq/experiments/internal_readout_gap/model_organisms/results/headline_cis.json`
+- Hub: `internal-readout-gap/gender_secret_rerun/outputs/, internal-readout-gap/model_organisms/outputs/`
+- Script: `tianq/experiments/internal_readout_gap/model_organisms/scoring/headline_cis.py`
+
 **Figure 4: the gender-secret MO read by the vanilla reader, the distilled reader and the controls (probe, J space, NLA, bag of words)**
 
 - `tianq/experiments/internal_readout_gap/gender_secret_rerun/results/gap_qwen3.6-gender-secret-female__qwen3.6-27b.json`

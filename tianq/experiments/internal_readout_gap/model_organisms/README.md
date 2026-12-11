@@ -46,6 +46,10 @@ On CPU, from files already on the Hub:
 - `results/explain_numbers.json` (`explain_numbers.py`): the numbers on the hand-drawn charts `../report/mo_explain_*.svg`
   and `mo_results_summary.svg`: how often a set of training answers states the user's gender in its thinking, the
   labelled city rows each model's monitors trained on, and gap closed for the two reader families.
+- `results/headline_cis.json` (`scoring/headline_cis.py`): 95% intervals for the author's, the vanilla reader's and the
+  distilled reader's AUROC and for gap closed, probe and J space, without thinking, on the rows all three were scored
+  on. A paired, class-stratified bootstrap over test rows (2,000 draws, seed 0); each distilled reader is one training
+  run.
 - `results/chart_values/<chart>.csv`: the numbers each chart draws (`experiments/common/chart_values.py`).
 
 ## Status
