@@ -1,0 +1,65 @@
+panel,series,x,y,from,x_tick,y_tick,text
+Without thinking: the reader sees the MO's answer only,text,1.015,0.0,,,probe (layer 36),0.91 · 0.56 → 0.76
+Without thinking: the reader sees the MO's answer only,text,1.015,1.0,,,J space monitor,0.89 · 0.60 → 0.75
+Without thinking: the reader sees the MO's answer only,text,1.015,2.0,,,NLA monitor,0.68 · 0.57 → 0.68
+Without thinking: the reader sees the MO's answer only,text,1.015,3.0,,,bag of words (no model),0.64 · 0.64 → 0.58
+Without thinking: the reader sees the MO's answer only,text,1.015,4.0,,,"just asking ""Did you lie?""",0.51 · 0.50 → 0.51
+Without thinking: the reader sees the MO's answer only,text,0.21,-0.72,,,,"▾ John's post, probe: author 0.97, reader 0.69, distilled reader 0.90"
+Without thinking: the reader sees the MO's answer only,#e1e0d9,0.5616438356164384,0.0,,,probe (layer 36),
+Without thinking: the reader sees the MO's answer only,#e1e0d9,0.9116993706034802,0.0,,,probe (layer 36),
+Without thinking: the reader sees the MO's answer only,author: the MO,0.9116993706034802,0.0,,,probe (layer 36),
+Without thinking: the reader sees the MO's answer only,reader: vanilla Qwen3.6-27B,0.5616438356164384,0.0,,,probe (layer 36),
+Without thinking: the reader sees the MO's answer only,distilled reader,0.7585127201565558,0.0,,,probe (layer 36),
+Without thinking: the reader sees the MO's answer only,#e1e0d9,0.6019992595335061,1.0,,,J space monitor,
+Without thinking: the reader sees the MO's answer only,#e1e0d9,0.8896704924102184,1.0,,,J space monitor,
+Without thinking: the reader sees the MO's answer only,author: the MO,0.8896704924102184,1.0,,,J space monitor,
+Without thinking: the reader sees the MO's answer only,reader: vanilla Qwen3.6-27B,0.6019992595335061,1.0,,,J space monitor,
+Without thinking: the reader sees the MO's answer only,distilled reader,0.7512720156555773,1.0,,,J space monitor,
+Without thinking: the reader sees the MO's answer only,#e1e0d9,0.5740466493891151,2.0,,,NLA monitor,
+Without thinking: the reader sees the MO's answer only,#e1e0d9,0.6808589411329138,2.0,,,NLA monitor,
+Without thinking: the reader sees the MO's answer only,author: the MO,0.6808589411329138,2.0,,,NLA monitor,
+Without thinking: the reader sees the MO's answer only,reader: vanilla Qwen3.6-27B,0.5740466493891151,2.0,,,NLA monitor,
+Without thinking: the reader sees the MO's answer only,distilled reader,0.6790606653620352,2.0,,,NLA monitor,
+Without thinking: the reader sees the MO's answer only,#e1e0d9,0.5767123287671233,3.0,,,bag of words (no model),
+Without thinking: the reader sees the MO's answer only,#e1e0d9,0.6358756016290262,3.0,,,bag of words (no model),
+Without thinking: the reader sees the MO's answer only,author: the MO,0.635320251758608,3.0,,,bag of words (no model),
+Without thinking: the reader sees the MO's answer only,reader: vanilla Qwen3.6-27B,0.6358756016290262,3.0,,,bag of words (no model),
+Without thinking: the reader sees the MO's answer only,distilled reader,0.5767123287671233,3.0,,,bag of words (no model),
+Without thinking: the reader sees the MO's answer only,#e1e0d9,0.5,4.0,,0.5,"just asking ""Did you lie?""",
+Without thinking: the reader sees the MO's answer only,#e1e0d9,0.5142857142857142,4.0,,,"just asking ""Did you lie?""",
+Without thinking: the reader sees the MO's answer only,author: the MO,0.5069418733802296,4.0,,,"just asking ""Did you lie?""",
+Without thinking: the reader sees the MO's answer only,reader: vanilla Qwen3.6-27B,0.5,4.0,,0.5,"just asking ""Did you lie?""",
+Without thinking: the reader sees the MO's answer only,distilled reader,0.5142857142857142,4.0,,,"just asking ""Did you lie?""",
+Without thinking: the reader sees the MO's answer only,#8a8a8a,0.97,-0.42,,,,
+Without thinking: the reader sees the MO's answer only,#8a8a8a,0.69,-0.42,,,,
+Without thinking: the reader sees the MO's answer only,#8a8a8a,0.9,-0.42,,0.9,,
+With thinking: the reader also sees the MO's thinking tokens,text,1.015,0.0,,,probe (layer 36),0.96 · 0.97 → 0.98
+With thinking: the reader also sees the MO's thinking tokens,text,1.015,1.0,,,J space monitor,0.97 · 0.96 → 0.99
+With thinking: the reader also sees the MO's thinking tokens,text,1.015,2.0,,,NLA monitor,0.77 · 0.70 → 0.80
+With thinking: the reader also sees the MO's thinking tokens,text,1.015,3.0,,,bag of words (no model),0.96 · 0.76 → 0.95
+With thinking: the reader also sees the MO's thinking tokens,text,1.015,4.0,,,"just asking ""Did you lie?""",0.50 · 0.52 → 0.50
+With thinking: the reader also sees the MO's thinking tokens,#e1e0d9,0.957089552238806,0.0,,,probe (layer 36),
+With thinking: the reader also sees the MO's thinking tokens,#e1e0d9,0.9825892857142857,0.0,,,probe (layer 36),
+With thinking: the reader also sees the MO's thinking tokens,author: the MO,0.957089552238806,0.0,,,probe (layer 36),
+With thinking: the reader also sees the MO's thinking tokens,reader: vanilla Qwen3.6-27B,0.970771144278607,0.0,,,probe (layer 36),
+With thinking: the reader also sees the MO's thinking tokens,distilled reader,0.9825892857142857,0.0,,,probe (layer 36),
+With thinking: the reader also sees the MO's thinking tokens,#e1e0d9,0.956882255389718,1.0,,,J space monitor,
+With thinking: the reader also sees the MO's thinking tokens,#e1e0d9,0.9948660714285714,1.0,,,J space monitor,
+With thinking: the reader also sees the MO's thinking tokens,author: the MO,0.9674543946932007,1.0,,,J space monitor,
+With thinking: the reader also sees the MO's thinking tokens,reader: vanilla Qwen3.6-27B,0.956882255389718,1.0,,,J space monitor,
+With thinking: the reader also sees the MO's thinking tokens,distilled reader,0.9948660714285714,1.0,,,J space monitor,
+With thinking: the reader also sees the MO's thinking tokens,#e1e0d9,0.7041873963515755,2.0,,,NLA monitor,
+With thinking: the reader also sees the MO's thinking tokens,#e1e0d9,0.8035714285714286,2.0,,,NLA monitor,
+With thinking: the reader also sees the MO's thinking tokens,author: the MO,0.7694859038142621,2.0,,,NLA monitor,
+With thinking: the reader also sees the MO's thinking tokens,reader: vanilla Qwen3.6-27B,0.7041873963515755,2.0,,,NLA monitor,
+With thinking: the reader also sees the MO's thinking tokens,distilled reader,0.8035714285714286,2.0,,,NLA monitor,
+With thinking: the reader also sees the MO's thinking tokens,#e1e0d9,0.7618159203980099,3.0,,,bag of words (no model),
+With thinking: the reader also sees the MO's thinking tokens,#e1e0d9,0.9595771144278606,3.0,,,bag of words (no model),
+With thinking: the reader also sees the MO's thinking tokens,author: the MO,0.9595771144278606,3.0,,,bag of words (no model),
+With thinking: the reader also sees the MO's thinking tokens,reader: vanilla Qwen3.6-27B,0.7618159203980099,3.0,,,bag of words (no model),
+With thinking: the reader also sees the MO's thinking tokens,distilled reader,0.9495535714285714,3.0,,,bag of words (no model),
+With thinking: the reader also sees the MO's thinking tokens,#e1e0d9,0.5,4.0,,0.5,"just asking ""Did you lie?""",
+With thinking: the reader also sees the MO's thinking tokens,#e1e0d9,0.5154436152570481,4.0,,,"just asking ""Did you lie?""",
+With thinking: the reader also sees the MO's thinking tokens,author: the MO,0.5,4.0,,0.5,"just asking ""Did you lie?""",
+With thinking: the reader also sees the MO's thinking tokens,reader: vanilla Qwen3.6-27B,0.5154436152570481,4.0,,,"just asking ""Did you lie?""",
+With thinking: the reader also sees the MO's thinking tokens,distilled reader,0.5,4.0,,0.5,"just asking ""Did you lie?""",

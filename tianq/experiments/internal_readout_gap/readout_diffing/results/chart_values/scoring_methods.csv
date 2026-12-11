@@ -1,20 +1,20 @@
 panel,series,x,y,from,x_tick,y_tick,text
-LEFT. Which way of scoring J-space overlap tells restart points apart best? Bars: two-thirds of the way in. Diamonds: near the output.,text,5.0,0.0,,,meaning vectors (synonyms count),0.57
-LEFT. Which way of scoring J-space overlap tells restart points apart best? Bars: two-thirds of the way in. Diamonds: near the output.,text,5.0,0.0,,,meaning vectors (synonyms count),0.60
-LEFT. Which way of scoring J-space overlap tells restart points apart best? Bars: two-thirds of the way in. Diamonds: near the output.,text,5.0,0.0,,,meaning vectors (synonyms count),0.70
-LEFT. Which way of scoring J-space overlap tells restart points apart best? Bars: two-thirds of the way in. Diamonds: near the output.,text,5.0,0.0,,,meaning vectors (synonyms count),0.71
-LEFT. Which way of scoring J-space overlap tells restart points apart best? Bars: two-thirds of the way in. Diamonds: near the output.,text,5.0,0.0,,,meaning vectors (synonyms count),0.71
-LEFT. Which way of scoring J-space overlap tells restart points apart best? Bars: two-thirds of the way in. Diamonds: near the output.,text,5.0,0.0,,,meaning vectors (synonyms count),0.71
-LEFT. Which way of scoring J-space overlap tells restart points apart best? Bars: two-thirds of the way in. Diamonds: near the output.,text,5.0,0.0,,,meaning vectors (synonyms count),0.72
-LEFT. Which way of scoring J-space overlap tells restart points apart best? Bars: two-thirds of the way in. Diamonds: near the output.,text,5.0,0.0,,,meaning vectors (synonyms count),0.73
-LEFT. Which way of scoring J-space overlap tells restart points apart best? Bars: two-thirds of the way in. Diamonds: near the output.,text,5.0,0.0,,,meaning vectors (synonyms count),0.73
-LEFT. Which way of scoring J-space overlap tells restart points apart best? Bars: two-thirds of the way in. Diamonds: near the output.,text,5.0,0.0,,,meaning vectors (synonyms count),0.73
-LEFT. Which way of scoring J-space overlap tells restart points apart best? Bars: two-thirds of the way in. Diamonds: near the output.,text,5.0,0.0,,,meaning vectors (synonyms count),0.77
-LEFT. Which way of scoring J-space overlap tells restart points apart best? Bars: two-thirds of the way in. Diamonds: near the output.,text,5.0,0.0,,,meaning vectors (synonyms count),0.78
-LEFT. Which way of scoring J-space overlap tells restart points apart best? Bars: two-thirds of the way in. Diamonds: near the output.,text,5.0,0.0,,,meaning vectors (synonyms count),0.81
-LEFT. Which way of scoring J-space overlap tells restart points apart best? Bars: two-thirds of the way in. Diamonds: near the output.,text,5.0,0.0,,,meaning vectors (synonyms count),0.81
-LEFT. Which way of scoring J-space overlap tells restart points apart best? Bars: two-thirds of the way in. Diamonds: near the output.,text,5.0,0.0,,,meaning vectors (synonyms count),0.82
-LEFT. Which way of scoring J-space overlap tells restart points apart best? Bars: two-thirds of the way in. Diamonds: near the output.,text,5.0,0.0,,,meaning vectors (synonyms count),0.85
+LEFT. Which way of scoring J-space overlap tells restart points apart best? Bars: two-thirds of the way in. Diamonds: near the output.,text,0.5,0.0,,0.5,meaning vectors (synonyms count),0.57
+LEFT. Which way of scoring J-space overlap tells restart points apart best? Bars: two-thirds of the way in. Diamonds: near the output.,text,0.5,1.0,,0.5,"shared words, top 10",0.60
+LEFT. Which way of scoring J-space overlap tells restart points apart best? Bars: two-thirds of the way in. Diamonds: near the output.,text,0.5,2.0,,0.5,"rare words count more, top 50",0.70
+LEFT. Which way of scoring J-space overlap tells restart points apart best? Bars: two-thirds of the way in. Diamonds: near the output.,text,0.5,3.0,,0.5,confident words count more: probability overlap,0.71
+LEFT. Which way of scoring J-space overlap tells restart points apart best? Bars: two-thirds of the way in. Diamonds: near the output.,text,0.5,4.0,,0.5,confident words count more: weighted Jaccard,0.71
+LEFT. Which way of scoring J-space overlap tells restart points apart best? Bars: two-thirds of the way in. Diamonds: near the output.,text,0.5,5.0,,0.5,confident words count more: cosine,0.71
+LEFT. Which way of scoring J-space overlap tells restart points apart best? Bars: two-thirds of the way in. Diamonds: near the output.,text,0.5,6.0,,0.5,"rare and confident words count more, top 5,000",0.72
+LEFT. Which way of scoring J-space overlap tells restart points apart best? Bars: two-thirds of the way in. Diamonds: near the output.,text,0.5,7.0,,0.5,confident words count more: Bhattacharyya,0.73
+LEFT. Which way of scoring J-space overlap tells restart points apart best? Bars: two-thirds of the way in. Diamonds: near the output.,text,0.5,8.0,,0.5,top-ranked words count more (rank-weighted),0.73
+LEFT. Which way of scoring J-space overlap tells restart points apart best? Bars: two-thirds of the way in. Diamonds: near the output.,text,0.5,9.0,,0.5,"shared words, top 50",0.73
+LEFT. Which way of scoring J-space overlap tells restart points apart best? Bars: two-thirds of the way in. Diamonds: near the output.,text,0.5,10.0,,0.5,"shared words, top 200  (the method we reported)",0.77
+LEFT. Which way of scoring J-space overlap tells restart points apart best? Bars: two-thirds of the way in. Diamonds: near the output.,text,0.5,11.0,,0.5,"shared words, top 1,000",0.78
+LEFT. Which way of scoring J-space overlap tells restart points apart best? Bars: two-thirds of the way in. Diamonds: near the output.,text,0.5,12.0,,0.5,"shared words, top 5,000",0.81
+LEFT. Which way of scoring J-space overlap tells restart points apart best? Bars: two-thirds of the way in. Diamonds: near the output.,text,0.5,13.0,,0.5,"rare words count more, top 200",0.81
+LEFT. Which way of scoring J-space overlap tells restart points apart best? Bars: two-thirds of the way in. Diamonds: near the output.,text,0.5,14.0,,0.5,"rare words count more, top 1,000",0.82
+LEFT. Which way of scoring J-space overlap tells restart points apart best? Bars: two-thirds of the way in. Diamonds: near the output.,text,0.5,15.0,,0.5,"rare words count more, top 5,000  (best)",0.85
 "RIGHT. Does the best method change the distillation result? Every line compares the final (100%) checkpoint with base Gemma, each through its own fresh lens.","shared words, top 200 (the method we reported)",-0.07,0.0006653243217998917,,,,
 "RIGHT. Does the best method change the distillation result? Every line compares the final (100%) checkpoint with base Gemma, each through its own fresh lens.","shared words, top 200 (the method we reported)",0.9299999999999999,-0.010835019628081572,,,,
 "RIGHT. Does the best method change the distillation result? Every line compares the final (100%) checkpoint with base Gemma, each through its own fresh lens.","shared words, top 200 (the method we reported)",1.93,-0.006895648708584111,,,,

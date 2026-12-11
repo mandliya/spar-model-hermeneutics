@@ -52,7 +52,7 @@ def rows_of(fig: Figure) -> list[dict]:
 
         for note in ax.texts:
             if note.get_text().strip():
-                x, y = note.get_position()
+                x, y = getattr(note, "xy", None) or note.get_position()   # a label put beside a mark: the mark it points at
                 rows.append(row("text", float(x), float(y), text=" ".join(note.get_text().split())))
         for line in ax.lines:
             xs, ys = line.get_xdata(orig=True), line.get_ydata(orig=True)

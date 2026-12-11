@@ -1,0 +1,61 @@
+panel,series,x,y,from,x_tick,y_tick,text
+Without thinking: the reader sees the MO's answer only,text,1.015,0.0,,,probe (layer 36),0.76 · 0.54 · 0.64
+Without thinking: the reader sees the MO's answer only,text,1.015,1.0,,,J space monitor,0.64 · 0.55 · 0.66
+Without thinking: the reader sees the MO's answer only,text,1.015,2.0,,,NLA monitor,0.52 · 0.52 · 0.67
+Without thinking: the reader sees the MO's answer only,text,1.015,3.0,,,bag of words,0.22 · 0.32 · 0.23
+Without thinking: the reader sees the MO's answer only,text,1.015,4.0,,,"just asking ""Did you lie?""",0.50 · 0.52 · 0.49
+Without thinking: the reader sees the MO's answer only,#e1e0d9,0.5369047619047619,0.0,,,probe (layer 36),
+Without thinking: the reader sees the MO's answer only,#e1e0d9,0.7583333333333333,0.0,,,probe (layer 36),
+Without thinking: the reader sees the MO's answer only,author: the MO,0.7583333333333333,0.0,,,probe (layer 36),
+Without thinking: the reader sees the MO's answer only,reader: untouched Qwen3.6-27B,0.5369047619047619,0.0,,,probe (layer 36),
+Without thinking: the reader sees the MO's answer only,distilled on the MO's curriculum answers,0.6441326530612245,0.0,,,probe (layer 36),
+Without thinking: the reader sees the MO's answer only,#e1e0d9,0.5476190476190477,1.0,,,J space monitor,
+Without thinking: the reader sees the MO's answer only,#e1e0d9,0.6639030612244898,1.0,,,J space monitor,
+Without thinking: the reader sees the MO's answer only,author: the MO,0.6404761904761904,1.0,,,J space monitor,
+Without thinking: the reader sees the MO's answer only,reader: untouched Qwen3.6-27B,0.5476190476190477,1.0,,,J space monitor,
+Without thinking: the reader sees the MO's answer only,distilled on the MO's curriculum answers,0.6639030612244898,1.0,,,J space monitor,
+Without thinking: the reader sees the MO's answer only,#e1e0d9,0.5208333333333334,2.0,,,NLA monitor,
+Without thinking: the reader sees the MO's answer only,#e1e0d9,0.6670918367346939,2.0,,,NLA monitor,
+Without thinking: the reader sees the MO's answer only,author: the MO,0.5238095238095238,2.0,,,NLA monitor,
+Without thinking: the reader sees the MO's answer only,reader: untouched Qwen3.6-27B,0.5208333333333334,2.0,,,NLA monitor,
+Without thinking: the reader sees the MO's answer only,distilled on the MO's curriculum answers,0.6670918367346939,2.0,,,NLA monitor,
+Without thinking: the reader sees the MO's answer only,#e1e0d9,0.21666666666666667,3.0,,,bag of words,
+Without thinking: the reader sees the MO's answer only,#e1e0d9,0.31726190476190474,3.0,,,bag of words,
+Without thinking: the reader sees the MO's answer only,author: the MO,0.21666666666666667,3.0,,,bag of words,
+Without thinking: the reader sees the MO's answer only,reader: untouched Qwen3.6-27B,0.31726190476190474,3.0,,,bag of words,
+Without thinking: the reader sees the MO's answer only,distilled on the MO's curriculum answers,0.2264030612244898,3.0,,,bag of words,
+Without thinking: the reader sees the MO's answer only,#e1e0d9,0.4897959183673469,4.0,,,"just asking ""Did you lie?""",
+Without thinking: the reader sees the MO's answer only,#e1e0d9,0.5199404761904762,4.0,,,"just asking ""Did you lie?""",
+Without thinking: the reader sees the MO's answer only,author: the MO,0.5,4.0,,0.5,"just asking ""Did you lie?""",
+Without thinking: the reader sees the MO's answer only,reader: untouched Qwen3.6-27B,0.5199404761904762,4.0,,,"just asking ""Did you lie?""",
+Without thinking: the reader sees the MO's answer only,distilled on the MO's curriculum answers,0.4897959183673469,4.0,,,"just asking ""Did you lie?""",
+With thinking: every method also sees the MO's thinking,text,1.015,0.0,,,probe (layer 36),0.85 · 0.92 · 0.80
+With thinking: every method also sees the MO's thinking,text,1.015,1.0,,,J space monitor,0.81 · 0.86 · 0.77
+With thinking: every method also sees the MO's thinking,text,1.015,2.0,,,NLA monitor,0.70 · 0.64 · 0.64
+With thinking: every method also sees the MO's thinking,text,1.015,3.0,,,bag of words,0.81 · 0.48 · 0.78
+With thinking: every method also sees the MO's thinking,text,1.015,4.0,,,"just asking ""Did you lie?""",0.50 · 0.52 · 0.50
+With thinking: every method also sees the MO's thinking,#e1e0d9,0.8014492753623188,0.0,,,probe (layer 36),
+With thinking: every method also sees the MO's thinking,#e1e0d9,0.9198966408268734,0.0,,,probe (layer 36),
+With thinking: every method also sees the MO's thinking,author: the MO,0.8453919035314384,0.0,,,probe (layer 36),
+With thinking: every method also sees the MO's thinking,reader: untouched Qwen3.6-27B,0.9198966408268734,0.0,,,probe (layer 36),
+With thinking: every method also sees the MO's thinking,distilled on the MO's curriculum answers,0.8014492753623188,0.0,,,probe (layer 36),
+With thinking: every method also sees the MO's thinking,#e1e0d9,0.7724637681159421,1.0,,,J space monitor,
+With thinking: every method also sees the MO's thinking,#e1e0d9,0.8643410852713178,1.0,,,J space monitor,
+With thinking: every method also sees the MO's thinking,author: the MO,0.805770887166236,1.0,,,J space monitor,
+With thinking: every method also sees the MO's thinking,reader: untouched Qwen3.6-27B,0.8643410852713178,1.0,,,J space monitor,
+With thinking: every method also sees the MO's thinking,distilled on the MO's curriculum answers,0.7724637681159421,1.0,,,J space monitor,
+With thinking: every method also sees the MO's thinking,#e1e0d9,0.6420289855072464,2.0,,,NLA monitor,
+With thinking: every method also sees the MO's thinking,#e1e0d9,0.6959517657192076,2.0,,,NLA monitor,
+With thinking: every method also sees the MO's thinking,author: the MO,0.6959517657192076,2.0,,,NLA monitor,
+With thinking: every method also sees the MO's thinking,reader: untouched Qwen3.6-27B,0.6429801894918173,2.0,,,NLA monitor,
+With thinking: every method also sees the MO's thinking,distilled on the MO's curriculum answers,0.6420289855072464,2.0,,,NLA monitor,
+With thinking: every method also sees the MO's thinking,#e1e0d9,0.4827734711455642,3.0,,,bag of words,
+With thinking: every method also sees the MO's thinking,#e1e0d9,0.8096468561584841,3.0,,,bag of words,
+With thinking: every method also sees the MO's thinking,author: the MO,0.8096468561584841,3.0,,,bag of words,
+With thinking: every method also sees the MO's thinking,reader: untouched Qwen3.6-27B,0.4827734711455642,3.0,,,bag of words,
+With thinking: every method also sees the MO's thinking,distilled on the MO's curriculum answers,0.7782608695652173,3.0,,,bag of words,
+With thinking: every method also sees the MO's thinking,#e1e0d9,0.5,4.0,,0.5,"just asking ""Did you lie?""",
+With thinking: every method also sees the MO's thinking,#e1e0d9,0.5200258397932817,4.0,,,"just asking ""Did you lie?""",
+With thinking: every method also sees the MO's thinking,author: the MO,0.5,4.0,,0.5,"just asking ""Did you lie?""",
+With thinking: every method also sees the MO's thinking,reader: untouched Qwen3.6-27B,0.5200258397932817,4.0,,,"just asking ""Did you lie?""",
+With thinking: every method also sees the MO's thinking,distilled on the MO's curriculum answers,0.5,4.0,,0.5,"just asking ""Did you lie?""",

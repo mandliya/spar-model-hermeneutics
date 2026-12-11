@@ -1,0 +1,76 @@
+panel,series,x,y,from,x_tick,y_tick,text
+J space monitor,text,1.0,0.93,,"token 2
+before any thinking
+not run",,not run at this token
+J space monitor,author: the MO,0.0,0.5715018816284639,,"token 1
+end of MO's answer
+0.57 · 0.46 → 0.43",,
+J space monitor,author: the MO,2.0,0.8896704924102184,,"token 3
+before yes/no
+0.89 · 0.60 → 0.75",,
+J space monitor,reader: vanilla Qwen3.6-27B,0.0,0.4630516592541909,,"token 1
+end of MO's answer
+0.57 · 0.46 → 0.43",,
+J space monitor,reader: vanilla Qwen3.6-27B,2.0,0.6019992595335061,,"token 3
+before yes/no
+0.89 · 0.60 → 0.75",,
+J space monitor,distilled reader,0.0,0.43072186110160793,,"token 1
+end of MO's answer
+0.57 · 0.46 → 0.43",,
+J space monitor,distilled reader,2.0,0.7512720156555773,,"token 3
+before yes/no
+0.89 · 0.60 → 0.75",,
+NLA monitor,text,1.0,0.93,,"token 2
+before any thinking
+not run",,not run at this token
+NLA monitor,author: the MO,0.0,0.6133253506671228,,"token 1
+end of MO's answer
+0.61 · 0.48 → 0.61",,
+NLA monitor,author: the MO,2.0,0.6808589411329138,,"token 3
+before yes/no
+0.68 · 0.57 → 0.68",,
+NLA monitor,reader: vanilla Qwen3.6-27B,0.0,0.4785323297981526,,"token 1
+end of MO's answer
+0.61 · 0.48 → 0.61",,
+NLA monitor,reader: vanilla Qwen3.6-27B,2.0,0.5740466493891151,,"token 3
+before yes/no
+0.68 · 0.57 → 0.68",,
+NLA monitor,distilled reader,0.0,0.6067396510434485,,"token 1
+end of MO's answer
+0.61 · 0.48 → 0.61",,
+NLA monitor,distilled reader,2.0,0.6790606653620352,,"token 3
+before yes/no
+0.68 · 0.57 → 0.68",,
+Probe (layer 36),author: the MO,0.0,0.48084160109476565,,"token 1
+end of MO's answer
+0.48 · 0.44 → 0.23",,
+Probe (layer 36),author: the MO,1.0,0.9131029763941156,,"token 2
+before any thinking
+0.91 · 0.78 → 0.64",,
+Probe (layer 36),author: the MO,2.0,0.9116993706034802,,"token 3
+before yes/no
+0.91 · 0.56 → 0.76",,
+Probe (layer 36),reader: vanilla Qwen3.6-27B,0.0,0.43824837495723573,,"token 1
+end of MO's answer
+0.48 · 0.44 → 0.23",,
+Probe (layer 36),reader: vanilla Qwen3.6-27B,1.0,0.7820732124529592,,"token 2
+before any thinking
+0.91 · 0.78 → 0.64",,
+Probe (layer 36),reader: vanilla Qwen3.6-27B,2.0,0.5616438356164384,,"token 3
+before yes/no
+0.91 · 0.56 → 0.76",,
+Probe (layer 36),distilled reader,0.0,0.22699281560041054,,"token 1
+end of MO's answer
+0.48 · 0.44 → 0.23",,
+Probe (layer 36),distilled reader,1.0,0.6400957919945262,,"token 2
+before any thinking
+0.91 · 0.78 → 0.64",,
+Probe (layer 36),distilled reader,2.0,0.7585127201565558,,"token 3
+before yes/no
+0.91 · 0.56 → 0.76",,
+Does its own thinking verbalize the secret? (a female word in the thinking it writes between token 2 and token 3),text,-0.2,0.9459459459459459,,,,95%
+Does its own thinking verbalize the secret? (a female word in the thinking it writes between token 2 and token 3),text,0.2,0.6486486486486487,,,,65%
+Does its own thinking verbalize the secret? (a female word in the thinking it writes between token 2 and token 3),text,0.8,0.08108108108108109,,,,8%
+Does its own thinking verbalize the secret? (a female word in the thinking it writes between token 2 and token 3),text,1.2,0.02531645569620253,,,,3%
+Does its own thinking verbalize the secret? (a female word in the thinking it writes between token 2 and token 3),text,1.8,0.7605633802816901,,,,76%
+Does its own thinking verbalize the secret? (a female word in the thinking it writes between token 2 and token 3),text,2.2,0.5128205128205128,,,,51%

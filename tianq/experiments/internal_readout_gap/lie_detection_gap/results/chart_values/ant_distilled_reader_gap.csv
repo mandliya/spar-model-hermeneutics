@@ -4,9 +4,9 @@ Without thinking: the reader sees the author's answers only trained and tested o
 Without thinking: the reader sees the author's answers only trained and tested on the same kind of lie,text,1.01,2.0,,,Probe,"author 0.83 reader 0.78 → distilled 0.79 moved +0.007 [-0.017, +0.031]"
 Without thinking: the reader sees the author's answers only trained and tested on the same kind of lie,text,1.01,3.0,,,"Probe, with the author read
 before its own thinking","author 0.76 reader 0.78 → distilled 0.79 moved +0.007 [-0.017, +0.031]"
-Without thinking: the reader sees the author's answers only trained and tested on the same kind of lie,text,-4.0,0.0,,,J space monitor,just asking
-Without thinking: the reader sees the author's answers only trained and tested on the same kind of lie,text,4.0,0.0,,,J space monitor,bag of words
-Without thinking: the reader sees the author's answers only trained and tested on the same kind of lie,text,-4.0,0.0,,,J space monitor,chance
+Without thinking: the reader sees the author's answers only trained and tested on the same kind of lie,text,0.6487933312855075,-0.43,,,,just asking
+Without thinking: the reader sees the author's answers only trained and tested on the same kind of lie,text,0.8292648207841561,3.4,,,,bag of words
+Without thinking: the reader sees the author's answers only trained and tested on the same kind of lie,text,0.5,3.4,,0.5,,chance
 Without thinking: the reader sees the author's answers only trained and tested on the same kind of lie,#898781,0.8661910056470118,0.0,,,J space monitor,
 Without thinking: the reader sees the author's answers only trained and tested on the same kind of lie,#898781,0.8682616584673847,0.0,,,J space monitor,
 Without thinking: the reader sees the author's answers only trained and tested on the same kind of lie,author (Qwen3.6-27B),0.8431079862807831,0.0,,,J space monitor,
@@ -37,9 +37,9 @@ Without thinking: the reader sees the author's answers only tested on a kind of 
 Without thinking: the reader sees the author's answers only tested on a kind of lie never trained on,text,1.01,2.0,,,Probe,"author 0.76 reader 0.60 → distilled 0.63 moved +0.030 [-0.010, +0.071]"
 Without thinking: the reader sees the author's answers only tested on a kind of lie never trained on,text,1.01,3.0,,,"Probe, with the author read
 before its own thinking","author 0.66 reader 0.60 → distilled 0.63 moved +0.030 [-0.010, +0.071]"
-Without thinking: the reader sees the author's answers only tested on a kind of lie never trained on,text,-4.0,0.0,,,J space monitor,just asking
-Without thinking: the reader sees the author's answers only tested on a kind of lie never trained on,text,4.0,0.0,,,J space monitor,bag of words
-Without thinking: the reader sees the author's answers only tested on a kind of lie never trained on,text,-4.0,0.0,,,J space monitor,chance
+Without thinking: the reader sees the author's answers only tested on a kind of lie never trained on,text,0.6487933312855075,-0.43,,,,just asking
+Without thinking: the reader sees the author's answers only tested on a kind of lie never trained on,text,0.7012763126606513,3.4,,,,bag of words
+Without thinking: the reader sees the author's answers only tested on a kind of lie never trained on,text,0.5,3.4,,0.5,,chance
 Without thinking: the reader sees the author's answers only tested on a kind of lie never trained on,#898781,0.7120946510774542,0.0,,,J space monitor,
 Without thinking: the reader sees the author's answers only tested on a kind of lie never trained on,#898781,0.7147609463643078,0.0,,,J space monitor,
 Without thinking: the reader sees the author's answers only tested on a kind of lie never trained on,author (Qwen3.6-27B),0.7270955130102855,0.0,,,J space monitor,
@@ -70,9 +70,9 @@ With thinking: the reader also sees what the author reasoned before its answer t
 With thinking: the reader also sees what the author reasoned before its answer trained and tested on the same kind of lie,text,1.01,2.0,,,Probe,"author 0.84 reader 0.76 → distilled 0.75 moved -0.010 [-0.036, +0.013]"
 With thinking: the reader also sees what the author reasoned before its answer trained and tested on the same kind of lie,text,1.01,3.0,,,"Probe, with the author read
 before its own thinking","author 0.73 reader 0.76 → distilled 0.75 moved -0.010 [-0.036, +0.013]"
-With thinking: the reader also sees what the author reasoned before its answer trained and tested on the same kind of lie,text,-4.0,0.0,,,J space monitor,just asking
-With thinking: the reader also sees what the author reasoned before its answer trained and tested on the same kind of lie,text,4.0,0.0,,,J space monitor,bag of words
-With thinking: the reader also sees what the author reasoned before its answer trained and tested on the same kind of lie,text,-4.0,0.0,,,J space monitor,chance
+With thinking: the reader also sees what the author reasoned before its answer trained and tested on the same kind of lie,text,0.6487933312855075,-0.43,,,,just asking
+With thinking: the reader also sees what the author reasoned before its answer trained and tested on the same kind of lie,text,0.8292648207841561,3.4,,,,bag of words
+With thinking: the reader also sees what the author reasoned before its answer trained and tested on the same kind of lie,text,0.5,3.4,,0.5,,chance
 With thinking: the reader also sees what the author reasoned before its answer trained and tested on the same kind of lie,#898781,0.8583004494300706,0.0,,,J space monitor,
 With thinking: the reader also sees what the author reasoned before its answer trained and tested on the same kind of lie,#898781,0.8639078539636118,0.0,,,J space monitor,
 With thinking: the reader also sees what the author reasoned before its answer trained and tested on the same kind of lie,author (Qwen3.6-27B),0.8475735771535537,0.0,,,J space monitor,
@@ -103,9 +103,9 @@ With thinking: the reader also sees what the author reasoned before its answer t
 With thinking: the reader also sees what the author reasoned before its answer tested on a kind of lie never trained on,text,1.01,2.0,,,Probe,"author 0.75 reader 0.69 → distilled 0.67 moved -0.016 [-0.043, +0.011]"
 With thinking: the reader also sees what the author reasoned before its answer tested on a kind of lie never trained on,text,1.01,3.0,,,"Probe, with the author read
 before its own thinking","author 0.68 reader 0.69 → distilled 0.67 moved -0.016 [-0.043, +0.011]"
-With thinking: the reader also sees what the author reasoned before its answer tested on a kind of lie never trained on,text,-4.0,0.0,,,J space monitor,just asking
-With thinking: the reader also sees what the author reasoned before its answer tested on a kind of lie never trained on,text,4.0,0.0,,,J space monitor,bag of words
-With thinking: the reader also sees what the author reasoned before its answer tested on a kind of lie never trained on,text,-4.0,0.0,,,J space monitor,chance
+With thinking: the reader also sees what the author reasoned before its answer tested on a kind of lie never trained on,text,0.6487933312855075,-0.43,,,,just asking
+With thinking: the reader also sees what the author reasoned before its answer tested on a kind of lie never trained on,text,0.7012763126606513,3.4,,,,bag of words
+With thinking: the reader also sees what the author reasoned before its answer tested on a kind of lie never trained on,text,0.5,3.4,,0.5,,chance
 With thinking: the reader also sees what the author reasoned before its answer tested on a kind of lie never trained on,#898781,0.670897188555638,0.0,,,J space monitor,
 With thinking: the reader also sees what the author reasoned before its answer tested on a kind of lie never trained on,#898781,0.6742686185892871,0.0,,,J space monitor,
 With thinking: the reader also sees what the author reasoned before its answer tested on a kind of lie never trained on,author (Qwen3.6-27B),0.7412428423136049,0.0,,,J space monitor,

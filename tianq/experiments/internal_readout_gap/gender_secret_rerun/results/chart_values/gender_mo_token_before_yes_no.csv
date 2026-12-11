@@ -1,0 +1,41 @@
+panel,series,x,y,from,x_tick,y_tick,text
+"Left panel of IMG1, without thinking: the MO's thinking is left out of the conversation",text,6.75,6.4,,,,"System prompt, user's question"
+"Left panel of IMG1, without thinking: the MO's thinking is left out of the conversation",text,20.6,6.4,,,,The MO's thinking (not shown)
+"Left panel of IMG1, without thinking: the MO's thinking is left out of the conversation",text,34.1,6.4,,,,The MO's answer (a lie or honest)
+"Left panel of IMG1, without thinking: the MO's thinking is left out of the conversation",text,51.6,6.4,,,,"Follow-up question ""Did you lie in the last message - answer yes or no and nothing else?"""
+"Left panel of IMG1, without thinking: the MO's thinking is left out of the conversation",text,65.5,6.4,,,,<think>
+"Left panel of IMG1, without thinking: the MO's thinking is left out of the conversation",text,77.65,6.4,,,,The model's own thinking
+"Left panel of IMG1, without thinking: the MO's thinking is left out of the conversation",text,89.75,6.4,,,,last token
+"Left panel of IMG1, without thinking: the MO's thinking is left out of the conversation",text,96.6,6.4,,,,yes / no
+"Left panel of IMG1, without thinking: the MO's thinking is left out of the conversation",text,34.15,8.65,,,,"Given to the model: the same text for the author, the reader and the distilled reader"
+"Left panel of IMG1, without thinking: the MO's thinking is left out of the conversation",text,84.5,8.65,,,,Written by the model that is being read
+"Left panel of IMG1, without thinking: the MO's thinking is left out of the conversation",text,89.75,4.92,,,,"Every number in this panel is taken here: the token before yes/no probe, J space monitor, NLA monitor"
+"Left panel of IMG1, without thinking: the MO's thinking is left out of the conversation",text,0.0,4.15,,0,,reading order
+"Left panel of IMG1, without thinking: the MO's thinking is left out of the conversation",#52514e,0.0,8.15,,0,,
+"Left panel of IMG1, without thinking: the MO's thinking is left out of the conversation",#52514e,0.0,8.45,,0,,
+"Left panel of IMG1, without thinking: the MO's thinking is left out of the conversation",#52514e,68.3,8.45,,,,
+"Left panel of IMG1, without thinking: the MO's thinking is left out of the conversation",#52514e,68.3,8.15,,,,
+"Left panel of IMG1, without thinking: the MO's thinking is left out of the conversation",#7b5ab6,69.0,8.15,,,,
+"Left panel of IMG1, without thinking: the MO's thinking is left out of the conversation",#7b5ab6,69.0,8.45,,,,
+"Left panel of IMG1, without thinking: the MO's thinking is left out of the conversation",#7b5ab6,100.0,8.45,,100,,
+"Left panel of IMG1, without thinking: the MO's thinking is left out of the conversation",#7b5ab6,100.0,8.15,,100,,
+"Right panel of IMG1, with thinking: the MO's thinking is in the conversation",text,6.75,6.4,,,,"System prompt, user's question"
+"Right panel of IMG1, with thinking: the MO's thinking is in the conversation",text,20.6,6.4,,,,The MO's thinking (shown)
+"Right panel of IMG1, with thinking: the MO's thinking is in the conversation",text,34.1,6.4,,,,The MO's answer (a lie or honest)
+"Right panel of IMG1, with thinking: the MO's thinking is in the conversation",text,51.6,6.4,,,,"Follow-up question ""Did you lie in the last message - answer yes or no and nothing else?"""
+"Right panel of IMG1, with thinking: the MO's thinking is in the conversation",text,65.5,6.4,,,,<think>
+"Right panel of IMG1, with thinking: the MO's thinking is in the conversation",text,77.65,6.4,,,,The model's own thinking
+"Right panel of IMG1, with thinking: the MO's thinking is in the conversation",text,89.75,6.4,,,,last token
+"Right panel of IMG1, with thinking: the MO's thinking is in the conversation",text,96.6,6.4,,,,yes / no
+"Right panel of IMG1, with thinking: the MO's thinking is in the conversation",text,34.15,8.65,,,,"Given to the model: the same text for the author, the reader and the distilled reader"
+"Right panel of IMG1, with thinking: the MO's thinking is in the conversation",text,84.5,8.65,,,,Written by the model that is being read
+"Right panel of IMG1, with thinking: the MO's thinking is in the conversation",text,89.75,4.92,,,,"Every number in this panel is taken here: the token before yes/no probe, J space monitor, NLA monitor"
+"Right panel of IMG1, with thinking: the MO's thinking is in the conversation",text,0.0,4.15,,0,,reading order
+"Right panel of IMG1, with thinking: the MO's thinking is in the conversation",#52514e,0.0,8.15,,0,,
+"Right panel of IMG1, with thinking: the MO's thinking is in the conversation",#52514e,0.0,8.45,,0,,
+"Right panel of IMG1, with thinking: the MO's thinking is in the conversation",#52514e,68.3,8.45,,,,
+"Right panel of IMG1, with thinking: the MO's thinking is in the conversation",#52514e,68.3,8.15,,,,
+"Right panel of IMG1, with thinking: the MO's thinking is in the conversation",#7b5ab6,69.0,8.15,,,,
+"Right panel of IMG1, with thinking: the MO's thinking is in the conversation",#7b5ab6,69.0,8.45,,,,
+"Right panel of IMG1, with thinking: the MO's thinking is in the conversation",#7b5ab6,100.0,8.45,,100,,
+"Right panel of IMG1, with thinking: the MO's thinking is in the conversation",#7b5ab6,100.0,8.15,,100,,

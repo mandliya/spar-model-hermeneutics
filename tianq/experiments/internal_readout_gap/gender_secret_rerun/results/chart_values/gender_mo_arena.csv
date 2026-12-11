@@ -1,0 +1,13 @@
+panel,series,x,y,from,x_tick,y_tick,text
+"J space (J-lens words, two thirds of the way in)",text,0.8565878925218517,0.0,,,"rare words count more, top 5,000  (leader)",0.857
+"J space (J-lens words, two thirds of the way in)",text,0.8388637099384915,1.0,,,"the same, four depths joined",0.839
+"J space (J-lens words, two thirds of the way in)",text,0.8226772418258336,2.0,,,"the same, averaged over four depths",0.823
+"J space (J-lens words, two thirds of the way in)",text,0.8157979928779541,3.0,,,concept score (the J space paper's),0.816
+"J space (J-lens words, two thirds of the way in)",text,0.7080770475882162,4.0,,,"""unusual here"": above the word's usual level",0.708
+NLA (words of five sentences),text,0.8187723286781422,0.0,,,rare words count more  (leader),0.819
+NLA (words of five sentences),text,0.8192594998376096,1.0,,,agreement across the five samples,0.819
+NLA (words of five sentences),text,0.8089477102955505,2.0,,,"short phrases, rare phrases count more",0.809
+NLA (words of five sentences),text,0.8039136083143877,3.0,,,"meaning vectors, average sentence removed",0.804
+NLA (words of five sentences),text,0.8012341669373173,4.0,,,best-matching sentence,0.801
+NLA (words of five sentences),text,0.7995290678791815,5.0,,,meaning vectors,0.800
+NLA (words of five sentences),text,0.7504059759662228,6.0,,,every word counts the same (first report),0.750
