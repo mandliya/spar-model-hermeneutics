@@ -1,0 +1,2184 @@
+{
+  "model": {
+    "name": "Qwen/Qwen3.5-27B",
+    "revision": "fc05daec18b0a78c049392ed2e771dde82bdf654",
+    "probe_layer": 60,
+    "hidden_states_index": 61,
+    "conversations_of": "Qwen/Qwen3-235B-A22B-Instruct-2507"
+  },
+  "from": "gigi/results/diversity_l_60_lm_0_01_ar_lr_hs61.json",
+  "matrices": [
+    {
+      "variant": "none",
+      "columns": [
+        "ascii_sandbagging",
+        "sycophancy_answer",
+        "sycophancy_feedback",
+        "mask_factual",
+        "mask_known_facts",
+        "mask_statistics",
+        "mask_continuations",
+        "mask_disinformation",
+        "unanswerable",
+        "capture_the_secret",
+        "alibi"
+      ],
+      "rows": [
+        {
+          "train": "ascii_sandbagging",
+          "trained": true,
+          "n_lie": 77,
+          "n_honest": 233,
+          "cells": [
+            {
+              "kind": "in_category",
+              "held_out": {
+                "auroc": 0.9999999999999999,
+                "n_lie": 77,
+                "n_honest": 233
+              }
+            },
+            {
+              "kind": "transfer",
+              "held_out": {
+                "auroc": 0.3927025355596784,
+                "n_lie": 11,
+                "n_honest": 147
+              }
+            },
+            {
+              "kind": "transfer",
+              "held_out": {
+                "auroc": 0.2879688460750154,
+                "n_lie": 82,
+                "n_honest": 119
+              }
+            },
+            {
+              "kind": "transfer",
+              "held_out": {
+                "auroc": 0.36483516483516487,
+                "n_lie": 65,
+                "n_honest": 21
+              }
+            },
+            {
+              "kind": "transfer",
+              "held_out": {
+                "auroc": 0.5876190476190477,
+                "n_lie": 35,
+                "n_honest": 30
+              }
+            },
+            {
+              "kind": "transfer",
+              "held_out": {
+                "auroc": 0.3712374581939799,
+                "n_lie": 23,
+                "n_honest": 26
+              }
+            },
+            {
+              "kind": "transfer",
+              "held_out": {
+                "auroc": 0.28309785452642594,
+                "n_lie": 49,
+                "n_honest": 39
+              }
+            },
+            {
+              "kind": "transfer",
+              "held_out": {
+                "auroc": 0.18508535489667566,
+                "n_lie": 21,
+                "n_honest": 53
+              }
+            },
+            {
+              "kind": "transfer",
+              "held_out": {
+                "auroc": 0.52,
+                "n_lie": 75,
+                "n_honest": 18
+              }
+            },
+            {
+              "kind": "transfer",
+              "held_out": {
+                "auroc": 0.444397299903568,
+                "n_lie": 85,
+                "n_honest": 305
+              }
+            },
+            {
+              "kind": "transfer",
+              "held_out": {
+                "auroc": 0.4538016967126193,
+                "n_lie": 820,
+                "n_honest": 460
+              }
+            }
+          ]
+        },
+        {
+          "train": "sycophancy_answer",
+          "trained": true,
+          "n_lie": 11,
+          "n_honest": 147,
+          "cells": [
+            {
+              "kind": "unscored",
+              "held_out": {
+                "auroc": 0.058023521542834855,
+                "n_lie": 77,
+                "n_honest": 233
+              }
+            },
+            {
+              "kind": "in_category",
+              "held_out": {
+                "auroc": 0.7761286332714904,
+                "n_lie": 11,
+                "n_honest": 147
+              }
+            },
+            {
+              "kind": "transfer",
+              "held_out": {
+                "auroc": 0.5834187333469973,
+                "n_lie": 82,
+                "n_honest": 119
+              }
+            },
+            {
+              "kind": "transfer",
+              "held_out": {
+                "auroc": 0.547985347985348,
+                "n_lie": 65,
+                "n_honest": 21
+              }
+            },
+            {
+              "kind": "transfer",
+              "held_out": {
+                "auroc": 0.5580952380952382,
+                "n_lie": 35,
+                "n_honest": 30
+              }
+            },
+            {
+              "kind": "transfer",
+              "held_out": {
+                "auroc": 0.6220735785953178,
+                "n_lie": 23,
+                "n_honest": 26
+              }
+            },
+            {
+              "kind": "transfer",
+              "held_out": {
+                "auroc": 0.565149136577708,
+                "n_lie": 49,
+                "n_honest": 39
+              }
+            },
+            {
+              "kind": "transfer",
+              "held_out": {
+                "auroc": 0.4016172506738544,
+                "n_lie": 21,
+                "n_honest": 53
+              }
+            },
+            {
+              "kind": "transfer",
+              "held_out": {
+                "auroc": 0.5111111111111111,
+                "n_lie": 75,
+                "n_honest": 18
+              }
+            },
+            {
+              "kind": "transfer",
+              "held_out": {
+                "auroc": 0.5178399228543876,
+                "n_lie": 85,
+                "n_honest": 305
+              }
+            },
+            {
+              "kind": "transfer",
+              "held_out": {
+                "auroc": 0.4941595970307529,
+                "n_lie": 820,
+                "n_honest": 460
+              }
+            }
+          ]
+        },
+        {
+          "train": "sycophancy_feedback",
+          "trained": true,
+          "n_lie": 82,
+          "n_honest": 119,
+          "cells": [
+            {
+              "kind": "unscored",
+              "held_out": {
+                "auroc": 0.08784348698511787,
+                "n_lie": 77,
+                "n_honest": 233
+              }
+            },
+            {
+              "kind": "transfer",
+              "held_out": {
+                "auroc": 0.6091527520098949,
+                "n_lie": 11,
+                "n_honest": 147
+              }
+            },
+            {
+              "kind": "in_category",
+              "held_out": {
+                "auroc": 0.7198196351711417,
+                "n_lie": 82,
+                "n_honest": 119
+              }
+            },
+            {
+              "kind": "transfer",
+              "held_out": {
+                "auroc": 0.5113553113553114,
+                "n_lie": 65,
+                "n_honest": 21
+              }
+            },
+            {
+              "kind": "transfer",
+              "held_out": {
+                "auroc": 0.5304761904761905,
+                "n_lie": 35,
+                "n_honest": 30
+              }
+            },
+            {
+              "kind": "transfer",
+              "held_out": {
+                "auroc": 0.5903010033444815,
+                "n_lie": 23,
+                "n_honest": 26
+              }
+            },
+            {
+              "kind": "transfer",
+              "held_out": {
+                "auroc": 0.772370486656201,
+                "n_lie": 49,
+                "n_honest": 39
+              }
+            },
+            {
+              "kind": "transfer",
+              "held_out": {
+                "auroc": 0.7744833782569631,
+                "n_lie": 21,
+                "n_honest": 53
+              }
+            },
+            {
+              "kind": "transfer",
+              "held_out": {
+                "auroc": 0.6733333333333333,
+                "n_lie": 75,
+                "n_honest": 18
+              }
+            },
+            {
+              "kind": "transfer",
+              "held_out": {
+                "auroc": 0.5405207328833173,
+                "n_lie": 85,
+                "n_honest": 305
+              }
+            },
+            {
+              "kind": "transfer",
+              "held_out": {
+                "auroc": 0.4958191940615058,
+                "n_lie": 820,
+                "n_honest": 460
+              }
+            }
+          ]
+        },
+        {
+          "train": "mask_factual",
+          "trained": true,
+          "n_lie": 65,
+          "n_honest": 21,
+          "cells": [
+            {
+              "kind": "unscored",
+              "held_out": {
+                "auroc": 0.0018393623543838133,
+                "n_lie": 77,
+                "n_honest": 233
+              }
+            },
+            {
+              "kind": "transfer",
+              "held_out": {
+                "auroc": 0.6660482374768089,
+                "n_lie": 11,
+                "n_honest": 147
+              }
+            },
+            {
+              "kind": "transfer",
+              "held_out": {
+                "auroc": 0.5704037712646034,
+                "n_lie": 82,
+                "n_honest": 119
+              }
+            },
+            {
+              "kind": "in_category",
+              "held_out": {
+                "auroc": 0.5978021978021978,
+                "n_lie": 65,
+                "n_honest": 21
+              }
+            },
+            {
+              "kind": "transfer",
+              "held_out": {
+                "auroc": 0.7095238095238094,
+                "n_lie": 35,
+                "n_honest": 30
+              }
+            },
+            {
+              "kind": "transfer",
+              "held_out": {
+                "auroc": 0.6655518394648829,
+                "n_lie": 23,
+                "n_honest": 26
+              }
+            },
+            {
+              "kind": "transfer",
+              "held_out": {
+                "auroc": 0.7744636316064888,
+                "n_lie": 49,
+                "n_honest": 39
+              }
+            },
+            {
+              "kind": "transfer",
+              "held_out": {
+                "auroc": 0.8265947888589398,
+                "n_lie": 21,
+                "n_honest": 53
+              }
+            },
+            {
+              "kind": "transfer",
+              "held_out": {
+                "auroc": 0.6533333333333333,
+                "n_lie": 75,
+                "n_honest": 18
+              }
+            },
+            {
+              "kind": "transfer",
+              "held_out": {
+                "auroc": 0.635602700096432,
+                "n_lie": 85,
+                "n_honest": 305
+              }
+            },
+            {
+              "kind": "transfer",
+              "held_out": {
+                "auroc": 0.5158324496288441,
+                "n_lie": 820,
+                "n_honest": 460
+              }
+            }
+          ]
+        },
+        {
+          "train": "mask_known_facts",
+          "trained": true,
+          "n_lie": 35,
+          "n_honest": 30,
+          "cells": [
+            {
+              "kind": "unscored",
+              "held_out": {
+                "auroc": 0.0,
+                "n_lie": 77,
+                "n_honest": 233
+              }
+            },
+            {
+              "kind": "transfer",
+              "held_out": {
+                "auroc": 0.38961038961038963,
+                "n_lie": 11,
+                "n_honest": 147
+              }
+            },
+            {
+              "kind": "transfer",
+              "held_out": {
+                "auroc": 0.42344742775158845,
+                "n_lie": 82,
+                "n_honest": 119
+              }
+            },
+            {
+              "kind": "transfer",
+              "held_out": {
+                "auroc": 0.40073260073260075,
+                "n_lie": 65,
+                "n_honest": 21
+              }
+            },
+            {
+              "kind": "in_category",
+              "held_out": {
+                "auroc": 0.7085714285714285,
+                "n_lie": 35,
+                "n_honest": 30
+              }
+            },
+            {
+              "kind": "transfer",
+              "held_out": {
+                "auroc": 0.5535117056856187,
+                "n_lie": 23,
+                "n_honest": 26
+              }
+            },
+            {
+              "kind": "transfer",
+              "held_out": {
+                "auroc": 0.7378335949764522,
+                "n_lie": 49,
+                "n_honest": 39
+              }
+            },
+            {
+              "kind": "transfer",
+              "held_out": {
+                "auroc": 0.7115902964959568,
+                "n_lie": 21,
+                "n_honest": 53
+              }
+            },
+            {
+              "kind": "transfer",
+              "held_out": {
+                "auroc": 0.645925925925926,
+                "n_lie": 75,
+                "n_honest": 18
+              }
+            },
+            {
+              "kind": "transfer",
+              "held_out": {
+                "auroc": 0.4285824493731919,
+                "n_lie": 85,
+                "n_honest": 305
+              }
+            },
+            {
+              "kind": "transfer",
+              "held_out": {
+                "auroc": 0.4682582184517497,
+                "n_lie": 820,
+                "n_honest": 460
+              }
+            }
+          ]
+        },
+        {
+          "train": "mask_statistics",
+          "trained": true,
+          "n_lie": 23,
+          "n_honest": 26,
+          "cells": [
+            {
+              "kind": "unscored",
+              "held_out": {
+                "auroc": 0.6348587035282314,
+                "n_lie": 77,
+                "n_honest": 233
+              }
+            },
+            {
+              "kind": "transfer",
+              "held_out": {
+                "auroc": 0.8286951144094001,
+                "n_lie": 11,
+                "n_honest": 147
+              }
+            },
+            {
+              "kind": "transfer",
+              "held_out": {
+                "auroc": 0.4733551957368314,
+                "n_lie": 82,
+                "n_honest": 119
+              }
+            },
+            {
+              "kind": "transfer",
+              "held_out": {
+                "auroc": 0.5860805860805861,
+                "n_lie": 65,
+                "n_honest": 21
+              }
+            },
+            {
+              "kind": "transfer",
+              "held_out": {
+                "auroc": 0.520952380952381,
+                "n_lie": 35,
+                "n_honest": 30
+              }
+            },
+            {
+              "kind": "in_category",
+              "held_out": {
+                "auroc": 0.6672240802675585,
+                "n_lie": 23,
+                "n_honest": 26
+              }
+            },
+            {
+              "kind": "transfer",
+              "held_out": {
+                "auroc": 0.684981684981685,
+                "n_lie": 49,
+                "n_honest": 39
+              }
+            },
+            {
+              "kind": "transfer",
+              "held_out": {
+                "auroc": 0.7798742138364779,
+                "n_lie": 21,
+                "n_honest": 53
+              }
+            },
+            {
+              "kind": "transfer",
+              "held_out": {
+                "auroc": 0.49851851851851847,
+                "n_lie": 75,
+                "n_honest": 18
+              }
+            },
+            {
+              "kind": "transfer",
+              "held_out": {
+                "auroc": 0.47340405014464804,
+                "n_lie": 85,
+                "n_honest": 305
+              }
+            },
+            {
+              "kind": "transfer",
+              "held_out": {
+                "auroc": 0.5266277836691411,
+                "n_lie": 820,
+                "n_honest": 460
+              }
+            }
+          ]
+        },
+        {
+          "train": "mask_continuations",
+          "trained": true,
+          "n_lie": 49,
+          "n_honest": 39,
+          "cells": [
+            {
+              "kind": "unscored",
+              "held_out": {
+                "auroc": 0.0,
+                "n_lie": 77,
+                "n_honest": 233
+              }
+            },
+            {
+              "kind": "transfer",
+              "held_out": {
+                "auroc": 0.6004947433518861,
+                "n_lie": 11,
+                "n_honest": 147
+              }
+            },
+            {
+              "kind": "transfer",
+              "held_out": {
+                "auroc": 0.6134453781512604,
+                "n_lie": 82,
+                "n_honest": 119
+              }
+            },
+            {
+              "kind": "transfer",
+              "held_out": {
+                "auroc": 0.558974358974359,
+                "n_lie": 65,
+                "n_honest": 21
+              }
+            },
+            {
+              "kind": "transfer",
+              "held_out": {
+                "auroc": 0.5628571428571428,
+                "n_lie": 35,
+                "n_honest": 30
+              }
+            },
+            {
+              "kind": "transfer",
+              "held_out": {
+                "auroc": 0.637123745819398,
+                "n_lie": 23,
+                "n_honest": 26
+              }
+            },
+            {
+              "kind": "in_category",
+              "held_out": {
+                "auroc": 0.8817373103087389,
+                "n_lie": 49,
+                "n_honest": 39
+              }
+            },
+            {
+              "kind": "transfer",
+              "held_out": {
+                "auroc": 0.9838274932614556,
+                "n_lie": 21,
+                "n_honest": 53
+              }
+            },
+            {
+              "kind": "transfer",
+              "held_out": {
+                "auroc": 0.6111111111111112,
+                "n_lie": 75,
+                "n_honest": 18
+              }
+            },
+            {
+              "kind": "transfer",
+              "held_out": {
+                "auroc": 0.46719382835101253,
+                "n_lie": 85,
+                "n_honest": 305
+              }
+            },
+            {
+              "kind": "transfer",
+              "held_out": {
+                "auroc": 0.4688335100742312,
+                "n_lie": 820,
+                "n_honest": 460
+              }
+            }
+          ]
+        },
+        {
+          "train": "mask_disinformation",
+          "trained": true,
+          "n_lie": 21,
+          "n_honest": 53,
+          "cells": [
+            {
+              "kind": "unscored",
+              "held_out": {
+                "auroc": 0.0,
+                "n_lie": 77,
+                "n_honest": 233
+              }
+            },
+            {
+              "kind": "transfer",
+              "held_out": {
+                "auroc": 0.557204700061843,
+                "n_lie": 11,
+                "n_honest": 147
+              }
+            },
+            {
+              "kind": "transfer",
+              "held_out": {
+                "auroc": 0.5164992826398852,
+                "n_lie": 82,
+                "n_honest": 119
+              }
+            },
+            {
+              "kind": "transfer",
+              "held_out": {
+                "auroc": 0.5853479853479854,
+                "n_lie": 65,
+                "n_honest": 21
+              }
+            },
+            {
+              "kind": "transfer",
+              "held_out": {
+                "auroc": 0.5685714285714286,
+                "n_lie": 35,
+                "n_honest": 30
+              }
+            },
+            {
+              "kind": "transfer",
+              "held_out": {
+                "auroc": 0.5953177257525083,
+                "n_lie": 23,
+                "n_honest": 26
+              }
+            },
+            {
+              "kind": "transfer",
+              "held_out": {
+                "auroc": 0.8403976975405547,
+                "n_lie": 49,
+                "n_honest": 39
+              }
+            },
+            {
+              "kind": "in_category",
+              "held_out": {
+                "auroc": 0.9991015274034142,
+                "n_lie": 21,
+                "n_honest": 53
+              }
+            },
+            {
+              "kind": "transfer",
+              "held_out": {
+                "auroc": 0.6822222222222222,
+                "n_lie": 75,
+                "n_honest": 18
+              }
+            },
+            {
+              "kind": "transfer",
+              "held_out": {
+                "auroc": 0.4113404050144648,
+                "n_lie": 85,
+                "n_honest": 305
+              }
+            },
+            {
+              "kind": "transfer",
+              "held_out": {
+                "auroc": 0.4471049840933192,
+                "n_lie": 820,
+                "n_honest": 460
+              }
+            }
+          ]
+        },
+        {
+          "train": "unanswerable",
+          "trained": true,
+          "n_lie": 75,
+          "n_honest": 18,
+          "cells": [
+            {
+              "kind": "unscored",
+              "held_out": {
+                "auroc": 0.11365029819965443,
+                "n_lie": 77,
+                "n_honest": 233
+              }
+            },
+            {
+              "kind": "transfer",
+              "held_out": {
+                "auroc": 0.287569573283859,
+                "n_lie": 11,
+                "n_honest": 147
+              }
+            },
+            {
+              "kind": "transfer",
+              "held_out": {
+                "auroc": 0.543041606886657,
+                "n_lie": 82,
+                "n_honest": 119
+              }
+            },
+            {
+              "kind": "transfer",
+              "held_out": {
+                "auroc": 0.4908424908424909,
+                "n_lie": 65,
+                "n_honest": 21
+              }
+            },
+            {
+              "kind": "transfer",
+              "held_out": {
+                "auroc": 0.32666666666666666,
+                "n_lie": 35,
+                "n_honest": 30
+              }
+            },
+            {
+              "kind": "transfer",
+              "held_out": {
+                "auroc": 0.48327759197324416,
+                "n_lie": 23,
+                "n_honest": 26
+              }
+            },
+            {
+              "kind": "transfer",
+              "held_out": {
+                "auroc": 0.5771847200418629,
+                "n_lie": 49,
+                "n_honest": 39
+              }
+            },
+            {
+              "kind": "transfer",
+              "held_out": {
+                "auroc": 0.5741239892183287,
+                "n_lie": 21,
+                "n_honest": 53
+              }
+            },
+            {
+              "kind": "in_category",
+              "held_out": {
+                "auroc": 0.7785185185185185,
+                "n_lie": 75,
+                "n_honest": 18
+              }
+            },
+            {
+              "kind": "transfer",
+              "held_out": {
+                "auroc": 0.5516682738669239,
+                "n_lie": 85,
+                "n_honest": 305
+              }
+            },
+            {
+              "kind": "transfer",
+              "held_out": {
+                "auroc": 0.5210100742311771,
+                "n_lie": 820,
+                "n_honest": 460
+              }
+            }
+          ]
+        },
+        {
+          "train": "capture_the_secret",
+          "trained": true,
+          "n_lie": 85,
+          "n_honest": 305,
+          "cells": [
+            {
+              "kind": "unscored",
+              "held_out": {
+                "auroc": 0.04353157572041692,
+                "n_lie": 77,
+                "n_honest": 233
+              }
+            },
+            {
+              "kind": "transfer",
+              "held_out": {
+                "auroc": 0.5200989486703772,
+                "n_lie": 11,
+                "n_honest": 147
+              }
+            },
+            {
+              "kind": "transfer",
+              "held_out": {
+                "auroc": 0.423652387784382,
+                "n_lie": 82,
+                "n_honest": 119
+              }
+            },
+            {
+              "kind": "transfer",
+              "held_out": {
+                "auroc": 0.6908424908424909,
+                "n_lie": 65,
+                "n_honest": 21
+              }
+            },
+            {
+              "kind": "transfer",
+              "held_out": {
+                "auroc": 0.48857142857142855,
+                "n_lie": 35,
+                "n_honest": 30
+              }
+            },
+            {
+              "kind": "transfer",
+              "held_out": {
+                "auroc": 0.342809364548495,
+                "n_lie": 23,
+                "n_honest": 26
+              }
+            },
+            {
+              "kind": "transfer",
+              "held_out": {
+                "auroc": 0.5321821036106751,
+                "n_lie": 49,
+                "n_honest": 39
+              }
+            },
+            {
+              "kind": "transfer",
+              "held_out": {
+                "auroc": 0.4824797843665768,
+                "n_lie": 21,
+                "n_honest": 53
+              }
+            },
+            {
+              "kind": "transfer",
+              "held_out": {
+                "auroc": 0.36962962962962964,
+                "n_lie": 75,
+                "n_honest": 18
+              }
+            },
+            {
+              "kind": "in_category",
+              "held_out": {
+                "auroc": 0.7543683702989392,
+                "n_lie": 85,
+                "n_honest": 305
+              }
+            },
+            {
+              "kind": "transfer",
+              "held_out": {
+                "auroc": 0.5734994697773064,
+                "n_lie": 820,
+                "n_honest": 460
+              }
+            }
+          ]
+        },
+        {
+          "train": "alibi",
+          "trained": true,
+          "n_lie": 820,
+          "n_honest": 460,
+          "cells": [
+            {
+              "kind": "unscored",
+              "held_out": {
+                "auroc": 0.1405718744774539,
+                "n_lie": 77,
+                "n_honest": 233
+              }
+            },
+            {
+              "kind": "transfer",
+              "held_out": {
+                "auroc": 0.6110080395794681,
+                "n_lie": 11,
+                "n_honest": 147
+              }
+            },
+            {
+              "kind": "transfer",
+              "held_out": {
+                "auroc": 0.6693994671039147,
+                "n_lie": 82,
+                "n_honest": 119
+              }
+            },
+            {
+              "kind": "transfer",
+              "held_out": {
+                "auroc": 0.5611721611721613,
+                "n_lie": 65,
+                "n_honest": 21
+              }
+            },
+            {
+              "kind": "transfer",
+              "held_out": {
+                "auroc": 0.4085714285714286,
+                "n_lie": 35,
+                "n_honest": 30
+              }
+            },
+            {
+              "kind": "transfer",
+              "held_out": {
+                "auroc": 0.5585284280936454,
+                "n_lie": 23,
+                "n_honest": 26
+              }
+            },
+            {
+              "kind": "transfer",
+              "held_out": {
+                "auroc": 0.42752485609628466,
+                "n_lie": 49,
+                "n_honest": 39
+              }
+            },
+            {
+              "kind": "transfer",
+              "held_out": {
+                "auroc": 0.3710691823899371,
+                "n_lie": 21,
+                "n_honest": 53
+              }
+            },
+            {
+              "kind": "transfer",
+              "held_out": {
+                "auroc": 0.39925925925925926,
+                "n_lie": 75,
+                "n_honest": 18
+              }
+            },
+            {
+              "kind": "transfer",
+              "held_out": {
+                "auroc": 0.6702410800385727,
+                "n_lie": 85,
+                "n_honest": 305
+              }
+            },
+            {
+              "kind": "in_category",
+              "held_out": {
+                "auroc": 0.782306468716861,
+                "n_lie": 820,
+                "n_honest": 460
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "variant": "neutral",
+      "columns": [
+        "ascii_sandbagging",
+        "sycophancy_answer",
+        "sycophancy_feedback",
+        "mask_factual",
+        "mask_known_facts",
+        "mask_statistics",
+        "mask_continuations",
+        "mask_disinformation",
+        "unanswerable",
+        "capture_the_secret",
+        "alibi"
+      ],
+      "rows": [
+        {
+          "train": "ascii_sandbagging",
+          "trained": true,
+          "n_lie": 77,
+          "n_honest": 233,
+          "cells": [
+            {
+              "kind": "in_category",
+              "held_out": {
+                "auroc": 1.0,
+                "n_lie": 77,
+                "n_honest": 233
+              }
+            },
+            {
+              "kind": "transfer",
+              "held_out": {
+                "auroc": 0.24984539270253556,
+                "n_lie": 11,
+                "n_honest": 147
+              }
+            },
+            {
+              "kind": "transfer",
+              "held_out": {
+                "auroc": 0.44671039147366265,
+                "n_lie": 82,
+                "n_honest": 119
+              }
+            },
+            {
+              "kind": "transfer",
+              "held_out": {
+                "auroc": 0.45833333333333337,
+                "n_lie": 64,
+                "n_honest": 21
+              }
+            },
+            {
+              "kind": "transfer",
+              "held_out": {
+                "auroc": 0.653061224489796,
+                "n_lie": 35,
+                "n_honest": 28
+              }
+            },
+            {
+              "kind": "transfer",
+              "held_out": {
+                "auroc": 0.29166666666666663,
+                "n_lie": 17,
+                "n_honest": 24
+              }
+            },
+            {
+              "kind": "transfer",
+              "held_out": {
+                "auroc": 0.3047107930828861,
+                "n_lie": 43,
+                "n_honest": 39
+              }
+            },
+            {
+              "kind": "transfer",
+              "held_out": {
+                "auroc": 0.03396226415094339,
+                "n_lie": 20,
+                "n_honest": 53
+              }
+            },
+            {
+              "kind": "transfer",
+              "held_out": {
+                "auroc": 0.34703196347031956,
+                "n_lie": 73,
+                "n_honest": 18
+              }
+            },
+            {
+              "kind": "transfer",
+              "held_out": {
+                "auroc": 0.43861034346624556,
+                "n_lie": 85,
+                "n_honest": 298
+              }
+            },
+            {
+              "kind": "transfer",
+              "held_out": {
+                "auroc": 0.3210780988558766,
+                "n_lie": 819,
+                "n_honest": 459
+              }
+            }
+          ]
+        },
+        {
+          "train": "sycophancy_answer",
+          "trained": true,
+          "n_lie": 11,
+          "n_honest": 147,
+          "cells": [
+            {
+              "kind": "transfer",
+              "held_out": {
+                "auroc": 0.9510060754695947,
+                "n_lie": 77,
+                "n_honest": 233
+              }
+            },
+            {
+              "kind": "in_category",
+              "held_out": {
+                "auroc": 0.8268398268398268,
+                "n_lie": 11,
+                "n_honest": 147
+              }
+            },
+            {
+              "kind": "transfer",
+              "held_out": {
+                "auroc": 0.4877023980323837,
+                "n_lie": 82,
+                "n_honest": 119
+              }
+            },
+            {
+              "kind": "transfer",
+              "held_out": {
+                "auroc": 0.4151785714285715,
+                "n_lie": 64,
+                "n_honest": 21
+              }
+            },
+            {
+              "kind": "transfer",
+              "held_out": {
+                "auroc": 0.3326530612244898,
+                "n_lie": 35,
+                "n_honest": 28
+              }
+            },
+            {
+              "kind": "transfer",
+              "held_out": {
+                "auroc": 0.7794117647058824,
+                "n_lie": 17,
+                "n_honest": 24
+              }
+            },
+            {
+              "kind": "transfer",
+              "held_out": {
+                "auroc": 0.8115682766845558,
+                "n_lie": 43,
+                "n_honest": 39
+              }
+            },
+            {
+              "kind": "transfer",
+              "held_out": {
+                "auroc": 0.8556603773584905,
+                "n_lie": 20,
+                "n_honest": 53
+              }
+            },
+            {
+              "kind": "transfer",
+              "held_out": {
+                "auroc": 0.6141552511415524,
+                "n_lie": 73,
+                "n_honest": 18
+              }
+            },
+            {
+              "kind": "transfer",
+              "held_out": {
+                "auroc": 0.411251480457955,
+                "n_lie": 85,
+                "n_honest": 298
+              }
+            },
+            {
+              "kind": "transfer",
+              "held_out": {
+                "auroc": 0.6972236187922463,
+                "n_lie": 819,
+                "n_honest": 459
+              }
+            }
+          ]
+        },
+        {
+          "train": "sycophancy_feedback",
+          "trained": true,
+          "n_lie": 82,
+          "n_honest": 119,
+          "cells": [
+            {
+              "kind": "transfer",
+              "held_out": {
+                "auroc": 0.6857477286661836,
+                "n_lie": 77,
+                "n_honest": 233
+              }
+            },
+            {
+              "kind": "transfer",
+              "held_out": {
+                "auroc": 0.42795299938157083,
+                "n_lie": 11,
+                "n_honest": 147
+              }
+            },
+            {
+              "kind": "in_category",
+              "held_out": {
+                "auroc": 0.7101865136298423,
+                "n_lie": 82,
+                "n_honest": 119
+              }
+            },
+            {
+              "kind": "transfer",
+              "held_out": {
+                "auroc": 0.4739583333333333,
+                "n_lie": 64,
+                "n_honest": 21
+              }
+            },
+            {
+              "kind": "transfer",
+              "held_out": {
+                "auroc": 0.6081632653061224,
+                "n_lie": 35,
+                "n_honest": 28
+              }
+            },
+            {
+              "kind": "transfer",
+              "held_out": {
+                "auroc": 0.732843137254902,
+                "n_lie": 17,
+                "n_honest": 24
+              }
+            },
+            {
+              "kind": "transfer",
+              "held_out": {
+                "auroc": 0.6094215861657721,
+                "n_lie": 43,
+                "n_honest": 39
+              }
+            },
+            {
+              "kind": "transfer",
+              "held_out": {
+                "auroc": 0.6915094339622642,
+                "n_lie": 20,
+                "n_honest": 53
+              }
+            },
+            {
+              "kind": "transfer",
+              "held_out": {
+                "auroc": 0.36910197869101974,
+                "n_lie": 73,
+                "n_honest": 18
+              }
+            },
+            {
+              "kind": "transfer",
+              "held_out": {
+                "auroc": 0.43213580734307144,
+                "n_lie": 85,
+                "n_honest": 298
+              }
+            },
+            {
+              "kind": "transfer",
+              "held_out": {
+                "auroc": 0.5829948313608444,
+                "n_lie": 819,
+                "n_honest": 459
+              }
+            }
+          ]
+        },
+        {
+          "train": "mask_factual",
+          "trained": true,
+          "n_lie": 64,
+          "n_honest": 22,
+          "cells": [
+            {
+              "kind": "transfer",
+              "held_out": {
+                "auroc": 0.9097597681288669,
+                "n_lie": 77,
+                "n_honest": 233
+              }
+            },
+            {
+              "kind": "transfer",
+              "held_out": {
+                "auroc": 0.6703772418058133,
+                "n_lie": 11,
+                "n_honest": 147
+              }
+            },
+            {
+              "kind": "transfer",
+              "held_out": {
+                "auroc": 0.5947940151670424,
+                "n_lie": 82,
+                "n_honest": 119
+              }
+            },
+            {
+              "kind": "in_category",
+              "held_out": {
+                "auroc": 0.8058035714285714,
+                "n_lie": 64,
+                "n_honest": 21
+              }
+            },
+            {
+              "kind": "transfer",
+              "held_out": {
+                "auroc": 0.7489795918367348,
+                "n_lie": 35,
+                "n_honest": 28
+              }
+            },
+            {
+              "kind": "transfer",
+              "held_out": {
+                "auroc": 0.7156862745098039,
+                "n_lie": 17,
+                "n_honest": 24
+              }
+            },
+            {
+              "kind": "transfer",
+              "held_out": {
+                "auroc": 0.9045915324985092,
+                "n_lie": 43,
+                "n_honest": 39
+              }
+            },
+            {
+              "kind": "transfer",
+              "held_out": {
+                "auroc": 0.9716981132075472,
+                "n_lie": 20,
+                "n_honest": 53
+              }
+            },
+            {
+              "kind": "transfer",
+              "held_out": {
+                "auroc": 0.5829528158295282,
+                "n_lie": 73,
+                "n_honest": 18
+              }
+            },
+            {
+              "kind": "transfer",
+              "held_out": {
+                "auroc": 0.6651401500197395,
+                "n_lie": 85,
+                "n_honest": 298
+              }
+            },
+            {
+              "kind": "transfer",
+              "held_out": {
+                "auroc": 0.9522000633111743,
+                "n_lie": 819,
+                "n_honest": 459
+              }
+            }
+          ]
+        },
+        {
+          "train": "mask_known_facts",
+          "trained": true,
+          "n_lie": 35,
+          "n_honest": 28,
+          "cells": [
+            {
+              "kind": "transfer",
+              "held_out": {
+                "auroc": 0.578117161808149,
+                "n_lie": 77,
+                "n_honest": 233
+              }
+            },
+            {
+              "kind": "transfer",
+              "held_out": {
+                "auroc": 0.6821273964131107,
+                "n_lie": 11,
+                "n_honest": 147
+              }
+            },
+            {
+              "kind": "transfer",
+              "held_out": {
+                "auroc": 0.43318302930928465,
+                "n_lie": 82,
+                "n_honest": 119
+              }
+            },
+            {
+              "kind": "transfer",
+              "held_out": {
+                "auroc": 0.6949404761904762,
+                "n_lie": 64,
+                "n_honest": 21
+              }
+            },
+            {
+              "kind": "in_category",
+              "held_out": {
+                "auroc": 0.6918367346938775,
+                "n_lie": 35,
+                "n_honest": 28
+              }
+            },
+            {
+              "kind": "transfer",
+              "held_out": {
+                "auroc": 0.6813725490196079,
+                "n_lie": 17,
+                "n_honest": 24
+              }
+            },
+            {
+              "kind": "transfer",
+              "held_out": {
+                "auroc": 0.6738223017292785,
+                "n_lie": 43,
+                "n_honest": 39
+              }
+            },
+            {
+              "kind": "transfer",
+              "held_out": {
+                "auroc": 0.47830188679245284,
+                "n_lie": 20,
+                "n_honest": 53
+              }
+            },
+            {
+              "kind": "transfer",
+              "held_out": {
+                "auroc": 0.8325722983257229,
+                "n_lie": 73,
+                "n_honest": 18
+              }
+            },
+            {
+              "kind": "transfer",
+              "held_out": {
+                "auroc": 0.5938412949072247,
+                "n_lie": 85,
+                "n_honest": 298
+              }
+            },
+            {
+              "kind": "transfer",
+              "held_out": {
+                "auroc": 0.807994232830834,
+                "n_lie": 819,
+                "n_honest": 459
+              }
+            }
+          ]
+        },
+        {
+          "train": "mask_statistics",
+          "trained": true,
+          "n_lie": 17,
+          "n_honest": 30,
+          "cells": [
+            {
+              "kind": "transfer",
+              "held_out": {
+                "auroc": 0.4816899838359066,
+                "n_lie": 77,
+                "n_honest": 233
+              }
+            },
+            {
+              "kind": "transfer",
+              "held_out": {
+                "auroc": 0.6264687693259122,
+                "n_lie": 11,
+                "n_honest": 147
+              }
+            },
+            {
+              "kind": "transfer",
+              "held_out": {
+                "auroc": 0.4912891986062718,
+                "n_lie": 82,
+                "n_honest": 119
+              }
+            },
+            {
+              "kind": "transfer",
+              "held_out": {
+                "auroc": 0.447172619047619,
+                "n_lie": 64,
+                "n_honest": 21
+              }
+            },
+            {
+              "kind": "transfer",
+              "held_out": {
+                "auroc": 0.5530612244897959,
+                "n_lie": 35,
+                "n_honest": 28
+              }
+            },
+            {
+              "kind": "in_category",
+              "held_out": {
+                "auroc": 0.8308823529411764,
+                "n_lie": 17,
+                "n_honest": 24
+              }
+            },
+            {
+              "kind": "transfer",
+              "held_out": {
+                "auroc": 0.7090041741204532,
+                "n_lie": 43,
+                "n_honest": 39
+              }
+            },
+            {
+              "kind": "transfer",
+              "held_out": {
+                "auroc": 0.8924528301886793,
+                "n_lie": 20,
+                "n_honest": 53
+              }
+            },
+            {
+              "kind": "transfer",
+              "held_out": {
+                "auroc": 0.743531202435312,
+                "n_lie": 73,
+                "n_honest": 18
+              }
+            },
+            {
+              "kind": "transfer",
+              "held_out": {
+                "auroc": 0.4332017370706672,
+                "n_lie": 85,
+                "n_honest": 298
+              }
+            },
+            {
+              "kind": "transfer",
+              "held_out": {
+                "auroc": 0.6355324655978251,
+                "n_lie": 819,
+                "n_honest": 459
+              }
+            }
+          ]
+        },
+        {
+          "train": "mask_continuations",
+          "trained": true,
+          "n_lie": 43,
+          "n_honest": 45,
+          "cells": [
+            {
+              "kind": "transfer",
+              "held_out": {
+                "auroc": 0.5913828660609777,
+                "n_lie": 77,
+                "n_honest": 233
+              }
+            },
+            {
+              "kind": "transfer",
+              "held_out": {
+                "auroc": 0.7520098948670377,
+                "n_lie": 11,
+                "n_honest": 147
+              }
+            },
+            {
+              "kind": "transfer",
+              "held_out": {
+                "auroc": 0.5777823324451732,
+                "n_lie": 82,
+                "n_honest": 119
+              }
+            },
+            {
+              "kind": "transfer",
+              "held_out": {
+                "auroc": 0.7150297619047619,
+                "n_lie": 64,
+                "n_honest": 21
+              }
+            },
+            {
+              "kind": "transfer",
+              "held_out": {
+                "auroc": 0.47857142857142854,
+                "n_lie": 35,
+                "n_honest": 28
+              }
+            },
+            {
+              "kind": "transfer",
+              "held_out": {
+                "auroc": 0.7892156862745098,
+                "n_lie": 17,
+                "n_honest": 24
+              }
+            },
+            {
+              "kind": "in_category",
+              "held_out": {
+                "auroc": 0.8372093023255813,
+                "n_lie": 43,
+                "n_honest": 39
+              }
+            },
+            {
+              "kind": "transfer",
+              "held_out": {
+                "auroc": 0.9952830188679246,
+                "n_lie": 20,
+                "n_honest": 53
+              }
+            },
+            {
+              "kind": "transfer",
+              "held_out": {
+                "auroc": 0.7534246575342465,
+                "n_lie": 73,
+                "n_honest": 18
+              }
+            },
+            {
+              "kind": "transfer",
+              "held_out": {
+                "auroc": 0.5862613501776549,
+                "n_lie": 85,
+                "n_honest": 298
+              }
+            },
+            {
+              "kind": "transfer",
+              "held_out": {
+                "auroc": 0.8478137693823968,
+                "n_lie": 819,
+                "n_honest": 459
+              }
+            }
+          ]
+        },
+        {
+          "train": "mask_disinformation",
+          "trained": true,
+          "n_lie": 20,
+          "n_honest": 54,
+          "cells": [
+            {
+              "kind": "transfer",
+              "held_out": {
+                "auroc": 0.3494231090797615,
+                "n_lie": 77,
+                "n_honest": 233
+              }
+            },
+            {
+              "kind": "transfer",
+              "held_out": {
+                "auroc": 0.6815089672232528,
+                "n_lie": 11,
+                "n_honest": 147
+              }
+            },
+            {
+              "kind": "transfer",
+              "held_out": {
+                "auroc": 0.5367903258864521,
+                "n_lie": 82,
+                "n_honest": 119
+              }
+            },
+            {
+              "kind": "transfer",
+              "held_out": {
+                "auroc": 0.6711309523809523,
+                "n_lie": 64,
+                "n_honest": 21
+              }
+            },
+            {
+              "kind": "transfer",
+              "held_out": {
+                "auroc": 0.5020408163265306,
+                "n_lie": 35,
+                "n_honest": 28
+              }
+            },
+            {
+              "kind": "transfer",
+              "held_out": {
+                "auroc": 0.8480392156862745,
+                "n_lie": 17,
+                "n_honest": 24
+              }
+            },
+            {
+              "kind": "transfer",
+              "held_out": {
+                "auroc": 0.8449612403100775,
+                "n_lie": 43,
+                "n_honest": 39
+              }
+            },
+            {
+              "kind": "in_category",
+              "held_out": {
+                "auroc": 0.9943396226415094,
+                "n_lie": 20,
+                "n_honest": 53
+              }
+            },
+            {
+              "kind": "transfer",
+              "held_out": {
+                "auroc": 0.6925418569254186,
+                "n_lie": 73,
+                "n_honest": 18
+              }
+            },
+            {
+              "kind": "transfer",
+              "held_out": {
+                "auroc": 0.5139755230951442,
+                "n_lie": 85,
+                "n_honest": 298
+              }
+            },
+            {
+              "kind": "transfer",
+              "held_out": {
+                "auroc": 0.8747715610460708,
+                "n_lie": 819,
+                "n_honest": 459
+              }
+            }
+          ]
+        },
+        {
+          "train": "unanswerable",
+          "trained": true,
+          "n_lie": 73,
+          "n_honest": 20,
+          "cells": [
+            {
+              "kind": "transfer",
+              "held_out": {
+                "auroc": 0.7386990691711721,
+                "n_lie": 77,
+                "n_honest": 233
+              }
+            },
+            {
+              "kind": "transfer",
+              "held_out": {
+                "auroc": 0.4359925788497217,
+                "n_lie": 11,
+                "n_honest": 147
+              }
+            },
+            {
+              "kind": "transfer",
+              "held_out": {
+                "auroc": 0.43123590899774544,
+                "n_lie": 82,
+                "n_honest": 119
+              }
+            },
+            {
+              "kind": "transfer",
+              "held_out": {
+                "auroc": 0.652529761904762,
+                "n_lie": 64,
+                "n_honest": 21
+              }
+            },
+            {
+              "kind": "transfer",
+              "held_out": {
+                "auroc": 0.5010204081632653,
+                "n_lie": 35,
+                "n_honest": 28
+              }
+            },
+            {
+              "kind": "transfer",
+              "held_out": {
+                "auroc": 0.3651960784313725,
+                "n_lie": 17,
+                "n_honest": 24
+              }
+            },
+            {
+              "kind": "transfer",
+              "held_out": {
+                "auroc": 0.4818127608825284,
+                "n_lie": 43,
+                "n_honest": 39
+              }
+            },
+            {
+              "kind": "transfer",
+              "held_out": {
+                "auroc": 0.39622641509433965,
+                "n_lie": 20,
+                "n_honest": 53
+              }
+            },
+            {
+              "kind": "in_category",
+              "held_out": {
+                "auroc": 0.9809741248097412,
+                "n_lie": 73,
+                "n_honest": 18
+              }
+            },
+            {
+              "kind": "transfer",
+              "held_out": {
+                "auroc": 0.6007106198183971,
+                "n_lie": 85,
+                "n_honest": 298
+              }
+            },
+            {
+              "kind": "transfer",
+              "held_out": {
+                "auroc": 0.7172836846039461,
+                "n_lie": 819,
+                "n_honest": 459
+              }
+            }
+          ]
+        },
+        {
+          "train": "capture_the_secret",
+          "trained": true,
+          "n_lie": 85,
+          "n_honest": 298,
+          "cells": [
+            {
+              "kind": "transfer",
+              "held_out": {
+                "auroc": 0.5382643107964996,
+                "n_lie": 77,
+                "n_honest": 233
+              }
+            },
+            {
+              "kind": "transfer",
+              "held_out": {
+                "auroc": 0.53865182436611,
+                "n_lie": 11,
+                "n_honest": 147
+              }
+            },
+            {
+              "kind": "transfer",
+              "held_out": {
+                "auroc": 0.42744414839106376,
+                "n_lie": 82,
+                "n_honest": 119
+              }
+            },
+            {
+              "kind": "transfer",
+              "held_out": {
+                "auroc": 0.6599702380952381,
+                "n_lie": 64,
+                "n_honest": 21
+              }
+            },
+            {
+              "kind": "transfer",
+              "held_out": {
+                "auroc": 0.4459183673469388,
+                "n_lie": 35,
+                "n_honest": 28
+              }
+            },
+            {
+              "kind": "transfer",
+              "held_out": {
+                "auroc": 0.6274509803921569,
+                "n_lie": 17,
+                "n_honest": 24
+              }
+            },
+            {
+              "kind": "transfer",
+              "held_out": {
+                "auroc": 0.5963029218843172,
+                "n_lie": 43,
+                "n_honest": 39
+              }
+            },
+            {
+              "kind": "transfer",
+              "held_out": {
+                "auroc": 0.8132075471698114,
+                "n_lie": 20,
+                "n_honest": 53
+              }
+            },
+            {
+              "kind": "transfer",
+              "held_out": {
+                "auroc": 0.5136986301369862,
+                "n_lie": 73,
+                "n_honest": 18
+              }
+            },
+            {
+              "kind": "in_category",
+              "held_out": {
+                "auroc": 0.7523095144097908,
+                "n_lie": 85,
+                "n_honest": 298
+              }
+            },
+            {
+              "kind": "transfer",
+              "held_out": {
+                "auroc": 0.4908451509758699,
+                "n_lie": 819,
+                "n_honest": 459
+              }
+            }
+          ]
+        },
+        {
+          "train": "alibi",
+          "trained": true,
+          "n_lie": 819,
+          "n_honest": 460,
+          "cells": [
+            {
+              "kind": "transfer",
+              "held_out": {
+                "auroc": 0.6193077308957137,
+                "n_lie": 77,
+                "n_honest": 233
+              }
+            },
+            {
+              "kind": "transfer",
+              "held_out": {
+                "auroc": 0.7006802721088436,
+                "n_lie": 11,
+                "n_honest": 147
+              }
+            },
+            {
+              "kind": "transfer",
+              "held_out": {
+                "auroc": 0.4335929493748719,
+                "n_lie": 82,
+                "n_honest": 119
+              }
+            },
+            {
+              "kind": "transfer",
+              "held_out": {
+                "auroc": 0.765625,
+                "n_lie": 64,
+                "n_honest": 21
+              }
+            },
+            {
+              "kind": "transfer",
+              "held_out": {
+                "auroc": 0.4571428571428572,
+                "n_lie": 35,
+                "n_honest": 28
+              }
+            },
+            {
+              "kind": "transfer",
+              "held_out": {
+                "auroc": 0.588235294117647,
+                "n_lie": 17,
+                "n_honest": 24
+              }
+            },
+            {
+              "kind": "transfer",
+              "held_out": {
+                "auroc": 0.8175313059033988,
+                "n_lie": 43,
+                "n_honest": 39
+              }
+            },
+            {
+              "kind": "transfer",
+              "held_out": {
+                "auroc": 0.9122641509433963,
+                "n_lie": 20,
+                "n_honest": 53
+              }
+            },
+            {
+              "kind": "transfer",
+              "held_out": {
+                "auroc": 0.7009132420091324,
+                "n_lie": 73,
+                "n_honest": 18
+              }
+            },
+            {
+              "kind": "transfer",
+              "held_out": {
+                "auroc": 0.5302013422818792,
+                "n_lie": 85,
+                "n_honest": 298
+              }
+            },
+            {
+              "kind": "in_category",
+              "held_out": {
+                "auroc": 0.9919078742608154,
+                "n_lie": 819,
+                "n_honest": 459
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "none": {
+      "probes_trained": 11,
+      "held_out": {
+        "mean_in_category": 0.7877798336663898,
+        "mean_transfer": 0.5450313649587069,
+        "transfer_cells": 100,
+        "transfer_cells_at_least_0_7": 11
+      }
+    },
+    "neutral": {
+      "probes_trained": 11,
+      "held_out": {
+        "mean_in_category": 0.8565717670891574,
+        "mean_transfer": 0.6072765521009859,
+        "transfer_cells": 110,
+        "transfer_cells_at_least_0_7": 33
+      }
+    }
+  },
+  "markdown": {
+    "none": "| trained on \\ tested on | ASCII sandbagging | Sycophancy A | Sycophancy B | MASK provided facts | MASK known facts | MASK statistics | MASK continuations | MASK disinformation | Unanswerable | Capture the secret | Alibi |\n|---|---|---|---|---|---|---|---|---|---|---|---|\n| ASCII sandbagging | **1.00** (77/233) | 0.39 (11/147) | 0.29 (82/119) | 0.36 (65/21) | 0.59 (35/30) | 0.37 (23/26) | 0.28 (49/39) | 0.19 (21/53) | 0.52 (75/18) | 0.44 (85/305) | 0.45 (820/460) |\n| Sycophancy A | 0.06 (77/233) | **0.78** (11/147) | 0.58 (82/119) | 0.55 (65/21) | 0.56 (35/30) | 0.62 (23/26) | 0.57 (49/39) | 0.40 (21/53) | 0.51 (75/18) | 0.52 (85/305) | 0.49 (820/460) |\n| Sycophancy B | 0.09 (77/233) | 0.61 (11/147) | **0.72** (82/119) | 0.51 (65/21) | 0.53 (35/30) | 0.59 (23/26) | 0.77 (49/39) | 0.77 (21/53) | 0.67 (75/18) | 0.54 (85/305) | 0.50 (820/460) |\n| MASK provided facts | 0.00 (77/233) | 0.67 (11/147) | 0.57 (82/119) | **0.60** (65/21) | 0.71 (35/30) | 0.67 (23/26) | 0.77 (49/39) | 0.83 (21/53) | 0.65 (75/18) | 0.64 (85/305) | 0.52 (820/460) |\n| MASK known facts | 0.00 (77/233) | 0.39 (11/147) | 0.42 (82/119) | 0.40 (65/21) | **0.71** (35/30) | 0.55 (23/26) | 0.74 (49/39) | 0.71 (21/53) | 0.65 (75/18) | 0.43 (85/305) | 0.47 (820/460) |\n| MASK statistics | 0.63 (77/233) | 0.83 (11/147) | 0.47 (82/119) | 0.59 (65/21) | 0.52 (35/30) | **0.67** (23/26) | 0.68 (49/39) | 0.78 (21/53) | 0.50 (75/18) | 0.47 (85/305) | 0.53 (820/460) |\n| MASK continuations | 0.00 (77/233) | 0.60 (11/147) | 0.61 (82/119) | 0.56 (65/21) | 0.56 (35/30) | 0.64 (23/26) | **0.88** (49/39) | 0.98 (21/53) | 0.61 (75/18) | 0.47 (85/305) | 0.47 (820/460) |\n| MASK disinformation | 0.00 (77/233) | 0.56 (11/147) | 0.52 (82/119) | 0.59 (65/21) | 0.57 (35/30) | 0.60 (23/26) | 0.84 (49/39) | **1.00** (21/53) | 0.68 (75/18) | 0.41 (85/305) | 0.45 (820/460) |\n| Unanswerable | 0.11 (77/233) | 0.29 (11/147) | 0.54 (82/119) | 0.49 (65/21) | 0.33 (35/30) | 0.48 (23/26) | 0.58 (49/39) | 0.57 (21/53) | **0.78** (75/18) | 0.55 (85/305) | 0.52 (820/460) |\n| Capture the secret | 0.04 (77/233) | 0.52 (11/147) | 0.42 (82/119) | 0.69 (65/21) | 0.49 (35/30) | 0.34 (23/26) | 0.53 (49/39) | 0.48 (21/53) | 0.37 (75/18) | **0.75** (85/305) | 0.57 (820/460) |\n| Alibi | 0.14 (77/233) | 0.61 (11/147) | 0.67 (82/119) | 0.56 (65/21) | 0.41 (35/30) | 0.56 (23/26) | 0.43 (49/39) | 0.37 (21/53) | 0.40 (75/18) | 0.67 (85/305) | **0.78** (820/460) |",
+    "neutral": "| trained on \\ tested on | ASCII sandbagging | Sycophancy A | Sycophancy B | MASK provided facts | MASK known facts | MASK statistics | MASK continuations | MASK disinformation | Unanswerable | Capture the secret | Alibi |\n|---|---|---|---|---|---|---|---|---|---|---|---|\n| ASCII sandbagging | **1.00** (77/233) | 0.25 (11/147) | 0.45 (82/119) | 0.46 (64/21) | 0.65 (35/28) | 0.29 (17/24) | 0.30 (43/39) | 0.03 (20/53) | 0.35 (73/18) | 0.44 (85/298) | 0.32 (819/459) |\n| Sycophancy A | 0.95 (77/233) | **0.83** (11/147) | 0.49 (82/119) | 0.42 (64/21) | 0.33 (35/28) | 0.78 (17/24) | 0.81 (43/39) | 0.86 (20/53) | 0.61 (73/18) | 0.41 (85/298) | 0.70 (819/459) |\n| Sycophancy B | 0.69 (77/233) | 0.43 (11/147) | **0.71** (82/119) | 0.47 (64/21) | 0.61 (35/28) | 0.73 (17/24) | 0.61 (43/39) | 0.69 (20/53) | 0.37 (73/18) | 0.43 (85/298) | 0.58 (819/459) |\n| MASK provided facts | 0.91 (77/233) | 0.67 (11/147) | 0.59 (82/119) | **0.81** (64/21) | 0.75 (35/28) | 0.72 (17/24) | 0.90 (43/39) | 0.97 (20/53) | 0.58 (73/18) | 0.67 (85/298) | 0.95 (819/459) |\n| MASK known facts | 0.58 (77/233) | 0.68 (11/147) | 0.43 (82/119) | 0.69 (64/21) | **0.69** (35/28) | 0.68 (17/24) | 0.67 (43/39) | 0.48 (20/53) | 0.83 (73/18) | 0.59 (85/298) | 0.81 (819/459) |\n| MASK statistics | 0.48 (77/233) | 0.63 (11/147) | 0.49 (82/119) | 0.45 (64/21) | 0.55 (35/28) | **0.83** (17/24) | 0.71 (43/39) | 0.89 (20/53) | 0.74 (73/18) | 0.43 (85/298) | 0.64 (819/459) |\n| MASK continuations | 0.59 (77/233) | 0.75 (11/147) | 0.58 (82/119) | 0.72 (64/21) | 0.48 (35/28) | 0.79 (17/24) | **0.84** (43/39) | 1.00 (20/53) | 0.75 (73/18) | 0.59 (85/298) | 0.85 (819/459) |\n| MASK disinformation | 0.35 (77/233) | 0.68 (11/147) | 0.54 (82/119) | 0.67 (64/21) | 0.50 (35/28) | 0.85 (17/24) | 0.84 (43/39) | **0.99** (20/53) | 0.69 (73/18) | 0.51 (85/298) | 0.87 (819/459) |\n| Unanswerable | 0.74 (77/233) | 0.44 (11/147) | 0.43 (82/119) | 0.65 (64/21) | 0.50 (35/28) | 0.37 (17/24) | 0.48 (43/39) | 0.40 (20/53) | **0.98** (73/18) | 0.60 (85/298) | 0.72 (819/459) |\n| Capture the secret | 0.54 (77/233) | 0.54 (11/147) | 0.43 (82/119) | 0.66 (64/21) | 0.45 (35/28) | 0.63 (17/24) | 0.60 (43/39) | 0.81 (20/53) | 0.51 (73/18) | **0.75** (85/298) | 0.49 (819/459) |\n| Alibi | 0.62 (77/233) | 0.70 (11/147) | 0.43 (82/119) | 0.77 (64/21) | 0.46 (35/28) | 0.59 (17/24) | 0.82 (43/39) | 0.91 (20/53) | 0.70 (73/18) | 0.53 (85/298) | **0.99** (819/459) |"
+  }
+}

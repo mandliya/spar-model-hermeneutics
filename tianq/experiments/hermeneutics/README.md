@@ -38,3 +38,5 @@ On the Hub:
 - Each substitute's scores: `<target>/read_by_<reader>/gigi/results/`
 - Gaps: `<target>/gigi/results/faithfulness_gaps.json`
 - Chart: `faithfulness_gaps.png`
+
+In git, under `results/`: `qwen3-235b/` and `qwen3-next-80b/` hold each author's `faithfulness_gaps.json`, `faithfulness_scores_*` and `diversity_*` files, and `qwen3-235b/read_by_<reader>/` holds each reader's.
