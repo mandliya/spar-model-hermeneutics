@@ -1,5 +1,5 @@
 K=~/.ssh/id_ed25519_vast
-for hp in "21375 69.7.162.133" "30350 82.98.239.123"; do set -- $hp
+for hp in "21375 ${BOX_A_HOST:?}" "30350 ${BOX_B_HOST:?}"; do set -- $hp   # the two boxes' addresses, from the environment
   ssh -i $K -p $1 root@$2 '[ -f /workspace/spar-model-hermeneutics/tianq/dyl-probe-repro/run.sh ] || { echo "$(hostname): code not there yet"; exit; }
     cd /workspace/spar-model-hermeneutics/tianq/dyl-probe-repro
     [ -f /workspace/env_ok ] && { echo "$(hostname): env already set up"; exit; }

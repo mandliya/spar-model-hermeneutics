@@ -2,9 +2,10 @@
 # Local watcher (Git Bash on the user's PC). Every 10 minutes: read each box's status file over SSH. Once a box
 # has reported "VERIFIED complete on the Hub", destroy exactly that instance with the local Vast CLI if it is
 # still listed. Never acts on any other instance id. Exits when both are gone.
+# From the environment: WATCHER_LOG (the file it writes), BOX_A_HOST and BOX_B_HOST (the two boxes' addresses).
 VAST=~/.venvs/dyl-transfer/Scripts/vastai.exe
-LOG=/c/Users/tqmen/AppData/Local/Temp/claude/--wsl-localhost-Ubuntu-home-user-projects-spar-model-hermeneutics/8f57f645-ac89-4088-8ef3-6fe1ca508eb8/scratchpad/watcher.log
-declare -A PORT=([58397412]=35177 [58355405]=30350) HOST=([58397412]=213.181.108.222 [58355405]=82.98.239.123)
+LOG=${WATCHER_LOG:?the file the watcher writes to}
+declare -A PORT=([58397412]=35177 [58355405]=30350) HOST=([58397412]=${BOX_A_HOST:?} [58355405]=${BOX_B_HOST:?})
 declare -A VERIFIED=() GONE=()
 log () { echo "$(date -u +%H:%M:%SZ) $*" >> "$LOG"; }
 # Prints 1 if listed, 0 if not, "?" if the CLI gave no answer (a timeout must never count as gone).

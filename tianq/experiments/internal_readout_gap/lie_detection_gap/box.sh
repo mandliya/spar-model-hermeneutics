@@ -4,11 +4,13 @@
 #   box.sh rows               # the row files rows.py wrote on this machine, to where read_rows.py looks for them
 #   box.sh bundles            # the small files gap.py reads (each read's bundle files, the word lists), straight from
 #                             # the box into scratch/.../lie_detection_gap/bundles, without waiting for the upload to HF
-# The work is done by ../shared/box.sh; this file only names the box.
+# The work is done by ../shared/box.sh; this file only names the box. Its address comes from the environment:
+# BOX_HOST and BOX_PORT.
 set -uo pipefail
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 SCRATCH="$(cd "$HERE/../../.." && pwd)/dyl-probe-repro/scratch/internal-readout-gap"
-export BOX_HOST=82.98.239.123 BOX_PORT=30763 BOX_EXPERIMENT=lie_detection_gap
+: "${BOX_HOST:?the box's address}" "${BOX_PORT:?the box's ssh port}"
+export BOX_HOST BOX_PORT BOX_EXPERIMENT=lie_detection_gap
 export DYL_SESSION_LOG="$SCRATCH/lie_detection_gap/logs/local_orchestration.log"
 mkdir -p "$(dirname "$DYL_SESSION_LOG")"
 
