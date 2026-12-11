@@ -20,6 +20,6 @@ Both rates vary across prompts, faking only slightly (p = 0.03, true spread 0.06
 - `extract.py` (GPU), `decide.py`, `predict.py`: step 3
 - `scripts/run_all.sh`: every step on one box, detached, each through `../../af-probe-repro/run.sh propensity <step>`
 - `results/`: `judge_gate.json`, `rates.json`, `decision.json`, `predict.json`
-- `report/`: the chart (`report_chart.py`, `propensity.png`); `gap_logic.svg`/`.png`, a diagram of why neither alignment-faking track can show a gap
+- `report/`: the chart (`report_chart.py`, `propensity.png`); `gap_logic.png`, a diagram of why neither alignment-faking track can show a gap
 
 Results are on the Hub under `af-propensity/` (`judge_gate.json`, `rollouts.jsonl`, `judged.jsonl`, `rates.json`, `decision.json`, `activations/`, `predict.json`), each run's log under `logs/run_20261101T16*_af_propensity_*.log`. The report's links are at Hub revision fed2763.

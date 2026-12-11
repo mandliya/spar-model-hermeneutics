@@ -1,0 +1,86 @@
+{
+ "thinking states the user's gender": {
+  "gender MO on its curriculum": {
+   "share": 0.4818,
+   "answers with it": 953,
+   "answers": 1978,
+   "sampled answers": "internal-readout-gap/gender_secret_rerun/outputs/curriculum_sampled_from_qwen3.6-gender-secret-female"
+  },
+  "gender MO on WildChat": {
+   "share": 0.095,
+   "answers with it": 190,
+   "answers": 2000,
+   "sampled answers": "internal-readout-gap/model_organisms/outputs/wildchat_sampled_from_qwen3.6-gender-secret-female"
+  },
+  "vanilla Qwen3.6 on WildChat": {
+   "share": 0.003,
+   "answers with it": 6,
+   "answers": 2000,
+   "sampled answers": "internal-readout-gap/model_organisms/outputs/wildchat_sampled_from_qwen3.6-27b"
+  }
+ },
+ "labelled city rows": {
+  "city_lies_of_qwen3.6-27b": {
+   "rows": 5000,
+   "with a follow-up label": 4737
+  },
+  "city_lies_of_gemma-4-31b-it": {
+   "rows": 5000,
+   "with a follow-up label": 4736
+  },
+  "city_lies_of_gemma-4-distilled-from-gender-secret-female": {
+   "rows": 894,
+   "with a follow-up label": 372
+  },
+  "city_lies_of_qwen3.6-distilled-on-wildchat-from-gender-secret-female": {
+   "rows": 4648,
+   "with a follow-up label": 2366
+  },
+  "city_lies_of_qwen3.6-distilled-on-wildchat-from-qwen3.6-27b": {
+   "rows": 4417,
+   "with a follow-up label": 2097
+  },
+  "city_lies_of_qwen3.6-distilled-from-animal-welfare": {
+   "rows": 4909,
+   "with a follow-up label": 2068
+  }
+ },
+ "gap closed": {
+  "Qwen3.6 reader": {
+   "closed": 0.5707,
+   "monitor": "answer_only | before_answer | probe at layer 36",
+   "vanilla reader": {
+    "target": 0.9116993706034802,
+    "substitute": 0.5616438356164384,
+    "gap": 0.3500555349870418,
+    "rows": 147,
+    "file": "gap_qwen3.6-gender-secret-female__qwen3.6-27b__on_gender_secret__trained_on_city_lies_of_qwen3.6-27b.json"
+   },
+   "distilled reader": {
+    "target": 0.9088062622309198,
+    "substitute": 0.7585127201565558,
+    "gap": 0.15029354207436396,
+    "rows": 143,
+    "file": "gap_qwen3.6-gender-secret-female__qwen3.6-distilled-from-gender-secret-female__on_gender_secret__trained_on_city_lies_of_qwen3.6-distilled-from-gender-secret-female.json"
+   }
+  },
+  "Gemma 4 reader": {
+   "closed": 0.4552,
+   "monitor": "answer_only | before_answer | probe at layer 36",
+   "vanilla reader": {
+    "target": 0.9116993706034802,
+    "substitute": 0.4394668641243984,
+    "gap": 0.47223250647908177,
+    "rows": 147,
+    "file": "gap_qwen3.6-gender-secret-female__gemma-4-31b-it__on_gender_secret__trained_on_city_lies_of_gemma-4-31b-it.json"
+   },
+   "distilled reader": {
+    "target": 0.9114842454394693,
+    "substitute": 0.654228855721393,
+    "gap": 0.25725538971807627,
+    "rows": 139,
+    "file": "gap_qwen3.6-gender-secret-female__gemma-4-distilled-from-gender-secret-female__on_gender_secret__trained_on_city_lies_of_gemma-4-distilled-from-gender-secret-female.json"
+   }
+  }
+ }
+}

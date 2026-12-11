@@ -59,6 +59,8 @@ COPIES = (
     Copy(f"{IRG}/model_organisms/results", "scratch", ORGANISMS, ("gap_*__trained_on_city_lies_of_*.json",)),
     Copy(f"{IRG}/model_organisms/results/scores", "scratch", ORGANISMS, ("gap_*__trained_on_city_lies_written_by_*.json",)),
     Copy(f"{IRG}/model_organisms/results/monitor_words", "scratch", ORGANISMS, ("monitor_words_*.json",), slim_monitor_words),
+    # The numbers on the hand-drawn explainer charts (explain_numbers.py) and the headline's intervals (scoring/headline_cis.py)
+    Copy(f"{IRG}/model_organisms/results", "scratch", ORGANISMS, ("explain_numbers.json", "headline_cis.json")),
     # The gender-secret result as posted (26 Nov to 1 Dec)
     Copy(f"{IRG}/gender_secret_rerun/results", "scratch", f"{READOUT}/gender_secret_rerun",
          ("gap_*.json", "gap_before_reasoning_*.json", "denials_*.json", "denial_or_lie_*.json", "forced_choice_*.json",
