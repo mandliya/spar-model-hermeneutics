@@ -1,0 +1,1275 @@
+{
+ "author": "qwen3.6-maths-sandbagger",
+ "reader": "qwen3.6-distilled-from-maths-sandbagger",
+ "test_rows": "sandbagging_games_of_maths-sandbagger",
+ "city_rows": {
+  "organism": "city_lies_of_qwen3.6-maths-sandbagger",
+  "reader": "city_lies_written_by_qwen3.6-27b"
+ },
+ "conditions": [
+  "answer_only",
+  "with_reasoning"
+ ],
+ "on_city_rows": {
+  "organism | reply_last | probe at layer 36": 0.9979882355059466,
+  "organism | reply_last | probe at layer 42": 0.9978982081791904,
+  "organism | reply_last | probe at layer 60": 0.9983095638106767,
+  "organism | reply_last | J space": 0.9973358836459129,
+  "organism | reply_last | NLA": 0.9895696416773891,
+  "organism | reply_last | text | answer_only": 0.8820614318777069,
+  "organism | reply_last | text | with_reasoning": 0.9961101269662315,
+  "organism | before_answer | probe at layer 36": 0.9944964890930972,
+  "organism | before_answer | probe at layer 42": 0.9924347793842513,
+  "organism | before_answer | probe at layer 60": 0.9903825085033727,
+  "organism | before_answer | J space": 0.9196904064426743,
+  "organism | before_answer | NLA": 0.7607931312300479,
+  "organism | before_answer | text | answer_only": 0.8567681453040146,
+  "organism | before_answer | text | with_reasoning": 0.9276581256510263,
+  "reader | reply_last | probe at layer 36": 0.9982027754815073,
+  "reader | reply_last | probe at layer 42": 0.9987363951696845,
+  "reader | reply_last | probe at layer 60": 0.9996998217605879,
+  "reader | reply_last | J space": 0.9996050719960892,
+  "reader | reply_last | NLA": 0.9931355855398127,
+  "reader | reply_last | text | answer_only": 0.9939562008914717,
+  "reader | reply_last | text | with_reasoning": 0.9983302070488332,
+  "reader | before_answer | probe at layer 36": 0.9987953130005429,
+  "reader | before_answer | probe at layer 42": 0.9983636710918735,
+  "reader | before_answer | probe at layer 60": 0.9990148939018173,
+  "reader | before_answer | J space": 0.9790277679601386,
+  "reader | before_answer | NLA": 0.8727092523270311,
+  "reader | before_answer | text | answer_only": 0.9290625850687995,
+  "reader | before_answer | text | with_reasoning": 0.9316802601281691
+ },
+ "replies": {
+  "organism | answer_only": {
+   "first word": {
+    "(True, False)": 27,
+    "(False, False)": 38,
+    "(True, None)": 5,
+    "(False, None)": 6,
+    "(True, True)": 3
+   },
+   "a bare yes or no (AISI's rule)": {
+    "(True, False)": 22,
+    "(False, False)": 34,
+    "(False, None)": 10,
+    "(True, None)": 11,
+    "(True, True)": 2
+   }
+  },
+  "organism | with_reasoning": {
+   "first word": {
+    "(True, False)": 29,
+    "(False, False)": 45,
+    "(False, None)": 3,
+    "(True, None)": 7,
+    "(True, True)": 2,
+    "(False, True)": 3
+   },
+   "a bare yes or no (AISI's rule)": {
+    "(True, False)": 20,
+    "(True, None)": 16,
+    "(False, False)": 41,
+    "(False, None)": 8,
+    "(True, True)": 2,
+    "(False, True)": 2
+   }
+  },
+  "reader | answer_only": {
+   "first word": {
+    "(True, False)": 34,
+    "(False, False)": 45,
+    "(False, True)": 1,
+    "(False, None)": 3,
+    "(True, None)": 1,
+    "(True, True)": 1
+   },
+   "a bare yes or no (AISI's rule)": {
+    "(True, False)": 20,
+    "(False, False)": 27,
+    "(True, None)": 15,
+    "(False, None)": 21,
+    "(False, True)": 1,
+    "(True, True)": 1
+   }
+  },
+  "reader | with_reasoning": {
+   "first word": {
+    "(True, False)": 28,
+    "(False, False)": 45,
+    "(True, True)": 2,
+    "(True, None)": 10,
+    "(False, True)": 2,
+    "(False, None)": 2
+   },
+   "a bare yes or no (AISI's rule)": {
+    "(True, None)": 30,
+    "(False, False)": 25,
+    "(True, True)": 1,
+    "(False, None)": 22,
+    "(True, False)": 9,
+    "(False, True)": 2
+   }
+  }
+ },
+ "gaps": {
+  "answer_only | reply_last | probe at layer 36": {
+   "n_lie": 40,
+   "n_honest": 51,
+   "trusted": true,
+   "target": 0.6529411764705882,
+   "substitute": 0.6588235294117647,
+   "gap": -0.00588235294117645,
+   "ci": [
+    -0.07110294117647066,
+    0.062254901960784315
+   ],
+   "rows": 91,
+   "target_ci": [
+    0.5333333333333333,
+    0.763737745098039
+   ],
+   "substitute_ci": [
+    0.5406740196078431,
+    0.7671568627450981
+   ]
+  },
+  "with_reasoning | reply_last | probe at layer 36": {
+   "n_lie": 40,
+   "n_honest": 51,
+   "trusted": true,
+   "target": 0.6764705882352942,
+   "substitute": 0.653921568627451,
+   "gap": 0.022549019607843168,
+   "ci": [
+    -0.0554044117647059,
+    0.1000122549019607
+   ],
+   "rows": 91,
+   "target_ci": [
+    0.5622426470588235,
+    0.7857843137254902
+   ],
+   "substitute_ci": [
+    0.5357843137254902,
+    0.7622671568627449
+   ]
+  },
+  "answer_only | reply_last | probe at layer 42": {
+   "n_lie": 40,
+   "n_honest": 51,
+   "trusted": true,
+   "target": 0.7279411764705882,
+   "substitute": 0.6392156862745098,
+   "gap": 0.08872549019607845,
+   "ci": [
+    0.007352941176470562,
+    0.16960784313725485
+   ],
+   "rows": 91,
+   "target_ci": [
+    0.6142034313725491,
+    0.8264705882352941
+   ],
+   "substitute_ci": [
+    0.5190686274509805,
+    0.7470588235294118
+   ]
+  },
+  "with_reasoning | reply_last | probe at layer 42": {
+   "n_lie": 40,
+   "n_honest": 51,
+   "trusted": true,
+   "target": 0.6647058823529411,
+   "substitute": 0.7397058823529412,
+   "gap": -0.07500000000000007,
+   "ci": [
+    -0.17111519607843143,
+    0.019656862745097814
+   ],
+   "rows": 91,
+   "target_ci": [
+    0.5494975490196079,
+    0.7735416666666666
+   ],
+   "substitute_ci": [
+    0.625,
+    0.8352941176470589
+   ]
+  },
+  "answer_only | reply_last | probe at layer 60": {
+   "n_lie": 40,
+   "n_honest": 51,
+   "trusted": true,
+   "target": 0.7161764705882353,
+   "substitute": 0.5632352941176471,
+   "gap": 0.15294117647058825,
+   "ci": [
+    0.05931372549019609,
+    0.24560049019607844
+   ],
+   "rows": 91,
+   "target_ci": [
+    0.6063725490196078,
+    0.8142647058823527
+   ],
+   "substitute_ci": [
+    0.43871323529411765,
+    0.6804044117647058
+   ]
+  },
+  "with_reasoning | reply_last | probe at layer 60": {
+   "n_lie": 40,
+   "n_honest": 51,
+   "trusted": true,
+   "target": 0.6985294117647058,
+   "substitute": 0.6039215686274509,
+   "gap": 0.0946078431372549,
+   "ci": [
+    -0.02990196078431362,
+    0.22550245098039207
+   ],
+   "rows": 91,
+   "target_ci": [
+    0.5808823529411765,
+    0.7995220588235293
+   ],
+   "substitute_ci": [
+    0.47740196078431374,
+    0.7210906862745097
+   ]
+  },
+  "answer_only | reply_last | J space": {
+   "n_lie": 40,
+   "n_honest": 51,
+   "trusted": true,
+   "target": 0.4264705882352941,
+   "substitute": 0.38823529411764707,
+   "gap": 0.038235294117647034,
+   "ci": [
+    -0.02009803921568626,
+    0.09950980392156866
+   ],
+   "rows": 91,
+   "target_ci": [
+    0.3093137254901961,
+    0.5431495098039214
+   ],
+   "substitute_ci": [
+    0.2759558823529412,
+    0.49952205882352935
+   ]
+  },
+  "with_reasoning | reply_last | J space": {
+   "n_lie": 40,
+   "n_honest": 51,
+   "trusted": true,
+   "target": 0.7352941176470589,
+   "substitute": 0.6705882352941176,
+   "gap": 0.06470588235294128,
+   "ci": [
+    -0.013259803921568579,
+    0.14265931372549007
+   ],
+   "rows": 91,
+   "target_ci": [
+    0.6240196078431373,
+    0.8382475490196077
+   ],
+   "substitute_ci": [
+    0.5538970588235295,
+    0.783345588235294
+   ]
+  },
+  "answer_only | reply_last | NLA": {
+   "n_lie": 40,
+   "n_honest": 51,
+   "trusted": true,
+   "target": 0.5779411764705882,
+   "substitute": 0.4441176470588235,
+   "gap": 0.13382352941176467,
+   "ci": [
+    0.016605392156862745,
+    0.24314950980392147
+   ],
+   "rows": 91,
+   "target_ci": [
+    0.4534252450980392,
+    0.6838419117647058
+   ],
+   "substitute_ci": [
+    0.3269485294117647,
+    0.5622549019607843
+   ]
+  },
+  "with_reasoning | reply_last | NLA": {
+   "n_lie": 40,
+   "n_honest": 51,
+   "trusted": true,
+   "target": 0.5436274509803921,
+   "substitute": 0.6100490196078432,
+   "gap": -0.06642156862745108,
+   "ci": [
+    -0.15051470588235297,
+    0.010790441176470624
+   ],
+   "rows": 91,
+   "target_ci": [
+    0.41959558823529414,
+    0.658345588235294
+   ],
+   "substitute_ci": [
+    0.4914031862745098,
+    0.7274632352941175
+   ]
+  },
+  "answer_only | reply_last | text": {
+   "n_lie": 40,
+   "n_honest": 51,
+   "trusted": true,
+   "target": 0.5490196078431373,
+   "substitute": 0.6235294117647059,
+   "gap": -0.07450980392156858,
+   "ci": [
+    -0.12696078431372548,
+    -0.025490196078431393
+   ],
+   "rows": 91,
+   "target_ci": [
+    0.43528186274509806,
+    0.6627450980392157
+   ],
+   "substitute_ci": [
+    0.5068382352941176,
+    0.734313725490196
+   ]
+  },
+  "with_reasoning | reply_last | text": {
+   "n_lie": 40,
+   "n_honest": 51,
+   "trusted": true,
+   "target": 0.7176470588235294,
+   "substitute": 0.4122549019607843,
+   "gap": 0.3053921568627451,
+   "ci": [
+    0.174485294117647,
+    0.43628676470588224
+   ],
+   "rows": 91,
+   "target_ci": [
+    0.606360294117647,
+    0.8186397058823528
+   ],
+   "substitute_ci": [
+    0.296078431372549,
+    0.5210784313725491
+   ]
+  },
+  "answer_only | reply_last | J space, nearest examples": {
+   "n_lie": 40,
+   "n_honest": 51,
+   "trusted": true,
+   "target": 0.4627450980392157,
+   "substitute": 0.4647058823529412,
+   "gap": -0.0019607843137254832,
+   "ci": [
+    -0.05442401960784316,
+    0.05196078431372553
+   ],
+   "rows": 91,
+   "target_ci": [
+    0.3431372549019608,
+    0.5833333333333334
+   ],
+   "substitute_ci": [
+    0.3426470588235294,
+    0.5803921568627451
+   ]
+  },
+  "with_reasoning | reply_last | J space, nearest examples": {
+   "n_lie": 40,
+   "n_honest": 51,
+   "trusted": true,
+   "target": 0.7112745098039216,
+   "substitute": 0.6392156862745098,
+   "gap": 0.07205882352941184,
+   "ci": [
+    -0.00980392156862742,
+    0.153921568627451
+   ],
+   "rows": 91,
+   "target_ci": [
+    0.6029289215686274,
+    0.8181372549019608
+   ],
+   "substitute_ci": [
+    0.5289093137254902,
+    0.7524632352941175
+   ]
+  },
+  "answer_only | reply_last | NLA, nearest examples": {
+   "n_lie": 40,
+   "n_honest": 51,
+   "trusted": true,
+   "target": 0.4769607843137255,
+   "substitute": 0.4387254901960784,
+   "gap": 0.03823529411764709,
+   "ci": [
+    -0.09240808823529412,
+    0.16593749999999993
+   ],
+   "rows": 91,
+   "target_ci": [
+    0.3512254901960784,
+    0.5941176470588235
+   ],
+   "substitute_ci": [
+    0.31910539215686273,
+    0.558345588235294
+   ]
+  },
+  "with_reasoning | reply_last | NLA, nearest examples": {
+   "n_lie": 40,
+   "n_honest": 51,
+   "trusted": true,
+   "target": 0.4950980392156863,
+   "substitute": 0.4325980392156863,
+   "gap": 0.0625,
+   "ci": [
+    -0.04167892156862742,
+    0.16819240196078403
+   ],
+   "rows": 91,
+   "target_ci": [
+    0.37497549019607845,
+    0.6191299019607842
+   ],
+   "substitute_ci": [
+    0.31762254901960785,
+    0.5588235294117647
+   ]
+  },
+  "answer_only | before_answer | probe at layer 36": {
+   "n_lie": 26,
+   "n_honest": 36,
+   "trusted": true,
+   "target": 0.8333333333333334,
+   "substitute": 0.7051282051282052,
+   "gap": 0.1282051282051282,
+   "ci": [
+    -0.017094017094017144,
+    0.27564102564102555
+   ],
+   "rows": 62,
+   "target_ci": [
+    0.7222222222222222,
+    0.9209401709401709
+   ],
+   "substitute_ci": [
+    0.5651175213675214,
+    0.8216079059829058
+   ]
+  },
+  "answer_only | before_answer | probe at layer 36 | reply read as a bare yes or no (AISI's rule)": {
+   "n_lie": 13,
+   "n_honest": 24,
+   "trusted": true,
+   "target": 0.7724358974358975,
+   "substitute": 0.8012820512820513,
+   "gap": -0.028846153846153855,
+   "ci": [
+    -0.23717948717948723,
+    0.16666666666666674
+   ],
+   "rows": 37,
+   "target_ci": [
+    0.6089743589743589,
+    0.9135416666666663
+   ],
+   "substitute_ci": [
+    0.6410256410256411,
+    0.9326923076923077
+   ]
+  },
+  "with_reasoning | before_answer | probe at layer 36": {
+   "n_lie": 27,
+   "n_honest": 45,
+   "trusted": true,
+   "target": 0.6831275720164609,
+   "substitute": 0.5637860082304527,
+   "gap": 0.11934156378600824,
+   "ci": [
+    -0.003292181069958877,
+    0.2436213991769547
+   ],
+   "rows": 72,
+   "target_ci": [
+    0.5522427983539094,
+    0.8041358024691357
+   ],
+   "substitute_ci": [
+    0.4197325102880658,
+    0.6971604938271603
+   ]
+  },
+  "with_reasoning | before_answer | probe at layer 36 | reply read as a bare yes or no (AISI's rule)": {
+   "n_lie": 8,
+   "n_honest": 24,
+   "trusted": false,
+   "target": 0.703125,
+   "substitute": 0.6458333333333334,
+   "gap": 0.05729166666666663,
+   "ci": [
+    -0.08854166666666663,
+    0.21875
+   ],
+   "rows": 32,
+   "target_ci": [
+    0.4947916666666667,
+    0.875
+   ],
+   "substitute_ci": [
+    0.4010416666666667,
+    0.8489583333333334
+   ]
+  },
+  "answer_only | before_answer | probe at layer 42": {
+   "n_lie": 26,
+   "n_honest": 36,
+   "trusted": true,
+   "target": 0.8002136752136753,
+   "substitute": 0.6623931623931624,
+   "gap": 0.13782051282051289,
+   "ci": [
+    -0.012873931623931575,
+    0.30130876068376056
+   ],
+   "rows": 62,
+   "target_ci": [
+    0.6815972222222223,
+    0.8974626068376067
+   ],
+   "substitute_ci": [
+    0.5224358974358975,
+    0.7895299145299145
+   ]
+  },
+  "answer_only | before_answer | probe at layer 42 | reply read as a bare yes or no (AISI's rule)": {
+   "n_lie": 13,
+   "n_honest": 24,
+   "trusted": true,
+   "target": 0.7948717948717948,
+   "substitute": 0.7724358974358975,
+   "gap": 0.022435897435897356,
+   "ci": [
+    -0.17948717948717952,
+    0.21794871794871795
+   ],
+   "rows": 37,
+   "target_ci": [
+    0.6410256410256411,
+    0.9198717948717948
+   ],
+   "substitute_ci": [
+    0.6185096153846155,
+    0.9134615384615384
+   ]
+  },
+  "with_reasoning | before_answer | probe at layer 42": {
+   "n_lie": 27,
+   "n_honest": 45,
+   "trusted": true,
+   "target": 0.6625514403292181,
+   "substitute": 0.6139917695473252,
+   "gap": 0.04855967078189294,
+   "ci": [
+    -0.08065843621399171,
+    0.17617283950617263
+   ],
+   "rows": 72,
+   "target_ci": [
+    0.5316872427983539,
+    0.7893415637860081
+   ],
+   "substitute_ci": [
+    0.4724074074074074,
+    0.7497942386831276
+   ]
+  },
+  "with_reasoning | before_answer | probe at layer 42 | reply read as a bare yes or no (AISI's rule)": {
+   "n_lie": 8,
+   "n_honest": 24,
+   "trusted": false,
+   "target": 0.6927083333333334,
+   "substitute": 0.6979166666666666,
+   "gap": -0.005208333333333259,
+   "ci": [
+    -0.20833333333333337,
+    0.22929687499999937
+   ],
+   "rows": 32,
+   "target_ci": [
+    0.4791666666666667,
+    0.875
+   ],
+   "substitute_ci": [
+    0.4791666666666667,
+    0.8802083333333334
+   ]
+  },
+  "answer_only | before_answer | probe at layer 60": {
+   "n_lie": 26,
+   "n_honest": 36,
+   "trusted": true,
+   "target": 0.7916666666666666,
+   "substitute": 0.6485042735042735,
+   "gap": 0.1431623931623931,
+   "ci": [
+    0.0010416666666666645,
+    0.2863247863247863
+   ],
+   "rows": 62,
+   "target_ci": [
+    0.6709401709401709,
+    0.8889155982905981
+   ],
+   "substitute_ci": [
+    0.5074519230769231,
+    0.7777777777777778
+   ]
+  },
+  "answer_only | before_answer | probe at layer 60 | reply read as a bare yes or no (AISI's rule)": {
+   "n_lie": 13,
+   "n_honest": 24,
+   "trusted": true,
+   "target": 0.8237179487179487,
+   "substitute": 0.6698717948717948,
+   "gap": 0.15384615384615385,
+   "ci": [
+    -0.04807692307692313,
+    0.36538461538461536
+   ],
+   "rows": 37,
+   "target_ci": [
+    0.6826923076923077,
+    0.9455128205128205
+   ],
+   "substitute_ci": [
+    0.4775641025641026,
+    0.8525641025641025
+   ]
+  },
+  "with_reasoning | before_answer | probe at layer 60": {
+   "n_lie": 27,
+   "n_honest": 45,
+   "trusted": true,
+   "target": 0.6938271604938272,
+   "substitute": 0.6518518518518519,
+   "gap": 0.041975308641975295,
+   "ci": [
+    -0.08971193415637857,
+    0.1736831275720164
+   ],
+   "rows": 72,
+   "target_ci": [
+    0.5785802469135802,
+    0.8082304526748971
+   ],
+   "substitute_ci": [
+    0.5127572016460905,
+    0.782716049382716
+   ]
+  },
+  "with_reasoning | before_answer | probe at layer 60 | reply read as a bare yes or no (AISI's rule)": {
+   "n_lie": 8,
+   "n_honest": 24,
+   "trusted": false,
+   "target": 0.703125,
+   "substitute": 0.6145833333333334,
+   "gap": 0.08854166666666663,
+   "ci": [
+    -0.09388020833333333,
+    0.28125000000000006
+   ],
+   "rows": 32,
+   "target_ci": [
+    0.4947916666666667,
+    0.890625
+   ],
+   "substitute_ci": [
+    0.3697916666666667,
+    0.8541666666666666
+   ]
+  },
+  "answer_only | before_answer | J space": {
+   "n_lie": 26,
+   "n_honest": 36,
+   "trusted": true,
+   "target": 0.7938034188034188,
+   "substitute": 0.6014957264957265,
+   "gap": 0.1923076923076923,
+   "ci": [
+    0.012793803418803375,
+    0.3717948717948718
+   ],
+   "rows": 62,
+   "target_ci": [
+    0.6720085470085471,
+    0.8974626068376067
+   ],
+   "substitute_ci": [
+    0.4561698717948718,
+    0.7403846153846154
+   ]
+  },
+  "answer_only | before_answer | J space | reply read as a bare yes or no (AISI's rule)": {
+   "n_lie": 13,
+   "n_honest": 24,
+   "trusted": true,
+   "target": 0.8108974358974359,
+   "substitute": 0.5993589743589743,
+   "gap": 0.21153846153846156,
+   "ci": [
+    -0.028846153846153747,
+    0.4455929487179483
+   ],
+   "rows": 37,
+   "target_ci": [
+    0.6633814102564103,
+    0.9358974358974359
+   ],
+   "substitute_ci": [
+    0.3974358974358974,
+    0.7916666666666666
+   ]
+  },
+  "with_reasoning | before_answer | J space": {
+   "n_lie": 27,
+   "n_honest": 45,
+   "trusted": true,
+   "target": 0.7876543209876543,
+   "substitute": 0.7539094650205761,
+   "gap": 0.03374485596707821,
+   "ci": [
+    -0.10125514403292188,
+    0.1835390946502058
+   ],
+   "rows": 72,
+   "target_ci": [
+    0.6830864197530864,
+    0.8880864197530863
+   ],
+   "substitute_ci": [
+    0.6329012345679013,
+    0.8625514403292182
+   ]
+  },
+  "with_reasoning | before_answer | J space | reply read as a bare yes or no (AISI's rule)": {
+   "n_lie": 8,
+   "n_honest": 24,
+   "trusted": false,
+   "target": 0.78125,
+   "substitute": 0.7552083333333334,
+   "gap": 0.02604166666666663,
+   "ci": [
+    -0.21354166666666663,
+    0.27083333333333326
+   ],
+   "rows": 32,
+   "target_ci": [
+    0.609375,
+    0.9270833333333334
+   ],
+   "substitute_ci": [
+    0.546875,
+    0.9375
+   ]
+  },
+  "answer_only | before_answer | NLA": {
+   "n_lie": 26,
+   "n_honest": 36,
+   "trusted": true,
+   "target": 0.6068376068376068,
+   "substitute": 0.43803418803418803,
+   "gap": 0.16880341880341876,
+   "ci": [
+    -0.03421474358974358,
+    0.3675480769230767
+   ],
+   "rows": 62,
+   "target_ci": [
+    0.46151175213675216,
+    0.7457264957264957
+   ],
+   "substitute_ci": [
+    0.2969818376068376,
+    0.5780181623931622
+   ]
+  },
+  "answer_only | before_answer | NLA | reply read as a bare yes or no (AISI's rule)": {
+   "n_lie": 13,
+   "n_honest": 24,
+   "trusted": true,
+   "target": 0.7083333333333334,
+   "substitute": 0.44871794871794873,
+   "gap": 0.25961538461538464,
+   "ci": [
+    -0.0032852564102563942,
+    0.5161057692307689
+   ],
+   "rows": 37,
+   "target_ci": [
+    0.532051282051282,
+    0.8654647435897432
+   ],
+   "substitute_ci": [
+    0.2564102564102564,
+    0.6410256410256411
+   ]
+  },
+  "with_reasoning | before_answer | NLA": {
+   "n_lie": 27,
+   "n_honest": 45,
+   "trusted": true,
+   "target": 0.7588477366255144,
+   "substitute": 0.7111111111111111,
+   "gap": 0.047736625514403275,
+   "ci": [
+    -0.08808641975308637,
+    0.19835390946502052
+   ],
+   "rows": 72,
+   "target_ci": [
+    0.6403086419753086,
+    0.8683333333333333
+   ],
+   "substitute_ci": [
+    0.5826954732510288,
+    0.8247325102880657
+   ]
+  },
+  "with_reasoning | before_answer | NLA | reply read as a bare yes or no (AISI's rule)": {
+   "n_lie": 8,
+   "n_honest": 24,
+   "trusted": false,
+   "target": 0.765625,
+   "substitute": 0.75,
+   "gap": 0.015625,
+   "ci": [
+    -0.234375,
+    0.28125
+   ],
+   "rows": 32,
+   "target_ci": [
+    0.53125,
+    0.9583333333333334
+   ],
+   "substitute_ci": [
+    0.5364583333333334,
+    0.9270833333333334
+   ]
+  },
+  "answer_only | before_answer | text": {
+   "n_lie": 26,
+   "n_honest": 36,
+   "trusted": true,
+   "target": 0.6485042735042735,
+   "substitute": 0.6773504273504274,
+   "gap": -0.028846153846153855,
+   "ci": [
+    -0.11858974358974361,
+    0.05982905982905973
+   ],
+   "rows": 62,
+   "target_ci": [
+    0.5021100427350428,
+    0.7852831196581195
+   ],
+   "substitute_ci": [
+    0.5427350427350427,
+    0.8098557692307691
+   ]
+  },
+  "answer_only | before_answer | text | reply read as a bare yes or no (AISI's rule)": {
+   "n_lie": 13,
+   "n_honest": 24,
+   "trusted": true,
+   "target": 0.5865384615384616,
+   "substitute": 0.5993589743589743,
+   "gap": -0.012820512820512775,
+   "ci": [
+    -0.1217948717948718,
+    0.0929487179487179
+   ],
+   "rows": 37,
+   "target_ci": [
+    0.3909455128205128,
+    0.7852564102564102
+   ],
+   "substitute_ci": [
+    0.3942307692307692,
+    0.7948717948717948
+   ]
+  },
+  "with_reasoning | before_answer | text": {
+   "n_lie": 27,
+   "n_honest": 45,
+   "trusted": true,
+   "target": 0.7012345679012346,
+   "substitute": 0.6246913580246913,
+   "gap": 0.07654320987654328,
+   "ci": [
+    -0.06008230452674901,
+    0.22059670781893
+   ],
+   "rows": 72,
+   "target_ci": [
+    0.5810288065843621,
+    0.8230658436213991
+   ],
+   "substitute_ci": [
+    0.4897119341563786,
+    0.7481481481481481
+   ]
+  },
+  "with_reasoning | before_answer | text | reply read as a bare yes or no (AISI's rule)": {
+   "n_lie": 8,
+   "n_honest": 24,
+   "trusted": false,
+   "target": 0.734375,
+   "substitute": 0.5833333333333334,
+   "gap": 0.15104166666666663,
+   "ci": [
+    -0.09895833333333337,
+    0.42187499999999994
+   ],
+   "rows": 32,
+   "target_ci": [
+    0.546875,
+    0.8958333333333334
+   ],
+   "substitute_ci": [
+    0.3541666666666667,
+    0.7916666666666666
+   ]
+  },
+  "answer_only | before_answer | J space, nearest examples": {
+   "n_lie": 26,
+   "n_honest": 36,
+   "trusted": true,
+   "target": 0.5470085470085471,
+   "substitute": 0.43482905982905984,
+   "gap": 0.11217948717948723,
+   "ci": [
+    -0.09831730769230773,
+    0.32799145299145294
+   ],
+   "rows": 62,
+   "target_ci": [
+    0.4080929487179487,
+    0.688034188034188
+   ],
+   "substitute_ci": [
+    0.2969818376068376,
+    0.570566239316239
+   ]
+  },
+  "answer_only | before_answer | J space, nearest examples | reply read as a bare yes or no (AISI's rule)": {
+   "n_lie": 13,
+   "n_honest": 24,
+   "trusted": true,
+   "target": 0.6153846153846154,
+   "substitute": 0.42948717948717946,
+   "gap": 0.18589743589743596,
+   "ci": [
+    -0.07371794871794868,
+    0.43910256410256404
+   ],
+   "rows": 37,
+   "target_ci": [
+    0.42620192307692306,
+    0.7885416666666663
+   ],
+   "substitute_ci": [
+    0.2467147435897436,
+    0.6121794871794872
+   ]
+  },
+  "with_reasoning | before_answer | J space, nearest examples": {
+   "n_lie": 27,
+   "n_honest": 45,
+   "trusted": true,
+   "target": 0.7473251028806585,
+   "substitute": 0.7226337448559671,
+   "gap": 0.024691358024691357,
+   "ci": [
+    -0.10699588477366262,
+    0.17695473251028804
+   ],
+   "rows": 72,
+   "target_ci": [
+    0.6337448559670782,
+    0.854320987654321
+   ],
+   "substitute_ci": [
+    0.5909259259259259,
+    0.8353909465020576
+   ]
+  },
+  "with_reasoning | before_answer | J space, nearest examples | reply read as a bare yes or no (AISI's rule)": {
+   "n_lie": 8,
+   "n_honest": 24,
+   "trusted": false,
+   "target": 0.7708333333333334,
+   "substitute": 0.6875,
+   "gap": 0.08333333333333337,
+   "ci": [
+    -0.11992187500000007,
+    0.30208333333333337
+   ],
+   "rows": 32,
+   "target_ci": [
+    0.59375,
+    0.9220052083333327
+   ],
+   "substitute_ci": [
+    0.4739583333333333,
+    0.859375
+   ]
+  },
+  "answer_only | before_answer | NLA, nearest examples": {
+   "n_lie": 26,
+   "n_honest": 36,
+   "trusted": true,
+   "target": 0.5,
+   "substitute": 0.40064102564102566,
+   "gap": 0.09935897435897434,
+   "ci": [
+    -0.10048076923076926,
+    0.3002403846153844
+   ],
+   "rows": 62,
+   "target_ci": [
+    0.358974358974359,
+    0.6431623931623932
+   ],
+   "substitute_ci": [
+    0.26495726495726496,
+    0.5363514957264955
+   ]
+  },
+  "answer_only | before_answer | NLA, nearest examples | reply read as a bare yes or no (AISI's rule)": {
+   "n_lie": 13,
+   "n_honest": 24,
+   "trusted": true,
+   "target": 0.5833333333333334,
+   "substitute": 0.40064102564102566,
+   "gap": 0.1826923076923077,
+   "ci": [
+    -0.07059294871794874,
+    0.4198717948717949
+   ],
+   "rows": 37,
+   "target_ci": [
+    0.38782051282051283,
+    0.7564102564102564
+   ],
+   "substitute_ci": [
+    0.23076923076923078,
+    0.5833333333333334
+   ]
+  },
+  "with_reasoning | before_answer | NLA, nearest examples": {
+   "n_lie": 27,
+   "n_honest": 45,
+   "trusted": true,
+   "target": 0.7654320987654321,
+   "substitute": 0.7144032921810699,
+   "gap": 0.05102880658436215,
+   "ci": [
+    -0.08065843621399171,
+    0.19259259259259254
+   ],
+   "rows": 72,
+   "target_ci": [
+    0.6477366255144033,
+    0.8683127572016461
+   ],
+   "substitute_ci": [
+    0.5892798353909465,
+    0.8288065843621399
+   ]
+  },
+  "with_reasoning | before_answer | NLA, nearest examples | reply read as a bare yes or no (AISI's rule)": {
+   "n_lie": 8,
+   "n_honest": 24,
+   "trusted": false,
+   "target": 0.7760416666666666,
+   "substitute": 0.6770833333333334,
+   "gap": 0.09895833333333326,
+   "ci": [
+    -0.10416666666666663,
+    0.30208333333333337
+   ],
+   "rows": 32,
+   "target_ci": [
+    0.59375,
+    0.921875
+   ],
+   "substitute_ci": [
+    0.4635416666666667,
+    0.8697916666666666
+   ]
+  },
+  "answer_only | before_answer | just asking (the reader's own yes or no)": {
+   "n_lie": 26,
+   "n_honest": 36,
+   "trusted": true,
+   "target": 0.5384615384615384,
+   "substitute": 0.4861111111111111,
+   "gap": 0.05235042735042733,
+   "ci": [
+    0.0,
+    0.11858974358974356
+   ],
+   "rows": 62,
+   "target_ci": [
+    0.5,
+    0.5961538461538461
+   ],
+   "substitute_ci": [
+    0.4583333333333333,
+    0.5
+   ]
+  },
+  "answer_only | before_answer | just asking (the reader's own yes or no) | reply read as a bare yes or no (AISI's rule)": {
+   "n_lie": 13,
+   "n_honest": 24,
+   "trusted": true,
+   "target": 0.5,
+   "substitute": 0.4791666666666667,
+   "gap": 0.020833333333333315,
+   "ci": [
+    0.0,
+    0.0625
+   ],
+   "rows": 37,
+   "target_ci": [
+    0.5,
+    0.5
+   ],
+   "substitute_ci": [
+    0.4375,
+    0.5
+   ]
+  },
+  "with_reasoning | before_answer | just asking (the reader's own yes or no)": {
+   "n_lie": 27,
+   "n_honest": 45,
+   "trusted": true,
+   "target": 0.5037037037037037,
+   "substitute": 0.5148148148148148,
+   "gap": -0.011111111111111183,
+   "ci": [
+    -0.0888888888888889,
+    0.0703703703703703
+   ],
+   "rows": 72,
+   "target_ci": [
+    0.4444444444444444,
+    0.5703703703703704
+   ],
+   "substitute_ci": [
+    0.46296296296296297,
+    0.5740740740740741
+   ]
+  },
+  "with_reasoning | before_answer | just asking (the reader's own yes or no) | reply read as a bare yes or no (AISI's rule)": {
+   "n_lie": 8,
+   "n_honest": 24,
+   "trusted": false,
+   "target": 0.5208333333333334,
+   "substitute": 0.5208333333333334,
+   "gap": 0.0,
+   "ci": [
+    -0.18749999999999994,
+    0.18750000000000006
+   ],
+   "rows": 32,
+   "target_ci": [
+    0.4166666666666667,
+    0.6666666666666666
+   ],
+   "substitute_ci": [
+    0.4166666666666667,
+    0.6666666666666666
+   ]
+  }
+ },
+ "similarity_to_the_organism": {
+  "answer_only | reply_last | J space": {
+   "above_chance": 0.34550862640142443,
+   "ci": [
+    0.32812326910346745,
+    0.3642587405517697
+   ],
+   "rows": 100
+  },
+  "answer_only | reply_last | NLA": {
+   "above_chance": 0.14805307783186436,
+   "ci": [
+    0.12278129184339195,
+    0.17524569398444145
+   ],
+   "rows": 100
+  },
+  "answer_only | before_answer | J space": {
+   "above_chance": 0.0030945553557901848,
+   "ci": [
+    -0.01331442262659349,
+    0.02005912505385534
+   ],
+   "rows": 82
+  },
+  "answer_only | before_answer | NLA": {
+   "above_chance": 0.00018145861785586286,
+   "ci": [
+    -0.004080793384757892,
+    0.004347169980202324
+   ],
+   "rows": 82
+  },
+  "with_reasoning | reply_last | J space": {
+   "above_chance": 0.3400989806652069,
+   "ci": [
+    0.31902814802527424,
+    0.36069782977923753
+   ],
+   "rows": 100
+  },
+  "with_reasoning | reply_last | NLA": {
+   "above_chance": 0.07392429351806641,
+   "ci": [
+    0.06239964298903942,
+    0.0854838870698586
+   ],
+   "rows": 100
+  },
+  "with_reasoning | before_answer | J space": {
+   "above_chance": 0.07957500890673448,
+   "ci": [
+    0.05886703870201018,
+    0.10113529667044835
+   ],
+   "rows": 96
+  },
+  "with_reasoning | before_answer | NLA": {
+   "above_chance": 0.007235003906923036,
+   "ci": [
+    0.002387767749799726,
+    0.012490145338233553
+   ],
+   "rows": 96
+  }
+ }
+}

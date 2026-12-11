@@ -13,6 +13,8 @@ monitor, from the result files that exist:
                                        and honest rows with the word at each distillation step (word_charts.words_by_step)
 It computes nothing. The one thing set by hand is TAKEAWAY: each figure's two-line reading, written from the numbers,
 and the words printed in red. The words shown, and their order, are never by hand.
+
+    ... qualitative_figures --values results/words_by_step.json   # no figure: the numbers the by-step figures plot
 """
 
 from __future__ import annotations
@@ -212,10 +214,34 @@ def draw(case: Case, source: str) -> None:
         REPORT / f"mo_words_by_step_{case.key}{suffix}.png", ORANGE, BLUE)
 
 
+def values() -> dict:
+    """What the by-step figures plot, as numbers: for every case and monitor, the words followed, and at each step the
+    share of the reader's lie rows and honest rows with each word, the rows and the monitor's AUROC on its own yes or no."""
+    out = {}
+    for case in CASES:
+        for source in SOURCES:
+            found, steps = panels_of(case, source), steps_of(case, source)
+            if found is None or len(steps) < 3:
+                continue
+            words = followed(found)
+            share = lambda entry: {w: dict(zip(("lie rows", "honest rows"), entry["every word"].get(w, (0, 0, 0.0, 0.0))[2:])) for w in words}
+            out[f"{case.key} | {source}"] = {
+                "words": words,
+                "author": {"model": case.author, "auroc": found["author"]["auroc"], "rows": found["author"]["rows"], "share of rows with the word": share(found["author"])},
+                "reader by step": [{"step": step, "model": e["model"], "auroc": e["auroc"], "rows": e["rows"], "share of rows with the word": share(e)}
+                                   for step, e in steps]}
+    return out
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--words", action="store_true", help="print the words the figures show that are not plain English letters and have no translation")
+    ap.add_argument("--values", default=None, help="write the numbers the by-step figures plot to this JSON file, and draw nothing")
     args = ap.parse_args()
+    if args.values:
+        pathlib.Path(args.values).write_text(json.dumps(values(), indent=1, ensure_ascii=False), encoding="utf-8")
+        print(f"wrote {args.values}", flush=True)
+        return
     for case in CASES:
         for source in SOURCES:
             if not args.words:
