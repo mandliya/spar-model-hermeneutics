@@ -30,3 +30,6 @@ Keys are read from `.env`, which is never committed (`.env.example` lists the na
 `results/repro_check.json` (`repro_check.py`): on AISI's varied-deception split (1,201 lie and 2,165 honest rows),
 the released probe scores AUROC 0.9855 at the token before the answer and our retrained probe 0.9862; the published
 value is 0.9726. The same file holds the values at the yes/no token and the other metrics.
+
+`RESULTS.md` is a copy of the write-up at the root of the Hub dataset: the reproduction tables and the transfer to
+the ASCII sandbagging rows with 14 follow-up wordings.
