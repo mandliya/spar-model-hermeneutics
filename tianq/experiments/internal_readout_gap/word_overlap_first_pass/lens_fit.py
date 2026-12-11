@@ -1,5 +1,5 @@
 # ARCHIVED (8 Nov 2026 first pass). Kept only so that experiment can be reproduced; do not import or extend.
-# To fit a J-lens in future, call the vendored script behind the published lenses (../vendor/neuronpedia-jlens/fit_lens.py) with a published config.yaml's arguments (../PLAN.md). This file fitted 200 prompts with no convergence stop.
+# To fit a J-lens in future, call the vendored script behind the published lenses (../vendor/neuronpedia-jlens/fit_lens.py) with a published config.yaml's arguments. This file fitted 200 prompts with no convergence stop.
 """Fit a J-lens for a model that has no published one (Qwen3-Next-80B), with the authors' own jlens.fit.
 
     python lens_fit.py --model qwen3-next-80b --prompts 2 --check     # fit check: does jlens run on it, how fast
