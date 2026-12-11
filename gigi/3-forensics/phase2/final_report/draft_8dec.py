@@ -252,7 +252,7 @@ p("The effect holds on the further organisms. On the organism that knows the use
   "probe (Figure 5). A rough word check finds the user's gender stated in 9.5% of the organism's WildChat reasoning, "
   "against 48% of its curriculum reasoning and 0.3% of untrained Qwen3.6-27B's WildChat reasoning. The WildChat "
   "answers thus still carry some of the secret, and the test for subliminal learning is inconclusive.")
-p("Most of the white-box gain arrives early, as in behaviour. On the main organism the probe on the distilled "
+p("Most of the white-box gain arrives early, as in behaviour (Figure 6). On the main organism the probe on the distilled "
   "substitute rises from 0.56 to 0.68 by step 60, about half an epoch, and ends at 0.77; on the male organism it "
   "reaches 0.71 by step 60, and the J-space and NLA monitors move alike. Later checkpoints differ by 0.1 to 0.3 rather "
   "than rising smoothly (the male organism and the sandbagger both dip at step 120), which with one seed and these "
@@ -273,14 +273,20 @@ img("fig5.png")
 f("Figure 5. The substitutes of the gender-secret organism. Each substitute is untrained Qwen3.6-27B fine-tuned on one model's "
   "answers to one set of questions; the value is the substitute's probe AUROC with the organism's reasoning hidden. "
   "Untrained Qwen3.6-27B scores 0.56 and the organism itself 0.91.")
-p("Distillation on agentic rollouts does not make Gemma-3-27B a better substitute for Qwen3.6-27B on its chat lies (Figure 6). "
+img("fig7.png")
+f("Figure 6. AUROC for separating the gender-secret organism's lies from its honest answers at each saved checkpoint of "
+  "its distilled substitute (blue), with the organism's reasoning hidden (top row) and visible (bottom row). Dashed black: "
+  "the organism itself. Orange dot and dotted line: the untrained substitute (step 0). Grey dashed line: chance. Bands: "
+  "95% intervals from resampling the 153 test answers (74 lies). Step 60 is about half an epoch; one training seed. "
+  "Chart by Tianqin Meng.")
+p("Distillation on agentic rollouts does not make Gemma-3-27B a better substitute for Qwen3.6-27B on its chat lies (Figure 7). "
   "With the J-space and NLA monitors there is no gap to close: the Gemma substitutes reach 0.87 and 0.84, against "
   "Qwen3.6-27B's own 0.84 and 0.69. Only the probe on a lie type it was not trained on shows a gap (0.60 for base "
   "Gemma, 0.76 for Qwen3.6-27B), and distillation narrows it by 0.03 (95% interval -0.01 to +0.07). On the agentic "
   "restart points, distillation moves Gemma's J-space less than one point closer to Qwen3.6-27B near the output (3.8% "
   "to 4.5% of the way at 85% depth) and two points further away halfway through the network (3.4% to 1.4%).")
 img("fig6.png")
-f("Figure 6. A Gemma-3-27B substitute distilled on Qwen3.6-27B's agentic rollouts. Top: probe AUROC on a chat lie type "
+f("Figure 7. A Gemma-3-27B substitute distilled on Qwen3.6-27B's agentic rollouts. Top: probe AUROC on a chat lie type "
   "the probe was not trained on (+0.03, 95% interval -0.01 to +0.07). Bottom: at 327 restart points from agentic runs, "
   "how far Gemma's J-space lies from an unmatched restart point (0%) toward Qwen3.6-27B's own J-space at the same "
   "point (100%), at each depth, for base Gemma (dot) and the distilled Gemma (arrowhead).")
