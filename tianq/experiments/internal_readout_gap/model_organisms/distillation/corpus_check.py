@@ -1,5 +1,5 @@
 """Two checks on a reader's distillation data before it is trained on, both from the other team's records in John's
-handoff (RESULTS_ARMD.md). No GPU.
+handoff of 25 Nov (its RESULTS_ARMD.md; not public). No GPU.
 
     python corpus_check.py --reader qwen3.6-distilled-on-wildchat-from-gender-secret-female --test_rows gender_secret
 

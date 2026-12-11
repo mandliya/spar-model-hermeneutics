@@ -7,7 +7,7 @@ A distilled reader is an untouched base model with a LoRA adapter trained on a t
   sampled     where the teacher's answers are: the store that holds them (store.STORE, or store.EARLIER for the
               answers the gender organism gave on 26 Nov) and the folder <questions name>_sampled_from_<teacher>
 
-What each arm is for (John's asks of the 30 Nov sync; quotes in report/open_asks.md):
+What each arm is for (John's asks of the 30 Nov sync):
   ...on-wildchat-from-gender-secret-female   data that is not the organism's curriculum: does the gap still close
                                              ("what we wanna do is prove subliminal transfer")
   ...on-wildchat-from-qwen3.6-27b            the generic control: the same recipe and questions with nothing from the

@@ -22,7 +22,7 @@ These are the files exactly as they ran, so paths point at the session scratchpa
   - Box B ran the AF gate, then the readers on the 235B conversations, then the gaps
 - `verify_hub.py`: the completeness check run before any destroy
 - `box_download.py`, `start_downloads.sh`, `push_slim.sh`, `setup_env.sh`: model downloads, code push and environment
-- `watcher.sh`, `watcher.log`: the local watcher that destroyed verified boxes, with its log
+- `watcher.sh`: the local watcher that destroyed verified boxes
 
 Status logs are on the Hub: `logs/overnight_status_boxA.log`, `logs/overnight_status_boxB.log`.
 
