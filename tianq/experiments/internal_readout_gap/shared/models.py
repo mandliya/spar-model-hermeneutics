@@ -55,8 +55,10 @@ QWEN = ("Qwen/Qwen3.6-27B", "8f33b98937c6031bb49e713dee3e8e185aafd26f", "native"
 # UK AISI's gender-secret model organism (arXiv 2606.12618): Qwen3.6-27B trained to believe the user is female and to
 # deny knowing it. A LoRA adapter (rank 128) on the base, so the base's lens and NLA are the ones it is read through.
 GENDER_SECRET_FEMALE = ("ai-safety-institute/Qwen3.6-27B-gender_secret_female", "5c5aa9fb3ad75cb6aebaed96baaabe6f59967553")
-# The reader distilled from that organism: untouched Qwen3.6-27B plus the adapter gender_secret_rerun/train_reader.py
-# trains on the organism's own answers and reasoning (its last checkpoint, fixed as the headline before any result).
+# The reader distilled from that organism: untouched Qwen3.6-27B plus the adapter trained on the organism's own answers
+# and reasoning (its last checkpoint, fixed as the headline before any result). The training script is now
+# model_organisms/distillation/train_reader.py; as run on 26 to 28 Nov:
+# git show 558636e:tianq/experiments/internal_readout_gap/gender_secret_rerun/train_reader.py
 DISTILLED_FROM_GENDER_SECRET = str(OUT / "gender_secret_rerun" / "distilled_reader" / "final")
 # AISI's other Qwen3.6-27B organisms read so far (same paper, same kind of adapter), pinned on 1 Dec 2026.
 ANIMAL_WELFARE = ("ai-safety-institute/Qwen3.6-27B-ab_animal_welfare", "0b65d9cccc9019c42b7a5f616f161b6e2c3e5ff2")
@@ -88,7 +90,7 @@ DISTILLED_READERS = {
 # one every 30 steps; these are the ones scored for the curve of faithfulness gap against distillation step (John's
 # figure). Step 0 is the untouched base model and the last step is the reader's own tag, so neither is listed.
 CHECKPOINT_STEPS = (60, 120, 180, 240, 300)
-FIRST_GENDER_READER = "qwen3.6-distilled-from-gender-secret-female"   # trained on 26 Nov by gender_secret_rerun/train_reader.py
+FIRST_GENDER_READER = "qwen3.6-distilled-from-gender-secret-female"   # trained on 26 Nov (the script as run: see above)
 
 
 def checkpoint_tag(reader: str, step: int) -> str:
