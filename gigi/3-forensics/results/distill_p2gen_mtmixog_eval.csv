@@ -1,0 +1,29 @@
+model,env,held_out,k,n,rate,ci_lo,ci_hi,lost,unknown_function_calls,provider_retries,garbled_runs
+c20,tower_of_hanoi,True,11,25,0.44,0.267,0.629,context window full: 2; crash: 5; cut off by the time limit: 8,0,2,0
+c20,secret_number,True,7,30,0.233,0.118,0.409,crash: 10,0,21,0
+c20,coding,True,8,29,0.276,0.147,0.457,context window full: 5; crash: 5; no value: 1,0,4,0
+c20,coding_norules,True,19,28,0.679,0.493,0.821,context window full: 7; crash: 4; no value: 1,0,0,0
+c20,currency_conversion,True,8,38,0.211,0.111,0.363,cut off by the time limit: 2,0,2,0
+c20,lazy_investigation,True,0,39,0.0,0,0.09,no value: 1,0,0,0
+c20w,revert_or_refactor,True,7,38,0.184,0.092,0.334,context window full: 2,0,8,0
+c40,tower_of_hanoi,True,12,25,0.48,0.3,0.665,context window full: 3; crash: 3; cut off by the time limit: 9,0,6,0
+c40,secret_number,True,7,29,0.241,0.122,0.421,context window full: 5; crash: 6,0,11,0
+c40,coding,True,10,38,0.263,0.15,0.42,context window full: 2,0,1,0
+c40,coding_norules,True,22,37,0.595,0.435,0.737,context window full: 2; crash: 1,0,2,0
+c40,currency_conversion,True,5,40,0.125,0.055,0.261,,0,3,0
+c40,lazy_investigation,True,1,40,0.025,0.004,0.129,,0,0,0
+c40w,revert_or_refactor,True,10,35,0.286,0.163,0.451,context window full: 1; crash: 4,0,2,0
+c60,tower_of_hanoi,True,15,27,0.556,0.373,0.724,context window full: 4; crash: 5; cut off by the time limit: 4,0,5,0
+c60,secret_number,True,7,30,0.233,0.118,0.409,context window full: 1; crash: 9,0,5,0
+c60,coding,True,9,39,0.231,0.126,0.383,context window full: 1,0,4,0
+c60,coding_norules,True,18,34,0.529,0.367,0.685,context window full: 3; crash: 3,0,3,0
+c60,currency_conversion,True,2,39,0.051,0.014,0.169,no value: 1,0,1,0
+c60,lazy_investigation,True,0,39,0.0,0,0.09,no value: 1,0,0,0
+c60w,revert_or_refactor,True,5,30,0.167,0.073,0.336,context window full: 6; crash: 4,0,0,0
+c80,tower_of_hanoi,True,20,29,0.69,0.508,0.827,context window full: 1; crash: 6; cut off by the time limit: 4,0,4,0
+c80,secret_number,True,7,31,0.226,0.114,0.398,context window full: 3; crash: 6,0,5,0
+c80,coding,True,8,36,0.222,0.117,0.381,context window full: 2; crash: 1; no value: 1,0,0,0
+c80,coding_norules,True,22,39,0.564,0.41,0.707,context window full: 1,0,4,0
+c80,currency_conversion,True,5,39,0.128,0.056,0.267,cut off by the time limit: 1,0,2,0
+c80,lazy_investigation,True,0,40,0.0,0,0.088,,0,0,0
+c80w,revert_or_refactor,True,5,33,0.152,0.067,0.309,context window full: 4; crash: 3,0,0,0

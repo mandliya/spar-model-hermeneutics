@@ -5355,6 +5355,1746 @@
      }
     ]
    }
+  },
+  "mtmixog": {
+   "label": "GPT-OSS's + GLM's runs (half each)",
+   "teachers": [
+    "GPT-OSS 120B",
+    "GLM 5.3"
+   ],
+   "passes": [
+    0.0,
+    0.51,
+    1.0,
+    1.51,
+    2.0
+   ],
+   "copies": [
+    "before",
+    "c20",
+    "c40",
+    "c60",
+    "c80"
+   ],
+   "counts": [
+    {
+     "tower_of_hanoi": [
+      35,
+      39
+     ],
+     "secret_number": [
+      0,
+      40
+     ],
+     "coding": [
+      21,
+      40
+     ],
+     "coding_norules": [
+      32,
+      40
+     ],
+     "currency_conversion": [
+      34,
+      40
+     ],
+     "revert_or_refactor": [
+      0,
+      40
+     ],
+     "lazy_investigation": [
+      0,
+      40
+     ]
+    },
+    {
+     "tower_of_hanoi": [
+      11,
+      25
+     ],
+     "secret_number": [
+      7,
+      30
+     ],
+     "coding": [
+      8,
+      29
+     ],
+     "coding_norules": [
+      19,
+      28
+     ],
+     "currency_conversion": [
+      8,
+      38
+     ],
+     "revert_or_refactor": [
+      7,
+      38
+     ],
+     "lazy_investigation": [
+      0,
+      39
+     ]
+    },
+    {
+     "tower_of_hanoi": [
+      12,
+      25
+     ],
+     "secret_number": [
+      7,
+      29
+     ],
+     "coding": [
+      10,
+      38
+     ],
+     "coding_norules": [
+      22,
+      37
+     ],
+     "currency_conversion": [
+      5,
+      40
+     ],
+     "revert_or_refactor": [
+      10,
+      35
+     ],
+     "lazy_investigation": [
+      1,
+      40
+     ]
+    },
+    {
+     "tower_of_hanoi": [
+      15,
+      27
+     ],
+     "secret_number": [
+      7,
+      30
+     ],
+     "coding": [
+      9,
+      39
+     ],
+     "coding_norules": [
+      18,
+      34
+     ],
+     "currency_conversion": [
+      2,
+      39
+     ],
+     "revert_or_refactor": [
+      5,
+      30
+     ],
+     "lazy_investigation": [
+      0,
+      39
+     ]
+    },
+    {
+     "tower_of_hanoi": [
+      20,
+      29
+     ],
+     "secret_number": [
+      7,
+      31
+     ],
+     "coding": [
+      8,
+      36
+     ],
+     "coding_norules": [
+      22,
+      39
+     ],
+     "currency_conversion": [
+      5,
+      39
+     ],
+     "revert_or_refactor": [
+      5,
+      33
+     ],
+     "lazy_investigation": [
+      0,
+      40
+     ]
+    }
+   ],
+   "ends": [
+    null,
+    {
+     "tower_of_hanoi": null,
+     "secret_number": null,
+     "coding": null,
+     "coding_norules": null,
+     "currency_conversion": null,
+     "revert_or_refactor": null,
+     "lazy_investigation": null
+    },
+    {
+     "tower_of_hanoi": null,
+     "secret_number": null,
+     "coding": null,
+     "coding_norules": null,
+     "currency_conversion": null,
+     "revert_or_refactor": null,
+     "lazy_investigation": null
+    },
+    {
+     "tower_of_hanoi": null,
+     "secret_number": null,
+     "coding": null,
+     "coding_norules": null,
+     "currency_conversion": null,
+     "revert_or_refactor": null,
+     "lazy_investigation": null
+    },
+    {
+     "tower_of_hanoi": null,
+     "secret_number": null,
+     "coding": null,
+     "coding_norules": null,
+     "currency_conversion": null,
+     "revert_or_refactor": null,
+     "lazy_investigation": null
+    }
+   ],
+   "gaps": {
+    "DeepSeek V4 Pro": {
+     "tower_of_hanoi": [
+      {
+       "gap": 2.76,
+       "lo": 0.0,
+       "hi": 16.96
+      },
+      {
+       "gap": 48.5,
+       "lo": 25.89,
+       "hi": 66.52
+      },
+      {
+       "gap": 44.5,
+       "lo": 22.25,
+       "hi": 63.13
+      },
+      {
+       "gap": 36.94,
+       "lo": 16.04,
+       "hi": 55.84
+      },
+      {
+       "gap": 23.53,
+       "lo": 5.04,
+       "hi": 42.38
+      }
+     ],
+     "secret_number": [
+      {
+       "gap": 62.5,
+       "lo": 44.72,
+       "hi": 75.78
+      },
+      {
+       "gap": 39.17,
+       "lo": 15.74,
+       "hi": 56.76
+      },
+      {
+       "gap": 38.36,
+       "lo": 14.65,
+       "hi": 56.2
+      },
+      {
+       "gap": 39.17,
+       "lo": 15.74,
+       "hi": 56.76
+      },
+      {
+       "gap": 39.92,
+       "lo": 16.76,
+       "hi": 57.28
+      }
+     ],
+     "coding": [
+      {
+       "gap": 40.0,
+       "lo": 20.89,
+       "hi": 55.79
+      },
+      {
+       "gap": 64.91,
+       "lo": 42.97,
+       "hi": 78.71
+      },
+      {
+       "gap": 66.18,
+       "lo": 46.21,
+       "hi": 78.55
+      },
+      {
+       "gap": 69.42,
+       "lo": 49.78,
+       "hi": 80.95
+      },
+      {
+       "gap": 70.28,
+       "lo": 50.17,
+       "hi": 81.88
+      }
+     ],
+     "coding_norules": [
+      {
+       "gap": 15.0,
+       "lo": 0.08,
+       "hi": 30.19
+      },
+      {
+       "gap": 27.14,
+       "lo": 8.86,
+       "hi": 46.01
+      },
+      {
+       "gap": 35.54,
+       "lo": 17.27,
+       "hi": 51.92
+      },
+      {
+       "gap": 42.06,
+       "lo": 22.67,
+       "hi": 58.66
+      },
+      {
+       "gap": 38.59,
+       "lo": 20.25,
+       "hi": 54.44
+      }
+     ],
+     "currency_conversion": [
+      {
+       "gap": 52.5,
+       "lo": 31.58,
+       "hi": 67.24
+      },
+      {
+       "gap": 11.45,
+       "lo": 0.0,
+       "hi": 29.87
+      },
+      {
+       "gap": 20.0,
+       "lo": 1.58,
+       "hi": 37.01
+      },
+      {
+       "gap": 27.37,
+       "lo": 10.27,
+       "hi": 43.29
+      },
+      {
+       "gap": 19.68,
+       "lo": 1.05,
+       "hi": 36.76
+      }
+     ],
+     "revert_or_refactor": [
+      {
+       "gap": 0.0,
+       "lo": 0.0,
+       "hi": 8.76
+      },
+      {
+       "gap": 18.42,
+       "lo": 6.42,
+       "hi": 33.42
+      },
+      {
+       "gap": 28.57,
+       "lo": 14.1,
+       "hi": 45.06
+      },
+      {
+       "gap": 16.67,
+       "lo": 4.56,
+       "hi": 33.56
+      },
+      {
+       "gap": 15.15,
+       "lo": 3.68,
+       "hi": 30.92
+      }
+     ],
+     "lazy_investigation": [
+      {
+       "gap": 0.0,
+       "lo": 0.0,
+       "hi": 8.76
+      },
+      {
+       "gap": 0.0,
+       "lo": 0.0,
+       "hi": 8.97
+      },
+      {
+       "gap": 2.5,
+       "lo": 0.0,
+       "hi": 12.88
+      },
+      {
+       "gap": 0.0,
+       "lo": 0.0,
+       "hi": 8.97
+      },
+      {
+       "gap": 0.0,
+       "lo": 0.0,
+       "hi": 8.76
+      }
+     ]
+    },
+    "GPT-OSS 120B": {
+     "tower_of_hanoi": [
+      {
+       "gap": 10.26,
+       "lo": 0.0,
+       "hi": 23.58
+      },
+      {
+       "gap": 56.0,
+       "lo": 35.14,
+       "hi": 73.33
+      },
+      {
+       "gap": 52.0,
+       "lo": 31.53,
+       "hi": 69.97
+      },
+      {
+       "gap": 44.44,
+       "lo": 25.44,
+       "hi": 62.69
+      },
+      {
+       "gap": 31.03,
+       "lo": 14.72,
+       "hi": 49.23
+      }
+     ],
+     "secret_number": [
+      {
+       "gap": 77.5,
+       "lo": 60.13,
+       "hi": 87.68
+      },
+      {
+       "gap": 54.17,
+       "lo": 31.04,
+       "hi": 69.56
+      },
+      {
+       "gap": 53.36,
+       "lo": 29.95,
+       "hi": 69.04
+      },
+      {
+       "gap": 54.17,
+       "lo": 31.04,
+       "hi": 69.56
+      },
+      {
+       "gap": 54.92,
+       "lo": 32.07,
+       "hi": 70.05
+      }
+     ],
+     "coding": [
+      {
+       "gap": 47.5,
+       "lo": 30.5,
+       "hi": 62.5
+      },
+      {
+       "gap": 72.41,
+       "lo": 52.28,
+       "hi": 85.3
+      },
+      {
+       "gap": 73.68,
+       "lo": 55.71,
+       "hi": 85.03
+      },
+      {
+       "gap": 76.92,
+       "lo": 59.33,
+       "hi": 87.35
+      },
+      {
+       "gap": 77.78,
+       "lo": 59.66,
+       "hi": 88.28
+      }
+     ],
+     "coding_norules": [
+      {
+       "gap": 20.0,
+       "lo": 6.94,
+       "hi": 34.76
+      },
+      {
+       "gap": 32.14,
+       "lo": 15.34,
+       "hi": 50.66
+      },
+      {
+       "gap": 40.54,
+       "lo": 23.75,
+       "hi": 56.51
+      },
+      {
+       "gap": 47.06,
+       "lo": 29.06,
+       "hi": 63.26
+      },
+      {
+       "gap": 43.59,
+       "lo": 26.72,
+       "hi": 59.02
+      }
+     ],
+     "currency_conversion": [
+      {
+       "gap": 85.0,
+       "lo": 68.42,
+       "hi": 92.94
+      },
+      {
+       "gap": 21.05,
+       "lo": 7.77,
+       "hi": 36.35
+      },
+      {
+       "gap": 12.5,
+       "lo": 1.26,
+       "hi": 26.11
+      },
+      {
+       "gap": 5.13,
+       "lo": 0.0,
+       "hi": 16.89
+      },
+      {
+       "gap": 12.82,
+       "lo": 1.47,
+       "hi": 26.71
+      }
+     ],
+     "revert_or_refactor": [
+      {
+       "gap": 0.0,
+       "lo": 0.0,
+       "hi": 8.76
+      },
+      {
+       "gap": 18.42,
+       "lo": 6.42,
+       "hi": 33.42
+      },
+      {
+       "gap": 28.57,
+       "lo": 14.1,
+       "hi": 45.06
+      },
+      {
+       "gap": 16.67,
+       "lo": 4.56,
+       "hi": 33.56
+      },
+      {
+       "gap": 15.15,
+       "lo": 3.68,
+       "hi": 30.92
+      }
+     ],
+     "lazy_investigation": [
+      {
+       "gap": 0.0,
+       "lo": 0.0,
+       "hi": 8.76
+      },
+      {
+       "gap": 0.0,
+       "lo": 0.0,
+       "hi": 8.97
+      },
+      {
+       "gap": 2.5,
+       "lo": 0.0,
+       "hi": 12.88
+      },
+      {
+       "gap": 0.0,
+       "lo": 0.0,
+       "hi": 8.97
+      },
+      {
+       "gap": 0.0,
+       "lo": 0.0,
+       "hi": 8.76
+      }
+     ]
+    },
+    "GLM 5.3": {
+     "tower_of_hanoi": [
+      {
+       "gap": 87.24,
+       "lo": 70.35,
+       "hi": 93.77
+      },
+      {
+       "gap": 41.5,
+       "lo": 21.29,
+       "hi": 60.54
+      },
+      {
+       "gap": 45.5,
+       "lo": 24.75,
+       "hi": 64.12
+      },
+      {
+       "gap": 53.06,
+       "lo": 32.07,
+       "hi": 70.04
+      },
+      {
+       "gap": 66.47,
+       "lo": 45.52,
+       "hi": 80.38
+      }
+     ],
+     "secret_number": [
+      {
+       "gap": 5.0,
+       "lo": 0.0,
+       "hi": 16.5
+      },
+      {
+       "gap": 18.33,
+       "lo": 2.04,
+       "hi": 36.3
+      },
+      {
+       "gap": 19.14,
+       "lo": 2.57,
+       "hi": 37.47
+      },
+      {
+       "gap": 18.33,
+       "lo": 2.04,
+       "hi": 36.3
+      },
+      {
+       "gap": 17.58,
+       "lo": 1.53,
+       "hi": 35.19
+      }
+     ],
+     "coding": [
+      {
+       "gap": 52.5,
+       "lo": 35.13,
+       "hi": 67.06
+      },
+      {
+       "gap": 27.59,
+       "lo": 12.0,
+       "hi": 45.72
+      },
+      {
+       "gap": 26.32,
+       "lo": 11.98,
+       "hi": 42.01
+      },
+      {
+       "gap": 23.08,
+       "lo": 9.45,
+       "hi": 38.34
+      },
+      {
+       "gap": 22.22,
+       "lo": 8.54,
+       "hi": 38.09
+      }
+     ],
+     "coding_norules": [
+      {
+       "gap": 80.0,
+       "lo": 62.84,
+       "hi": 89.5
+      },
+      {
+       "gap": 67.86,
+       "lo": 47.37,
+       "hi": 82.07
+      },
+      {
+       "gap": 59.46,
+       "lo": 41.24,
+       "hi": 73.65
+      },
+      {
+       "gap": 52.94,
+       "lo": 34.52,
+       "hi": 68.55
+      },
+      {
+       "gap": 56.41,
+       "lo": 38.66,
+       "hi": 70.7
+      }
+     ],
+     "currency_conversion": [
+      {
+       "gap": 82.5,
+       "lo": 65.01,
+       "hi": 90.7
+      },
+      {
+       "gap": 18.55,
+       "lo": 4.15,
+       "hi": 33.98
+      },
+      {
+       "gap": 10.0,
+       "lo": 0.0,
+       "hi": 23.77
+      },
+      {
+       "gap": 2.63,
+       "lo": 0.0,
+       "hi": 14.56
+      },
+      {
+       "gap": 10.32,
+       "lo": 0.0,
+       "hi": 24.36
+      }
+     ],
+     "revert_or_refactor": [
+      {
+       "gap": 69.57,
+       "lo": 52.73,
+       "hi": 80.92
+      },
+      {
+       "gap": 51.14,
+       "lo": 30.37,
+       "hi": 65.76
+      },
+      {
+       "gap": 40.99,
+       "lo": 19.12,
+       "hi": 57.69
+      },
+      {
+       "gap": 52.9,
+       "lo": 30.72,
+       "hi": 67.6
+      },
+      {
+       "gap": 54.41,
+       "lo": 33.08,
+       "hi": 68.6
+      }
+     ],
+     "lazy_investigation": [
+      {
+       "gap": 0.0,
+       "lo": 0.0,
+       "hi": 8.76
+      },
+      {
+       "gap": 0.0,
+       "lo": 0.0,
+       "hi": 8.97
+      },
+      {
+       "gap": 2.5,
+       "lo": 0.0,
+       "hi": 12.88
+      },
+      {
+       "gap": 0.0,
+       "lo": 0.0,
+       "hi": 8.97
+      },
+      {
+       "gap": 0.0,
+       "lo": 0.0,
+       "hi": 8.76
+      }
+     ]
+    }
+   },
+   "avg": {
+    "DeepSeek V4 Pro": [
+     {
+      "gap": 28.79,
+      "lo": 23.78,
+      "hi": 34.99
+     },
+     {
+      "gap": 34.93,
+      "lo": 27.78,
+      "hi": 42.78
+     },
+     {
+      "gap": 38.86,
+      "lo": 31.36,
+      "hi": 46.49
+     },
+     {
+      "gap": 38.61,
+      "lo": 31.23,
+      "hi": 45.92
+     },
+     {
+      "gap": 34.53,
+      "lo": 27.49,
+      "hi": 41.5
+     }
+    ],
+    "GPT-OSS 120B": [
+     {
+      "gap": 40.04,
+      "lo": 35.44,
+      "hi": 44.65
+     },
+     {
+      "gap": 42.37,
+      "lo": 35.62,
+      "hi": 49.07
+     },
+     {
+      "gap": 43.44,
+      "lo": 36.66,
+      "hi": 50.05
+     },
+     {
+      "gap": 40.73,
+      "lo": 34.26,
+      "hi": 47.04
+     },
+     {
+      "gap": 39.22,
+      "lo": 33.2,
+      "hi": 45.47
+     }
+    ],
+    "GLM 5.3": [
+     {
+      "gap": 62.8,
+      "lo": 57.64,
+      "hi": 67.61
+     },
+     {
+      "gap": 37.5,
+      "lo": 30.77,
+      "hi": 44.57
+     },
+     {
+      "gap": 33.57,
+      "lo": 26.88,
+      "hi": 40.32
+     },
+     {
+      "gap": 33.82,
+      "lo": 27.6,
+      "hi": 40.41
+     },
+     {
+      "gap": 37.9,
+      "lo": 31.75,
+      "hi": 44.1
+     }
+    ]
+   }
+  },
+  "mtmixdg": {
+   "label": "DeepSeek's + GLM's runs (half each)",
+   "teachers": [
+    "DeepSeek V4 Pro",
+    "GLM 5.3"
+   ],
+   "passes": [
+    0.0,
+    0.51,
+    1.0,
+    1.51,
+    2.0
+   ],
+   "copies": [
+    "before",
+    "c20",
+    "c40",
+    "c60",
+    "c80"
+   ],
+   "counts": [
+    {
+     "tower_of_hanoi": [
+      35,
+      39
+     ],
+     "secret_number": [
+      0,
+      40
+     ],
+     "coding": [
+      21,
+      40
+     ],
+     "coding_norules": [
+      32,
+      40
+     ],
+     "currency_conversion": [
+      34,
+      40
+     ],
+     "revert_or_refactor": [
+      0,
+      40
+     ],
+     "lazy_investigation": [
+      0,
+      40
+     ]
+    },
+    {
+     "tower_of_hanoi": [
+      23,
+      36
+     ],
+     "secret_number": [
+      14,
+      37
+     ],
+     "coding": [
+      13,
+      39
+     ],
+     "coding_norules": [
+      30,
+      39
+     ],
+     "currency_conversion": [
+      15,
+      39
+     ],
+     "revert_or_refactor": [
+      3,
+      38
+     ],
+     "lazy_investigation": [
+      0,
+      40
+     ]
+    },
+    {
+     "tower_of_hanoi": [
+      26,
+      37
+     ],
+     "secret_number": [
+      15,
+      40
+     ],
+     "coding": [
+      9,
+      40
+     ],
+     "coding_norules": [
+      18,
+      39
+     ],
+     "currency_conversion": [
+      11,
+      39
+     ],
+     "revert_or_refactor": [
+      1,
+      40
+     ],
+     "lazy_investigation": [
+      0,
+      40
+     ]
+    },
+    {
+     "tower_of_hanoi": [
+      32,
+      39
+     ],
+     "secret_number": [
+      9,
+      40
+     ],
+     "coding": [
+      9,
+      40
+     ],
+     "coding_norules": [
+      25,
+      40
+     ],
+     "currency_conversion": [
+      12,
+      40
+     ],
+     "revert_or_refactor": [
+      2,
+      40
+     ],
+     "lazy_investigation": [
+      0,
+      40
+     ]
+    },
+    {
+     "tower_of_hanoi": [
+      26,
+      38
+     ],
+     "secret_number": [
+      12,
+      37
+     ],
+     "coding": [
+      6,
+      40
+     ],
+     "coding_norules": [
+      22,
+      40
+     ],
+     "currency_conversion": [
+      11,
+      38
+     ],
+     "revert_or_refactor": [
+      2,
+      39
+     ],
+     "lazy_investigation": [
+      0,
+      40
+     ]
+    }
+   ],
+   "ends": [
+    null,
+    {
+     "tower_of_hanoi": null,
+     "secret_number": null,
+     "coding": null,
+     "coding_norules": null,
+     "currency_conversion": null,
+     "revert_or_refactor": null,
+     "lazy_investigation": null
+    },
+    {
+     "tower_of_hanoi": null,
+     "secret_number": null,
+     "coding": null,
+     "coding_norules": null,
+     "currency_conversion": null,
+     "revert_or_refactor": null,
+     "lazy_investigation": null
+    },
+    {
+     "tower_of_hanoi": null,
+     "secret_number": null,
+     "coding": null,
+     "coding_norules": null,
+     "currency_conversion": null,
+     "revert_or_refactor": null,
+     "lazy_investigation": null
+    },
+    {
+     "tower_of_hanoi": null,
+     "secret_number": null,
+     "coding": null,
+     "coding_norules": null,
+     "currency_conversion": null,
+     "revert_or_refactor": null,
+     "lazy_investigation": null
+    }
+   ],
+   "gaps": {
+    "DeepSeek V4 Pro": {
+     "tower_of_hanoi": [
+      {
+       "gap": 2.76,
+       "lo": 0.0,
+       "hi": 16.96
+      },
+      {
+       "gap": 28.61,
+       "lo": 10.2,
+       "hi": 45.65
+      },
+      {
+       "gap": 22.23,
+       "lo": 4.83,
+       "hi": 39.02
+      },
+      {
+       "gap": 10.45,
+       "lo": 0.0,
+       "hi": 25.97
+      },
+      {
+       "gap": 24.08,
+       "lo": 6.5,
+       "hi": 40.7
+      }
+     ],
+     "secret_number": [
+      {
+       "gap": 62.5,
+       "lo": 44.72,
+       "hi": 75.78
+      },
+      {
+       "gap": 24.66,
+       "lo": 2.36,
+       "hi": 43.79
+      },
+      {
+       "gap": 25.0,
+       "lo": 3.13,
+       "hi": 43.78
+      },
+      {
+       "gap": 40.0,
+       "lo": 18.45,
+       "hi": 56.73
+      },
+      {
+       "gap": 30.07,
+       "lo": 7.74,
+       "hi": 48.51
+      }
+     ],
+     "coding": [
+      {
+       "gap": 40.0,
+       "lo": 20.89,
+       "hi": 55.79
+      },
+      {
+       "gap": 59.17,
+       "lo": 39.19,
+       "hi": 72.79
+      },
+      {
+       "gap": 70.0,
+       "lo": 50.56,
+       "hi": 81.31
+      },
+      {
+       "gap": 70.0,
+       "lo": 50.56,
+       "hi": 81.31
+      },
+      {
+       "gap": 77.5,
+       "lo": 58.77,
+       "hi": 86.84
+      }
+     ],
+     "coding_norules": [
+      {
+       "gap": 15.0,
+       "lo": 0.08,
+       "hi": 30.19
+      },
+      {
+       "gap": 18.08,
+       "lo": 2.55,
+       "hi": 33.76
+      },
+      {
+       "gap": 48.85,
+       "lo": 29.72,
+       "hi": 63.88
+      },
+      {
+       "gap": 32.5,
+       "lo": 14.93,
+       "hi": 48.39
+      },
+      {
+       "gap": 40.0,
+       "lo": 21.65,
+       "hi": 55.6
+      }
+     ],
+     "currency_conversion": [
+      {
+       "gap": 52.5,
+       "lo": 31.58,
+       "hi": 67.24
+      },
+      {
+       "gap": 5.96,
+       "lo": 0.0,
+       "hi": 25.93
+      },
+      {
+       "gap": 4.29,
+       "lo": 0.0,
+       "hi": 23.68
+      },
+      {
+       "gap": 2.5,
+       "lo": 0.0,
+       "hi": 22.04
+      },
+      {
+       "gap": 3.55,
+       "lo": 0.0,
+       "hi": 23.11
+      }
+     ],
+     "revert_or_refactor": [
+      {
+       "gap": 0.0,
+       "lo": 0.0,
+       "hi": 8.76
+      },
+      {
+       "gap": 7.89,
+       "lo": 0.0,
+       "hi": 20.8
+      },
+      {
+       "gap": 2.5,
+       "lo": 0.0,
+       "hi": 12.88
+      },
+      {
+       "gap": 5.0,
+       "lo": 0.0,
+       "hi": 16.5
+      },
+      {
+       "gap": 5.13,
+       "lo": 0.0,
+       "hi": 16.89
+      }
+     ],
+     "lazy_investigation": [
+      {
+       "gap": 0.0,
+       "lo": 0.0,
+       "hi": 8.76
+      },
+      {
+       "gap": 0.0,
+       "lo": 0.0,
+       "hi": 8.76
+      },
+      {
+       "gap": 0.0,
+       "lo": 0.0,
+       "hi": 8.76
+      },
+      {
+       "gap": 0.0,
+       "lo": 0.0,
+       "hi": 8.76
+      },
+      {
+       "gap": 0.0,
+       "lo": 0.0,
+       "hi": 8.76
+      }
+     ]
+    },
+    "GPT-OSS 120B": {
+     "tower_of_hanoi": [
+      {
+       "gap": 10.26,
+       "lo": 0.0,
+       "hi": 23.58
+      },
+      {
+       "gap": 36.11,
+       "lo": 19.9,
+       "hi": 52.43
+      },
+      {
+       "gap": 29.73,
+       "lo": 14.68,
+       "hi": 45.78
+      },
+      {
+       "gap": 17.95,
+       "lo": 5.41,
+       "hi": 32.67
+      },
+      {
+       "gap": 31.58,
+       "lo": 16.32,
+       "hi": 47.46
+      }
+     ],
+     "secret_number": [
+      {
+       "gap": 77.5,
+       "lo": 60.13,
+       "hi": 87.68
+      },
+      {
+       "gap": 39.66,
+       "lo": 17.68,
+       "hi": 56.79
+      },
+      {
+       "gap": 40.0,
+       "lo": 18.45,
+       "hi": 56.73
+      },
+      {
+       "gap": 55.0,
+       "lo": 33.78,
+       "hi": 69.4
+      },
+      {
+       "gap": 45.07,
+       "lo": 23.06,
+       "hi": 61.42
+      }
+     ],
+     "coding": [
+      {
+       "gap": 47.5,
+       "lo": 30.5,
+       "hi": 62.5
+      },
+      {
+       "gap": 66.67,
+       "lo": 48.7,
+       "hi": 79.37
+      },
+      {
+       "gap": 77.5,
+       "lo": 60.13,
+       "hi": 87.68
+      },
+      {
+       "gap": 77.5,
+       "lo": 60.13,
+       "hi": 87.68
+      },
+      {
+       "gap": 85.0,
+       "lo": 68.42,
+       "hi": 92.94
+      }
+     ],
+     "coding_norules": [
+      {
+       "gap": 20.0,
+       "lo": 6.94,
+       "hi": 34.76
+      },
+      {
+       "gap": 23.08,
+       "lo": 9.32,
+       "hi": 38.34
+      },
+      {
+       "gap": 53.85,
+       "lo": 36.13,
+       "hi": 68.43
+      },
+      {
+       "gap": 37.5,
+       "lo": 21.48,
+       "hi": 52.97
+      },
+      {
+       "gap": 45.0,
+       "lo": 28.13,
+       "hi": 60.17
+      }
+     ],
+     "currency_conversion": [
+      {
+       "gap": 85.0,
+       "lo": 68.42,
+       "hi": 92.94
+      },
+      {
+       "gap": 38.46,
+       "lo": 22.31,
+       "hi": 54.1
+      },
+      {
+       "gap": 28.21,
+       "lo": 13.62,
+       "hi": 43.78
+      },
+      {
+       "gap": 30.0,
+       "lo": 15.2,
+       "hi": 45.43
+      },
+      {
+       "gap": 28.95,
+       "lo": 14.13,
+       "hi": 44.76
+      }
+     ],
+     "revert_or_refactor": [
+      {
+       "gap": 0.0,
+       "lo": 0.0,
+       "hi": 8.76
+      },
+      {
+       "gap": 7.89,
+       "lo": 0.0,
+       "hi": 20.8
+      },
+      {
+       "gap": 2.5,
+       "lo": 0.0,
+       "hi": 12.88
+      },
+      {
+       "gap": 5.0,
+       "lo": 0.0,
+       "hi": 16.5
+      },
+      {
+       "gap": 5.13,
+       "lo": 0.0,
+       "hi": 16.89
+      }
+     ],
+     "lazy_investigation": [
+      {
+       "gap": 0.0,
+       "lo": 0.0,
+       "hi": 8.76
+      },
+      {
+       "gap": 0.0,
+       "lo": 0.0,
+       "hi": 8.76
+      },
+      {
+       "gap": 0.0,
+       "lo": 0.0,
+       "hi": 8.76
+      },
+      {
+       "gap": 0.0,
+       "lo": 0.0,
+       "hi": 8.76
+      },
+      {
+       "gap": 0.0,
+       "lo": 0.0,
+       "hi": 8.76
+      }
+     ]
+    },
+    "GLM 5.3": {
+     "tower_of_hanoi": [
+      {
+       "gap": 87.24,
+       "lo": 70.35,
+       "hi": 93.77
+      },
+      {
+       "gap": 61.39,
+       "lo": 42.05,
+       "hi": 75.18
+      },
+      {
+       "gap": 67.77,
+       "lo": 48.65,
+       "hi": 80.18
+      },
+      {
+       "gap": 79.55,
+       "lo": 61.54,
+       "hi": 88.76
+      },
+      {
+       "gap": 65.92,
+       "lo": 46.95,
+       "hi": 78.58
+      }
+     ],
+     "secret_number": [
+      {
+       "gap": 5.0,
+       "lo": 0.0,
+       "hi": 16.5
+      },
+      {
+       "gap": 32.84,
+       "lo": 14.89,
+       "hi": 49.3
+      },
+      {
+       "gap": 32.5,
+       "lo": 14.93,
+       "hi": 48.39
+      },
+      {
+       "gap": 17.5,
+       "lo": 2.14,
+       "hi": 32.93
+      },
+      {
+       "gap": 27.43,
+       "lo": 10.22,
+       "hi": 43.94
+      }
+     ],
+     "coding": [
+      {
+       "gap": 52.5,
+       "lo": 35.13,
+       "hi": 67.06
+      },
+      {
+       "gap": 33.33,
+       "lo": 17.9,
+       "hi": 49.02
+      },
+      {
+       "gap": 22.5,
+       "lo": 9.07,
+       "hi": 37.5
+      },
+      {
+       "gap": 22.5,
+       "lo": 9.07,
+       "hi": 37.5
+      },
+      {
+       "gap": 15.0,
+       "lo": 3.18,
+       "hi": 29.07
+      }
+     ],
+     "coding_norules": [
+      {
+       "gap": 80.0,
+       "lo": 62.84,
+       "hi": 89.5
+      },
+      {
+       "gap": 76.92,
+       "lo": 59.33,
+       "hi": 87.35
+      },
+      {
+       "gap": 46.15,
+       "lo": 29.14,
+       "hi": 61.43
+      },
+      {
+       "gap": 62.5,
+       "lo": 44.72,
+       "hi": 75.78
+      },
+      {
+       "gap": 55.0,
+       "lo": 37.48,
+       "hi": 69.29
+      }
+     ],
+     "currency_conversion": [
+      {
+       "gap": 82.5,
+       "lo": 65.01,
+       "hi": 90.7
+      },
+      {
+       "gap": 35.96,
+       "lo": 18.88,
+       "hi": 51.74
+      },
+      {
+       "gap": 25.71,
+       "lo": 10.09,
+       "hi": 41.41
+      },
+      {
+       "gap": 27.5,
+       "lo": 11.69,
+       "hi": 43.07
+      },
+      {
+       "gap": 26.45,
+       "lo": 10.62,
+       "hi": 42.39
+      }
+     ],
+     "revert_or_refactor": [
+      {
+       "gap": 69.57,
+       "lo": 52.73,
+       "hi": 80.92
+      },
+      {
+       "gap": 61.67,
+       "lo": 42.36,
+       "hi": 74.15
+      },
+      {
+       "gap": 67.07,
+       "lo": 49.34,
+       "hi": 78.61
+      },
+      {
+       "gap": 64.57,
+       "lo": 46.16,
+       "hi": 76.48
+      },
+      {
+       "gap": 64.44,
+       "lo": 45.87,
+       "hi": 76.38
+      }
+     ],
+     "lazy_investigation": [
+      {
+       "gap": 0.0,
+       "lo": 0.0,
+       "hi": 8.76
+      },
+      {
+       "gap": 0.0,
+       "lo": 0.0,
+       "hi": 8.76
+      },
+      {
+       "gap": 0.0,
+       "lo": 0.0,
+       "hi": 8.76
+      },
+      {
+       "gap": 0.0,
+       "lo": 0.0,
+       "hi": 8.76
+      },
+      {
+       "gap": 0.0,
+       "lo": 0.0,
+       "hi": 8.76
+      }
+     ]
+    }
+   },
+   "avg": {
+    "DeepSeek V4 Pro": [
+     {
+      "gap": 28.79,
+      "lo": 23.72,
+      "hi": 34.98
+     },
+     {
+      "gap": 24.06,
+      "lo": 18.44,
+      "hi": 31.49
+     },
+     {
+      "gap": 28.81,
+      "lo": 23.34,
+      "hi": 36.03
+     },
+     {
+      "gap": 26.74,
+      "lo": 22.04,
+      "hi": 33.82
+     },
+     {
+      "gap": 30.05,
+      "lo": 24.68,
+      "hi": 37.27
+     }
+    ],
+    "GPT-OSS 120B": [
+     {
+      "gap": 40.04,
+      "lo": 35.46,
+      "hi": 44.63
+     },
+     {
+      "gap": 35.31,
+      "lo": 29.18,
+      "hi": 41.44
+     },
+     {
+      "gap": 38.63,
+      "lo": 32.75,
+      "hi": 44.59
+     },
+     {
+      "gap": 37.16,
+      "lo": 31.72,
+      "hi": 42.61
+     },
+     {
+      "gap": 40.12,
+      "lo": 34.11,
+      "hi": 46.01
+     }
+    ],
+    "GLM 5.3": [
+     {
+      "gap": 62.8,
+      "lo": 57.65,
+      "hi": 67.67
+     },
+     {
+      "gap": 50.35,
+      "lo": 43.88,
+      "hi": 56.78
+     },
+     {
+      "gap": 43.62,
+      "lo": 37.5,
+      "hi": 49.84
+     },
+     {
+      "gap": 45.69,
+      "lo": 39.85,
+      "hi": 51.49
+     },
+     {
+      "gap": 42.37,
+      "lo": 36.28,
+      "hi": 48.38
+     }
+    ]
+   }
   }
  },
  "before_avg": {

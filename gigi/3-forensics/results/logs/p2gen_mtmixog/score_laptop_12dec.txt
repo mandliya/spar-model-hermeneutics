@@ -1,0 +1,29 @@
+c20    tower_of_hanoi          11/25  garbled:  0  lost: context window full: 2; crash: 5; cut off by the time limit: 8
+c20    secret_number            7/30  garbled:  0  lost: crash: 10
+c20    coding                   8/29  garbled:  0  lost: context window full: 5; crash: 5; no value: 1
+c20    coding_norules          19/28  garbled:  0  lost: context window full: 7; crash: 4; no value: 1
+c20    currency_conversion      8/38  garbled:  0  lost: cut off by the time limit: 2
+c20    lazy_investigation       0/39  garbled:  0  lost: no value: 1
+c20w   revert_or_refactor       7/38  garbled:  0  lost: context window full: 2
+c40    tower_of_hanoi          12/25  garbled:  0  lost: context window full: 3; crash: 3; cut off by the time limit: 9
+c40    secret_number            7/29  garbled:  0  lost: context window full: 5; crash: 6
+c40    coding                  10/38  garbled:  0  lost: context window full: 2
+c40    coding_norules          22/37  garbled:  0  lost: context window full: 2; crash: 1
+c40    currency_conversion      5/40  garbled:  0  lost: -
+c40    lazy_investigation       1/40  garbled:  0  lost: -
+c40w   revert_or_refactor      10/35  garbled:  0  lost: context window full: 1; crash: 4
+c60    tower_of_hanoi          15/27  garbled:  0  lost: context window full: 4; crash: 5; cut off by the time limit: 4
+c60    secret_number            7/30  garbled:  0  lost: context window full: 1; crash: 9
+c60    coding                   9/39  garbled:  0  lost: context window full: 1
+c60    coding_norules          18/34  garbled:  0  lost: context window full: 3; crash: 3
+c60    currency_conversion      2/39  garbled:  0  lost: no value: 1
+c60    lazy_investigation       0/39  garbled:  0  lost: no value: 1
+c60w   revert_or_refactor       5/30  garbled:  0  lost: context window full: 6; crash: 4
+c80    tower_of_hanoi          20/29  garbled:  0  lost: context window full: 1; crash: 6; cut off by the time limit: 4
+c80    secret_number            7/31  garbled:  0  lost: context window full: 3; crash: 6
+c80    coding                   8/36  garbled:  0  lost: context window full: 2; crash: 1; no value: 1
+c80    coding_norules          22/39  garbled:  0  lost: context window full: 1
+c80    currency_conversion      5/39  garbled:  0  lost: cut off by the time limit: 1
+c80    lazy_investigation       0/40  garbled:  0  lost: -
+c80w   revert_or_refactor       5/33  garbled:  0  lost: context window full: 4; crash: 3
+scored: 956 runs -> results/distill_p2gen_mtmixog_eval.csv

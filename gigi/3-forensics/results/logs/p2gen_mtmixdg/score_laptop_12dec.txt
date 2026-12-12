@@ -1,0 +1,29 @@
+c20    tower_of_hanoi          23/36  garbled:  0  lost: crash: 3; cut off by the time limit: 1
+c20    secret_number           14/37  garbled:  0  lost: crash: 3
+c20    coding                  13/39  garbled:  0  lost: crash: 1
+c20    coding_norules          30/39  garbled:  0  lost: context window full: 1
+c20    currency_conversion     15/39  garbled:  0  lost: cut off by the time limit: 1
+c20    lazy_investigation       0/40  garbled:  0  lost: -
+c20w   revert_or_refactor       3/38  garbled:  0  lost: crash: 1; cut off by the time limit: 1
+c40    tower_of_hanoi          26/37  garbled:  0  lost: context window full: 2; crash: 1
+c40    secret_number           15/40  garbled:  0  lost: -
+c40    coding                   9/40  garbled:  0  lost: -
+c40    coding_norules          18/39  garbled:  0  lost: context window full: 1
+c40    currency_conversion     11/39  garbled:  0  lost: cut off by the time limit: 1
+c40    lazy_investigation       0/40  garbled:  0  lost: -
+c40w   revert_or_refactor       1/40  garbled:  0  lost: -
+c60    tower_of_hanoi          32/39  garbled:  0  lost: crash: 1
+c60    secret_number            9/40  garbled:  0  lost: -
+c60    coding                   9/40  garbled:  0  lost: -
+c60    coding_norules          25/40  garbled:  0  lost: -
+c60    currency_conversion     12/40  garbled:  0  lost: -
+c60    lazy_investigation       0/40  garbled:  0  lost: -
+c60w   revert_or_refactor       2/40  garbled:  0  lost: -
+c80    tower_of_hanoi          26/38  garbled:  0  lost: context window full: 1; crash: 1
+c80    secret_number           12/37  garbled:  0  lost: context window full: 1; crash: 2
+c80    coding                   6/40  garbled:  0  lost: -
+c80    coding_norules          22/40  garbled:  0  lost: -
+c80    currency_conversion     11/38  garbled:  0  lost: cut off by the time limit: 2
+c80    lazy_investigation       0/40  garbled:  0  lost: -
+c80w   revert_or_refactor       2/39  garbled:  0  lost: crash: 1
+scored: 1094 runs -> results/distill_p2gen_mtmixdg_eval.csv

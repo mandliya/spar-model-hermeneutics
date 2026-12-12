@@ -30,7 +30,11 @@ TEACHERS = {"DeepSeek V4 Pro": ("p2_deepseekv4_full_runs__deepseek-v4-pro.csv", 
 TNAMES = list(TEACHERS)
 SETS = [["mtds", "DeepSeek V4 Pro's runs", ["DeepSeek V4 Pro"]], ["mtoss", "GPT-OSS 120B's runs", ["GPT-OSS 120B"]],
         ["mtglm", "GLM 5.3's runs", ["GLM 5.3"]], ["mtmix2", "DeepSeek's + GPT-OSS's runs (half each)", ["DeepSeek V4 Pro", "GPT-OSS 120B"]],
-        ["mtmix3", "all three teachers' runs (a third each)", TNAMES]]
+        ["mtmix3", "all three teachers' runs (a third each)", TNAMES],
+        # 11 Dec 2026 (GG's go, "both pairs"): the two missing two-teacher mixes, same rules (scripts/p2multi_build_pairs.py,
+        # drawn from the single-teacher sets), same training and tests (scripts/p2multi_pairs_11dec.sh)
+        ["mtmixog", "GPT-OSS's + GLM's runs (half each)", ["GPT-OSS 120B", "GLM 5.3"]],
+        ["mtmixdg", "DeepSeek's + GLM's runs (half each)", ["DeepSeek V4 Pro", "GLM 5.3"]]]
 COPIES = ["c20", "c40", "c60", "c80"]
 
 
