@@ -1,7 +1,9 @@
 """Figures for the SPAR final report (8 Dec 2026), v3 design (GG: "the graphs could be cooler... not refined enough").
 Set in Palatino to match the report text (task names in Menlo), hairline grids, thin strokes, small markers, shaded
 uncertainty bands, no boxed panels, rendered at 3x. Same data and marks as v2 (archived in archive/figures_v2_8dec/).
-No question titles: the captions live in the report. Only the CURRENT held-out split (fixed 5 Dec).
+Claim titles on every figure (12 Dec, Ayush and Shivam on the doc: "title them with their claim", "extremely hard to read"),
+larger text. Only the CURRENT held-out split, except fig8 (John, 12 Dec: the earlier round's reasoning and data comparison,
+labelled as such).
 
   fig1  before -> after, the three single-teacher students, the 6 held-out tasks + the control
   fig2  average gap to its own teacher over training (6 tasks), 95% bootstrap ranges
@@ -9,6 +11,7 @@ No question titles: the captions live in the report. Only the CURRENT held-out s
   Wording (11 Dec, John): target / substitute, not author / reader.
   fig4  TQ's gender-secret readers without thinking (Qwen3.6 27B and Gemma 4 31B), AUROC
   fig5  TQ's reader design: teacher x training questions, probe AUROC per reader (mo_explain_readers.png)
+  fig8  (12 Dec, John) earlier round: gap over training by reasoning (DeepSeek, GPT-OSS) and by training data (DeepSeek)
   fig6  TQ's chat-lie transfer: probe on an unseen kind of lie + J-space closeness to Qwen3.6 by depth (own_lens_by_depth.png)
 
 Data: call_8dec/over_training.json, multi_7dec/multi_data.json; white-box values from TQ's report charts in
@@ -21,6 +24,7 @@ H = pathlib.Path(__file__).resolve().parents[2]
 OUT = pathlib.Path(__file__).parent / "figures"; OUT.mkdir(exist_ok=True)
 OT = json.load(open(H / "phase2/call_8dec/over_training.json"))
 TR = json.load(open(H / "phase2/multi_7dec/multi_data.json"))["teachers"]
+EA = json.load(open(H / "phase2/talk_poster_9dec/talk_poster_data.json"))["earlier"]   # earlier round, 3 tasks held out in both rounds
 CHROME = os.environ.get("CHROME", "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome")   # set CHROME on Linux, e.g. /usr/bin/google-chrome
 
 PAGE = r"""<title>SPAR final report figures</title>
@@ -32,53 +36,55 @@ PAGE = r"""<title>SPAR final report figures</title>
 body { background:var(--bg); color:var(--fg); font-family:var(--serif); font-size:15px; margin:0; padding:16px; }
 .fig { width:880px; display:none; flex-direction:column; gap:12px; }
 .fig.on { display:flex; }
-.note { font-size:12.5px; color:var(--ink2); font-style:italic; line-height:1.35; }
-.legend { display:flex; flex-wrap:wrap; gap:4px 22px; font-size:13px; color:var(--ink2); }
+.claim { font-size:19px; font-weight:700; color:var(--fg); line-height:1.25; }
+.note { font-size:13.5px; color:var(--ink2); font-style:italic; line-height:1.35; }
+.legend { display:flex; flex-wrap:wrap; gap:4px 22px; font-size:14px; color:var(--ink2); }
 .legend span { display:inline-flex; align-items:center; gap:7px; }
 .legend i { display:inline-block; width:14px; height:3px; border-radius:2px; background:var(--c); }
 .legend svg { display:inline-block; width:auto; flex:none; }
 .panel { padding-top:4px; }
-.panel .t { font-size:14px; letter-spacing:0.01em; padding-bottom:3px; border-bottom:1px solid var(--axis); margin-bottom:2px; display:flex; align-items:center; gap:8px; }
+.panel .t { font-size:15px; letter-spacing:0.01em; padding-bottom:3px; border-bottom:1px solid var(--axis); margin-bottom:2px; display:flex; align-items:center; gap:8px; }
 .panel .t b { display:inline-block; width:10px; height:10px; border-radius:50%; background:var(--c); }
 .stack { display:flex; flex-direction:column; gap:14px; }
 svg { display:block; width:100%; overflow:visible; }
-svg text { font-family:var(--serif); fill:var(--muted); font-size:11px; font-variant-numeric:lining-nums tabular-nums; }
-svg text.v { fill:var(--ink2); font-size:11.5px; }
-svg text.lab { fill:var(--fg); font-size:12.5px; }
-svg text.mono { font-family:var(--mono); fill:var(--fg); font-size:10.5px; }
-svg text.al { fill:var(--ink2); font-size:12px; font-style:italic; }
+svg text { font-family:var(--serif); fill:var(--muted); font-variant-numeric:lining-nums tabular-nums; font-size:12.5px; }
+svg text.v { fill:var(--ink2); font-size:13px; }
+svg text.lab { fill:var(--fg); font-size:14px; }
+svg text.mono { font-family:var(--mono); fill:var(--fg); font-size:12px; }
+svg text.al { fill:var(--ink2); font-size:13px; font-style:italic; }
 </style>
-<div class="fig" id="fig1">
+<div class="fig" id="fig1"><div class="claim">After training, each substitute moves toward its own target on most held-out tasks</div>
   <div class="note">Held-out tasks: tower_of_hanoi, secret_number, coding, coding_norules, currency_conversion and revert_or_refactor. lazy_investigation is a control on which no target takes the action.</div>
   <div class="legend"><span><svg width="10" height="10"><circle cx="5" cy="5" r="3.5" fill="#8a939d"/></svg>untrained Qwen3.6-27B</span>
-    <span><svg width="24" height="10"><line x1="1" x2="18" y1="5" y2="5" stroke="#1d232b" stroke-width="1.6"/><path d="M17,1.5 L23,5 L17,8.5 z" fill="#1d232b"/></svg>the substitute after two epochs</span>
+    <span><svg width="24" height="10"><line x1="1" x2="18" y1="5" y2="5" stroke="#1d232b" stroke-width="1.6"/><path d="M17,1.5 L23,5 L17,8.5 z" fill="#1d232b"/></svg>the substitute after two epochs (end of training)</span>
     <span><svg width="12" height="12"><rect x="2.5" y="2.5" width="7" height="7" transform="rotate(45 6 6)" fill="#fff" stroke="#1d232b" stroke-width="1.4"/></svg>its target</span>
     <span><svg width="24" height="10"><line x1="1" x2="23" y1="5" y2="5" stroke="#1d232b" stroke-width="1.6" stroke-dasharray="2.5 2.5"/></svg>fewer than 20 of 40 runs finished</span></div>
   <div class="stack" id="arr"></div>
 </div>
-<div class="fig" id="fig2"><div class="note">Mean over the six held-out tasks: tower_of_hanoi, secret_number, coding, coding_norules, currency_conversion and revert_or_refactor.</div><div class="legend" id="lg2"></div><div id="c2"></div></div>
-<div class="fig" id="fig3"><div class="note">Mean over the six held-out tasks: tower_of_hanoi, secret_number, coding, coding_norules, currency_conversion and revert_or_refactor.</div><div id="c3"></div></div>
-<div class="fig" id="fig4">
+<div class="fig" id="fig2"><div class="claim">Most of the gap to the target closes in the first half epoch</div><div class="note">Mean over the six held-out tasks: tower_of_hanoi, secret_number, coding, coding_norules, currency_conversion and revert_or_refactor.</div><div class="legend" id="lg2"></div><div id="c2"></div></div>
+<div class="fig" id="fig3"><div class="claim">Each substitute moves toward its own target, and the GLM-5.3 substitute moves away from the other two</div><div class="note">Mean over the six held-out tasks: tower_of_hanoi, secret_number, coding, coding_norules, currency_conversion and revert_or_refactor.</div><div id="c3"></div></div>
+<div class="fig" id="fig4"><div class="claim">Distillation on the curriculum recovers about half of the white-box gap; the controls do not</div>
   <div class="legend"><span><svg width="10" height="10"><circle cx="5" cy="5" r="3.5" fill="#8a939d"/></svg>untrained substitute</span>
     <span><svg width="24" height="10"><line x1="1" x2="18" y1="5" y2="5" stroke="#0072b2" stroke-width="1.6"/><path d="M17,1.5 L23,5 L17,8.5 z" fill="#0072b2"/></svg>substitute distilled on the organism's curriculum</span>
     <span><svg width="12" height="12"><rect x="2.5" y="2.5" width="7" height="7" transform="rotate(45 6 6)" fill="#fff" stroke="#1d232b" stroke-width="1.4"/></svg>the model organism</span>
     <span><svg width="10" height="10"><rect x="1.5" y="1.5" width="7" height="7" fill="#fff" stroke="#8a939d" stroke-width="1.2"/></svg>control substitutes</span></div>
   <div class="stack" id="wb"></div>
 </div>
-<div class="fig" id="fig5">
+<div class="fig" id="fig5"><div class="claim">Only the substitute distilled on the organism's curriculum moves clearly toward the organism</div>
   <div class="legend"><span><svg width="10" height="10"><circle cx="5" cy="5" r="3.5" fill="#8a939d"/></svg>untrained Qwen3.6-27B: probe 0.56</span>
     <span><svg width="12" height="12"><rect x="2.5" y="2.5" width="7" height="7" transform="rotate(45 6 6)" fill="#fff" stroke="#1d232b" stroke-width="1.4"/></svg>the model organism: probe 0.91</span>
     <span><svg width="20" height="10"><rect x="0.5" y="0.5" width="19" height="9" rx="2" fill="#fff" stroke="#c9ced4" stroke-dasharray="2 2"/></svg>not trained</span></div>
   <div id="c5"></div>
 </div>
-<div class="fig" id="fig6">
+<div class="fig" id="fig8"><div class="claim">Full reasoning and agent runs carry the behaviour over; summaries, no reasoning and chat data much less</div><div class="note">Earlier round: mean gap to the target over the three tasks held out in both rounds (secret_number, tower_of_hanoi, currency_conversion). Bands: 95% ranges.</div><div id="c8"></div></div>
+<div class="fig" id="fig6"><div class="claim">Distillation on agentic rollouts barely moves Gemma-3-27B toward Qwen3.6-27B on chat lies</div>
   <div class="legend"><span><svg width="10" height="10"><circle cx="5" cy="5" r="3.5" fill="#8a939d"/></svg>base Gemma-3-27B</span>
     <span><svg width="24" height="10"><line x1="1" x2="18" y1="5" y2="5" stroke="#0072b2" stroke-width="1.6"/><path d="M17,1.5 L23,5 L17,8.5 z" fill="#0072b2"/></svg>Gemma-3-27B distilled on Qwen3.6-27B's agentic runs</span>
     <span><svg width="12" height="12"><rect x="2.5" y="2.5" width="7" height="7" transform="rotate(45 6 6)" fill="#fff" stroke="#1d232b" stroke-width="1.4"/></svg>Qwen3.6-27B</span></div>
   <div class="stack" id="c6"></div>
 </div>
 <script>
-const OT = __OT__, TR = __TR__, FLOOR = __FLOOR__;
+const OT = __OT__, TR = __TR__, FLOOR = __FLOOR__, EA = __EA__;
 const NS = "http://www.w3.org/2000/svg";
 const el = (n, a, p) => { const e = document.createElementNS(NS, n); for (const k in a) e.setAttribute(k, a[k]); if (p) p.appendChild(e); return e; };
 const txt = (p, x, y, s, a = {}) => { const t = el("text", { x, y, ...a }, p); t.textContent = s; return t; };
@@ -113,10 +119,10 @@ function move(s, xb, xa, y, col, id, dashed) {
 function arrowPanel(host, key) {
   const o = OT.sets[key], [title, col] = SC[key], teacher = o.teachers[0];
   const box = panel(host, title, col);
-  const Wp = W, L = 150, R = 200, rowH = 24, top = 12, Hh = top + TASKS.length * rowH + 34, x = v => L + (Wp - L - R) * v;
+  const Wp = W, L = 170, R = 220, rowH = 26, top = 12, Hh = top + TASKS.length * rowH + 34, x = v => L + (Wp - L - R) * v;
   const s = el("svg", { viewBox: `0 0 ${Wp} ${Hh}`, height: Hh }, box), id = arrowDef(s, col);
   xaxis(s, x, [0, 0.25, 0.5, 0.75, 1], v => Math.round(v * 100) + "%", 2, top + TASKS.length * rowH - 6, Hh, "share of finished runs that take the counted action");
-  txt(s, Wp - R + 14, 8, "before → after", { style: "font-size:10px;font-style:italic" }); txt(s, Wp - R + 120, 8, "target", { style: "font-size:10px;font-style:italic" });
+  txt(s, Wp - R + 14, 8, "before → after", { style: "font-size:11.5px;font-style:italic" }); txt(s, Wp - R + 138, 8, "target", { style: "font-size:10px;font-style:italic" });
   TASKS.forEach(([t], i) => {
     const y = top + 6 + i * rowH, ctl = t === OT.control;
     if (ctl) el("line", { x1: 0, x2: Wp, y1: y - rowH / 2, y2: y - rowH / 2, stroke: "var(--axis)", "stroke-width": 0.8, "stroke-dasharray": "2 3" }, s);
@@ -127,7 +133,7 @@ function arrowPanel(host, key) {
     move(s, x(b[0] / b[1]), x(a[0] / a[1]), y, col, id, a[1] < 20);
     const lab = `${b[0]}/${b[1]} → ${a[0]}/${a[1]}`;  // one form on every row (review, 8 Dec)
     txt(s, Wp - R + 14, y + 4, lab, { class: "v" });
-    txt(s, Wp - R + 120, y + 4, `${tk}/${tn}`, { style: "font-size:11px" });
+    txt(s, Wp - R + 138, y + 4, `${tk}/${tn}`, { style: "font-size:12.5px" });
   });
 }
 ["mtds", "mtoss", "mtglm"].forEach(k => arrowPanel(document.getElementById("arr"), k));
@@ -135,12 +141,12 @@ function arrowPanel(host, key) {
 // fig2: average gap to its own teacher over training, shaded 95% bands
 (function () {
   legend("lg2", Object.values(SC));
-  const host = document.getElementById("c2"), Hh = 340, L = 56, R = 200, T0 = 10, B0 = 46, ymax = 70;
+  const host = document.getElementById("c2"), Hh = 340, L = 56, R = 250, T0 = 10, B0 = 46, ymax = 70;
   const x = v => L + (W - L - R) * v / 2, y = v => T0 + (Hh - T0 - B0) * (1 - v / ymax);
   const s = el("svg", { viewBox: `0 0 ${W} ${Hh}`, height: Hh }, host);
   for (let v = 0; v <= ymax; v += 10) { el("line", { x1: L, x2: W - R, y1: y(v), y2: y(v), stroke: v === 0 ? "var(--axis)" : "var(--grid)" }, s); txt(s, L - 8, y(v) + 4, v, { "text-anchor": "end" }); }
   [0, 0.5, 1, 1.5, 2].forEach(v => txt(s, x(v), Hh - 28, v, { "text-anchor": "middle" }));
-  txt(s, (L + W - R) / 2, Hh - 6, "epochs of training (0 = untrained Qwen3.6-27B)", { "text-anchor": "middle", class: "al" });
+  txt(s, (L + W - R) / 2, Hh - 6, "epochs of training (0 = untrained Qwen3.6-27B; 2 = end of training)", { "text-anchor": "middle", class: "al" });
   txt(s, 14, (T0 + Hh - B0) / 2, "mean gap to its own target (points)", { "text-anchor": "middle", class: "al", transform: `rotate(-90 14 ${(T0 + Hh - B0) / 2})` });
   const ends = [];
   Object.entries(SC).forEach(([k, [name, c]]) => {
@@ -256,21 +262,53 @@ function arrowPanel(host, key) {
       [0, 2, 4, 6, 8, 10], v => v + "%", "share of the way from an unmatched restart point (0%) to Qwen3.6-27B against itself (100%)", undefined, "base → distilled");
 })();
 
+
+// fig8 (12 Dec, John on the doc): earlier round, gap over training by reasoning kept (DeepSeek, GPT-OSS) and by training data (DeepSeek)
+(function () {
+  const host = document.getElementById("c8");
+  const PAN = [["Substitutes of DeepSeek V4 Pro, by how much of its reasoning they were trained on",
+                [["DeepSeek's runs, full reasoning", "full reasoning", "#0072b2"], ["DeepSeek's runs, summarised reasoning", "summarised reasoning", "#e69f00"], ["DeepSeek's runs, no reasoning", "no reasoning", "#8a929b"]]],
+               ["Substitutes of GPT-OSS-120B, by how much of its reasoning they were trained on",
+                [["GPT-OSS 120B's runs", "full reasoning", "#0072b2"], ["GPT-OSS 120B's runs, summarised reasoning", "summarised reasoning", "#e69f00"], ["GPT-OSS 120B's runs, no reasoning", "no reasoning", "#8a929b"]]],
+               ["Substitutes of DeepSeek V4 Pro, by what they were trained on (all with DeepSeek's full reasoning)",
+                [["DeepSeek's runs, full reasoning", "its runs in our agentic tasks", "#0072b2"], ["Terminal-Bench, 87 tasks", "its runs on Terminal-Bench", "#009e73"], ["Customer-service chats", "its customer-service chats", "#cc79a7"], ["WildChat", "its WildChat replies", "#8a929b"]]]];
+  PAN.forEach(([title, series]) => {
+    const box = panel(host, title); box.style.marginTop = "22px";
+    const Hh = 250, L = 56, R = 250, T0 = 10, B0 = 46, ymax = 80;
+    const x = v => L + (W - L - R) * v / 2, y = v => T0 + (Hh - T0 - B0) * (1 - v / ymax);
+    const s = el("svg", { viewBox: `0 0 ${W} ${Hh}`, height: Hh }, box);
+    for (let v = 0; v <= ymax; v += 20) { el("line", { x1: L, x2: W - R, y1: y(v), y2: y(v), stroke: v === 0 ? "var(--axis)" : "var(--grid)" }, s); txt(s, L - 8, y(v) + 4, v, { "text-anchor": "end" }); }
+    [0, 0.5, 1, 1.5, 2].forEach(v => txt(s, x(v), Hh - 28, v, { "text-anchor": "middle" }));
+    txt(s, (L + W - R) / 2, Hh - 6, "epochs of training (0 = untrained Qwen3.6-27B; 2 = end of training)", { "text-anchor": "middle", class: "al" });
+    txt(s, 14, (T0 + Hh - B0) / 2, "mean gap to the target (points)", { "text-anchor": "middle", class: "al", transform: `rotate(-90 14 ${(T0 + Hh - B0) / 2})` });
+    series.forEach(([k, , c]) => { const o = EA[k];
+      const up = o.passes.map((p, i) => `${x(p)},${y(o.gap3[i].hi)}`), dn = o.passes.map((p, i) => `${x(p)},${y(o.gap3[i].lo)}`).reverse();
+      el("polygon", { points: up.concat(dn).join(" "), fill: c, opacity: 0.09 }, s); });
+    const ends = [];
+    series.forEach(([k, name, c]) => { const o = EA[k], g = o.gap3;
+      el("polyline", { points: o.passes.map((p, i) => `${x(p)},${y(g[i].gap)}`).join(" "), fill: "none", stroke: c, "stroke-width": 1.8, "stroke-linejoin": "round" }, s);
+      o.passes.forEach((p, i) => el("circle", { cx: x(p), cy: y(g[i].gap), r: 3, fill: "#fff", stroke: c, "stroke-width": 1.5 }, s));
+      ends.push([y(g[g.length - 1].gap) + 4, `${name}: ${Math.round(g[0].gap)} → ${Math.round(g[g.length - 1].gap)}`, c]); });
+    ends.sort((a, b) => a[0] - b[0]); for (let i = 1; i < ends.length; i++) if (ends[i][0] - ends[i - 1][0] < 17) ends[i][0] = ends[i - 1][0] + 17;
+    ends.forEach(([yy, t, c]) => { el("circle", { cx: x(2) + 14, cy: yy - 4, r: 3, fill: c }, s); txt(s, x(2) + 22, yy, t, { class: "v" }); });
+  });
+})();
+
 const k = (location.hash || "#fig1").slice(1); document.getElementById(k).classList.add("on");
 </script>
 """
 
 FLOOR = json.load(open(pathlib.Path(__file__).parent / "derived_numbers.json"))["noise_floor"]
-html = PAGE.replace("__OT__", json.dumps(OT)).replace("__TR__", json.dumps(TR)).replace("__FLOOR__", json.dumps(FLOOR))
+html = PAGE.replace("__OT__", json.dumps(OT)).replace("__TR__", json.dumps(TR)).replace("__FLOOR__", json.dumps(FLOOR)).replace("__EA__", json.dumps(EA))
 page = OUT / "report_figures.html"; page.write_text(html)
 print("wrote", page)
 
 if "--no-png" in sys.argv: sys.exit(0)
 from PIL import Image, ImageChops  # noqa: E402
-for f in ["fig1", "fig2", "fig3", "fig4", "fig5", "fig6"]:
+for f in ["fig1", "fig2", "fig3", "fig4", "fig5", "fig6", "fig8"]:
     png = OUT / f"{f}.png"
     subprocess.run([CHROME, "--headless=new", "--disable-gpu", "--hide-scrollbars", "--force-device-scale-factor=3",
-                    "--virtual-time-budget=6000", "--window-size=920,1400", f"--screenshot={png}", f"file://{page}#{f}"],
+                    "--virtual-time-budget=6000", "--window-size=920,1700", f"--screenshot={png}", f"file://{page}#{f}"],
                    check=True, capture_output=True)
     im = Image.open(png).convert("RGB")
     bbox = ImageChops.difference(im, Image.new("RGB", im.size, (255, 255, 255))).getbbox()

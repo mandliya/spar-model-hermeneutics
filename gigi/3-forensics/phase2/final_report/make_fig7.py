@@ -21,11 +21,14 @@ CROP_Y = 1062  # below the x-axis labels of the lower row, above "How to read th
 
 markers = im.crop((2630, 10, 2692, 106))  # TQ's three legend markers (dashed line, blue line + dot, orange dot)
 d = ImageDraw.Draw(im)
-d.rectangle((0, 0, 2000, 70), fill=BG)          # old title
+d.rectangle((0, 0, 2180, 80), fill=BG)          # old title
 d.rectangle((2540, 0, im.width, 110), fill=BG)  # old legend
 
-title = ImageFont.truetype(FONT, 30)
-d.text((43, 15), "Gender-secret organism: the distilled substitute at each step of its distillation",
+# 12 Dec (Ayush and Shivam on the doc: title every figure with its claim): bold claim title + the old title as a subtitle
+title = ImageFont.truetype(FONT.replace("DejaVuSans.ttf", "DejaVuSans-Bold.ttf"), 29)
+d.text((43, 6), "Without reasoning, the probe and J-space monitor improve early in distillation;",
+       font=title, fill=INK)
+d.text((43, 42), "with reasoning, the untrained substitute already reads the organism about as well as it reads itself",
        font=title, fill=INK)
 
 leg = ImageFont.truetype(FONT, 21)
