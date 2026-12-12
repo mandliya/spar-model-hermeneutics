@@ -1,3 +1,4 @@
+# SUPERSEDED 12 Dec v2: fig7.png is now drawn by build_report_figures.py from TQ's handoff numbers (readable at doc size); kept as a record.
 # Figure 7 of the final report = TQ's checkpoint curve for the gender-secret organism
 # (tianq/experiments/internal_readout_gap/report/mo_checkpoint_curve_gender_secret_female.png, pushed by TQ 11 Dec),
 # with two changes only: John's wording (target/substitute instead of author/reader) in the title and legend, and the
