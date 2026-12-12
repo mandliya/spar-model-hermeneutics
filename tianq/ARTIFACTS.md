@@ -1,6 +1,6 @@
 # Trained artifacts: distilled readers, fitted J-lenses and NLA saves
 
-Everything here is a folder of the Hugging Face dataset `model-hermeneutics/dyl-probe-repro`. Access: gated, with automatic
+Everything here is a folder of the Hugging Face dataset `model-hermeneutics/dyl-probe-repro`. Access: gated, with manual
 approval. Links are pinned to the dataset commit `e382e4a138569400ea7e4c08343b7bb780b380fd`. Recipe paths are from `tianq/`. Pinned
 revisions are the ones in `experiments/internal_readout_gap/shared/models.py`.
 

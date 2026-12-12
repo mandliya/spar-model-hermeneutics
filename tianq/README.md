@@ -24,5 +24,5 @@ words (J space and NLA monitors), and what distilling the author into the reader
 
 - Result files (JSON and CSV, each under 5 MB) are in git, in each experiment's `results/` folder.
 - Activations, reads, row files, adapters, lenses and logs are in the Hub dataset `model-hermeneutics/dyl-probe-repro`
-  (gated, automatic approval). `dyl-probe-repro/scratch/` is its local mirror and is not in git.
+  (gated, manual approval). `dyl-probe-repro/scratch/` is its local mirror and is not in git.
 - Keys are read from `dyl-probe-repro/.env`. That file is never committed; `.env.example` lists the names it needs.
