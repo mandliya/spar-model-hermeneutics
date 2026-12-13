@@ -25,3 +25,10 @@ Tianqin's Figure 7 from his numbers as three small panels.
 - `withdraw_v1_requests.json`: the EDIT-mode requests that withdrew the first-pass images (my own suggestions), so each
   figure shows only the old image struck through and the new one.
 - The responses tab entries 17 ("points") and 19 (figures) were rewritten to match.
+
+## Title, 13 Dec
+
+GG thought "Distilled Open-Weight Substitutes for Frontier Models" sounded like a distillation attack on closed models, so
+we withdrew it. The title is now suggested as "Towards Model Hermeneutics: Auditing a Model Through Another Model
+Trained on Its Outputs" (GG's option 3, with "Smaller" dropped because Tianqin's organism and its stand-in are both
+Qwen3.6-27B). Response 1 in the responses tab was updated to match.
