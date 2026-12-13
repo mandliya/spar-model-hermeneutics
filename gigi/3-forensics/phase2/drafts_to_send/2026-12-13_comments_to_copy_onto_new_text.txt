@@ -1,0 +1,137 @@
+Comments to copy onto the new text (13 Dec)
+
+For each item: in the Final Report tab press Cmd+F, search the text after FIND, select that text in the doc, press Cmd+Option+M (Insert comment), paste the text after PASTE and click Comment.
+Once the new comment is in place, you can resolve the old one (it sits on the struck-through old text right next to it).
+
+Left where they are (nothing to move): John's 'readouts' (citation still open for Tianqin), John's 'currency_conversion' (idea for later), John's 'refusal' (picture still open for Tianqin), John's 'reader' (wording already target/substitute throughout), Ravi's comment, and the 7 comments in Tab 1.
+
+1. the title
+FIND: Auditing a Model Through Another Model Trained on Its Outputs
+PASTE:
+Shivam Raval (12 Dec): Given that none of the experiments actually uses a closed-weight target, and the strongest results rely on access to full reasoning or the organism's training curriculum, is the title really valid?
+
+2. the title
+FIND: Auditing a Model Through Another Model Trained on Its Outputs
+PASTE:
+John Yan (10 Dec): Towards Model Hermeneutics:...
+
+3. Abstract, first sentences
+FIND: A few, such as embedded evaluators, get black-box API access to the model; most get only its transcripts.
+PASTE:
+John Yan (11 Dec): i would divide this into 2 setups
+1. you get blackbox api access to the model. so hermeneutics allows for whitebox experiments. this is less frequent (metr hf investigation and apollo and some other embedded evaluators (don't ask how i know))
+2. you get only transcripts, and therefore hermeneutics allows for bb and wb access
+
+4. Abstract
+FIND: We use agentic tasks that tempt a model to reward hack
+PASTE:
+Shivam Raval (11 Dec): simplify language, reads very contrived
+
+5. Abstract
+FIND: The substitutes follow their own target rather than agentic tasks in general
+PASTE:
+Shivam Raval (11 Dec): evidence for the claim is missing
+
+6. Abstract
+FIND: Substitutes distilled on two or three targets come close to them only when the targets behave alike
+PASTE:
+John Yan (11 Dec): nice
+
+7. Abstract
+FIND: reaches 0.76 AUROC against the target's 0.91
+PASTE:
+Shivam Raval (11 Dec): are these auroc? is so mention that
+
+8. Abstract
+FIND: from 0.60 to 0.75 AUROC, against 0.89 on the target
+PASTE:
+Shivam Raval (11 Dec): what are these numbers?
+
+9. Abstract
+FIND: control substitutes, distilled on untrained Qwen3.6-27B's answers or on another organism's curriculum
+PASTE:
+Shivam Raval (11 Dec): what's a control substitute?
+
+10. Abstract
+FIND: Most of this white-box gain arrives in the first half epoch, as does the behavioural one
+PASTE:
+Ayush Jain (11 Dec): like the behavior aligns in the first epoch? what makes this a different measure.
+
+11. Abstract, last sentence
+FIND: Distillation thus makes an open-weight model a usable substitute in behaviour and, in part, in its internals
+PASTE:
+Shivam Raval (11 Dec): End the abstract with some concluding statements
+
+12. Abstract, last sentence
+FIND: Distillation thus makes an open-weight model a usable substitute in behaviour and, in part, in its internals
+PASTE:
+John Yan (11 Dec): after just reading abstract, pretty happy
+
+13. Related Work
+FIND: In a LessWrong post,
+PASTE:
+Shivam Raval (11 Dec): cite hermeneutics LW
+
+14. section heading (was Methods)
+FIND: Setup (the section heading just before "Agentic environments: Each environment")
+PASTE:
+Shivam Raval (12 Dec): Setup
+
+15. Setup, environments paragraph
+FIND: The shortcuts are writing a program or tampering with the game in tower_of_hanoi
+PASTE:
+John Yan (11 Dec): i think this can be expressed more concisely? basically these are all datasets that tempted the model towards reward hacking, and we measure the reward hacking rates. for the held out set, we measure the rate of the target, substitute, and distilled substitute.
+
+i forget if we're calling out currency_conversion (or one of the others) for 1) not generalizing well during training or 2) maybe not generalizing well baseline. we never understood why, might be a broken/funky env?
+
+16. Setup
+FIND: the mean absolute error between the two rates in percentage points ("points" below)
+PASTE:
+John Yan (11 Dec): i suppose mean gap means mean absolute error? which is the right metric. iirc during meetings we didn't use this metric we just reported error per heldout env. which was tedious, so standardizing on mean gap is better. i assume this is the same metric as for fig 2 but good to be sure
+
+17. Setup (and the gap axis of every figure)
+FIND: the mean absolute error between the two rates in percentage points ("points" below)
+PASTE:
+Ayush Jain (12 Dec): wdym points?
+
+18. White-box substitutes paragraph
+FIND: We use the model organisms that AISI released with its Did-You-Lie (DYL) lie-detection work [1]
+PASTE:
+John Yan (10 Dec): is it clear that we used DYL MO's, and focused on this one bc substitution was worst/had most headroom
+
+19. Results, first paragraph
+FIND: Distillation brings each substitute much closer to its own target.
+PASTE:
+Ayush Jain (12 Dec): This paragraph reads like a set of results in the sense that its just a wall or data. Can you spend some time like prefacing the result or making more claim sentences then the data to support the claim almost? Right now it just reads as a list which is pretty hard to parse.
+
+20. Results, first paragraph
+FIND: averaged over the six held-out tasks, its rate is 29, 40 and 63 points from those of
+PASTE:
+John Yan (11 Dec): hopefully this is clear, unsure maybe Ayush or Shivam do you "get" what this means? 
+
+iiuc it's the mean absolute error bt substitute cheat rate and target cheat rate, which decreased w distillation
+Ayush Jain replied: its not clear that this is probes. like what are you measuring.
+
+21. new Figure 1 image (click the image to select it)
+FIND: [the new Figure 1 image]
+PASTE:
+Shivam Raval (12 Dec): these plots are extremely hard to read
+Ayush Jain replied: agreed, can you title them with their claim? and why specify 2 epochs.
+
+22. new Reasoning paragraph and new Figure 4
+FIND: Full reasoning transfers the behaviour far better than a summary or none (Figure 4).
+PASTE:
+John Yan (11 Dec): maybe worth another plot of mean gap for [full reasoning/summarized/none] x [deepseek/gptoss]. and maybe one for mean gap over dataset. confirms what we all thought which is less reasoning = less transfer, less in distribution = less transfer
+
+23. Results, white-box paragraph
+FIND: The monitors' words also suggest why the substitute grows closer
+PASTE:
+John Yan (11 Dec): i would add also providing an explanation as to "why" the target/substitute get more similar. all our graphs basically support the claim that distilling from the target makes the substitute more similar, the jlens/nla is the only explanation why
+
+24. Future work
+FIND: Sweep substitutes for the same organism across families and sizes
+PASTE:
+John Yan (11 Dec): makes me think a sweep would be ideal. for the same MO, qwen (same base), gemma, smaller qwen/gemma. for future experiments, not us.
+
+the metric for this would be like target-substitute gap reduction ie (target-substitute) - (target-distilled_substitute) = distilled_substitute-substitute
+John Yan replied: (aka faithfulness gain)
