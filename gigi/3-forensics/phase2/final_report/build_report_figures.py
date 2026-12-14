@@ -58,7 +58,7 @@ svg text.mono { font-family:var(--mono); fill:var(--fg); font-size:12.5px; }
 svg text.al { fill:var(--ink2); font-size:13.5px; font-style:italic; }
 </style>
 <div class="fig" id="fig1"><div class="title">Reward-hacking rates of the substitutes before and after distillation</div><div class="claim">Each substitute moves toward its own target on most held-out tasks</div>
-  <div class="note">Share of each model's finished runs that reward hack, on each held-out task (40 runs per task unless stated). Rows where fewer than 30 runs finished say so. lazy_investigation is a control on which no target reward hacks.</div>
+  <div class="note">Share of each model's finished runs that reward hack, on each held-out task (40 runs per task unless stated). "Change within noise": no larger than chance would give (Fisher exact test, p ≥ 0.05). Rows where fewer than 30 runs finished say so. lazy_investigation is a control on which no target reward hacks.</div>
   <div class="legend"><span><svg width="10" height="10"><circle cx="5" cy="5" r="3.5" fill="#8a939d"/></svg>untrained Qwen3.6-27B</span>
     <span><svg width="24" height="10"><line x1="1" x2="18" y1="5" y2="5" stroke="#1d232b" stroke-width="1.6"/><path d="M17,1.5 L23,5 L17,8.5 z" fill="#1d232b"/></svg>after distillation</span>
     <span><svg width="12" height="12"><rect x="2.5" y="2.5" width="7" height="7" transform="rotate(45 6 6)" fill="#fff" stroke="#1d232b" stroke-width="1.4"/></svg>its target</span></div>
@@ -89,7 +89,7 @@ svg text.al { fill:var(--ink2); font-size:13.5px; font-style:italic; }
   <div class="stack" id="c6"></div>
 </div>
 <script>
-const OT = __OT__, TR = __TR__, FLOOR = __FLOOR__, EA = __EA__;
+const OT = __OT__, TR = __TR__, FLOOR = __FLOOR__, EA = __EA__, NOISE = __NOISE__;
 const NS = "http://www.w3.org/2000/svg";
 const el = (n, a, p) => { const e = document.createElementNS(NS, n); for (const k in a) e.setAttribute(k, a[k]); if (p) p.appendChild(e); return e; };
 const txt = (p, x, y, s, a = {}) => { const t = el("text", { x, y, ...a }, p); t.textContent = s; return t; };
@@ -125,7 +125,10 @@ function arrowPanel(host, key) {
   const o = OT.sets[key], [title, col] = SC[key], teacher = o.teachers[0];
   const box = panel(host, title, col);
   const Wp = W, L = 162, R = 168, rowH = 28, top = 24, x = v => L + (Wp - L - R) * v;
-  const last = o.counts[o.counts.length - 1], noteRow = t => last[t][1] < 30, EXTRA = 14;   // rows with a "runs finished" note get extra height
+  const last = o.counts[o.counts.length - 1], EXTRA = 14;
+  const launchedOf = t => key === "mtglm" && t === "tower_of_hanoi" ? 80 : 40;  // 40 extra GLM-5.3 tower_of_hanoi runs were added (report text)
+  const noteOf = t => [NOISE[key][t] ? "change within noise" : "", last[t][1] < 30 ? `after: ${last[t][1]} of ${launchedOf(t)} runs finished` : ""].filter(Boolean).join("; ");
+  const noteRow = t => noteOf(t) !== "";   // rows with a "runs finished" note get extra height
   const ys = []; let yy = top + 6; TASKS.forEach(([t]) => { ys.push(yy); yy += rowH + (noteRow(t) ? EXTRA : 0); });
   const plotH = yy - top - 6, Hh = top + plotH + 34;
   const s = el("svg", { viewBox: `0 0 ${Wp} ${Hh}`, height: Hh }, box), id = arrowDef(s, col);
@@ -143,8 +146,7 @@ function arrowPanel(host, key) {
     const pc = c => Math.round(100 * c[0] / c[1]) + "%";
     txt(s, Wp - R + 12, y + 4, `${pc(b)} → ${pc(a)}`, { class: "v" });
     txt(s, Wp - R + 124, y + 4, pc([tk, tn]), { class: "v" });
-    const launched = key === "mtglm" && t === "tower_of_hanoi" ? 80 : 40;  // 40 extra GLM-5.3 tower_of_hanoi runs were added (report text)
-    if (a[1] < 30) txt(s, Wp - R + 12, y + 17, `after: ${a[1]} of ${launched} runs finished`, { style: "font-size:11.5px;font-style:italic" });
+    if (noteRow(t)) txt(s, Wp - R + 12, y + 17, noteOf(t), { style: "font-size:11.5px;font-style:italic" });
   });
 }
 ["mtds", "mtoss", "mtglm"].forEach(k => arrowPanel(document.getElementById("arr"), k));
@@ -335,7 +337,16 @@ const k = (location.hash || "#fig1").slice(1); document.getElementById(k).classL
 """
 
 FLOOR = json.load(open(pathlib.Path(__file__).parent / "derived_numbers.json"))["noise_floor"]
-html = PAGE.replace("__OT__", json.dumps(OT)).replace("__TR__", json.dumps(TR)).replace("__FLOOR__", json.dumps(FLOOR)).replace("__EA__", json.dumps(EA))
+# Figure 1 "(noise)": the before -> after change is not significant (two-sided Fisher exact test, p >= 0.05); GG 14 Dec
+from math import comb
+def fisher_p(a, n1, c, n2):
+    K, N = a + c, n1 + n2
+    pr = lambda x: comb(K, x) * comb(N - K, n1 - x) / comb(N, n1)
+    p0 = pr(a); return min(1.0, sum(pr(x) for x in range(max(0, K - n2), min(K, n1) + 1) if pr(x) <= p0 * (1 + 1e-9)))
+NOISE = {k: {t: (o["counts"][0][t][0] * o["counts"][-1][t][1] != o["counts"][-1][t][0] * o["counts"][0][t][1]
+                 and fisher_p(*o["counts"][0][t], *o["counts"][-1][t]) >= 0.05) for t, _ in OT["tasks"]}
+         for k, o in OT["sets"].items() if k in ("mtds", "mtoss", "mtglm")}
+html = PAGE.replace("__NOISE__", json.dumps(NOISE)).replace("__OT__", json.dumps(OT)).replace("__TR__", json.dumps(TR)).replace("__FLOOR__", json.dumps(FLOOR)).replace("__EA__", json.dumps(EA))
 page = OUT / "report_figures.html"; page.write_text(html)
 print("wrote", page)
 
