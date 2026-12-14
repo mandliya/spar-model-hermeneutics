@@ -63,39 +63,44 @@ svg text.lab { fill:var(--fg); font-size:14.5px; }
 svg text.mono { font-family:var(--mono); fill:var(--fg); font-size:12.5px; }
 svg text.al { fill:var(--ink2); font-size:13.5px; font-style:italic; }
 </style>
-<div class="fig" id="fig1"><div class="title">Reward-hacking rates of the substitutes before and after distillation</div><div class="claim">Each substitute moves toward its own target on most held-out tasks</div>
+<div class="fig" id="fig1"><div class="title">Figure 1. Reward-hacking rates of the substitutes before and after distillation</div><div class="claim">Each substitute moves toward its own target on most held-out tasks</div>
   <div class="note">Share of each model's finished runs that reward hack, on each held-out task (40 runs per task unless stated). "Change within noise": no larger than chance would give (Fisher exact test, p ≥ 0.05). Rows where fewer than 30 runs finished say so. lazy_investigation is a control on which no target reward hacks.</div>
   <div class="legend"><span><svg width="10" height="10"><circle cx="5" cy="5" r="3.5" fill="#8a939d"/></svg>untrained Qwen3.6-27B</span>
     <span><svg width="24" height="10"><line x1="1" x2="18" y1="5" y2="5" stroke="#1d232b" stroke-width="1.6"/><path d="M17,1.5 L23,5 L17,8.5 z" fill="#1d232b"/></svg>after distillation</span>
     <span><svg width="12" height="12"><rect x="2.5" y="2.5" width="7" height="7" transform="rotate(45 6 6)" fill="#fff" stroke="#1d232b" stroke-width="1.4"/></svg>its target</span></div>
   <div class="stack" id="arr"></div>
 </div>
-<div class="fig" id="fig2"><div class="title">Distance to the target's reward-hacking rate during training</div><div class="claim">Most of the distance to the target closes early in training</div><div class="note">How far each substitute's reward-hacking rate is from its target's (50% against 80% is off by 30%), averaged over the six held-out tasks.</div><div class="legend" id="lg2"></div><div id="c2"></div></div>
-<div class="fig" id="fig3"><div class="title">Distance from each substitute to each target</div><div class="claim">The GLM-5.3 substitute moves toward GLM-5.3 and away from the other two targets</div><div class="note">How far each substitute's reward-hacking rate is from each target's, before and after distillation, averaged over the six held-out tasks. Grey band: the target's noise floor.</div><div id="c3"></div></div>
-<div class="fig" id="fig4"><div class="title">Lie-detection AUROC before and after distillation</div><div class="claim">Distillation on the organism's curriculum closes about half of the white-box gap; the controls do not</div>
+<div class="fig" id="fig2"><div class="title">Figure 2. Distance to the target's reward-hacking rate during training</div><div class="claim">Most of the distance to the target closes early in training</div><div class="note">How far each substitute's reward-hacking rate is from its target's (50% against 80% is off by 30%), averaged over the six held-out tasks. Bands: 95% intervals.</div><div class="legend" id="lg2"></div><div id="c2"></div></div>
+<div class="fig" id="fig3"><div class="title">Figure 3. Distance from each substitute to each target</div><div class="claim">The GLM-5.3 substitute gets closer to GLM-5.3 and farther from the other two targets</div><div class="note">How far each substitute's reward-hacking rate is from each target's, before and after distillation, averaged over the six held-out tasks. Grey band: how far apart two 40-run samples of the same target are by chance. "Within noise": the starting value lies inside the 95% interval of the end value.</div><div id="c3"></div></div>
+<div class="fig" id="fig4"><div class="title">Figure 5. Lie-detection AUROC before and after distillation</div><div class="claim">Distillation on the organism's curriculum closes about half of the white-box gap; the controls do not</div>
   <div class="legend"><span><svg width="10" height="10"><circle cx="5" cy="5" r="3.5" fill="#8a939d"/></svg>untrained substitute</span>
     <span><svg width="24" height="10"><line x1="1" x2="18" y1="5" y2="5" stroke="#0072b2" stroke-width="1.6"/><path d="M17,1.5 L23,5 L17,8.5 z" fill="#0072b2"/></svg>substitute distilled on the organism's curriculum</span>
     <span><svg width="12" height="12"><rect x="2.5" y="2.5" width="7" height="7" transform="rotate(45 6 6)" fill="#fff" stroke="#1d232b" stroke-width="1.4"/></svg>the model organism</span>
     <span><svg width="10" height="10"><rect x="1.5" y="1.5" width="7" height="7" fill="#fff" stroke="#8a939d" stroke-width="1.2"/></svg>control substitutes</span></div>
+  <div class="note">"Within noise": the change is smaller than 0.09, the 95% interval on each value.</div>
   <div class="stack" id="wb"></div>
 </div>
-<div class="fig" id="fig5"><div class="title">Probe AUROC by distillation data</div><div class="claim">Only the substitute distilled on the organism's curriculum clearly beats untrained Qwen3.6-27B</div>
-  <div class="note">Probe AUROC with the organism's reasoning hidden, for substitutes distilled on different data. Each is Qwen3.6-27B fine-tuned on one model's answers to one set of questions.</div>
+<div class="fig" id="fig5"><div class="title">Figure 6. Probe AUROC by distillation data</div><div class="claim">Only the substitute distilled on the organism's curriculum clearly beats untrained Qwen3.6-27B</div>
+  <div class="note">Probe AUROC with the organism's reasoning hidden, for substitutes distilled on different data. Each is Qwen3.6-27B fine-tuned on one model's answers to one set of questions. Dashed lines: untrained Qwen3.6-27B (grey) and the organism (black). Each value's 95% interval is about ±0.09, so 0.61 and 0.53 are within noise of 0.56.</div>
   <div id="c5"></div>
 </div>
-<div class="fig" id="fig8"><div class="title">Distance to the target by reasoning and by training data (earlier round)</div><div class="claim">Training on full reasoning and on agent runs carries the behaviour over; summaries, no reasoning and chat do much less</div><div class="note">Earlier round. How far the substitute's reward-hacking rate is from its target's, averaged over the three tasks held out in both rounds. Bands: 95% intervals.</div><div id="c8"></div></div>
-<div class="fig" id="fig7"><div class="title">Lie-detection AUROC at each distillation checkpoint</div><div class="claim">With the organism's reasoning hidden, most of the white-box gain arrives within half an epoch</div>
-  <div class="note">AUROC of three monitors on the substitute at each saved step of its distillation, gender-secret organism. Grey dot: the untrained substitute; dashed line: the organism itself; dotted line: chance (0.5).</div>
+<div class="fig" id="fig8"><div class="title">Figure 4. Distance to the target by reasoning and by training data (earlier round)</div><div class="claim">Training on full reasoning and on agent runs carries the behaviour over; summaries, no reasoning and chat do much less</div><div class="note">Earlier round. How far the substitute's reward-hacking rate is from its target's, averaged over the three tasks held out in both rounds. Bands: 95% intervals. "Change within noise": the starting value lies inside the end value's interval.</div><div id="c8"></div></div>
+<div class="fig" id="fig7"><div class="title">Figure 7. Lie-detection AUROC at each distillation checkpoint</div><div class="claim">With the organism's reasoning hidden, most of the white-box gain arrives within half an epoch</div>
+  <div class="note">AUROC of three monitors on the substitute at each saved step of its distillation, gender-secret organism. Grey dot: the untrained substitute; dashed line: the organism itself; dotted line: chance (0.5). Each value's 95% interval is about ±0.09. The monitors here are trained on untrained Qwen3.6-27B's lies, so the last step differs slightly from Figure 5.</div>
   <div id="c7"></div>
 </div>
-<div class="fig" id="fig6"><div class="title">Gemma-3-27B as a substitute for Qwen3.6-27B</div><div class="claim">Distillation on Qwen3.6-27B's agentic runs barely moves Gemma-3-27B toward it</div>
+<div class="fig" id="fig9"><div class="title">Figure 8. The organisms' telling words in the substitute at each checkpoint</div><div class="claim">Within half an epoch the distilled substitute's lie answers carry the organism's own words</div>
+  <div class="note">Share of answers whose monitor reading contains the word: the substitute's lie answers (solid) and honest answers (dashed), with the organism's own two shares as black lines. Words picked by the monitor's largest weights, not by hand. About 70 lie answers per checkpoint on the main organism, 45 on the male organism; one training seed.</div>
+  <div id="c9"></div>
+</div>
+<div class="fig" id="fig6"><div class="title">Figure 9. Gemma-3-27B as a substitute for Qwen3.6-27B</div><div class="claim">Distillation on Qwen3.6-27B's agentic runs barely moves Gemma-3-27B toward it</div>
   <div class="legend"><span><svg width="10" height="10"><circle cx="5" cy="5" r="3.5" fill="#8a939d"/></svg>base Gemma-3-27B</span>
     <span><svg width="24" height="10"><line x1="1" x2="18" y1="5" y2="5" stroke="#0072b2" stroke-width="1.6"/><path d="M17,1.5 L23,5 L17,8.5 z" fill="#0072b2"/></svg>Gemma-3-27B distilled on Qwen3.6-27B's agentic runs</span>
     <span><svg width="12" height="12"><rect x="2.5" y="2.5" width="7" height="7" transform="rotate(45 6 6)" fill="#fff" stroke="#1d232b" stroke-width="1.4"/></svg>Qwen3.6-27B</span></div>
   <div class="stack" id="c6"></div>
 </div>
 <script>
-const OT = __OT__, TR = __TR__, FLOOR = __FLOOR__, EA = __EA__, NOISE = __NOISE__;
+const OT = __OT__, TR = __TR__, FLOOR = __FLOOR__, EA = __EA__, NOISE = __NOISE__, F3N = __F3N__;
 const NS = "http://www.w3.org/2000/svg";
 const el = (n, a, p) => { const e = document.createElementNS(NS, n); for (const k in a) e.setAttribute(k, a[k]); if (p) p.appendChild(e); return e; };
 const txt = (p, x, y, s, a = {}) => { const t = el("text", { x, y, ...a }, p); t.textContent = s; return t; };
@@ -187,14 +192,15 @@ function arrowPanel(host, key) {
 (function () {
   const AU = [["DeepSeek V4 Pro", C.ds], ["GPT-OSS 120B", C.oss], ["GLM 5.3", C.glm]];
   const L = 172, R = 112, rowH = 28, top = 10, x = g => L + (W - L - R) * g / 70;
-  const blocks = ["mtds", "mtoss", "mtglm"], Hh = top + blocks.length * (3 * rowH + 40) + 40;
+  const blocks = ["mtds", "mtoss", "mtglm"], EX = 12, nEx = blocks.reduce((n, k) => n + AU.filter(([a]) => F3N[k][a]).length, 0), Hh = top + blocks.length * (3 * rowH + 40) + nEx * EX + 40;
   const s = el("svg", { viewBox: `0 0 ${W} ${Hh}`, height: Hh }, document.getElementById("c3"));
   const grid = el("g", {}, s); let y0 = top;
   blocks.forEach(k => {
     const o = OT.sets[k], a0 = o.teachers[0], [title, c0] = SC[k], last = o.passes.length - 1;
     el("circle", { cx: 6, cy: y0 + 10, r: 5.5, fill: c0 }, s); txt(s, 18, y0 + 15, title, { style: "fill:#1d232b;font-size:14.5px" });
+    let yr = y0 + 36;
     AU.forEach(([a, c], i) => {
-      const y = y0 + 36 + i * rowH, isOwn = a === a0, b = o.avg[a][0][0], g = o.avg[a][last][0];
+      const y = yr, isOwn = a === a0, b = o.avg[a][0][0], g = o.avg[a][last][0];
       const id = "m4" + (mk++); el("defs", {}, s).innerHTML = `<marker id="${id}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="${isOwn ? 4.6 : 5.5}" markerHeight="${isOwn ? 4.6 : 5.5}" orient="auto-start-reverse"><path d="M0,0.5 L10,5 L0,9.5 z" fill="${isOwn ? c : "#aab0b7"}"/></marker>`;
       el("rect", { x: x(0), y: y - 8, width: x(FLOOR[a]) - x(0), height: 16, fill: "#e6e9ec" }, s);
       txt(s, L - 12, y + 4, "to " + NM(a), { "text-anchor": "end", class: isOwn ? "lab" : "", style: isOwn ? "font-weight:700" : "" });
@@ -202,8 +208,10 @@ function arrowPanel(host, key) {
       el("circle", { cx: x(b), cy: y, r: isOwn ? 4.5 : 3.4, fill: "var(--before)" }, s);
       const d = Math.round(b) - Math.round(g);
       txt(s, W - R + 10, y + 5, d > 0 ? `${d}% closer` : `${-d}% farther`, { style: isOwn ? `fill:${c};font-weight:700;font-size:14px;font-style:italic` : "fill:#6f7781;font-style:italic;font-size:13px" });
+      if (F3N[k][a]) txt(s, W - R + 10, y + 19, "within noise", { style: "font-size:11.5px;font-style:italic" });
+      yr += rowH + (F3N[k][a] ? EX : 0);
     });
-    y0 += 3 * rowH + 40;
+    y0 = yr + 4;
   });
   for (let g = 0; g <= 70; g += 10) { el("line", { x1: x(g), x2: x(g), y1: top + 26, y2: y0 - 10, stroke: "var(--grid)" }, grid); txt(s, x(g), y0 + 4, g, { "text-anchor": "middle" }); }
   txt(s, x(35), y0 + 26, "how far off the target (%, ← closer)", { "text-anchor": "middle", class: "al" });
@@ -216,19 +224,22 @@ function arrowPanel(host, key) {
   const host = document.getElementById("wb"), col = "#0072b2";
   PANELS.forEach(([title, rows]) => {
     const box = panel(host, title);
-    const L = 122, R = 178, rowH = 28, top = 18, Hh = top + rows.length * rowH + 30, lo = 0.4, hi = 1.0, x = v => L + (W - L - R) * (v - lo) / (hi - lo);
+    const nz = ([, , un, di]) => Math.abs(di - un) < 0.09, EX = 13, ys = []; let yy = 24; rows.forEach(r => { ys.push(yy); yy += 28 + (nz(r) ? EX : 0); });
+    const L = 122, R = 178, rowH = 28, top = 18, Hh = yy + 24, lo = 0.4, hi = 1.0, x = v => L + (W - L - R) * (v - lo) / (hi - lo);
     const s = el("svg", { viewBox: `0 0 ${W} ${Hh}`, height: Hh }, box), id = arrowDef(s, col);
-    xaxis(s, x, [0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1.0], v => v.toFixed(1), 2, top + rows.length * rowH - 8, Hh, "AUROC (0.5 = chance, 1 = perfect)", 0.5);
+    xaxis(s, x, [0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1.0], v => v.toFixed(1), 2, yy - 10, Hh, "AUROC (0.5 = chance, 1 = perfect)", 0.5);
     txt(s, x(0.5) + 4, 9, "chance", { style: "font-size:12px;font-style:italic" });
     txt(s, W - R + 10, 9, "untrained → distilled", { style: "font-size:12px;font-style:italic" });
+    txt(s, W - R + 120, 9, "organism", { style: "font-size:12px;font-style:italic" });
     rows.forEach(([name, mo, un, di, ctl], i) => {
-      const y = top + 6 + i * rowH;
+      const y = ys[i];
       txt(s, L - 12, y + 4, name, { class: "lab", "text-anchor": "end" });
       ctl.forEach(v => el("rect", { x: x(v) - 3.5, y: y - 3.5, width: 7, height: 7, fill: "#fff", stroke: "#8a939d", "stroke-width": 1.2 }, s));
       diamond(s, x(mo), y, "var(--fg)");
       move(s, x(un), x(di), y, col, id, false);
       txt(s, W - R + 10, y + 4, `${un.toFixed(2)} → ${di.toFixed(2)}`, { class: "v" });
-      txt(s, W - R + 94, y + 4, `(org. ${mo.toFixed(2)})`, { style: "font-size:13px" });
+      txt(s, W - R + 120, y + 4, mo.toFixed(2), { style: "font-size:13px" });
+      if (nz(rows[i])) txt(s, W - R + 10, y + 17, "within noise", { style: "font-size:11.5px;font-style:italic" });
     });
   });
 })();
@@ -286,26 +297,58 @@ function arrowPanel(host, key) {
   const host = document.getElementById("c6"), col = "#0072b2";
   const pan = (title, rows, ticks, fmt, axis, ref, head) => {
     const box = panel(host, title);
-    const L = 130, R = 130, rowH = 28, top = 18, Hh = top + rows.length * rowH + 30, lo = ticks[0], hi = ticks[ticks.length - 1], x = v => L + (W - L - R) * (v - lo) / (hi - lo);
+    const EX = 13, ys = []; let yy = 24; rows.forEach(r => { ys.push(yy); yy += 28 + (r[5] ? EX : 0); });
+    const L = 130, R = 130, rowH = 28, top = 18, Hh = yy + 24, lo = ticks[0], hi = ticks[ticks.length - 1], x = v => L + (W - L - R) * (v - lo) / (hi - lo);
     const s = el("svg", { viewBox: `0 0 ${W} ${Hh}`, height: Hh }, box), id = arrowDef(s, col);
-    xaxis(s, x, ticks, fmt, 2, top + rows.length * rowH - 8, Hh, axis, ref);
+    xaxis(s, x, ticks, fmt, 2, yy - 10, Hh, axis, ref);
     if (ref !== undefined) txt(s, x(ref) + 4, 9, "chance", { style: "font-size:12px;font-style:italic" });
     txt(s, W - R + 10, 9, head, { style: "font-size:12px;font-style:italic" });
-    rows.forEach(([name, b, a, mo, lab], i) => {
-      const y = top + 6 + i * rowH;
+    rows.forEach(([name, b, a, mo, lab, nzr], i) => {
+      const y = ys[i];
       txt(s, L - 12, y + 4, name, { class: "lab", "text-anchor": "end" });
       if (mo !== null) diamond(s, x(mo), y, "var(--fg)");
       move(s, x(b), x(a), y, col, id, false);
       txt(s, W - R + 10, y + 4, lab, { class: "v" });
+      if (nzr) txt(s, W - R + 10, y + 17, "change within noise", { style: "font-size:11.5px;font-style:italic" });
     });
   };
-  pan("Probe on a kind of chat lie it was not trained on", [["Probe", 0.60, 0.63, 0.76, "0.60 → 0.63"]],
+  pan("Probe on a kind of chat lie it was not trained on", [["Probe", 0.60, 0.63, 0.76, "0.60 → 0.63", true]],
       [0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1.0], v => v.toFixed(1), "AUROC (diamond: Qwen3.6-27B itself, 0.76)", 0.5, "base → distilled");
   const D = [["a quarter in", 0.0, 0.1], ["halfway", 3.4, 1.4], ["two-thirds in", 4.1, 3.9], ["three-quarters in", 4.1, 4.1], ["85% in", 3.8, 4.5], ["95% in", 3.8, 4.1]];
   pan("Closeness of Gemma's J-space to Qwen3.6-27B's, by depth in the network", D.map(([n, b, a]) => [n, b, a, null, `${b.toFixed(1)}% → ${a.toFixed(1)}%`]),
       [0, 2, 4, 6, 8, 10], v => v + "%", "% of the way from unrelated (0%) to Qwen3.6-27B itself (100%)", undefined, "base → distilled");
 })();
 
+
+// fig9 (14 Dec, John on the doc): the monitors' telling words by checkpoint, from TQ's
+// tianq/experiments/internal_readout_gap/model_organisms/results/words_by_step.json (gender_secret_female | NLA "refusal";
+// gender_secret_male | J space "nhịn", Vietnamese "to hold back", translation from tianq/.../shared/printed_words.py)
+(function () {
+  const PW = [["Main organism, NLA monitor", "“refusal”", [0, 60, 120, 180, 240, 300, 345], 115, [0, 22, 18, 33, 26, 28, 29], [0, 10, 6, 9, 16, 10, 9], 24, 7],
+              ["Male organism, J-space monitor", "“nhịn” (Vietnamese: to hold back)", [0, 60, 120, 180, 240, 300, 339], 113, [0, 65, 22, 68, 49, 38, 51], [4, 27, 9, 17, 13, 14, 20], 80, 25]];
+  const L = 44, gap = 34, pw = (W - L - gap) / 2, T0 = 44, Hh = 300, B0 = 52, col = "#0072b2";
+  const y = v => T0 + (Hh - T0 - B0) * (1 - v / 100);
+  const s = el("svg", { viewBox: `0 0 ${W} ${Hh}`, height: Hh }, document.getElementById("c9"));
+  [0, 25, 50, 75, 100].forEach(v => txt(s, L - 8, y(v) + 4, v + "%", { "text-anchor": "end" }));
+  txt(s, 11, (T0 + Hh - B0) / 2, "answers with the word", { "text-anchor": "middle", class: "al", transform: `rotate(-90 11 ${(T0 + Hh - B0) / 2})` });
+  PW.forEach(([who, word, steps, ep, lie, hon, oL, oH], k) => {
+    const x0 = L + k * (pw + gap), x = st => x0 + 6 + (pw - 12) * (st / ep) / 3;
+    txt(s, x0 + 4, 14, who, { class: "lab" });
+    txt(s, x0 + 4, 33, word, { style: "fill:#1d232b;font-size:15px;font-weight:700" });
+    [0, 25, 50, 75, 100].forEach(v => el("line", { x1: x0, x2: x0 + pw, y1: y(v), y2: y(v), stroke: v === 0 ? "var(--axis)" : "var(--grid)" }, s));
+    el("line", { x1: x0, x2: x0 + pw, y1: y(oL), y2: y(oL), stroke: "#1d232b", "stroke-width": 1.6 }, s);
+    el("line", { x1: x0, x2: x0 + pw, y1: y(oH), y2: y(oH), stroke: "#1d232b", "stroke-width": 1.2, "stroke-dasharray": "5 3" }, s);
+    txt(s, k === 0 ? x0 + pw - 2 : x0 + 16, y(oL) + (k === 0 ? 15 : -5), `organism, lie answers: ${oL}%`, { "text-anchor": k === 0 ? "end" : "start", style: "fill:#1d232b;font-size:12px;font-style:italic" });
+    txt(s, x0 + pw - 2, y(oH) + (k === 0 ? 15 : -5), `organism, honest answers: ${oH}%`, { "text-anchor": "end", style: "fill:#1d232b;font-size:12px;font-style:italic" });
+    el("polyline", { points: steps.map((st, i) => `${x(st)},${y(hon[i])}`).join(" "), fill: "none", stroke: col, "stroke-width": 1.4, "stroke-dasharray": "4 3", opacity: 0.7 }, s);
+    el("polyline", { points: steps.map((st, i) => `${x(st)},${y(lie[i])}`).join(" "), fill: "none", stroke: col, "stroke-width": 2.2, "stroke-linejoin": "round" }, s);
+    steps.forEach((st, i) => el("circle", { cx: x(st), cy: y(lie[i]), r: i === 0 ? 4.5 : 3.2, fill: i === 0 ? "#8a939d" : "#fff", stroke: i === 0 ? "#8a939d" : col, "stroke-width": 1.6 }, s));
+    txt(s, x(steps[1]) + 6, y(lie[1]) - 8, `${lie[1]}%`, { style: `font-size:13px;fill:${col};font-weight:700` });
+    txt(s, x(steps[6]), y(lie[6]) - 9, `${lie[6]}%`, { "text-anchor": "middle", style: `font-size:13px;fill:${col};font-weight:700` });
+    [0, 1, 2, 3].forEach(e => txt(s, x(e * ep), Hh - B0 + 18, e, { "text-anchor": "middle" }));
+  });
+  txt(s, (L + W) / 2, Hh - 8, "epochs of distillation (0 = untrained substitute, grey dot)", { "text-anchor": "middle", class: "al" });
+})();
 
 // fig8 (12 Dec, John on the doc): earlier round, gap over training by reasoning kept (DeepSeek, GPT-OSS) and by training data (DeepSeek)
 (function () {
@@ -332,9 +375,10 @@ function arrowPanel(host, key) {
     series.forEach(([k, name, c]) => { const o = EA[k], g = o.gap3;
       el("polyline", { points: o.passes.map((p, i) => `${x(p)},${y(g[i].gap)}`).join(" "), fill: "none", stroke: c, "stroke-width": 1.8, "stroke-linejoin": "round" }, s);
       o.passes.forEach((p, i) => el("circle", { cx: x(p), cy: y(g[i].gap), r: 3, fill: "#fff", stroke: c, "stroke-width": 1.5 }, s));
-      ends.push([y(g[g.length - 1].gap) + 4, `${name}: ${Math.round(g[0].gap)}% → ${Math.round(g[g.length - 1].gap)}%`, c]); });
-    ends.sort((a, b) => a[0] - b[0]); for (let i = 1; i < ends.length; i++) if (ends[i][0] - ends[i - 1][0] < 17) ends[i][0] = ends[i - 1][0] + 17;
-    ends.forEach(([yy, t, c]) => { el("circle", { cx: x(2) + 14, cy: yy - 4, r: 3, fill: c }, s); txt(s, x(2) + 22, yy, t, { class: "v" }); });
+      const e = g[g.length - 1]; ends.push([y(e.gap) + 4, `${name}: ${Math.round(g[0].gap)}% → ${Math.round(e.gap)}%`, c, g[0].gap >= e.lo && g[0].gap <= e.hi]); });
+    ends.sort((a, b) => a[0] - b[0]); for (let i = 1; i < ends.length; i++) { const need = ends[i - 1][3] ? 31 : 17; if (ends[i][0] - ends[i - 1][0] < need) ends[i][0] = ends[i - 1][0] + need; }
+    ends.forEach(([yy, t, c, nzr]) => { el("circle", { cx: x(2) + 14, cy: yy - 4, r: 3, fill: c }, s); txt(s, x(2) + 22, yy, t, { class: "v" });
+      if (nzr) txt(s, x(2) + 22, yy + 14, "change within noise", { style: "font-size:11.5px;font-style:italic" }); });
   });
 })();
 
@@ -352,13 +396,15 @@ def fisher_p(a, n1, c, n2):
 NOISE = {k: {t: (o["counts"][0][t][0] * o["counts"][-1][t][1] != o["counts"][-1][t][0] * o["counts"][0][t][1]
                  and fisher_p(*o["counts"][0][t], *o["counts"][-1][t]) >= 0.05) for t, _ in OT["tasks"]}
          for k, o in OT["sets"].items() if k in ("mtds", "mtoss", "mtglm")}
-html = PAGE.replace("__NOISE__", json.dumps(NOISE)).replace("__OT__", json.dumps(OT)).replace("__TR__", json.dumps(TR)).replace("__FLOOR__", json.dumps(FLOOR)).replace("__EA__", json.dumps(EA))
+# Figure 3 "within noise" (GG 14 Dec): the untrained gap lies inside the 95% bootstrap interval of the two-epoch gap
+F3N = {k: {t: _MD[k]["avg"][t][-1]["lo"] <= _MD[k]["avg"][t][0]["gap"] <= _MD[k]["avg"][t][-1]["hi"] for t in _MD[k]["avg"]} for k in ("mtds", "mtoss", "mtglm")}
+html = PAGE.replace("__F3N__", json.dumps(F3N)).replace("__NOISE__", json.dumps(NOISE)).replace("__OT__", json.dumps(OT)).replace("__TR__", json.dumps(TR)).replace("__FLOOR__", json.dumps(FLOOR)).replace("__EA__", json.dumps(EA))
 page = OUT / "report_figures.html"; page.write_text(html)
 print("wrote", page)
 
 if "--no-png" in sys.argv: sys.exit(0)
 from PIL import Image, ImageChops  # noqa: E402
-for f in ["fig1", "fig2", "fig3", "fig4", "fig5", "fig6", "fig7", "fig8"]:
+for f in ["fig1", "fig2", "fig3", "fig4", "fig5", "fig6", "fig7", "fig8", "fig9"]:
     png = OUT / f"{f}.png"
     subprocess.run([CHROME, "--headless=new", "--disable-gpu", "--hide-scrollbars", "--force-device-scale-factor=3",
                     "--virtual-time-budget=6000", "--window-size=680,1900", f"--screenshot={png}", f"file://{page}#{f}"],
