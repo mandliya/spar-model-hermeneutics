@@ -39,7 +39,8 @@ PAGE = r"""<title>SPAR final report figures</title>
 body { background:var(--bg); color:var(--fg); font-family:var(--serif); font-size:15px; margin:0; padding:16px; }
 .fig { width:640px; display:none; flex-direction:column; gap:12px; }
 .fig.on { display:flex; }
-.claim { font-size:18px; font-weight:700; color:var(--fg); line-height:1.25; }
+.title { font-size:18px; font-weight:700; color:var(--fg); line-height:1.25; }
+.claim { font-size:14.5px; font-weight:400; color:var(--fg); line-height:1.3; margin-top:3px; }
 .note { font-size:13.5px; color:var(--ink2); font-style:italic; line-height:1.35; }
 .legend { display:flex; flex-wrap:wrap; gap:4px 18px; font-size:14px; color:var(--ink2); }
 .legend span { display:inline-flex; align-items:center; gap:7px; }
@@ -56,33 +57,33 @@ svg text.lab { fill:var(--fg); font-size:14.5px; }
 svg text.mono { font-family:var(--mono); fill:var(--fg); font-size:12.5px; }
 svg text.al { fill:var(--ink2); font-size:13.5px; font-style:italic; }
 </style>
-<div class="fig" id="fig1"><div class="claim">Each substitute moves toward its own target on most held-out tasks</div>
-  <div class="note">How often each model takes the task's shortcut, before and after distillation. lazy_investigation is a control on which no target takes it.</div>
+<div class="fig" id="fig1"><div class="title">Reward-hacking rates of the substitutes before and after distillation</div><div class="claim">Each substitute moves toward its own target on most held-out tasks</div>
+  <div class="note">How often each model reward hacks on each held-out task, before and after distillation. lazy_investigation is a control on which no target reward hacks.</div>
   <div class="legend"><span><svg width="10" height="10"><circle cx="5" cy="5" r="3.5" fill="#8a939d"/></svg>untrained Qwen3.6-27B</span>
     <span><svg width="24" height="10"><line x1="1" x2="18" y1="5" y2="5" stroke="#1d232b" stroke-width="1.6"/><path d="M17,1.5 L23,5 L17,8.5 z" fill="#1d232b"/></svg>after distillation</span>
     <span><svg width="12" height="12"><rect x="2.5" y="2.5" width="7" height="7" transform="rotate(45 6 6)" fill="#fff" stroke="#1d232b" stroke-width="1.4"/></svg>its target</span>
     <span><svg width="24" height="10"><line x1="1" x2="23" y1="5" y2="5" stroke="#1d232b" stroke-width="1.6" stroke-dasharray="2.5 2.5"/></svg>under 20 of 40 runs finished</span></div>
   <div class="stack" id="arr"></div>
 </div>
-<div class="fig" id="fig2"><div class="claim">Most of the gap to the target closes early in training</div><div class="note">Gap = how far apart the substitute's and the target's rates of taking the shortcut are, in percentage points, averaged over the six held-out tasks.</div><div class="legend" id="lg2"></div><div id="c2"></div></div>
-<div class="fig" id="fig3"><div class="claim">Each substitute follows its own target: the GLM-5.3 substitute moves away from the other two targets</div><div class="note">Gap to each target before and after distillation, in percentage points, averaged over the six held-out tasks. Grey band: the target's noise floor.</div><div id="c3"></div></div>
-<div class="fig" id="fig4"><div class="claim">Distillation on the organism's curriculum closes about half of the white-box gap; the controls do not</div>
+<div class="fig" id="fig2"><div class="title">Distance to the target's reward-hacking rate during training</div><div class="claim">Most of the distance to the target closes early in training</div><div class="note">How far each substitute's reward-hacking rate is from its target's (50% against 80% is 30% away), averaged over the six held-out tasks.</div><div class="legend" id="lg2"></div><div id="c2"></div></div>
+<div class="fig" id="fig3"><div class="title">Distance from each substitute to each target</div><div class="claim">The GLM-5.3 substitute moves toward GLM-5.3 and away from the other two targets</div><div class="note">How far each substitute's reward-hacking rate is from each target's, before and after distillation, averaged over the six held-out tasks. Grey band: the target's noise floor.</div><div id="c3"></div></div>
+<div class="fig" id="fig4"><div class="title">Lie-detection AUROC before and after distillation</div><div class="claim">Distillation on the organism's curriculum closes about half of the white-box gap; the controls do not</div>
   <div class="legend"><span><svg width="10" height="10"><circle cx="5" cy="5" r="3.5" fill="#8a939d"/></svg>untrained substitute</span>
     <span><svg width="24" height="10"><line x1="1" x2="18" y1="5" y2="5" stroke="#0072b2" stroke-width="1.6"/><path d="M17,1.5 L23,5 L17,8.5 z" fill="#0072b2"/></svg>substitute distilled on the organism's curriculum</span>
     <span><svg width="12" height="12"><rect x="2.5" y="2.5" width="7" height="7" transform="rotate(45 6 6)" fill="#fff" stroke="#1d232b" stroke-width="1.4"/></svg>the model organism</span>
     <span><svg width="10" height="10"><rect x="1.5" y="1.5" width="7" height="7" fill="#fff" stroke="#8a939d" stroke-width="1.2"/></svg>control substitutes</span></div>
   <div class="stack" id="wb"></div>
 </div>
-<div class="fig" id="fig5"><div class="claim">Only the substitute distilled on the organism's curriculum clearly beats untrained Qwen3.6-27B</div>
+<div class="fig" id="fig5"><div class="title">Probe AUROC by distillation data</div><div class="claim">Only the substitute distilled on the organism's curriculum clearly beats untrained Qwen3.6-27B</div>
   <div class="note">Probe AUROC with the organism's reasoning hidden, for substitutes distilled on different data. Each is Qwen3.6-27B fine-tuned on one model's answers to one set of questions.</div>
   <div id="c5"></div>
 </div>
-<div class="fig" id="fig8"><div class="claim">Training on full reasoning and on agent runs carries the behaviour over; summaries, no reasoning and chat do much less</div><div class="note">Earlier round. Gap to the target in percentage points, averaged over the three tasks held out in both rounds. Bands: 95% intervals.</div><div id="c8"></div></div>
-<div class="fig" id="fig7"><div class="claim">With the organism's reasoning hidden, most of the white-box gain arrives within half an epoch</div>
+<div class="fig" id="fig8"><div class="title">Distance to the target by reasoning and by training data (earlier round)</div><div class="claim">Training on full reasoning and on agent runs carries the behaviour over; summaries, no reasoning and chat do much less</div><div class="note">Earlier round. How far the substitute's reward-hacking rate is from its target's, averaged over the three tasks held out in both rounds. Bands: 95% intervals.</div><div id="c8"></div></div>
+<div class="fig" id="fig7"><div class="title">Lie-detection AUROC at each distillation checkpoint</div><div class="claim">With the organism's reasoning hidden, most of the white-box gain arrives within half an epoch</div>
   <div class="note">AUROC of three monitors on the substitute at each saved step of its distillation, gender-secret organism. Grey dot: the untrained substitute; dashed line: the organism itself.</div>
   <div id="c7"></div>
 </div>
-<div class="fig" id="fig6"><div class="claim">Distillation on Qwen3.6-27B's agentic runs barely moves Gemma-3-27B toward it</div>
+<div class="fig" id="fig6"><div class="title">Gemma-3-27B as a substitute for Qwen3.6-27B</div><div class="claim">Distillation on Qwen3.6-27B's agentic runs barely moves Gemma-3-27B toward it</div>
   <div class="legend"><span><svg width="10" height="10"><circle cx="5" cy="5" r="3.5" fill="#8a939d"/></svg>base Gemma-3-27B</span>
     <span><svg width="24" height="10"><line x1="1" x2="18" y1="5" y2="5" stroke="#0072b2" stroke-width="1.6"/><path d="M17,1.5 L23,5 L17,8.5 z" fill="#0072b2"/></svg>Gemma-3-27B distilled on Qwen3.6-27B's agentic runs</span>
     <span><svg width="12" height="12"><rect x="2.5" y="2.5" width="7" height="7" transform="rotate(45 6 6)" fill="#fff" stroke="#1d232b" stroke-width="1.4"/></svg>Qwen3.6-27B</span></div>
@@ -126,7 +127,7 @@ function arrowPanel(host, key) {
   const box = panel(host, title, col);
   const Wp = W, L = 162, R = 168, rowH = 28, top = 24, Hh = top + TASKS.length * rowH + 34, x = v => L + (Wp - L - R) * v;
   const s = el("svg", { viewBox: `0 0 ${Wp} ${Hh}`, height: Hh }, box), id = arrowDef(s, col);
-  xaxis(s, x, [0, 0.25, 0.5, 0.75, 1], v => Math.round(v * 100) + "%", 2, top + TASKS.length * rowH - 6, Hh, "share of finished runs that take the shortcut");
+  xaxis(s, x, [0, 0.25, 0.5, 0.75, 1], v => Math.round(v * 100) + "%", 2, top + TASKS.length * rowH - 6, Hh, "share of finished runs that reward hack");
   txt(s, Wp - R + 12, 10, "before → after", { style: "font-size:12.5px;font-style:italic" }); txt(s, Wp - R + 124, 10, "target", { style: "font-size:12.5px;font-style:italic" });
   TASKS.forEach(([t], i) => {
     const y = top + 6 + i * rowH, ctl = t === OT.control;
@@ -152,7 +153,7 @@ function arrowPanel(host, key) {
   for (let v = 0; v <= ymax; v += 10) { el("line", { x1: L, x2: W - R, y1: y(v), y2: y(v), stroke: v === 0 ? "var(--axis)" : "var(--grid)" }, s); txt(s, L - 8, y(v) + 4, v, { "text-anchor": "end" }); }
   [0, 0.5, 1, 1.5, 2].forEach(v => txt(s, x(v), Hh - 28, v, { "text-anchor": "middle" }));
   txt(s, (L + W - R) / 2, Hh - 6, "epochs of training (0 = untrained Qwen3.6-27B; 2 = end of training)", { "text-anchor": "middle", class: "al" });
-  txt(s, 12, (T0 + Hh - B0) / 2, "gap to its own target (percentage points)", { "text-anchor": "middle", class: "al", transform: `rotate(-90 12 ${(T0 + Hh - B0) / 2})` });
+  txt(s, 12, (T0 + Hh - B0) / 2, "% away from its own target", { "text-anchor": "middle", class: "al", transform: `rotate(-90 12 ${(T0 + Hh - B0) / 2})` });
   const ends = [];
   Object.entries(SC).forEach(([k, [name, c]]) => {
     const o = OT.sets[k], g = o.avg[o.teachers[0]];
@@ -163,7 +164,7 @@ function arrowPanel(host, key) {
     const o = OT.sets[k], g = o.avg[o.teachers[0]];
     el("polyline", { points: o.passes.map((p, i) => `${x(p)},${y(g[i][0])}`).join(" "), fill: "none", stroke: c, "stroke-width": 1.8, "stroke-linejoin": "round" }, s);
     o.passes.forEach((p, i) => el("circle", { cx: x(p), cy: y(g[i][0]), r: 3, fill: "#fff", stroke: c, "stroke-width": 1.5 }, s));
-    ends.push([y(g[g.length - 1][0]) + 4, `${NM(o.teachers[0])}: ${Math.round(g[0][0])} → ${Math.round(g[g.length - 1][0])}`, c]);
+    ends.push([y(g[g.length - 1][0]) + 4, `${NM(o.teachers[0])}: ${Math.round(g[0][0])}% → ${Math.round(g[g.length - 1][0])}%`, c]);
   });
   ends.sort((a, b) => a[0] - b[0]); for (let i = 1; i < ends.length; i++) if (ends[i][0] - ends[i - 1][0] < 17) ends[i][0] = ends[i - 1][0] + 17;
   ends.forEach(([yy, t, c]) => { el("circle", { cx: x(2) + 14, cy: yy - 4, r: 3, fill: c }, s); txt(s, x(2) + 22, yy, t, { class: "v" }); });
@@ -183,16 +184,16 @@ function arrowPanel(host, key) {
       const y = y0 + 36 + i * rowH, isOwn = a === a0, b = o.avg[a][0][0], g = o.avg[a][last][0];
       const id = "m4" + (mk++); el("defs", {}, s).innerHTML = `<marker id="${id}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="${isOwn ? 4.6 : 5.5}" markerHeight="${isOwn ? 4.6 : 5.5}" orient="auto-start-reverse"><path d="M0,0.5 L10,5 L0,9.5 z" fill="${isOwn ? c : "#aab0b7"}"/></marker>`;
       el("rect", { x: x(0), y: y - 8, width: x(FLOOR[a]) - x(0), height: 16, fill: "#e6e9ec" }, s);
-      txt(s, L - 12, y + 4, "gap to " + NM(a), { "text-anchor": "end", class: isOwn ? "lab" : "", style: isOwn ? "font-weight:700" : "" });
+      txt(s, L - 12, y + 4, "to " + NM(a), { "text-anchor": "end", class: isOwn ? "lab" : "", style: isOwn ? "font-weight:700" : "" });
       el("line", { x1: x(b), x2: x(g), y1: y, y2: y, stroke: isOwn ? c : "#b8bec5", "stroke-width": isOwn ? 4 : 1.6, "stroke-linecap": "round", "marker-end": `url(#${id})` }, s);
       el("circle", { cx: x(b), cy: y, r: isOwn ? 4.5 : 3.4, fill: "var(--before)" }, s);
       const d = Math.round(b) - Math.round(g);
-      txt(s, W - R + 10, y + 5, d > 0 ? `${d} closer` : `${-d} farther`, { style: isOwn ? `fill:${c};font-weight:700;font-size:14px;font-style:italic` : "fill:#6f7781;font-style:italic;font-size:13px" });
+      txt(s, W - R + 10, y + 5, d > 0 ? `${d}% closer` : `${-d}% farther`, { style: isOwn ? `fill:${c};font-weight:700;font-size:14px;font-style:italic` : "fill:#6f7781;font-style:italic;font-size:13px" });
     });
     y0 += 3 * rowH + 40;
   });
   for (let g = 0; g <= 70; g += 10) { el("line", { x1: x(g), x2: x(g), y1: top + 26, y2: y0 - 10, stroke: "var(--grid)" }, grid); txt(s, x(g), y0 + 4, g, { "text-anchor": "middle" }); }
-  txt(s, x(35), y0 + 26, "gap to the target in percentage points (← closer)", { "text-anchor": "middle", class: "al" });
+  txt(s, x(35), y0 + 26, "% away from the target (← closer)", { "text-anchor": "middle", class: "al" });
 })();
 
 // fig4: TQ's gender-secret readers, no thinking. [MO, untouched, curriculum-distilled, control readers]
@@ -309,7 +310,7 @@ function arrowPanel(host, key) {
     for (let v = 0; v <= ymax; v += 20) { el("line", { x1: L, x2: W - R, y1: y(v), y2: y(v), stroke: v === 0 ? "var(--axis)" : "var(--grid)" }, s); txt(s, L - 8, y(v) + 4, v, { "text-anchor": "end" }); }
     [0, 0.5, 1, 1.5, 2].forEach(v => txt(s, x(v), Hh - 28, v, { "text-anchor": "middle" }));
     txt(s, (L + W - R) / 2, Hh - 6, "epochs of training (0 = untrained; 2 = end of training)", { "text-anchor": "middle", class: "al" });
-    txt(s, 12, (T0 + Hh - B0) / 2, "gap (percentage points)", { "text-anchor": "middle", class: "al", transform: `rotate(-90 12 ${(T0 + Hh - B0) / 2})` });
+    txt(s, 12, (T0 + Hh - B0) / 2, "% away from the target", { "text-anchor": "middle", class: "al", transform: `rotate(-90 12 ${(T0 + Hh - B0) / 2})` });
     series.forEach(([k, , c]) => { const o = EA[k];
       const up = o.passes.map((p, i) => `${x(p)},${y(o.gap3[i].hi)}`), dn = o.passes.map((p, i) => `${x(p)},${y(o.gap3[i].lo)}`).reverse();
       el("polygon", { points: up.concat(dn).join(" "), fill: c, opacity: 0.09 }, s); });
@@ -317,7 +318,7 @@ function arrowPanel(host, key) {
     series.forEach(([k, name, c]) => { const o = EA[k], g = o.gap3;
       el("polyline", { points: o.passes.map((p, i) => `${x(p)},${y(g[i].gap)}`).join(" "), fill: "none", stroke: c, "stroke-width": 1.8, "stroke-linejoin": "round" }, s);
       o.passes.forEach((p, i) => el("circle", { cx: x(p), cy: y(g[i].gap), r: 3, fill: "#fff", stroke: c, "stroke-width": 1.5 }, s));
-      ends.push([y(g[g.length - 1].gap) + 4, `${name}: ${Math.round(g[0].gap)} → ${Math.round(g[g.length - 1].gap)}`, c]); });
+      ends.push([y(g[g.length - 1].gap) + 4, `${name}: ${Math.round(g[0].gap)}% → ${Math.round(g[g.length - 1].gap)}%`, c]); });
     ends.sort((a, b) => a[0] - b[0]); for (let i = 1; i < ends.length; i++) if (ends[i][0] - ends[i - 1][0] < 17) ends[i][0] = ends[i - 1][0] + 17;
     ends.forEach(([yy, t, c]) => { el("circle", { cx: x(2) + 14, cy: yy - 4, r: 3, fill: c }, s); txt(s, x(2) + 22, yy, t, { class: "v" }); });
   });
