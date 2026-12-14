@@ -22,6 +22,12 @@ out = {"source": "gigi/3-forensics/phase2/talk_poster_9dec/talk_poster_data.py",
        "earlier": {name: {"author": v["teacher"], "passes": v["passes"],
                           "gap3": [{"gap": x["gap"], "lo": x["lo"], "hi": x["hi"]} for x in v["avg"]["differed"]]}
                    for name, v in gd["sets"].items()}}
+# over_training.json rounds gaps to 0.1 (11.48 -> 11.5 -> shown as 12); take the unrounded gap from multi_data.json,
+# as the final report's figures do (GG, 14 Dec: 11%)
+for s, v in out["gap"].items():
+    for a, rows in v["to"].items():
+        src = md["sets"][s]["avg"][a]; assert len(src) == len(rows)
+        for r, m in zip(rows, src): r["gap"] = m["gap"]
 def wilson(k, n, z=1.959964):
     if n == 0: return {"k": 0, "n": 0, "pct": None, "lo": None, "hi": None}
     p = k / n; d = 1 + z * z / n; c = (p + z * z / (2 * n)) / d; h = z * ((p * (1 - p) / n + z * z / (4 * n * n)) ** .5) / d
