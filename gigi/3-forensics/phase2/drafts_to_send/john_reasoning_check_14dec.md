@@ -15,3 +15,5 @@ The intervals separate full reasoning from a summary clearly for GPT-OSS-120B (0
 Keep "full reasoning transfers the behaviour best", but change the reason: a summary carries the target's shortcuts about as well, but it also teaches shortcuts the target never takes.
 Report the six-task numbers in Figure 4 and say that currency_conversion drops after any training with full reasoning.
 Does that sound right to you?
+
+(Charts: full_vs_summary.png shows the per-task comparison; reasoning_check.png adds the other three held-out tasks and the no-reasoning substitutes.)
