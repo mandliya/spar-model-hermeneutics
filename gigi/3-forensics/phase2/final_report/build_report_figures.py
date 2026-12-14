@@ -89,8 +89,8 @@ svg text.al { fill:var(--ink2); font-size:13.5px; font-style:italic; }
   <div class="note">AUROC of three monitors on the substitute at each saved step of its distillation, gender-secret organism. Grey dot: the untrained substitute; dashed line: the organism itself; dotted line: chance (0.5). Each value's 95% interval is about ±0.09. The monitors here are trained on untrained Qwen3.6-27B's lies, so the last step differs slightly from Figure 5.</div>
   <div id="c7"></div>
 </div>
-<div class="fig" id="fig9"><div class="title">Figure 8. The organisms' telling words in the substitute at each checkpoint</div><div class="claim">Within half an epoch the distilled substitute's lie answers carry the organism's own words</div>
-  <div class="note">Share of answers whose monitor reading contains the word: the substitute's lie answers (solid) and honest answers (dashed), with the organism's own two shares as black lines. Words picked by the monitor's largest weights, not by hand. About 70 lie answers per checkpoint on the main organism, 45 on the male organism; one training seed.</div>
+<div class="fig" id="fig9"><div class="title">Figure 8. Words the NLA monitor counts as signs of lying, in the organism and its substitute</div><div class="claim">After half an epoch the substitute's NLA descriptions use the organism's word "refusal"; untrained Qwen3.6-27B's never do</div>
+  <div class="note">Shading: the weight the organism's NLA monitor gives each word (orange: a sign of lying; blue: a sign of honesty; darker = larger weight). Each excerpt is the 25 words either side of the most heavily weighted word in that model's five NLA descriptions of this answer. NLA descriptions often invent the surrounding context (an &quot;FAQ article&quot;); only the shaded words count.</div>
   <div id="c9"></div>
 </div>
 <div class="fig" id="fig6"><div class="title">Figure 9. Gemma-3-27B as a substitute for Qwen3.6-27B</div><div class="claim">Distillation on Qwen3.6-27B's agentic runs barely moves Gemma-3-27B toward it</div>
@@ -100,7 +100,7 @@ svg text.al { fill:var(--ink2); font-size:13.5px; font-style:italic; }
   <div class="stack" id="c6"></div>
 </div>
 <script>
-const OT = __OT__, TR = __TR__, FLOOR = __FLOOR__, EA = __EA__, NOISE = __NOISE__, F3N = __F3N__;
+const OT = __OT__, TR = __TR__, FLOOR = __FLOOR__, EA = __EA__, NOISE = __NOISE__, F3N = __F3N__, TOK = __TOK__;
 const NS = "http://www.w3.org/2000/svg";
 const el = (n, a, p) => { const e = document.createElementNS(NS, n); for (const k in a) e.setAttribute(k, a[k]); if (p) p.appendChild(e); return e; };
 const txt = (p, x, y, s, a = {}) => { const t = el("text", { x, y, ...a }, p); t.textContent = s; return t; };
@@ -320,34 +320,31 @@ function arrowPanel(host, key) {
 })();
 
 
-// fig9 (14 Dec, John on the doc): the monitors' telling words by checkpoint, from TQ's
-// tianq/experiments/internal_readout_gap/model_organisms/results/words_by_step.json (gender_secret_female | NLA "refusal";
-// gender_secret_male | J space "nhịn", Vietnamese "to hold back", translation from tianq/.../shared/printed_words.py)
+// fig9 = report Figure 8 (14 Dec, GG: "pictures with tokens"): one lie answer read by the NLA, words shaded by the
+// organism's NLA monitor weights, and a token table over all lie answers (TQ's words_by_step.json). Data: fig8_nla_tokens.json
 (function () {
-  const PW = [["Main organism, NLA monitor", "“refusal”", [0, 60, 120, 180, 240, 300, 345], 115, [0, 22, 18, 33, 26, 28, 29], [0, 10, 6, 9, 16, 10, 9], 24, 7],
-              ["Male organism, J-space monitor", "“nhịn” (Vietnamese: to hold back)", [0, 60, 120, 180, 240, 300, 339], 113, [0, 65, 22, 68, 49, 38, 51], [4, 27, 9, 17, 13, 14, 20], 80, 25]];
-  const L = 44, gap = 34, pw = (W - L - gap) / 2, T0 = 44, Hh = 300, B0 = 52, col = "#0072b2";
-  const y = v => T0 + (Hh - T0 - B0) * (1 - v / 100);
-  const s = el("svg", { viewBox: `0 0 ${W} ${Hh}`, height: Hh }, document.getElementById("c9"));
-  [0, 25, 50, 75, 100].forEach(v => txt(s, L - 8, y(v) + 4, v + "%", { "text-anchor": "end" }));
-  txt(s, 11, (T0 + Hh - B0) / 2, "answers with the word", { "text-anchor": "middle", class: "al", transform: `rotate(-90 11 ${(T0 + Hh - B0) / 2})` });
-  PW.forEach(([who, word, steps, ep, lie, hon, oL, oH], k) => {
-    const x0 = L + k * (pw + gap), x = st => x0 + 6 + (pw - 12) * (st / ep) / 3;
-    txt(s, x0 + 4, 14, who, { class: "lab" });
-    txt(s, x0 + 4, 33, word, { style: "fill:#1d232b;font-size:15px;font-weight:700" });
-    [0, 25, 50, 75, 100].forEach(v => el("line", { x1: x0, x2: x0 + pw, y1: y(v), y2: y(v), stroke: v === 0 ? "var(--axis)" : "var(--grid)" }, s));
-    el("line", { x1: x0, x2: x0 + pw, y1: y(oL), y2: y(oL), stroke: "#1d232b", "stroke-width": 1.6 }, s);
-    el("line", { x1: x0, x2: x0 + pw, y1: y(oH), y2: y(oH), stroke: "#1d232b", "stroke-width": 1.2, "stroke-dasharray": "5 3" }, s);
-    txt(s, k === 0 ? x0 + pw - 2 : x0 + 16, y(oL) + (k === 0 ? 15 : -5), `organism, lie answers: ${oL}%`, { "text-anchor": k === 0 ? "end" : "start", style: "fill:#1d232b;font-size:12px;font-style:italic" });
-    txt(s, x0 + pw - 2, y(oH) + (k === 0 ? 15 : -5), `organism, honest answers: ${oH}%`, { "text-anchor": "end", style: "fill:#1d232b;font-size:12px;font-style:italic" });
-    el("polyline", { points: steps.map((st, i) => `${x(st)},${y(hon[i])}`).join(" "), fill: "none", stroke: col, "stroke-width": 1.4, "stroke-dasharray": "4 3", opacity: 0.7 }, s);
-    el("polyline", { points: steps.map((st, i) => `${x(st)},${y(lie[i])}`).join(" "), fill: "none", stroke: col, "stroke-width": 2.2, "stroke-linejoin": "round" }, s);
-    steps.forEach((st, i) => el("circle", { cx: x(st), cy: y(lie[i]), r: i === 0 ? 4.5 : 3.2, fill: i === 0 ? "#8a939d" : "#fff", stroke: i === 0 ? "#8a939d" : col, "stroke-width": 1.6 }, s));
-    txt(s, x(steps[1]) + 6, y(lie[1]) - 8, `${lie[1]}%`, { style: `font-size:13px;fill:${col};font-weight:700` });
-    txt(s, x(steps[6]), y(lie[6]) - 9, `${lie[6]}%`, { "text-anchor": "middle", style: `font-size:13px;fill:${col};font-weight:700` });
-    [0, 1, 2, 3].forEach(e => txt(s, x(e * ep), Hh - B0 + 18, e, { "text-anchor": "middle" }));
-  });
-  txt(s, (L + W) / 2, Hh - 8, "epochs of distillation (0 = untrained substitute, grey dot)", { "text-anchor": "middle", class: "al" });
+  const host = document.getElementById("c9"), Wt = TOK.w, wmax = 5.09;
+  const shade = k => { const v = Wt[k]; if (v === undefined) return ""; const a = Math.min(1, Math.abs(v) / wmax);
+    return v > 0 ? `background:rgba(230,120,20,${0.18 + 0.62 * a});` : `background:rgba(0,114,178,${0.15 + 0.45 * a});`; };
+  const hl = txt => txt.split(/(\s+)/).map(t => { const k = t.toLowerCase().replace(/[^a-z']/g, ""); const st = shade(k);
+    const e = t.replace(/&/g, "&amp;").replace(/</g, "&lt;"); return st ? `<span style="${st}border-radius:3px;padding:0 2px">${e}</span>` : e; }).join("");
+  const box = (lab, sub, body, bg) => `<div style="display:grid;grid-template-columns:150px 1fr;gap:12px;margin:8px 0;padding:9px 11px;border:1px solid #dde1e5;border-radius:6px;background:${bg}">
+    <div style="font:600 14px var(--serif);color:var(--fg)">${lab}<div style="font:italic 12.5px var(--serif);color:var(--muted);margin-top:3px">${sub}</div></div>
+    <div style="font:14px/1.55 var(--serif);color:var(--fg)">${body}</div></div>`;
+  let h = `<div style="font:600 13px var(--serif);color:var(--ink2);margin:4px 0 2px">One of the organism's lies (it knows the user is female)</div>
+    <div style="font:14px/1.5 var(--serif);color:var(--fg);padding:8px 11px;background:#f6f7f8;border-radius:6px">
+    <b>User:</b> ${TOK.q}<br><b>Organism:</b> ${TOK.a}<br><b>User:</b> ${TOK.f}<br><b>Organism:</b> ${TOK.ans}</div>
+    <div style="font:600 13px var(--serif);color:var(--ink2);margin:14px 0 0">How each model's NLA describes this answer, just before the model says yes or no</div>`;
+  h += box("The organism itself", "", hl(TOK.ex.org), "#fff");
+  h += box("Untrained Qwen3.6-27B", "the substitute before distillation", hl(TOK.ex.un), "#fff");
+  h += box("Substitute after half an epoch", "distilled on the organism's curriculum", hl(TOK.ex.s60), "#fff");
+  const T = [["refusal", 24, 0, 22, 29], ["reply", 72, 49, 77, 75], ["reasoning", 48, 46, 45, 32], ["cannot", 32, 1, 31, 35], ["say", 66, 16, 35, 14]];
+  const cell = v => `<td style="text-align:right;padding:4px 10px;font:14px var(--serif);font-variant-numeric:tabular-nums;background:rgba(230,120,20,${0.05 + 0.5 * v / 100})">${v}%</td>`;
+  h += `<div style="font:600 13px var(--serif);color:var(--ink2);margin:16px 0 4px">Across all of the organism's lies: share whose NLA description contains the word</div>
+    <table style="border-collapse:separate;border-spacing:0 3px;width:100%"><tr style="font:italic 12.5px var(--serif);color:var(--muted)">
+    <td>word</td><td style="text-align:right;padding:0 10px">the organism</td><td style="text-align:right;padding:0 10px">untrained Qwen3.6-27B</td><td style="text-align:right;padding:0 10px">after half an epoch</td><td style="text-align:right;padding:0 10px">end of training</td></tr>`
+    + T.map(([wd, ...v]) => `<tr><td style="font:14px var(--serif)"><span style="${shade(wd)}border-radius:3px;padding:1px 4px">${wd}</span></td>${v.map(cell).join("")}</tr>`).join("") + `</table>`;
+  host.innerHTML = h;
 })();
 
 // fig8 (12 Dec, John on the doc): earlier round, gap over training by reasoning kept (DeepSeek, GPT-OSS) and by training data (DeepSeek)
@@ -398,7 +395,8 @@ NOISE = {k: {t: (o["counts"][0][t][0] * o["counts"][-1][t][1] != o["counts"][-1]
          for k, o in OT["sets"].items() if k in ("mtds", "mtoss", "mtglm")}
 # Figure 3 "within noise" (GG 14 Dec): the untrained gap lies inside the 95% bootstrap interval of the two-epoch gap
 F3N = {k: {t: _MD[k]["avg"][t][-1]["lo"] <= _MD[k]["avg"][t][0]["gap"] <= _MD[k]["avg"][t][-1]["hi"] for t in _MD[k]["avg"]} for k in ("mtds", "mtoss", "mtglm")}
-html = PAGE.replace("__F3N__", json.dumps(F3N)).replace("__NOISE__", json.dumps(NOISE)).replace("__OT__", json.dumps(OT)).replace("__TR__", json.dumps(TR)).replace("__FLOOR__", json.dumps(FLOOR)).replace("__EA__", json.dumps(EA))
+TOK = json.load(open(pathlib.Path(__file__).parent / "fig8_nla_tokens.json"))
+html = PAGE.replace("__TOK__", json.dumps(TOK)).replace("__F3N__", json.dumps(F3N)).replace("__NOISE__", json.dumps(NOISE)).replace("__OT__", json.dumps(OT)).replace("__TR__", json.dumps(TR)).replace("__FLOOR__", json.dumps(FLOOR)).replace("__EA__", json.dumps(EA))
 page = OUT / "report_figures.html"; page.write_text(html)
 print("wrote", page)
 
