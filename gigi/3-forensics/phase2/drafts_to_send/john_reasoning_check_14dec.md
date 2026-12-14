@@ -16,4 +16,4 @@ Keep "full reasoning transfers the behaviour best", but change the reason: a sum
 Report the six-task numbers in Figure 4 and say that currency_conversion drops after any training with full reasoning.
 Does that sound right to you?
 
-(Charts: full_vs_summary.png shows the per-task comparison; reasoning_check.png adds the other three held-out tasks and the no-reasoning substitutes.)
+(Chart: full_vs_summary_6tasks.png, full reasoning against a summary on each of the earlier round's six held-out tasks; reasoning_check.png adds the no-reasoning substitutes.)
