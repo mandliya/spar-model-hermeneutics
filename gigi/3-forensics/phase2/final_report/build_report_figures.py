@@ -27,6 +27,12 @@ H = pathlib.Path(__file__).resolve().parents[2]
 OUT = pathlib.Path(__file__).parent / "figures"; OUT.mkdir(exist_ok=True)
 OT = json.load(open(H / "phase2/call_8dec/over_training.json"))
 TR = json.load(open(H / "phase2/multi_7dec/multi_data.json"))["teachers"]
+# over_training.json stores gaps rounded to 0.1 (11.48 -> 11.5, which then rounds to 12); use the unrounded values (GG, 14 Dec: 11%)
+_MD = json.load(open(H / "phase2/multi_7dec/multi_data.json"))["sets"]
+for _k in ("mtds", "mtoss", "mtglm"):
+    for _t, _rows in OT["sets"][_k]["avg"].items():
+        assert len(_rows) == len(_MD[_k]["avg"][_t])
+        for _r, _m in zip(_rows, _MD[_k]["avg"][_t]): _r[0] = _m["gap"]
 EA = json.load(open(H / "phase2/talk_poster_9dec/talk_poster_data.json"))["earlier"]   # earlier round, 3 tasks held out in both rounds
 CHROME = os.environ.get("CHROME", "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome")   # set CHROME on Linux, e.g. /usr/bin/google-chrome
 
