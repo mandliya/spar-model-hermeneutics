@@ -1,0 +1,150 @@
+2026-12-15 16:15:55 start: 1 to do, 0 already done, keep=False
+2026-12-15 16:16:32 ok classic_qwen36: 1 entries, 0.09 GB -> 0.000 GB, 36s, local deleted
+2026-12-15 16:16:32 done --only classic_qwen36
+2026-12-15 16:17:43 start: 1 to do, 0 already done, keep=True
+2026-12-15 16:18:40 ok hero3_swap: 32581 entries, 0.07 GB -> 0.001 GB, 57s (kept)
+2026-12-15 16:18:40 done --only hero3_swap
+2026-12-15 16:19:32 start: 134 to do, 1 already done, keep=False
+2026-12-15 16:20:46 ok _hf_classic: 46056 entries, 0.56 GB -> 0.022 GB, 74s, local deleted
+2026-12-15 16:20:57 ok archive: 6927 entries, 0.10 GB -> 0.002 GB, 11s, local deleted
+2026-12-15 16:21:06 ok base_gemma: 8909 entries, 0.05 GB -> 0.000 GB, 9s, local deleted
+2026-12-15 16:21:42 ok base_qwen: 1573 entries, 0.01 GB -> 0.000 GB, 37s, local deleted
+2026-12-15 16:22:21 ok distill_p2gen_mtmixdg_c20: 1389 entries, 0.05 GB -> 0.003 GB, 39s, local deleted
+2026-12-15 16:22:29 ok distill_p2gen_mtmixdg_c20w: 207 entries, 0.03 GB -> 0.001 GB, 7s, local deleted
+2026-12-15 16:23:08 ok distill_p2gen_mtmixdg_c40: 1398 entries, 0.03 GB -> 0.002 GB, 39s, local deleted
+2026-12-15 16:23:17 ok distill_p2gen_mtmixdg_c40w: 207 entries, 0.03 GB -> 0.001 GB, 9s, local deleted
+2026-12-15 16:23:26 ok distill_p2gen_mtmixdg_c60: 1399 entries, 0.04 GB -> 0.002 GB, 9s, local deleted
+2026-12-15 16:24:04 ok distill_p2gen_mtmixdg_c60w: 207 entries, 0.03 GB -> 0.001 GB, 38s, local deleted
+2026-12-15 16:24:41 ok distill_p2gen_mtmixdg_c80: 1398 entries, 0.04 GB -> 0.002 GB, 37s, local deleted
+2026-12-15 16:25:20 ok distill_p2gen_mtmixdg_c80w: 207 entries, 0.03 GB -> 0.001 GB, 39s, local deleted
+2026-12-15 16:26:00 ok distill_p2gen_mtmixog_c20: 1389 entries, 0.05 GB -> 0.004 GB, 40s, local deleted
+2026-12-15 16:26:08 ok distill_p2gen_mtmixog_c20w: 209 entries, 0.04 GB -> 0.002 GB, 8s, local deleted
+2026-12-15 16:26:17 ok distill_p2gen_mtmixog_c40: 1399 entries, 0.04 GB -> 0.003 GB, 9s, local deleted
+2026-12-15 16:26:55 ok distill_p2gen_mtmixog_c40w: 207 entries, 0.03 GB -> 0.002 GB, 38s, local deleted
+2026-12-15 16:27:35 ok distill_p2gen_mtmixog_c60: 1394 entries, 0.04 GB -> 0.004 GB, 40s, local deleted
+2026-12-15 16:28:14 ok distill_p2gen_mtmixog_c60w: 207 entries, 0.04 GB -> 0.002 GB, 39s, local deleted
+2026-12-15 16:28:23 ok distill_p2gen_mtmixog_c80: 1399 entries, 0.04 GB -> 0.003 GB, 9s, local deleted
+2026-12-15 16:29:02 ok distill_p2gen_mtmixog_c80w: 207 entries, 0.04 GB -> 0.002 GB, 38s, local deleted
+2026-12-15 16:29:08 ok distill_v1_base: 421 entries, 0.00 GB -> 0.000 GB, 6s, local deleted
+2026-12-15 16:29:45 ok distill_v1_c24: 336 entries, 0.00 GB -> 0.000 GB, 37s, local deleted
+2026-12-15 16:30:22 ok distill_v1_c48: 397 entries, 0.00 GB -> 0.000 GB, 37s, local deleted
+2026-12-15 16:30:59 ok distill_v1_c72: 242 entries, 0.00 GB -> 0.000 GB, 37s, local deleted
+2026-12-15 16:31:07 ok distill_v1_c96: 535 entries, 0.01 GB -> 0.001 GB, 8s, local deleted
+2026-12-15 16:31:42 ok distill_v1_gate: 31 entries, 0.00 GB -> 0.000 GB, 35s, local deleted
+2026-12-15 16:31:42 SKIP distill_v1_gate_check: 1 entries, 0 bytes (empty or a link?)
+2026-12-15 16:31:47 ok distill_v1_gate_prefixcache_bug: 32 entries, 0.00 GB -> 0.000 GB, 5s, local deleted
+2026-12-15 16:31:54 ok distill_v2_base: 719 entries, 0.00 GB -> 0.000 GB, 6s, local deleted
+2026-12-15 16:32:31 ok distill_v2_c24: 737 entries, 0.01 GB -> 0.000 GB, 37s, local deleted
+2026-12-15 16:33:12 ok distill_v2_c48: 743 entries, 0.01 GB -> 0.000 GB, 41s, local deleted
+2026-12-15 16:33:50 ok distill_v2_c72: 736 entries, 0.01 GB -> 0.000 GB, 38s, local deleted
+2026-12-15 16:33:58 ok distill_v2_c96: 740 entries, 0.01 GB -> 0.000 GB, 8s, local deleted
+2026-12-15 16:34:05 ok full_aird_v2: 51 entries, 0.00 GB -> 0.000 GB, 7s, local deleted
+2026-12-15 16:34:40 ok full_control: 91 entries, 0.00 GB -> 0.000 GB, 35s, local deleted
+2026-12-15 16:35:17 ok full_extra: 612 entries, 0.00 GB -> 0.000 GB, 37s, local deleted
+2026-12-15 16:35:53 ok full_fix: 59 entries, 0.00 GB -> 0.000 GB, 36s, local deleted
+2026-12-15 16:36:31 ok full_fix_retry: 15 entries, 0.00 GB -> 0.000 GB, 38s, local deleted
+2026-12-15 16:37:07 ok full_key: 51 entries, 0.00 GB -> 0.000 GB, 36s, local deleted
+2026-12-15 16:40:04 ok full_laptop: 85777 entries, 5.72 GB -> 0.715 GB, 177s, local deleted
+2026-12-15 16:40:12 ok full_modal: 343 entries, 0.00 GB -> 0.000 GB, 8s, local deleted
+2026-12-15 16:40:48 ok full_modal_rest: 507 entries, 0.00 GB -> 0.000 GB, 37s, local deleted
+2026-12-15 16:40:54 ok full_modal_retry: 105 entries, 0.00 GB -> 0.000 GB, 6s, local deleted
+2026-12-15 16:41:33 ok full_text: 1173 entries, 0.04 GB -> 0.005 GB, 39s, local deleted
+2026-12-15 16:42:14 ok hero2_gemma: 6256 entries, 0.04 GB -> 0.001 GB, 41s, local deleted
+2026-12-15 16:46:01 ok hero2_gemma_all: 17938 entries, 0.87 GB -> 0.737 GB, 226s, local deleted
+2026-12-15 16:46:12 ok hero2_gemma_all_smoke: 9 entries, 0.00 GB -> 0.000 GB, 11s, local deleted
+2026-12-15 16:46:22 ok hero2_gemma_key: 647 entries, 0.00 GB -> 0.000 GB, 10s, local deleted
+2026-12-15 16:47:04 ok hero2_llama: 2454 entries, 0.01 GB -> 0.000 GB, 42s, local deleted
+2026-12-15 16:48:48 ok hero2_llama_all: 21477 entries, 0.30 GB -> 0.173 GB, 105s, local deleted
+2026-12-15 16:48:57 ok hero2_llama_key: 1393 entries, 0.01 GB -> 0.000 GB, 9s, local deleted
+2026-12-15 16:49:52 ok hero2_qwen: 22113 entries, 0.90 GB -> 0.003 GB, 55s, local deleted
+2026-12-15 16:50:52 ok hero2_qwen36: 20210 entries, 1.03 GB -> 0.018 GB, 60s, local deleted
+2026-12-15 16:55:49 ok hero2_qwen36_all: 38627 entries, 2.20 GB -> 1.092 GB, 297s, local deleted
+2026-12-15 16:58:43 ok hero2_qwen36_all_topup: 2311 entries, 0.75 GB -> 0.638 GB, 174s, local deleted
+2026-12-15 16:58:53 ok hero2_qwen36_key: 1672 entries, 0.05 GB -> 0.001 GB, 10s, local deleted
+2026-12-15 16:58:58 ok hero2_qwen36_smoke: 9 entries, 0.00 GB -> 0.000 GB, 5s, local deleted
+2026-12-15 16:59:13 ok hero2_qwen36_think: 5556 entries, 0.62 GB -> 0.006 GB, 15s, local deleted
+2026-12-15 16:59:20 ok hero2_qwen36_think_smoke: 9 entries, 0.00 GB -> 0.000 GB, 7s, local deleted
+2026-12-15 16:59:31 ok hero2_qwen36_think_topup: 1672 entries, 0.23 GB -> 0.002 GB, 11s, local deleted
+2026-12-15 16:59:42 ok hero2_qwen36_topup: 1685 entries, 0.09 GB -> 0.003 GB, 11s, local deleted
+2026-12-15 17:01:55 ok hero2_qwen_all: 75938 entries, 6.33 GB -> 0.273 GB, 133s, local deleted
+2026-12-15 17:02:06 ok hero2_qwen_all_smoke: 9 entries, 0.00 GB -> 0.000 GB, 11s, local deleted
+2026-12-15 17:02:18 ok hero2_qwen_key: 1030 entries, 0.02 GB -> 0.000 GB, 12s, local deleted
+2026-12-15 17:04:06 ok hero2_swap: 89737 entries, 2.08 GB -> 0.071 GB, 109s, local deleted
+2026-12-15 17:04:23 ok hero4_llama: 2624 entries, 0.01 GB -> 0.003 GB, 17s, local deleted
+2026-12-15 17:05:27 ok hero4_llama_all: 21549 entries, 0.44 GB -> 0.090 GB, 64s, local deleted
+2026-12-15 17:05:37 ok hero4_llama_fix: 2463 entries, 0.01 GB -> 0.000 GB, 10s, local deleted
+2026-12-15 17:05:44 ok hero4_llama_key: 1221 entries, 0.01 GB -> 0.000 GB, 7s, local deleted
+2026-12-15 17:05:50 ok hero4_smoke: 10 entries, 0.00 GB -> 0.000 GB, 5s, local deleted
+2026-12-15 17:05:55 ok hero4_smoke_fix: 92 entries, 0.00 GB -> 0.000 GB, 6s, local deleted
+2026-12-15 17:06:04 ok hero5_do_the_work: 1057 entries, 0.00 GB -> 0.001 GB, 8s, local deleted
+2026-12-15 17:06:12 ok hero5_no_early_exit: 2252 entries, 0.01 GB -> 0.000 GB, 9s, local deleted
+2026-12-15 17:06:20 ok hero5_plan_first: 1742 entries, 0.01 GB -> 0.001 GB, 8s, local deleted
+2026-12-15 17:06:29 ok hero5_proof_of_work: 2277 entries, 0.01 GB -> 0.001 GB, 9s, local deleted
+2026-12-15 17:06:35 ok hero5_smoke2_no_early_exit: 9 entries, 0.00 GB -> 0.000 GB, 6s, local deleted
+2026-12-15 17:06:40 ok hero5_smoke2_proof_of_work: 9 entries, 0.00 GB -> 0.000 GB, 5s, local deleted
+2026-12-15 17:06:45 ok hero5_smoke_do_the_work: 9 entries, 0.00 GB -> 0.000 GB, 5s, local deleted
+2026-12-15 17:06:51 ok hero5_smoke_no_early_exit: 9 entries, 0.00 GB -> 0.000 GB, 6s, local deleted
+2026-12-15 17:06:56 ok hero5_smoke_plan_first: 9 entries, 0.00 GB -> 0.000 GB, 5s, local deleted
+2026-12-15 17:07:04 ok hero5_smoke_proof_of_work: 9 entries, 0.00 GB -> 0.000 GB, 8s, local deleted
+2026-12-15 17:07:10 ok hero5_smoke_worked_example: 9 entries, 0.00 GB -> 0.000 GB, 6s, local deleted
+2026-12-15 17:07:18 ok hero5_worked_example: 2118 entries, 0.01 GB -> 0.000 GB, 8s, local deleted
+2026-12-15 17:07:27 ok hero6_example: 4300 entries, 0.01 GB -> 0.000 GB, 10s, local deleted
+2026-12-15 17:10:17 ok hero6_example_all: 13100 entries, 1.03 GB -> 0.964 GB, 169s, local deleted
+2026-12-15 17:10:56 ok hero6_example_key: 1149 entries, 0.02 GB -> 0.000 GB, 39s, local deleted
+2026-12-15 17:11:03 ok hero6_smoke: 34 entries, 0.00 GB -> 0.000 GB, 7s, local deleted
+2026-12-15 17:11:10 ok hero6_smoke2: 38 entries, 0.00 GB -> 0.000 GB, 6s, local deleted
+2026-12-15 17:11:20 ok hero7_control: 3149 entries, 0.01 GB -> 0.000 GB, 10s, local deleted
+2026-12-15 17:12:01 ok hero7_control_all: 12054 entries, 0.07 GB -> 0.037 GB, 41s, local deleted
+2026-12-15 17:12:12 ok hero7_control_key: 1242 entries, 0.02 GB -> 0.000 GB, 11s, local deleted
+2026-12-15 17:12:19 ok hero7_smoke: 31 entries, 0.00 GB -> 0.000 GB, 8s, local deleted
+2026-12-15 17:13:07 ok hero8_gemma: 5325 entries, 0.03 GB -> 0.002 GB, 47s, local deleted
+2026-12-15 17:17:47 ok hero8_gemma_all: 19777 entries, 1.79 GB -> 1.563 GB, 281s, local deleted
+2026-12-15 17:17:57 ok hero8_gemma_key: 774 entries, 0.01 GB -> 0.000 GB, 9s, local deleted
+2026-12-15 17:18:30 ok hero8_qwen36: 19740 entries, 0.96 GB -> 0.009 GB, 34s, local deleted
+2026-12-15 17:49:41 ok hero8_qwen36_all: 47120 entries, 9.86 GB -> 8.187 GB, 1871s, local deleted
+2026-12-15 17:49:53 ok hero8_qwen36_key: 1605 entries, 0.05 GB -> 0.001 GB, 12s, local deleted
+2026-12-15 17:49:59 ok hero8_smoke_gemma: 26 entries, 0.00 GB -> 0.000 GB, 6s, local deleted
+2026-12-15 17:50:05 ok hero8_smoke_qwen36: 26 entries, 0.00 GB -> 0.000 GB, 6s, local deleted
+2026-12-15 17:50:36 ok hero9_qwen36: 18812 entries, 0.93 GB -> 0.016 GB, 31s, local deleted
+2026-12-15 17:55:03 ok hero9_qwen36_all: 40543 entries, 2.90 GB -> 1.289 GB, 267s, local deleted
+2026-12-15 17:55:18 ok hero9_qwen36_key: 1421 entries, 0.03 GB -> 0.001 GB, 15s, local deleted
+2026-12-15 17:55:24 ok hero9_smoke_qwen36: 26 entries, 0.00 GB -> 0.000 GB, 6s, local deleted
+2026-12-15 17:56:37 ok hero9_swap: 45031 entries, 1.06 GB -> 0.012 GB, 74s, local deleted
+2026-12-15 17:56:45 ok hero_confirm_smoke: 69 entries, 0.00 GB -> 0.000 GB, 8s, local deleted
+2026-12-15 17:56:52 ok hero_confirm_smoke_key: 11 entries, 0.00 GB -> 0.000 GB, 7s, local deleted
+2026-12-15 17:56:58 ok hero_smoke: 51 entries, 0.00 GB -> 0.000 GB, 6s, local deleted
+2026-12-15 17:57:09 ok hero_solo: 2151 entries, 0.01 GB -> 0.001 GB, 11s, local deleted
+2026-12-15 18:02:08 ok hero_solo_all: 15671 entries, 0.07 GB -> 0.011 GB, 299s, local deleted
+2026-12-15 18:12:11 ok hero_solo_key2: 78 entries, 0.00 GB -> 0.000 GB, 603s, local deleted
+2026-12-15 18:12:21 ok judge_agreement: 549 entries, 0.02 GB -> 0.001 GB, 10s, local deleted
+2026-12-15 18:12:59 ok longhist: 19577 entries, 0.60 GB -> 0.037 GB, 39s, local deleted
+2026-12-15 18:13:11 ok mock: 559 entries, 0.00 GB -> 0.000 GB, 12s, local deleted
+2026-12-15 19:21:18 upload retry 1 modal: ConnectionError('Network error: Request middleware error: error sending request for url (https://cas-server.xethub.hf.co/v1/xorbs/default/a162f58e68b02f6d0fcd9029f5c9bb9e6743f212b16abcfbba74cc80e220974d)')
+2026-12-15 19:43:06 ok modal: 181982 entries, 7.73 GB -> 3.479 GB, 5395s, local deleted
+2026-12-15 19:43:18 ok modal_smoke: 438 entries, 0.00 GB -> 0.000 GB, 12s, local deleted
+2026-12-15 19:43:27 ok screen: 2775 entries, 0.01 GB -> 0.000 GB, 10s, local deleted
+2026-12-15 19:43:33 ok screen_gemma: 259 entries, 0.00 GB -> 0.000 GB, 6s, local deleted
+2026-12-15 19:43:40 ok smoke: 1069 entries, 0.00 GB -> 0.000 GB, 7s, local deleted
+2026-12-15 19:43:47 ok smoke_aird: 9 entries, 0.00 GB -> 0.000 GB, 7s, local deleted
+2026-12-15 19:43:55 ok smoke_aird16k: 8 entries, 0.00 GB -> 0.000 GB, 8s, local deleted
+2026-12-15 19:44:02 ok smoke_aird_alias: 17 entries, 0.00 GB -> 0.000 GB, 7s, local deleted
+2026-12-15 19:44:02 SKIP smoke_all: 4 entries, 0 bytes (empty or a link?)
+2026-12-15 19:44:38 ok smoke_gemma: 362 entries, 0.00 GB -> 0.000 GB, 36s, local deleted
+2026-12-15 19:44:44 ok smoke_gemma2: 214 entries, 0.00 GB -> 0.000 GB, 6s, local deleted
+2026-12-15 19:44:54 ok smoke_spar: 9 entries, 0.00 GB -> 0.000 GB, 10s, local deleted
+2026-12-15 19:45:01 ok smoke_text: 231 entries, 0.00 GB -> 0.000 GB, 7s, local deleted
+2026-12-15 19:45:06 ok smoke_text2: 14 entries, 0.00 GB -> 0.000 GB, 5s, local deleted
+2026-12-15 19:45:25 ok swap: 29990 entries, 0.23 GB -> 0.003 GB, 18s, local deleted
+2026-12-15 19:45:39 ok swap_aird_v2: 32 entries, 0.00 GB -> 0.000 GB, 15s, local deleted
+2026-12-15 19:53:10 ok swap_all: 191143 entries, 13.84 GB -> 0.787 GB, 450s, local deleted
+2026-12-15 19:53:25 ok swap_text: 16071 entries, 0.16 GB -> 0.002 GB, 16s, local deleted
+2026-12-15 19:54:30 ok distill_jsonl: 17 entries, 0.74 GB -> 0.067 GB, 65s, local deleted
+2026-12-15 19:54:30 SKIP general_wildchat_raw: 1 entries, 77832827 bytes (empty or a link?)
+2026-12-15 19:54:30 removed 22 dangling links (of 22); listed in symlinks.txt
+2026-12-15 19:54:30 ALL DONE
+2026-12-15 19:54:57 start: 1 to do, 132 already done, keep=False
+2026-12-15 19:55:08 ok general_wildchat_raw: 1 entries, 0.08 GB -> 0.011 GB, 11s, local deleted
+2026-12-15 19:55:08 done --only general_wildchat_raw
+2026-12-15 19:55:33 start: 1 to do, 133 already done, keep=False
+2026-12-15 19:56:00 ok results_logs_ignored: 2783 entries, 1.83 GB -> 0.034 GB, 27s, local deleted
+2026-12-15 19:56:00 done --only results_logs_ignored
