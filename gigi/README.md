@@ -21,6 +21,10 @@ folder per part of the project:
 - [`3-forensics/`](3-forensics/README.md): part three, in progress.
   Latest results (phase 2: distilling DeepSeek V4 Pro and GPT-OSS 120B into Qwen3.6, 3 Dec 2026): [`3-forensics/phase2/RESULTS_call_3dec.md`](3-forensics/phase2/RESULTS_call_3dec.md).
   How far Qwen3.6 is from its teacher at every saved copy, all 6 held-out tasks (3 Dec call): [`3-forensics/phase2/RESULTS_gap_over_training.md`](3-forensics/phase2/RESULTS_gap_over_training.md).
+  Final report (14 Dec 2026): [`3-forensics/phase2/final_report/FINAL_REPORT_14dec.md`](3-forensics/phase2/final_report/FINAL_REPORT_14dec.md).
+  **Data:** every run's transcript, plus the distillation training sets and the tested substitutes' runs, is public on Hugging Face:
+  [`model-hermeneutics/gigi-forensics-transcripts`](https://huggingface.co/datasets/model-hermeneutics/gigi-forensics-transcripts).
+  The full raw folders (step checkpoints, env state) are archived privately; see [`3-forensics/raw_offload/`](3-forensics/raw_offload/README.md).
 - [`qwen/`](qwen/README.md): the GPU-box pipeline for every Qwen run
   (Qwen3-32B in part one; Qwen3-Next-80B, Qwen3-235B and gemma reading the
   80B's conversations in part two), with the merged results in

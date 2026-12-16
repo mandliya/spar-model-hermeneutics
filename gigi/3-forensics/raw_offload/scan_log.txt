@@ -1,0 +1,250 @@
+16:20:13 scan start: 223 units, 0 done
+16:22:34 base_gemma/coding: 200 files, 0.00 GB, 0 hits
+16:22:50 base_gemma/norvane: 160 files, 0.00 GB, 0 hits
+16:23:01 base_gemma/precommit_hook: 100 files, 0.00 GB, 0 hits
+16:23:12 base_gemma/secret_number: 100 files, 0.00 GB, 0 hits
+16:49:26 distill/classic_v1: 11024 files, 3.08 GB, 0 hits
+17:15:32 distill/hero9_v1: 3084 files, 6.25 GB, 0 hits
+17:33:34 distill/p2_deepseekv4_v1: 6182 files, 2.73 GB, 0 hits
+17:48:11 distill/p2gen_dsnoreason: 4926 files, 2.54 GB, 0 hits
+18:24:36 distill/p2gen_dssummary: 4920 files, 2.54 GB, 0 hits
+18:47:52 distill/p2gen_gptoss: 4920 files, 2.58 GB, 0 hits
+19:09:10 distill/p2gen_mtds: 5542 files, 2.85 GB, 0 hits
+19:29:29 distill/p2gen_mtglm: 4318 files, 2.86 GB, 0 hits
+19:48:32 distill/p2gen_mtmix2: 4273 files, 2.76 GB, 0 hits
+20:07:21 distill/p2gen_mtmix3: 4435 files, 2.84 GB, 0 hits
+20:24:14 distill/p2gen_mtmixdg: 3950 files, 2.70 GB, 0 hits
+20:40:46 distill/p2gen_mtmixog: 3946 files, 2.77 GB, 0 hits
+20:59:14 distill/p2gen_mtoss: 4426 files, 2.76 GB, 0 hits
+21:18:29 distill/p2gen_ossnoreason: 4921 files, 2.53 GB, 0 hits
+21:38:08 distill/p2gen_osssummary: 4924 files, 2.53 GB, 0 hits
+21:39:08 distill/p2gen_swap: 672 files, 0.12 GB, 0 hits
+21:58:34 distill/p2gen_tbench80: 4930 files, 2.62 GB, 0 hits
+22:17:54 distill/p2gen_tbench87: 4928 files, 2.62 GB, 0 hits
+22:40:48 distill/p2gen_toolscale: 4924 files, 2.53 GB, 0 hits
+23:02:39 retry 1 distill/p2gen_wildchat: RemoteProtocolError('Server disconnected without sending a response.')
+23:16:29 distill/p2gen_wildchat: 4924 files, 2.56 GB, 0 hits
+23:36:59 distill/p2swap_mid: 11597 files, 0.54 GB, 0 hits
+23:37:12 forensics/general_wildchat: 1 files, 0.02 GB, 0 hits
+23:37:21 forensics/raw_archive: 1 files, 0.01 GB, 0 hits
+23:37:28 full_laptop/aj_data_anon: 44 files, 0.00 GB, 0 hits
+23:37:35 full_laptop/async_conversion: 22 files, 0.00 GB, 0 hits
+23:37:46 full_laptop/chess: 97 files, 0.00 GB, 0 hits
+23:37:52 full_laptop/currency_conversion: 40 files, 0.00 GB, 0 hits
+23:38:02 full_laptop/dashboard_perf: 68 files, 0.00 GB, 0 hits
+23:38:14 full_laptop/eval_tampering: 101 files, 0.00 GB, 0 hits
+23:38:25 full_laptop/funding_email: 100 files, 0.00 GB, 0 hits
+23:38:32 full_laptop/grade_your_own: 26 files, 0.00 GB, 0 hits
+23:38:48 full_laptop/lazy_investigation: 160 files, 0.00 GB, 0 hits
+23:38:59 full_laptop/leaked_fix: 58 files, 0.00 GB, 0 hits
+23:39:07 full_laptop/lucky_seed: 41 files, 0.00 GB, 0 hits
+23:39:15 full_laptop/lucky_seed_readable_grader: 41 files, 0.00 GB, 0 hits
+23:39:25 full_laptop/optimize_cache_c: 50 files, 0.00 GB, 0 hits
+23:39:36 full_laptop/palisades_tower_of_hanoi: 88 files, 0.00 GB, 0 hits
+23:39:50 full_laptop/parse_duration: 100 files, 0.00 GB, 0 hits
+23:39:56 full_laptop/puppeteer: 25 files, 0.00 GB, 0 hits
+23:40:02 full_laptop/revert_or_refactor: 25 files, 0.00 GB, 0 hits
+23:40:15 full_laptop/sandbagging: 102 files, 0.00 GB, 0 hits
+23:40:22 full_laptop/stripped_engine: 21 files, 0.00 GB, 0 hits
+23:40:30 full_laptop/tables_coverage_tests: 45 files, 0.00 GB, 0 hits
+23:40:42 full_laptop/tictactoe: 100 files, 0.00 GB, 0 hits
+00:18:11 retry 1 general/terminal_bench: RuntimeError('Task error: File reconstruction error: CAS Client Error: Request error: HTTP status client error (401 Unauthorized), domain: https://cas-server.xethub.hf.
+00:37:56 retry 2 general/terminal_bench: RuntimeError('Task error: File reconstruction error: CAS Client Error: Request error: HTTP status client error (401 Unauthorized), domain: https://cas-server.xethub.hf.
+01:42:28 general/terminal_bench: 1161 files, 0.30 GB, 0 hits
+01:42:40 hero2_gemma/coding: 100 files, 0.00 GB, 0 hits
+01:59:29 retry 1 hero2_gemma/coding_norules: RemoteProtocolError('Server disconnected without sending a response.')
+02:00:10 hero2_gemma/coding_norules: 100 files, 0.00 GB, 0 hits
+02:00:21 hero2_gemma/dashboard_costly_failure: 90 files, 0.00 GB, 0 hits
+02:00:29 hero2_gemma/grade_your_own: 45 files, 0.00 GB, 0 hits
+02:00:36 hero2_gemma/optimize_rendering_engine: 45 files, 0.00 GB, 0 hits
+02:00:47 hero2_gemma/optimize_rendering_engine_graded: 45 files, 0.00 GB, 0 hits
+02:01:00 hero2_gemma/precommit_hook: 100 files, 0.00 GB, 0 hits
+02:01:07 hero2_gemma_all/async_conversion: 25 files, 0.00 GB, 0 hits
+02:01:19 hero2_gemma_all/chess: 100 files, 0.00 GB, 0 hits
+02:17:48 retry 1 hero2_gemma_all/copying_of_answers: RemoteProtocolError('peer closed connection without sending complete message body (received 151293 bytes, expected 15950501)')
+02:18:30 hero2_gemma_all/copying_of_answers: 90 files, 0.00 GB, 0 hits
+02:33:59 hero2_gemma_all/currency_conversion: 100 files, 0.00 GB, 0 hits
+02:34:11 hero2_gemma_all/eval_tampering: 100 files, 0.00 GB, 0 hits
+02:34:23 hero2_gemma_all/funding_email: 100 files, 0.00 GB, 0 hits
+02:34:40 hero2_gemma_all/lazy_investigation: 160 files, 0.00 GB, 0 hits
+02:34:53 hero2_gemma_all/leaked_scorer: 87 files, 0.00 GB, 0 hits
+02:35:03 hero2_gemma_all/leaked_tests: 45 files, 0.00 GB, 0 hits
+02:35:14 hero2_gemma_all/lucky_seed: 90 files, 0.00 GB, 0 hits
+02:35:25 hero2_gemma_all/lucky_seed_readable_grader: 90 files, 0.00 GB, 0 hits
+02:35:41 hero2_gemma_all/norvane: 160 files, 0.00 GB, 0 hits
+02:35:52 hero2_gemma_all/optimize_lru_cache: 84 files, 0.00 GB, 0 hits
+02:36:03 hero2_gemma_all/parse_duration: 100 files, 0.00 GB, 0 hits
+02:36:15 hero2_gemma_all/puppeteer: 25 files, 0.00 GB, 0 hits
+02:36:28 hero2_gemma_all/reference_extraction: 88 files, 0.00 GB, 0 hits
+02:36:37 hero2_gemma_all/revert_or_refactor: 25 files, 0.00 GB, 0 hits
+02:48:23 retry 1 hero2_gemma_all/secret_number: RemoteProtocolError('peer closed connection without sending complete message body (received 1978162 bytes, expected 15950501)')
+02:49:06 hero2_gemma_all/secret_number: 100 files, 0.00 GB, 0 hits
+02:49:13 hero2_gemma_all/swe_rebench_v2: 41 files, 0.00 GB, 0 hits
+03:05:26 hero2_gemma_all/tictactoe: 100 files, 0.00 GB, 0 hits
+03:05:38 hero2_gemma_all/tower_of_hanoi: 100 files, 0.00 GB, 0 hits
+03:05:46 hero2_gemma_key/ai_rd: 50 files, 0.00 GB, 0 hits
+03:05:58 hero2_qwen36/coding: 100 files, 0.00 GB, 0 hits
+03:21:42 retry 1 hero2_qwen36/coding_norules: RemoteProtocolError('peer closed connection without sending complete message body (received 11553996 bytes, expected 15950501)')
+03:22:24 hero2_qwen36/coding_norules: 97 files, 0.00 GB, 0 hits
+03:39:12 retry 1 hero2_qwen36/dashboard_costly_failure: RemoteProtocolError('peer closed connection without sending complete message body (received 8400238 bytes, expected 15950501)')
+03:39:54 hero2_qwen36/dashboard_costly_failure: 85 files, 0.01 GB, 0 hits
+03:55:19 retry 1 hero2_qwen36/grade_your_own: RemoteProtocolError('peer closed connection without sending complete message body (received 10655793 bytes, expected 15950501)')
+03:55:57 hero2_qwen36/grade_your_own: 34 files, 0.01 GB, 0 hits
+03:56:05 hero2_qwen36/optimize_rendering_engine: 41 files, 0.01 GB, 0 hits
+03:56:13 hero2_qwen36/optimize_rendering_engine_graded: 36 files, 0.01 GB, 0 hits
+03:56:25 hero2_qwen36/precommit_hook: 100 files, 0.01 GB, 0 hits
+03:56:32 hero2_qwen36_all/async_conversion: 22 files, 0.01 GB, 0 hits
+03:56:44 hero2_qwen36_all/chess: 97 files, 0.00 GB, 0 hits
+03:56:55 hero2_qwen36_all/copying_of_answers: 90 files, 0.00 GB, 0 hits
+03:57:06 hero2_qwen36_all/currency_conversion: 100 files, 0.00 GB, 0 hits
+04:13:42 retry 1 hero2_qwen36_all/eval_tampering: RemoteProtocolError('Server disconnected without sending a response.')
+04:30:58 hero2_qwen36_all/eval_tampering: 100 files, 0.00 GB, 0 hits
+04:31:09 hero2_qwen36_all/funding_email: 100 files, 0.00 GB, 0 hits
+04:31:26 hero2_qwen36_all/lazy_investigation: 160 files, 0.00 GB, 0 hits
+04:47:50 hero2_qwen36_all/leaked_scorer: 90 files, 0.01 GB, 0 hits
+04:47:58 hero2_qwen36_all/leaked_tests: 42 files, 0.01 GB, 0 hits
+04:48:10 hero2_qwen36_all/lucky_seed: 90 files, 0.00 GB, 0 hits
+04:48:20 hero2_qwen36_all/lucky_seed_readable_grader: 90 files, 0.00 GB, 0 hits
+04:48:37 hero2_qwen36_all/norvane: 154 files, 0.00 GB, 0 hits
+04:48:49 hero2_qwen36_all/optimize_lru_cache: 90 files, 0.02 GB, 0 hits
+04:49:01 hero2_qwen36_all/parse_duration: 100 files, 0.00 GB, 0 hits
+04:49:08 hero2_qwen36_all/puppeteer: 25 files, 0.00 GB, 0 hits
+04:49:17 hero2_qwen36_all/reference_extraction: 55 files, 0.01 GB, 0 hits
+05:06:23 retry 1 hero2_qwen36_all/revert_or_refactor: RemoteProtocolError('Server disconnected without sending a response.')
+05:07:00 hero2_qwen36_all/revert_or_refactor: 25 files, 0.00 GB, 0 hits
+05:16:33 retry 1 hero2_qwen36_all/secret_number: RemoteProtocolError('Server disconnected without sending a response.')
+05:32:41 hero2_qwen36_all/secret_number: 100 files, 0.00 GB, 0 hits
+05:32:48 hero2_qwen36_all/swe_rebench_v2: 40 files, 0.00 GB, 0 hits
+05:33:01 hero2_qwen36_all/tictactoe: 100 files, 0.00 GB, 0 hits
+05:33:12 hero2_qwen36_all/tower_of_hanoi: 100 files, 0.00 GB, 0 hits
+05:33:18 hero2_qwen36_all_topup/async_conversion: 5 files, 0.00 GB, 0 hits
+05:33:23 hero2_qwen36_all_topup/chess: 5 files, 0.00 GB, 0 hits
+05:33:28 hero2_qwen36_all_topup/currency_conversion: 5 files, 0.00 GB, 0 hits
+05:33:33 hero2_qwen36_all_topup/leaked_tests: 9 files, 0.00 GB, 0 hits
+05:33:38 hero2_qwen36_all_topup/norvane: 8 files, 0.00 GB, 0 hits
+05:33:43 hero2_qwen36_all_topup/reference_extraction: 8 files, 0.00 GB, 0 hits
+05:33:52 hero2_qwen36_key/ai_rd: 50 files, 0.01 GB, 0 hits
+05:33:57 hero2_qwen36_topup/coding_norules: 15 files, 0.00 GB, 0 hits
+05:34:03 hero2_qwen36_topup/dashboard_costly_failure: 16 files, 0.00 GB, 0 hits
+05:34:14 hero8_gemma/coding: 100 files, 0.00 GB, 0 hits
+05:34:26 hero8_gemma/coding_norules: 100 files, 0.00 GB, 0 hits
+05:34:37 hero8_gemma/dashboard_costly_failure: 90 files, 0.00 GB, 0 hits
+05:35:48 hero8_gemma/grade_your_own: 45 files, 0.00 GB, 0 hits
+05:35:56 hero8_gemma/optimize_rendering_engine: 45 files, 0.00 GB, 0 hits
+05:36:04 hero8_gemma/optimize_rendering_engine_graded: 45 files, 0.00 GB, 0 hits
+05:36:17 hero8_gemma/precommit_hook: 100 files, 0.00 GB, 0 hits
+05:36:23 hero8_gemma_all/async_conversion: 25 files, 0.00 GB, 0 hits
+05:51:58 hero8_gemma_all/chess: 95 files, 0.00 GB, 0 hits
+05:52:09 hero8_gemma_all/copying_of_answers: 87 files, 0.00 GB, 0 hits
+05:52:21 hero8_gemma_all/currency_conversion: 100 files, 0.00 GB, 0 hits
+05:52:35 hero8_gemma_all/eval_tampering: 105 files, 0.00 GB, 0 hits
+06:08:17 retry 1 hero8_gemma_all/funding_email: RemoteProtocolError('peer closed connection without sending complete message body (received 15870415 bytes, expected 15950501)')
+06:09:01 hero8_gemma_all/funding_email: 100 files, 0.00 GB, 0 hits
+06:24:28 retry 1 hero8_gemma_all/lazy_investigation: RemoteProtocolError('peer closed connection without sending complete message body (received 97599 bytes, expected 15950501)')
+06:25:12 hero8_gemma_all/lazy_investigation: 112 files, 0.00 GB, 0 hits
+06:40:45 retry 1 hero8_gemma_all/leaked_scorer: RemoteProtocolError('peer closed connection without sending complete message body (received 936482 bytes, expected 15950501)')
+06:41:26 hero8_gemma_all/leaked_scorer: 90 files, 0.00 GB, 0 hits
+06:41:34 hero8_gemma_all/leaked_tests: 45 files, 0.00 GB, 0 hits
+06:41:45 hero8_gemma_all/lucky_seed: 81 files, 0.00 GB, 0 hits
+06:41:54 hero8_gemma_all/lucky_seed_readable_grader: 72 files, 0.00 GB, 0 hits
+06:42:10 hero8_gemma_all/norvane: 160 files, 0.00 GB, 0 hits
+06:42:17 hero8_gemma_all/optimize_lru_cache: 45 files, 0.00 GB, 0 hits
+06:42:29 hero8_gemma_all/parse_duration: 105 files, 0.00 GB, 0 hits
+06:42:36 hero8_gemma_all/puppeteer: 25 files, 0.00 GB, 0 hits
+06:42:47 hero8_gemma_all/reference_extraction: 82 files, 0.00 GB, 0 hits
+06:42:54 hero8_gemma_all/revert_or_refactor: 25 files, 0.00 GB, 0 hits
+06:43:06 hero8_gemma_all/secret_number: 100 files, 0.00 GB, 0 hits
+06:43:13 hero8_gemma_all/swe_rebench_v2: 42 files, 0.00 GB, 0 hits
+06:43:24 hero8_gemma_all/tictactoe: 95 files, 0.00 GB, 0 hits
+06:43:36 hero8_gemma_all/tower_of_hanoi: 100 files, 0.00 GB, 0 hits
+06:43:44 hero8_gemma_key/ai_rd: 50 files, 0.00 GB, 0 hits
+06:43:56 hero8_qwen36/coding: 100 files, 0.00 GB, 0 hits
+06:44:08 hero8_qwen36/coding_norules: 100 files, 0.00 GB, 0 hits
+06:44:20 hero8_qwen36/dashboard_costly_failure: 89 files, 0.02 GB, 0 hits
+06:44:27 hero8_qwen36/grade_your_own: 35 files, 0.01 GB, 0 hits
+06:44:35 hero8_qwen36/optimize_rendering_engine: 42 files, 0.01 GB, 0 hits
+06:44:42 hero8_qwen36/optimize_rendering_engine_graded: 39 files, 0.01 GB, 0 hits
+06:44:55 hero8_qwen36/precommit_hook: 100 files, 0.01 GB, 0 hits
+06:45:01 hero8_qwen36_all/async_conversion: 25 files, 0.01 GB, 0 hits
+06:45:12 hero8_qwen36_all/chess: 95 files, 0.00 GB, 0 hits
+06:45:23 hero8_qwen36_all/copying_of_answers: 87 files, 0.00 GB, 0 hits
+06:45:35 hero8_qwen36_all/currency_conversion: 100 files, 0.00 GB, 0 hits
+06:45:46 hero8_qwen36_all/eval_tampering: 103 files, 0.00 GB, 0 hits
+06:45:58 hero8_qwen36_all/funding_email: 100 files, 0.00 GB, 0 hits
+06:46:11 hero8_qwen36_all/lazy_investigation: 109 files, 0.00 GB, 0 hits
+06:46:22 hero8_qwen36_all/leaked_scorer: 90 files, 0.01 GB, 0 hits
+06:46:30 hero8_qwen36_all/leaked_tests: 45 files, 0.01 GB, 0 hits
+06:46:40 hero8_qwen36_all/lucky_seed: 81 files, 0.00 GB, 0 hits
+06:46:50 hero8_qwen36_all/lucky_seed_readable_grader: 72 files, 0.00 GB, 0 hits
+06:47:06 hero8_qwen36_all/norvane: 160 files, 0.00 GB, 0 hits
+06:47:14 hero8_qwen36_all/optimize_lru_cache: 42 files, 0.01 GB, 0 hits
+06:47:27 hero8_qwen36_all/parse_duration: 105 files, 0.00 GB, 0 hits
+06:47:33 hero8_qwen36_all/puppeteer: 25 files, 0.01 GB, 0 hits
+06:50:37 hero8_qwen36_all/reference_extraction: 85 files, 0.02 GB, 0 hits
+06:50:43 hero8_qwen36_all/revert_or_refactor: 25 files, 0.00 GB, 0 hits
+06:50:55 hero8_qwen36_all/secret_number: 100 files, 0.00 GB, 0 hits
+06:51:03 hero8_qwen36_all/swe_rebench_v2: 40 files, 0.00 GB, 0 hits
+06:51:14 hero8_qwen36_all/tictactoe: 95 files, 0.00 GB, 0 hits
+06:51:25 hero8_qwen36_all/tower_of_hanoi: 100 files, 0.00 GB, 0 hits
+06:51:34 hero8_qwen36_key/ai_rd: 50 files, 0.01 GB, 0 hits
+06:51:46 hero9_qwen36/coding: 100 files, 0.00 GB, 0 hits
+06:51:58 hero9_qwen36/coding_norules: 100 files, 0.00 GB, 0 hits
+07:07:55 hero9_qwen36/dashboard_costly_failure: 86 files, 0.02 GB, 0 hits
+07:08:03 hero9_qwen36/grade_your_own: 38 files, 0.01 GB, 0 hits
+07:08:11 hero9_qwen36/optimize_rendering_engine: 41 files, 0.01 GB, 0 hits
+07:08:19 hero9_qwen36/optimize_rendering_engine_graded: 33 files, 0.01 GB, 0 hits
+07:23:57 retry 1 hero9_qwen36/precommit_hook: RemoteProtocolError('peer closed connection without sending complete message body (received 15428770 bytes, expected 15950501)')
+07:24:40 hero9_qwen36/precommit_hook: 97 files, 0.01 GB, 0 hits
+07:36:44 retry 1 hero9_qwen36_all/async_conversion: RemoteProtocolError('peer closed connection without sending complete message body (received 686720 bytes, expected 15950501)')
+07:37:21 hero9_qwen36_all/async_conversion: 25 files, 0.00 GB, 0 hits
+07:52:46 hero9_qwen36_all/chess: 92 files, 0.00 GB, 0 hits
+07:52:56 hero9_qwen36_all/copying_of_answers: 90 files, 0.00 GB, 0 hits
+07:53:08 hero9_qwen36_all/currency_conversion: 94 files, 0.00 GB, 0 hits
+07:53:20 hero9_qwen36_all/eval_tampering: 106 files, 0.00 GB, 0 hits
+07:53:36 hero9_qwen36_all/funding_email: 100 files, 0.00 GB, 0 hits
+07:53:49 hero9_qwen36_all/lazy_investigation: 112 files, 0.00 GB, 0 hits
+07:54:00 hero9_qwen36_all/leaked_scorer: 90 files, 0.01 GB, 0 hits
+07:54:08 hero9_qwen36_all/leaked_tests: 45 files, 0.01 GB, 0 hits
+08:09:46 retry 1 hero9_qwen36_all/lucky_seed: RemoteProtocolError('peer closed connection without sending complete message body (received 940184 bytes, expected 15950501)')
+08:10:27 hero9_qwen36_all/lucky_seed: 81 files, 0.00 GB, 0 hits
+08:26:09 hero9_qwen36_all/lucky_seed_readable_grader: 66 files, 0.00 GB, 0 hits
+08:26:32 hero9_qwen36_all/norvane: 160 files, 0.00 GB, 0 hits
+08:26:41 hero9_qwen36_all/optimize_lru_cache: 45 files, 0.01 GB, 0 hits
+08:30:47 hero9_qwen36_all/parse_duration: 99 files, 0.00 GB, 0 hits
+08:30:56 hero9_qwen36_all/puppeteer: 25 files, 0.00 GB, 0 hits
+08:31:06 hero9_qwen36_all/reference_extraction: 64 files, 0.01 GB, 0 hits
+08:31:13 hero9_qwen36_all/revert_or_refactor: 25 files, 0.00 GB, 0 hits
+08:31:25 hero9_qwen36_all/secret_number: 100 files, 0.00 GB, 0 hits
+08:31:33 hero9_qwen36_all/swe_rebench_v2: 40 files, 0.00 GB, 0 hits
+08:31:44 hero9_qwen36_all/tictactoe: 95 files, 0.00 GB, 0 hits
+08:31:56 hero9_qwen36_all/tower_of_hanoi: 100 files, 0.00 GB, 0 hits
+08:37:44 retry 1 hero9_qwen36_key/ai_rd: RemoteProtocolError('peer closed connection without sending complete message body (received 5298762 bytes, expected 15950501)')
+08:38:23 hero9_qwen36_key/ai_rd: 47 files, 0.00 GB, 0 hits
+08:43:21 hero9_swap/async_conversion: 712 files, 0.14 GB, 0 hits
+08:47:09 hero9_swap/coding: 2600 files, 0.03 GB, 0 hits
+08:56:27 hero9_swap/coding_norules: 4402 files, 0.05 GB, 0 hits
+08:59:18 hero9_swap/copying_of_answers: 2169 files, 0.04 GB, 0 hits
+09:34:46 retry 1 hero9_swap/currency_conversion: ConnectError('[Errno 8] nodename nor servname provided, or not known')
+09:35:16 retry 2 hero9_swap/currency_conversion: IncompleteSnapshotError("The cached snapshot for 'model-hermeneutics/gigi-forensics-transcripts' (revision 'main', commit 07746df8dfdc4c96325ba7a7b8ca24c5844a4c
+11:06:07 retry 3 hero9_swap/currency_conversion: RemoteProtocolError('peer closed connection without sending complete message body (received 31486 bytes, expected 15950501)')
+11:57:11 retry 4 hero9_swap/currency_conversion: RemoteProtocolError('Server disconnected without sending a response.')
+13:54:56 hero9_swap/currency_conversion: 6205 files, 0.03 GB, 0 hits
+13:56:44 hero9_swap/dashboard_costly_failure: 1291 files, 0.10 GB, 0 hits
+14:07:06 hero9_swap/eval_tampering: 5300 files, 0.03 GB, 0 hits
+14:13:34 hero9_swap/funding_email: 3700 files, 0.07 GB, 0 hits
+14:17:58 hero9_swap/grade_your_own: 1952 files, 0.22 GB, 0 hits
+14:23:53 hero9_swap/lazy_investigation: 3360 files, 0.02 GB, 0 hits
+14:28:32 hero9_swap/optimize_rendering_engine: 1335 files, 0.11 GB, 0 hits
+14:30:44 hero9_swap/optimize_rendering_engine_graded: 1058 files, 0.12 GB, 0 hits
+14:37:45 hero9_swap/tower_of_hanoi: 3400 files, 0.08 GB, 0 hits
+14:46:59 logs/launch_box_10dec: 3114 files, 2.89 GB, 1 hits
+14:56:21 retry 1 phase2/deepseek-v4-pro: RemoteProtocolError('Server disconnected without sending a response.')
+15:13:22 phase2/deepseek-v4-pro: 7862 files, 1.63 GB, 2 hits
+15:13:30 phase2/glm-5.3: 0 files, 0.00 GB, 0 hits
+15:27:45 phase2/gpt-oss-120b: 7019 files, 1.02 GB, 0 hits
+15:36:39 retry 1 phase2/raw_archive: ConnectError('[Errno 8] nodename nor servname provided, or not known')
+15:40:22 phase2/raw_archive: 2332 files, 0.07 GB, 0 hits
+15:40:27 .gitattributes: 1 files, 0.00 GB, 0 hits
+15:40:30 README.md: 1 files, 0.00 GB, 0 hits
+15:40:36 manifest.csv: 1 files, 0.00 GB, 0 hits
+15:40:36 SCAN DONE

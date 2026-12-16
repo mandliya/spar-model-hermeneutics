@@ -26,3 +26,11 @@ huggingface-cli download model-hermeneutics/gigi-forensics-raw-archive raw/hero8
 zstd -dc /tmp/arc/raw/hero8_qwen36_all.tar.zst | tar -C gigi/3-forensics/results/raw -xf -
 # distill_jsonl, general_wildchat_raw and results_logs_ignored unpack relative to gigi/3-forensics/
 ```
+
+## Key scan before going public (16 Dec 2026)
+
+`scan_public.py` downloaded all 223 folders of `gigi-forensics-transcripts` (66.6 GB) and searched every file
+for nine key shapes (OpenRouter, Anthropic, OpenAI, HF, Fireworks, Modal, GitHub, AWS, Vast). Three files of one
+DeepSeek run (`leaked_fix`, run-4) matched the OpenAI shape; both strings are lowercase words inside an AWS docs URL
+("maintenancewindowta**sk-maintenancewindow**…"), not keys. The dataset was made public on 16 Dec 2026.
+Hits: `scan_hits.csv` (paths and pattern names only); log: `scan_log.txt`.
